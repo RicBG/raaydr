@@ -86,3 +86,17 @@ repository's own records; `raaydr-platform`'s table is the one in its own copy o
 | 2026-09-28 | [the-terms-are-published-and-the-word-interim-is-not](2026-09-28-the-terms-are-published-and-the-word-interim-is-not.md) | `/terms` carries the ten approved clauses, and deliberately never shows the word "interim", because Ric ruled the public name is "Terms". |
 | 2026-09-29 | [the-tastemaker-share-is-up-to-ten-percent](2026-09-29-the-tastemaker-share-is-up-to-ten-percent.md) | The tastemaker share falls from up to 15% to up to 10% and RAAYDR's rises to 35%. Every figure derived from it moves too: 97p a fan becomes 64p. |
 | 2026-10-01 | [the-opening-plays-on-the-first-load-of-a-session](2026-10-01-the-opening-plays-on-the-first-load-of-a-session.md) | The first-load curtain plays the Opening on the first load of a session, 3.5 second hold, about 4.5 seconds in all whatever the page is doing, `?opening=1` replays it; every later load keeps the short curtain. |
+| 2026-12-04 | [raaydr-com-verifies-itself-and-ci-runs-the-script](2026-12-04-raaydr-com-verifies-itself-and-ci-runs-the-script.md) | This repository had no GitHub Actions workflows at all, so its lint, 258 tests and build never ran on a pull request. `scripts/verify.sh` plus a workflow that runs that same script. |
+
+> **THIS TABLE IS 20 RECORDS BEHIND, counted 4 December 2026.** `docs/decisions/` holds 31
+> records and this table lists 11. The row above was added by hand on the way past; the
+> missing ones were NOT backfilled, deliberately. `raaydr-platform` hit exactly this and recorded
+> why a hand-maintained shared table is the wrong shape: moving the summaries into the records
+> "stopped two branches conflicting over the same hand-written ROW and did NOT stop them
+> conflicting over the generated TABLE", and it dirtied one pull request there twice in a day.
+> Twenty rows added from one branch would collide with every branch open tonight.
+>
+> The fix that repository landed is `scripts/checks/decision-index.mjs`, which GENERATES the table
+> from each record's own `About:` line and regenerates it on `main` so branches never touch it.
+> Porting it here is a real job with an owner, not a line to add while passing. Raised on the
+> board.
