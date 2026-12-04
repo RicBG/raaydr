@@ -511,11 +511,18 @@ export const MODELLED_SHARE_NOTE = {
     "Driven share is an assumption, not an observed rate. RAAYDR is pre-launch, so there is no measured average yet.",
 } as const;
 
-/** Founding creator cohorts. RAAYDR+ free forever. */
+/**
+ * Founding creator cohorts. RAAYDR+ free forever.
+ *
+ * `tastemakers` is 100, not 25. Ric ruled 100 Day One tastemaker places on 30 October 2026
+ * (board row 5347) and the platform cap followed on 12 November (row 5470). This constant said
+ * 25 until 4 December, and the waitlist form, FAQ and a Pulse post read it or copied it (row
+ * 7344). Mirrors raaydr-platform's packages/rates.
+ */
 export const FOUNDING_COHORTS = {
   artists: 100,
   producersAndSongwriters: 100,
-  tastemakers: 25,
+  tastemakers: 100,
 } as const;
 
 export const PAYOUT = {
