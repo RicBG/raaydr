@@ -3,7 +3,7 @@
 //
 // Source of truth: raaydr-economics-locked.md v1.3 §1 (Google Drive), which
 // sets the listener price ladder and the Day One creator cohorts at 100
-// artists, 100 producers/songwriters and 25 tastemakers, all receiving RAAYDR+
+// artists, 100 producers/songwriters and 100 tastemakers, all receiving RAAYDR+
 // free forever. Every number below is interpolated from raaydrRates so the
 // copy cannot drift from the rates the rest of the site reads.
 //
