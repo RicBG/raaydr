@@ -127,14 +127,31 @@ and on whom.
 
 ## 6. Verifying
 
-This repository has no `verify.sh`. Run what it does have, and run all of it:
+```
+./scripts/verify.sh
+```
 
-```
-npm run lint && npm run test && npm run build
-```
+Lint, the 258 tests and the production build, with exit codes that survive.
+**`.github/workflows/verify.yml` runs that same script on every pull request and every push to
+`main`**, so anything added to the script is in CI the same day without anybody editing the
+workflow.
+
+> **This section said "This repository has no `verify.sh`" and told you to run the three commands
+> by hand, and both halves were true until 4 December 2026.** `work_items` 348 then measured that
+> this repository had **no GitHub Actions workflows at all** -- no `.github/workflows` directory --
+> so those three commands ran only where somebody remembered to run them, and nothing on a pull
+> request said otherwise. The script and the workflow went in together. Record:
+> `docs/decisions/2026-12-04-raaydr-com-verifies-itself-and-ci-runs-the-script.md`.
 
 **Never let a pipe decide whether to push.** `npm test | grep` reports grep's exit code, not the
-test run's. The same trap wears other clothes: `git push ... | tail` reports `tail`'s.
+test run's. The same trap wears other clothes: `git push ... | tail` reports `tail`'s. Making that
+structural rather than remembered is the whole reason the script exists.
+
+**`npm run lint` is green WITH WARNINGS, on purpose.** Seven errors predated CI and none came from
+the change that added it. Three rules are classified in `eslint.config.mjs` with the reason written
+beside each -- two held at `warn` as deferred front-end debt, one turned off as a false positive on
+the eyebrow motif -- and the other 57 error-severity rules still fail the build. Read that file
+before you add a fourth.
 
 **Restart your branch from `main` before the first commit of a new piece of work**
 (`git checkout -B <branch> origin/main`), because pull requests here are squash merged and a

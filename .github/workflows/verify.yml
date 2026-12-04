@@ -1,0 +1,128 @@
+# Everything `scripts/verify.sh` checks, on every pull request.
+#
+# ============================================================================
+# THIS REPOSITORY HAD NO WORKFLOWS AT ALL
+# ============================================================================
+#
+# Measured 4 December 2026 for `work_items` 348: there was no `.github/workflows`
+# directory in `RicBG/raaydr`. Not a workflow that was failing, or one that had been
+# switched off -- none had ever existed. So 258 tests across 19 files, the linter and
+# the production build of raaydr.com ran only where somebody remembered to run them.
+#
+# The only check a pull request carried was the Vercel deployment, which proves the
+# site compiles and nothing else. A test can be broken, a lint error committed and a
+# type error shipped in a file the build happens not to pull in, and nothing on the
+# pull request would say so.
+#
+# It matters more here than in most repositories because of who reviews. Ric is not a
+# developer and reviews on a phone; he takes the file count and the word "green" on
+# trust. A check nobody runs is a promise nobody keeps.
+#
+# ============================================================================
+# ONE JOB, RUNNING THE SAME SCRIPT A CONTRIBUTOR RUNS
+# ============================================================================
+#
+# The steps are NOT unpacked into separate jobs, which would give a prettier Actions
+# page and a worse guarantee. `scripts/verify.sh` is the artefact under test: if CI
+# runs a reassembled copy of its contents, then CI and a local run can disagree, and
+# the one that decides whether to push is the one nobody checked. Anything added to
+# that script is in CI the same day without anybody editing this file.
+#
+# The cost is honest: a failure says "verify.sh failed" and the log says which
+# section. That is a worse error message and a better guarantee. Taken from
+# `raaydr-platform/.github/workflows/verify.yml`, which says the same thing for the
+# same reason.
+#
+# ============================================================================
+# NO CREDENTIALS, AND THAT IS CHECKED RATHER THAN HOPED FOR
+# ============================================================================
+#
+# Eleven environment variables are read somewhere in this codebase, Supabase keys
+# among them. Every one is read inside a function body rather than at module scope,
+# so none is needed to lint, test or build. Proven by running all three here with no
+# `.env` file present at all, which is exactly this job's condition: RC 0 on each.
+#
+# So this job takes no secrets. If a future change reads an env var at module scope
+# and the build starts needing one, this job goes red rather than quietly passing on
+# a half-configured runner.
+
+name: Verify
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+  # ============================================================================
+  # ON DEMAND, FROM DAY ONE RATHER THAN AFTER AN OUTAGE
+  # ============================================================================
+  #
+  # `raaydr-platform` learned this the expensive way. From 17 to 28 November 2026 its
+  # `verify` workflow did not run once -- not red, ABSENT, killed by GitHub before a
+  # workflow was identified -- and it was the one workflow there with no
+  # `workflow_dispatch`, so for twelve days there was no way to ask the check that
+  # decides whether a change is sound to run. The only way to test whether it had come
+  # back was to push a commit and hope.
+  #
+  # It adds no trigger to a pull request and changes nothing about what runs. It means
+  # somebody can press a button on any ref and get the full check.
+  workflow_dispatch:
+
+# A superseded run on the same branch is answering a question nobody is asking any
+# more. `main` is exempt: every commit there is a distinct claim about what shipped.
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    # PINNED, NOT `ubuntu-latest`. About 10:00 UTC on 13 November 2026 the `latest`
+    # label moved from ubuntu-24.04 to ubuntu-26.04 and turned `raaydr-platform`'s
+    # `main` red on three tests with nothing in the code changed. Nothing here depends
+    # on the image's database, so that exact failure cannot happen in this repository
+    # -- what the pin buys is the Node build, the toolchain and the system libraries
+    # not moving overnight without anybody choosing it.
+    runs-on: ubuntu-24.04
+    # Measured on this hardware: the script itself 14 seconds, and `npm ci` 13 with
+    # `node_modules` deleted -- though npm's own cache was warm there, so a runner
+    # fetching from the registry will be slower than that. Ten minutes is generous
+    # enough for a slow registry day and short enough that a hung build does not sit
+    # there for six hours.
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          # No `engines` field, no `.nvmrc` and no `packageManager` in package.json, so
+          # nothing in the repository states a version and this line is the only place
+          # it is decided. 22 is what the work was done on (v22.23.5) and what Next
+          # 16.4.6 wants.
+          node-version: '22'
+          # ====================================================================
+          # DEPENDENCY CACHING IS OFF, AND THAT IS A DECISION
+          # ====================================================================
+          #
+          # `setup-node` v5 caches the package manager by default. It would work here
+          # -- npm ships with Node, so the PATH problem that forced this same line off
+          # in `raaydr-platform` (where corepack had not yet put pnpm on the PATH)
+          # does not arise.
+          #
+          # It is off anyway, for the reason that repository settled on after caching
+          # cost it one red run and then a deprecation warning: `npm ci` here is 13
+          # seconds with `node_modules` deleted, and fewer moving parts in the job that
+          # decides whether a change is sound is worth more than part of a minute. Turn
+          # it on the day install is measured to be the slow part of this job.
+          package-manager-cache: false
+
+      # `ci`, not `install`. A CI run that is allowed to update the lockfile is testing
+      # a dependency tree that exists nowhere else, including on the machine that will
+      # deploy it.
+      - name: Install
+        run: npm ci
+
+      - name: Verify
+        run: bash scripts/verify.sh
