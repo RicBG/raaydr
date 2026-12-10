@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
-import { ctaCopy } from "@/lib/siteConfig";
+import { ctaCopy, listenersSignUp } from "@/lib/siteConfig";
 import { applicationUrlFor } from "@/lib/applyInstead";
 import { ROLE_LABEL_TO_SLUG, WAITLIST_ROLE_LABELS } from "@/lib/waitlistRoles";
 import {
@@ -70,7 +70,12 @@ export default function WaitlistForm({
   showOffer = false,
 }: WaitlistFormProps) {
   const id = useId();
-  const [role, setRole] = useState<Role | null>(defaultRole ?? null);
+  /*
+   * IN `live` MODE A FORM WITH NO PRESET ROLE OPENS ON LISTENER, because the listener is the person this
+   * button exists for and "Sign up" is the whole of what they need to do. Artists and tastemakers are one
+   * pill away. In `waitlist` mode nothing is preselected, as before. Board row 7689.
+   */
+  const [role, setRole] = useState<Role | null>(defaultRole ?? (listenersSignUp() ? "Listener" : null));
   const [artistName, setArtistName] = useState("");
   const [genre, setGenre] = useState("");
   /*
@@ -123,6 +128,8 @@ export default function WaitlistForm({
    * The words are a proposal for Riz.
    */
   const applyElsewhere = role !== null ? applicationUrlFor(ROLE_LABEL_TO_SLUG[role]) : null;
+  /* The same slot, for a listener once the site is live: one "Sign up" button to the platform, no list row. */
+  const signingUp = role !== null && ROLE_LABEL_TO_SLUG[role] === "listener" && applyElsewhere !== null;
 
   /*
    * APPLYING, NOT JOINING A WAITLIST.
@@ -564,9 +571,13 @@ export default function WaitlistForm({
 
       {applyElsewhere && (
         <div className={styles.note}>
-          <p>Tastemakers get paid for putting people on. Apply and we&apos;ll take a look.</p>
+          <p>
+            {signingUp
+              ? "Make your account and start listening."
+              : "Tastemakers get paid for putting people on. Apply and we\u2019ll take a look."}
+          </p>
           <a href={applyElsewhere} className={`btn ${styles.submit}`}>
-            Apply to join
+            {signingUp ? ctaCopy().primary : "Apply to join"}
           </a>
         </div>
       )}

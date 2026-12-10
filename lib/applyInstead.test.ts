@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { applicationUrlFor } from "./applyInstead";
-import { applyUrl } from "./siteConfig";
+import { applyUrl, joinUrl, siteConfig } from "./siteConfig";
 import { WAITLIST_ROLE_SLUGS } from "./waitlistRoles";
 
 describe("which roles apply instead of joining a list", () => {
@@ -43,5 +43,35 @@ describe("the waitlist route refuses a tastemaker at the door", () => {
     expect(refusal).toBeGreaterThan(route.indexOf("isWaitlistRoleSlug(role)"));
     expect(refusal).toBeLessThan(route.indexOf("p_role: role"));
     expect(route).toContain("status: 400");
+  });
+});
+
+describe("listeners sign up once the site is live (board rows 7679 and 7689)", () => {
+  it("keeps a listener on the waitlist in waitlist mode, and sends them to the platform's join page in live mode", () => {
+    expect(applicationUrlFor("listener", false)).toBeNull();
+    expect(applicationUrlFor("listener", true)).toBe(joinUrl.listener);
+  });
+
+  it("points at the password free join page with the ruled UTMs, and the site is still in waitlist mode", () => {
+    expect(joinUrl.listener).toContain("https://app.raaydr.com/join?");
+    expect(joinUrl.listener).toContain("utm_source=raaydr_site");
+    expect(joinUrl.listener).toContain("utm_campaign=listener_signup");
+    expect(siteConfig.mode).toBe("waitlist");
+  });
+
+  it("leaves artists and producers alone in live mode, and tastemakers on their application", () => {
+    expect(applicationUrlFor("artist", true)).toBeNull();
+    expect(applicationUrlFor("songwriter_producer", true)).toBeNull();
+    expect(applicationUrlFor("tastemaker", true)).toBe(applyUrl.tastemaker);
+  });
+
+  it("says Sign up, and not the old live words, on every listener button", () => {
+    expect(siteConfig.cta.live).toEqual({ primary: "Sign up", closing: "Sign up" });
+    const form = readFileSync(join(__dirname, "../components/WaitlistForm.tsx"), "utf8");
+    expect(form).toContain("signingUp ? ctaCopy().primary");
+    const nav = readFileSync(join(__dirname, "../components/Nav.tsx"), "utf8");
+    const hero = readFileSync(join(__dirname, "../components/sections/Hero.tsx"), "utf8");
+    expect(nav).toContain("joinUrl.listener");
+    expect(hero).toContain("joinUrl.listener");
   });
 });

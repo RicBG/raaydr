@@ -1,4 +1,4 @@
-import { applyUrl } from "@/lib/siteConfig";
+import { applyUrl, joinUrl, listenersSignUp } from "@/lib/siteConfig";
 import type { WaitlistRoleSlug } from "@/lib/waitlistRoles";
 
 /**
@@ -13,8 +13,12 @@ import type { WaitlistRoleSlug } from "@/lib/waitlistRoles";
  * measured since 7 November. The only case where an artist joins a list is a build with the platform variables unset
  * (`applicationsConfigured()` false), which production is not.
  *
- * Listener and Songwriter or Producer stay on the waitlist (Ric, 29 October for listeners; producers have no application yet).
+ * Songwriter or Producer stays on the waitlist (producers have no application yet). LISTENERS stay on the waitlist too until the
+ * site goes `live` (Ric, 29 October), and then they SIGN UP instead: one button to the platform's `/join`, no row written here.
+ * Board rows 7679 and 7689. `listenersSignUp()` is the one flip, passed in so a test can name the mode.
  */
-export function applicationUrlFor(slug: WaitlistRoleSlug): string | null {
-  return slug === "tastemaker" ? applyUrl.tastemaker : null;
+export function applicationUrlFor(slug: WaitlistRoleSlug, live: boolean = listenersSignUp()): string | null {
+  if (slug === "tastemaker") return applyUrl.tastemaker;
+  if (slug === "listener" && live) return joinUrl.listener;
+  return null;
 }

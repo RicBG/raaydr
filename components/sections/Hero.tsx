@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger, SplitText } from "@/lib/gsap";
-import { ctaCopy } from "@/lib/siteConfig";
+import { ctaCopy, joinUrl, listenersSignUp } from "@/lib/siteConfig";
 import { usePrefersReducedMotion } from "@/lib/useReducedMotion";
 import dynamic from "next/dynamic";
 import Ring from "@/components/Ring";
@@ -235,10 +235,10 @@ export default function Hero() {
             </p>
             <a
               ref={ctaRef}
-              href="#waitlist"
+              href={listenersSignUp() ? joinUrl.listener : "#waitlist"}
               className={`btn ${styles.heroCta}`}
             >
-              {ctaCopy().primary} <span aria-hidden="true">↓</span>
+              {ctaCopy().primary} <span aria-hidden="true">{listenersSignUp() ? "\u2192" : "\u2193"}</span>
             </a>
           </div>
         </div>
