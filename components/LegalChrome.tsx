@@ -1,0 +1,47 @@
+import Link from "next/link";
+import CookieSettingsLink from "./CookieSettingsLink";
+import { LEGAL_LINKS, REGISTRATION } from "@/lib/legalChrome";
+import styles from "./LegalChrome.module.css";
+
+/*
+ * What stands in for the site header and footer on the legal only pages
+ * (lib/legalChrome.ts). Nothing here links to prices, sign up, the waitlist,
+ * a sign in or the homepage. Row 7729.
+ */
+
+export function LegalHeader() {
+  return (
+    <header className={styles.header}>
+      <div className={`container ${styles.inner}`}>
+        {/* The mark, not a link: the homepage is a way out to the whole site.
+            The green blip is part of the mark; never crop it. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/logo/raaydr-wordmark-blip-ink.svg"
+          alt="RAAYDR"
+          className={styles.wordmark}
+        />
+      </div>
+    </header>
+  );
+}
+
+export function LegalFooter() {
+  return (
+    <footer className={styles.footer}>
+      <div className="container">
+        <nav aria-label="Legal" className={styles.links}>
+          {LEGAL_LINKS.map((l) => (
+            <Link key={l.href} href={l.href} className="link-sweep">
+              {l.label}
+            </Link>
+          ))}
+          <CookieSettingsLink className={`link-sweep ${styles.textButton}`} />
+        </nav>
+      </div>
+      <div className={`container ${styles.bottom}`}>
+        <p className={styles.registration}>{REGISTRATION}</p>
+      </div>
+    </footer>
+  );
+}

@@ -6,6 +6,8 @@ import LenisProvider from "@/components/LenisProvider";
 import RouteTransition from "@/components/RouteTransition";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import ChromeGate from "@/components/ChromeGate";
+import { LegalFooter, LegalHeader } from "@/components/LegalChrome";
 import WaitlistCtaTracker from "@/components/WaitlistCtaTracker";
 import JsonLd from "@/components/JsonLd";
 import JoinedModal from "@/components/JoinedModal";
@@ -104,9 +106,13 @@ export default function RootLayout({
         <JsonLd data={websiteSchema} />
         <div className="grain-overlay" aria-hidden="true" />
         <LenisProvider>
-          <Nav />
+          <ChromeGate legal={<LegalHeader />}>
+            <Nav />
+          </ChromeGate>
           <RouteTransition>{children}</RouteTransition>
-          <Footer />
+          <ChromeGate legal={<LegalFooter />}>
+            <Footer />
+          </ChromeGate>
         </LenisProvider>
         <WaitlistCtaTracker />
         <AttributionCapture />
