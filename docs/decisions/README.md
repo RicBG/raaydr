@@ -87,6 +87,7 @@ repository's own records; `raaydr-platform`'s table is the one in its own copy o
 | 2026-09-29 | [the-tastemaker-share-is-up-to-ten-percent](2026-09-29-the-tastemaker-share-is-up-to-ten-percent.md) | The tastemaker share falls from up to 15% to up to 10% and RAAYDR's rises to 35%. Every figure derived from it moves too: 97p a fan becomes 64p. |
 | 2026-10-01 | [the-opening-plays-on-the-first-load-of-a-session](2026-10-01-the-opening-plays-on-the-first-load-of-a-session.md) | The first-load curtain plays the Opening on the first load of a session, 3.5 second hold, about 4.5 seconds in all whatever the page is doing, `?opening=1` replays it; every later load keeps the short curtain. |
 | 2026-12-04 | [raaydr-com-verifies-itself-and-ci-runs-the-script](2026-12-04-raaydr-com-verifies-itself-and-ci-runs-the-script.md) | This repository had no GitHub Actions workflows at all, so its lint, 258 tests and build never ran on a pull request. `scripts/verify.sh` plus a workflow that runs that same script. |
+| 2026-12-10 | [terms-and-privacy-carry-no-site-navigation](2026-12-10-terms-and-privacy-carry-no-site-navigation.md) | `/terms` and `/privacy` drop the site header and footer, so the app's in-app browser is never two taps from prices or a sign in. Row 7729. |
 
 > **THIS TABLE IS 20 RECORDS BEHIND, counted 4 December 2026.** `docs/decisions/` holds 31
 > records and this table lists 11. The row above was added by hand on the way past; the

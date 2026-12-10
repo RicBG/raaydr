@@ -2,6 +2,7 @@ import Link from "next/link";
 import FooterWordmark from "./FooterWordmark";
 import CookieSettingsLink from "./CookieSettingsLink";
 import { socialAccounts } from "@/lib/socials";
+import { LEGAL_LINKS, REGISTRATION } from "@/lib/legalChrome";
 import styles from "./Footer.module.css";
 
 /* One list, shared with the header. See lib/socials.ts for why it is not two. */
@@ -30,12 +31,7 @@ const columns = [
   },
   {
     title: "Legal",
-    links: [
-      { href: "/terms", label: "Terms of service" },
-      { href: "/website-terms", label: "Website terms" },
-      { href: "/privacy", label: "Privacy policy" },
-      { href: "/cookies", label: "Cookie policy" },
-    ],
+    links: [...LEGAL_LINKS],
   },
 ];
 
@@ -112,10 +108,7 @@ export default function Footer() {
           The registered office is a service address, which is what a service address is
           for. It is published deliberately.
         */}
-        <p className={styles.registration}>
-          RAAYDR LIMITED is a company registered in England and Wales, company number
-          17418893. Registered office: 66 Paul Street, London, England, EC2A 4NA.
-        </p>
+        <p className={styles.registration}>{REGISTRATION}</p>
       </div>
     </footer>
   );
