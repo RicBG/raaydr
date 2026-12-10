@@ -8,7 +8,7 @@ import { InstagramIcon, TikTokIcon } from "@/components/SocialIcons";
 import { DAY_ONE_TERMS } from "@/lib/dayOneTerms";
 import { faqData } from "@/lib/faqData";
 import { SPLIT } from "@/lib/raaydrRates";
-import { siteConfig } from "@/lib/siteConfig";
+import { ctaCopy, siteConfig } from "@/lib/siteConfig";
 import { useMaskedReveal } from "@/lib/useMaskedReveal";
 import { useReveal } from "@/lib/useReveal";
 import styles from "@/app/about/about.module.css";
@@ -114,7 +114,7 @@ export default function AboutContent() {
           </div>
 
           <Link href="/#join" className="btn">
-            Claim your spot
+            {ctaCopy().closing}
           </Link>
         </div>
       </section>

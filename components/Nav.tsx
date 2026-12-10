@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ctaCopy, platformLoginUrl } from "@/lib/siteConfig";
+import { ctaCopy, joinUrl, listenersSignUp, platformLoginUrl } from "@/lib/siteConfig";
 import { isHomePath } from "@/lib/trackingPaths";
 import { socialAccounts } from "@/lib/socials";
 import styles from "./Nav.module.css";
@@ -37,7 +37,12 @@ export default function Nav() {
   // The waitlist CTAs point at the mid page form (#waitlist), not the closing
   // one (#join): it sits right after How It Works, so it catches people at the
   // moment they have understood the model rather than after the whole page.
-  const ctaHref = isHomePath(pathname) ? "#waitlist" : "/#waitlist";
+  // In `live` mode the button IS the sign up, so it goes straight to the platform's /join (board row 7689).
+  const ctaHref = listenersSignUp()
+    ? joinUrl.listener
+    : isHomePath(pathname)
+      ? "#waitlist"
+      : "/#waitlist";
 
   // Hide on scroll down, reveal on scroll up; blurred canvas background once
   // past the hero.

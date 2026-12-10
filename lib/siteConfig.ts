@@ -16,7 +16,7 @@ export const siteConfig = {
   },
   cta: {
     waitlist: { primary: "Claim your spot", closing: "Claim your spot" },
-    live: { primary: "Start listening", closing: "Become a member" },
+    live: { primary: "Sign up", closing: "Sign up" },
   },
 };
 
@@ -24,7 +24,8 @@ export const ctaCopy = () => siteConfig.cta[siteConfig.mode];
 
 // The platform's sign in page. app.raaydr.com is the production domain of the
 // raaydr-platform-web Vercel project, read from that project's domain list.
-// There is no sign up link beside it on purpose: platform signup is invite only.
+// In `waitlist` mode there is no listener sign up link beside it on purpose: listeners stay on the
+// waitlist until the free tier opens. In `live` mode the listener buttons go to `joinUrl.listener`.
 export const platformLoginUrl = "https://app.raaydr.com/login";
 
 /*
@@ -44,6 +45,22 @@ export const platformLoginUrl = "https://app.raaydr.com/login";
  * them, and the absence is the rule rather than an oversight.
  */
 const APPLY_UTMS = "utm_source=raaydr_site&utm_medium=web&utm_campaign=tastemakers";
+
+/*
+ * THE LISTENER DOOR, LIVE MODE ONLY. Board rows 7679 and 7689, Ric 10:15: the word is "Sign up".
+ *
+ * When `mode` is `live` every listener waitlist form becomes one button to the platform's
+ * password-free `/join`. The site stays in `waitlist` mode until go-live, so nothing here is
+ * reachable today; the flip is `mode` and nothing else. One string, like `applyUrl`, so a UTM
+ * typed at a call site cannot split a campaign in two.
+ */
+const JOIN_UTMS = "utm_source=raaydr_site&utm_medium=web&utm_campaign=listener_signup";
+
+export const joinUrl = {
+  listener: `https://app.raaydr.com/join?${JOIN_UTMS}`,
+} as const;
+
+export const listenersSignUp = () => siteConfig.mode === "live";
 
 export const applyUrl = {
   tastemaker: `https://app.raaydr.com/apply/tastemaker?${APPLY_UTMS}`,
