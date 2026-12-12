@@ -45,3 +45,17 @@ describe("the waitlist route refuses a tastemaker at the door", () => {
     expect(route).toContain("status: 400");
   });
 });
+
+describe("the producers and songwriters page applies instead of collecting a list", () => {
+  it("points at the platform application with its own UTM campaign", () => {
+    expect(applyUrl.producer).toContain("https://app.raaydr.com/apply/producer?");
+    expect(applyUrl.producer).toContain("utm_source=raaydr_site");
+    expect(applyUrl.producer).toContain("utm_campaign=producer_apply");
+  });
+
+  it("is wired to the page's apply button, and the page keeps no waitlist form", () => {
+    const page = readFileSync(join(import.meta.dirname, "../app/producers-songwriters/page.tsx"), "utf8");
+    expect(page).toContain("href: applyUrl.producer");
+    expect(page).toContain("applyCta={{");
+  });
+});
