@@ -51,10 +51,10 @@ const APPLY_UTMS = "utm_source=raaydr_site&utm_medium=web&utm_campaign=tastemake
  * exists only once the platform's pull request for it has merged, so this change is merged AFTER
  * that one: until then the button would be a 404.
  *
- * ONLY THE PRODUCERS PAGE USES IT. The shared waitlist form still lets "Songwriter or Producer"
- * join the list, and `applicationUrlFor` still answers null for it; whether that pill should send
- * people to the application the way the Tastemaker pill does (row 6063) is raised on the board,
- * not decided here.
+ * THE PRODUCERS PAGE AND EVERY SHARED FORM USE IT. Row 8086 (Ric, 13 December): the application
+ * lives in all the form places on the site, so `applicationUrlFor("songwriter_producer")` answers
+ * this URL and the "Songwriter or Producer" pill sends people here the way the Tastemaker pill
+ * does (row 6063), on every page that carries the form, and the waitlist route refuses the role.
  */
 const PRODUCER_APPLY_UTMS = "utm_source=raaydr_site&utm_medium=web&utm_campaign=producer_apply";
 

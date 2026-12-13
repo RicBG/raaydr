@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { ctaCopy } from "@/lib/siteConfig";
-import { applicationUrlFor } from "@/lib/applyInstead";
+import { applicationUrlFor, applyNoteFor } from "@/lib/applyInstead";
 import { ROLE_LABEL_TO_SLUG, WAITLIST_ROLE_LABELS } from "@/lib/waitlistRoles";
 import {
   ARTIST_NAME_MAX_LENGTH,
@@ -118,7 +118,7 @@ export default function WaitlistForm({
   const isArtist = role !== null && ROLE_LABEL_TO_SLUG[role] === "artist";
 
   /*
-   * A ROLE THAT APPLIES INSTEAD OF JOINING A LIST (board row 6063). Tastemaker, on every form: the questions and the button are
+   * A ROLE THAT APPLIES INSTEAD OF JOINING A LIST (board rows 6063 and 8086). Tastemaker and Songwriter or Producer, on every form: the questions and the button are
    * replaced by one link to the platform application, and `onSubmit` sends them there too, so Enter on the keyboard cannot write a row.
    * The words are a proposal for Riz.
    */
@@ -198,7 +198,7 @@ export default function WaitlistForm({
 
     const slug = ROLE_LABEL_TO_SLUG[role];
 
-    /* BEFORE ANYTHING IS POSTED OR VALIDATED: a tastemaker applies, they do not join a list (board row 6063). */
+    /* BEFORE ANYTHING IS POSTED OR VALIDATED: a tastemaker or a producer applies, they do not join a list (board rows 6063, 8086). */
     const applyAt = applicationUrlFor(slug);
     if (applyAt) {
       window.location.assign(applyAt);
@@ -564,7 +564,7 @@ export default function WaitlistForm({
 
       {applyElsewhere && (
         <div className={styles.note}>
-          <p>Tastemakers get paid for putting people on. Apply and we&apos;ll take a look.</p>
+          <p>{role ? applyNoteFor(ROLE_LABEL_TO_SLUG[role]) : null}</p>
           <a href={applyElsewhere} className={`btn ${styles.submit}`}>
             Apply to join
           </a>
