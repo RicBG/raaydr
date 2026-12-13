@@ -3,6 +3,7 @@ import AudiencePage from "@/components/AudiencePage";
 import SplitCalculator from "@/components/sections/SplitCalculator";
 import { faqData } from "@/lib/faqData";
 import { pageMetadata } from "@/lib/seo";
+import { applyUrl } from "@/lib/siteConfig";
 
 export const metadata: Metadata = pageMetadata({
   title: "Royalty Splits for Producers and Songwriters | RAAYDR",
@@ -23,6 +24,11 @@ export default function ProducersSongwritersPage() {
       waitlistSource="producers-page"
       faqItems={faqData.producersSongwriters}
       calculator={<SplitCalculator />}
+      applyCta={{
+        label: "Apply to join",
+        href: applyUrl.producer,
+        note: "Send us a few links to your work and tell us how you're credited. We read every application.",
+      }}
       pledgeNote="The same promises cover your work. Nothing here trains AI, and uploading costs the artist nothing, so no fee eats into the splits you're credited on."
       points={[
         {
