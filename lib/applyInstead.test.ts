@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { applicationUrlFor } from "./applyInstead";
+import { applicationUrlFor, applyNoteFor, applyRefusalFor } from "./applyInstead";
 import { applyUrl } from "./siteConfig";
 import { WAITLIST_ROLE_SLUGS } from "./waitlistRoles";
 
@@ -13,10 +13,22 @@ describe("which roles apply instead of joining a list", () => {
     expect(applyUrl.tastemaker).toContain("utm_campaign=tastemakers");
   });
 
-  it("leaves every other role where it is: listeners and producers join the list, artists already apply in the form", () => {
-    const others = WAITLIST_ROLE_SLUGS.filter((s) => s !== "tastemaker");
-    expect(others.length).toBe(3);
+  it("sends a songwriter or producer to /apply/producer with the producer UTMs, from any form (row 8086)", () => {
+    expect(applicationUrlFor("songwriter_producer")).toBe(applyUrl.producer);
+    expect(applyUrl.producer).toContain("https://app.raaydr.com/apply/producer?");
+    expect(applyUrl.producer).toContain("utm_source=raaydr_site");
+    expect(applyUrl.producer).toContain("utm_medium=web");
+    expect(applyUrl.producer).toContain("utm_campaign=producer_apply");
+  });
+
+  it("leaves every other role where it is: listeners join the list, artists already apply in the form", () => {
+    const others = WAITLIST_ROLE_SLUGS.filter((s) => s !== "tastemaker" && s !== "songwriter_producer");
+    expect(others.length).toBe(2);
     for (const slug of others) expect(applicationUrlFor(slug)).toBeNull();
+  });
+
+  it("says nothing about money in either apply note", () => {
+    expect(applyNoteFor("songwriter_producer")).not.toMatch(/£|paid|earn|free/i);
   });
 });
 
@@ -43,6 +55,8 @@ describe("the waitlist route refuses a tastemaker at the door", () => {
     expect(refusal).toBeGreaterThan(route.indexOf("isWaitlistRoleSlug(role)"));
     expect(refusal).toBeLessThan(route.indexOf("p_role: role"));
     expect(route).toContain("status: 400");
+    expect(route).toContain("applyRefusalFor(role)");
+    expect(applyRefusalFor("songwriter_producer")).toContain("Producers and songwriters apply");
   });
 });
 
