@@ -1,3 +1,5 @@
+import { TRACKING_PATHS } from "./trackingPaths";
+
 /**
  * The first-load curtain.
  *
@@ -134,6 +136,9 @@ export const OPENING_STORAGE_KEY = "raaydr-opening";
 /** `?opening=1` replays it, for reviewing it. */
 export const OPENING_REPLAY_PARAM = "opening";
 
+/** The home page and the short paths that render it (lib/trackingPaths.ts). */
+const HOME_PATHS = ["/", ...Object.keys(TRACKING_PATHS)];
+
 export const BOOT_PREPAINT_SCRIPT = `(function(){try{
 var d=document,h=d.documentElement;
 // Unconditional, and before the early return below: this says what the
@@ -141,6 +146,11 @@ var d=document,h=d.documentElement;
 var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!reduced)h.setAttribute('${MOTION_ATTR}','on');
 if(h.getAttribute('data-joined')==='1')return;
+// The home page plays its own opening (an iframe, \`public/site-v2/opening.html\`, rows 8789 and
+// 8803), so the curtain stands down on it, and on the short paths that render the same page: two covers on one paint is one too many. \`location\`
+// is stubbed without a pathname in the tests, so this is false there and every other path runs
+// exactly as before.
+if(${JSON.stringify(HOME_PATHS)}.indexOf(location.pathname)>-1)return;
 // First load of a session, or an explicit replay. The flag is set now, at the
 // start, so a refresh at one second does not play it again. Storage that throws
 // (blocked, private window) means no opening, never an opening on every page.

@@ -1,0 +1,122 @@
+/*
+ * THE NEW HOME PAGE, step 1: the stage, the nav and the hero.
+ *
+ * Copied rule for rule from prototype v0.21 (`site-prototype/index.html`), in the prototype's own
+ * order, because the prototype leans on the cascade: `#hello .lgo` is declared three times and the
+ * later two win for different properties. Re-ordering "tidily" moves the logo. Row 8803.
+ *
+ * EVERYTHING IS NESTED UNDER `.sv2`, so nothing here can touch another page. The site's own
+ * stylesheet styles bare `h1`, `a`, `img`, `button` and `.btn`; the prototype styles the same
+ * things differently, so the prototype's `.btn` is `.sbtn` here and every selector sits one level
+ * down. Where the prototype wrote `body.on` or `body.lit` the state classes are on `.sv2` instead,
+ * because the layout owns `<body>`.
+ *
+ * Not in this file yet, and why: the attention clock, the "What artists earn" pill and the Who it
+ * is for menu are later steps; every section below the hero is its own step.
+ */
+@font-face{font-family:Clash;src:url(/fonts/ClashDisplay-Semibold.woff2);font-weight:600;font-display:swap}
+@font-face{font-family:Clash;src:url(/fonts/ClashDisplay-Medium.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:General;src:url(/fonts/GeneralSans-Regular.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:General;src:url(/fonts/GeneralSans-Medium.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:'Reenie Beanie';src:url(/site-v2/fonts/ReenieBeanie.woff2);font-display:swap}
+@font-face{font-family:SpaceM;src:url(/fonts/SpaceMono-Regular.woff2);font-display:swap}
+@keyframes sv2-spin{to{transform:rotate(1turn)}}
+
+.sv2{
+--ink:#15151a;--deep:#000;--bone:#f5f2ec;--vio:#7c4dff;--cy:#3fc8d6;--am:#eba83a;--gr:#3bce7b;--or:#e585ac;--H:100vh;--pad:clamp(20px,3.4vw,56px);color-scheme:dark;
+position:relative;color:var(--bone);font:400 clamp(17px,1.25vw,20px)/1.5 General,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;
+
+/* The page is black from the first server-rendered byte, before the canvas exists, so the opening
+   never plays over the site's cream. Behind the light canvas, which is behind everything. */
+&::before{content:"";position:fixed;inset:0;z-index:-2;background:#000;pointer-events:none}
+
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.big{font-family:Clash,Arial,sans-serif;font-weight:600;letter-spacing:-.04em;line-height:.94;word-spacing:.07em;text-wrap:balance}
+h2,.h2{font-size:clamp(46px,7.4vw,128px)}
+h3{font-size:clamp(30px,3.2vw,52px);line-height:1}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--cy);outline-offset:4px;border-radius:8px}
+img{display:inline;max-width:none;height:auto}
+.sbtn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:60px;background:var(--vio);color:#fff;font-weight:500;font-size:17px;transition:transform .42s cubic-bezier(.34,1.56,.64,1)}
+.sbtn:active{transform:scale(.95)}
+.sbtn.ink{background:var(--ink)}
+.sbtn.bone{background:var(--bone);color:var(--ink)}
+
+/* the light, behind everything. z-index -1 rather than 0 so it sits behind the in-flow footer too */
+#li{position:fixed;left:0;top:0;width:100vw;height:var(--H);pointer-events:none;z-index:-1}
+#gn{position:fixed;inset:0;z-index:60;pointer-events:none;background:url(/site-v2/img/grain.webp);background-size:200px;opacity:.16;mix-blend-mode:overlay}
+main{position:relative}
+section{position:relative}
+.pin{position:sticky;top:0;height:var(--H);overflow:hidden}
+
+/* nav */
+#nav{position:fixed;left:0;right:0;top:0;z-index:50;height:80px;display:flex;align-items:center;gap:clamp(14px,1.9vw,30px);padding:0 40px;font-size:16px;font-weight:500;opacity:0;transition:opacity .7s,color .3s}
+&.on #nav{opacity:1}
+/* visibility as well as opacity: a hidden backdrop-filter layer still painted a black strip over the light in screenshots (22 December), and costs a blur every frame while it is invisible */
+#nav::before{content:'';position:absolute;inset:0;z-index:-1;background:rgba(10,8,16,.72);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+&.bar #nav::before{opacity:1;visibility:visible;transition:opacity .3s}
+&.bar.lite #nav::before{background:rgba(233,228,217,.86)}
+#nav .wm{width:118px;height:21px;position:relative;display:block}
+#nav .wm img{position:absolute;inset:0;width:100%;transition:opacity .3s}
+#nav .wm img+img{opacity:0}
+&.lite #nav{color:var(--ink)}
+&.lite #nav .wm img{opacity:0}
+&.lite #nav .wm img+img{opacity:1}
+#nav .ls{display:flex;gap:inherit;margin-left:18px}
+#nav .ls a{min-height:44px;display:flex;align-items:center}
+#nav .sp{flex:1}
+#nav .sbtn{min-height:46px;padding:0 22px;font-size:16px}
+&.lite #nav .sbtn{background:var(--ink)}
+#mb{display:none;width:48px;height:48px;border-radius:50%;background:rgba(20,18,28,.55);color:#fff;align-items:center;justify-content:center}
+#menu{position:fixed;inset:0;z-index:70;background:#5a2fd6 url(/site-v2/img/flood.webp) center/cover;color:#fff;padding:96px 22px 30px;display:flex;flex-direction:column;gap:2px;overflow:auto;clip-path:circle(0 at calc(100% - 44px) 36px);visibility:hidden;transition:clip-path .55s cubic-bezier(.32,.72,0,1),visibility 0s .55s}
+#menu.o{clip-path:circle(150% at calc(100% - 44px) 36px);visibility:visible;transition:clip-path .7s cubic-bezier(.32,.72,0,1)}
+#menu a:not(.sbtn){font:600 clamp(32px,9.4vw,60px)/1.16 Clash;letter-spacing:-.04em}
+#menu .sbtn{margin-top:22px;align-self:flex-start}
+#mx{position:absolute;right:20px;top:12px;width:48px;height:48px;border-radius:50%;background:rgba(0,0,0,.25)}
+@media(max-width:1080px){#nav .ls,#nav .lg{display:none}#mb{display:flex}}
+@media(max-width:700px){#nav{height:72px;padding:0 16px 0 20px;gap:10px}#nav .wm{width:104px;height:19px}}
+#menu p{font-size:15px;opacity:.75;margin:16px 0 2px}
+#menu a:not(.sbtn){font-size:clamp(25px,7vw,44px)!important}
+@media(max-width:1180px){#nav .ls>a[data-to],#nav .lg+.lg{display:none}}
+.lo{display:flex;align-items:center;gap:9px}
+.lo .mk{width:26px;height:26px}
+#nav .so{display:flex;gap:2px}
+#nav .so a{width:40px;height:44px;display:flex;align-items:center;justify-content:center;opacity:.85}
+#nav .so a:hover{opacity:1}
+#nav .so svg{width:20px;height:20px}
+@media(max-width:1280px){#nav .so{display:none}}
+
+/* the opening, over everything until it hands over */
+#op{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:90;background:none}
+
+/* the hero */
+main #hello{height:calc(var(--H)*4)}
+#hello .lgo{position:absolute;left:0;right:0;bottom:calc(100% + var(--lg,60px));display:flex;justify-content:center;align-items:center;gap:clamp(12px,1.2vw,20px);pointer-events:none}
+#hello .lgo img:first-child{height:clamp(44px,4.6vw,78px);width:auto}
+#hello .lgo img+img{height:clamp(38px,4vw,68px);width:auto}
+#hello .lgo{position:absolute;left:0;right:0;top:120px;margin:auto;width:max-content;display:flex;align-items:center;gap:calc(var(--lw) * .0763);transform-origin:0 0;z-index:5;pointer-events:none;opacity:0;--lw:clamp(220px,22vw,340px)}
+&.on #hello .lgo{opacity:1}
+#hello .lgo .m{opacity:0;transition:opacity .8s .1s}
+&.on #hello .lgo .m{opacity:1}
+#hello .lgo .m{width:calc(var(--lw) * .2203);height:calc(var(--lw) * .2203)}
+#hello .lgo .w{width:var(--lw);height:auto}
+&.lgofly .lo{opacity:0}
+main #hello h1{font-size:clamp(58px,10vw,188px)}
+@media(max-width:760px){#hello .lgo{--lw:200px}}
+#hello{height:calc(var(--H)*3)}
+#hello .ln{position:absolute;left:var(--pad);right:var(--pad);top:50%;transform:translateY(-50%);text-align:center;font:600 clamp(44px,7.4vw,136px)/.95 Clash;letter-spacing:-.05em;text-wrap:balance;opacity:0;z-index:4;text-shadow:0 2px 18px rgba(10,0,40,.55),0 4px 80px rgba(10,0,40,.6)}
+#hello .in{opacity:0;transition:opacity 1.2s}
+&.lit #hello .in{opacity:1}
+#hello .ft{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(var(--H)*.06 + 40px);text-align:center;display:flex;flex-direction:column;align-items:center;z-index:4}
+#hello h1{font-size:clamp(70px,13vw,250px);line-height:.88;text-shadow:0 2px 50px rgba(0,0,0,.6);max-width:12em}
+#hello .ft p{font-size:clamp(18px,1.5vw,24px);line-height:1.35;margin:18px 0 24px;font-weight:500;text-shadow:0 1px 20px rgba(0,0,0,.8)}
+.bts{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+.sbtn.gl{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#hello small{margin-top:16px;font-size:14px;opacity:.8}
+@media(max-width:760px){#hello .ft{bottom:80px}#hello h1{font-size:19vw}#hello .ft p{margin:12px 0 18px;font-size:16.5px}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+}

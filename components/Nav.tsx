@@ -63,6 +63,10 @@ export default function Nav() {
     };
   }, [open]);
 
+  // The home page (and its short tracking paths) carries its own navigation: the signed off
+  // prototype v0.21's, in components/site-v2. Rows 8789 and 8803. Hooks above still run.
+  if (isHomePath(pathname)) return null;
+
   return (
     <header
       className={`${styles.nav} ${scrolled ? styles.scrolled : ""} ${
