@@ -1,3 +1,4 @@
+import { AUDIENCE_PATHS } from "./audiencePaths";
 import { TRACKING_PATHS } from "./trackingPaths";
 
 /**
@@ -137,7 +138,7 @@ export const OPENING_STORAGE_KEY = "raaydr-opening";
 export const OPENING_REPLAY_PARAM = "opening";
 
 /** The home page and the short paths that render it (lib/trackingPaths.ts). */
-const HOME_PATHS = ["/", ...Object.keys(TRACKING_PATHS)];
+const HOME_PATHS = ["/", ...Object.keys(TRACKING_PATHS), ...AUDIENCE_PATHS];
 
 export const BOOT_PREPAINT_SCRIPT = `(function(){try{
 var d=document,h=d.documentElement;
@@ -147,7 +148,7 @@ var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!reduced)h.setAttribute('${MOTION_ATTR}','on');
 if(h.getAttribute('data-joined')==='1')return;
 // The home page plays its own opening (an iframe, \`public/site-v2/opening.html\`, rows 8789 and
-// 8803), so the curtain stands down on it, and on the short paths that render the same page: two covers on one paint is one too many. \`location\`
+// 8803), so the curtain stands down on it, on the short paths that render the same page and on the five audience pages, which are the same kind of scene (row 8828): two covers on one paint is one too many. \`location\`
 // is stubbed without a pathname in the tests, so this is false there and every other path runs
 // exactly as before.
 if(${JSON.stringify(HOME_PATHS)}.indexOf(location.pathname)>-1)return;

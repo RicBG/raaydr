@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { platformLoginUrl } from "@/lib/siteConfig";
 import { socialAccounts } from "@/lib/socials";
 
@@ -15,7 +15,7 @@ import { socialAccounts } from "@/lib/socials";
  * LINKS THAT ARE NOT HERE YET, AND WHY. The prototype also lists "Inside RAAYDR" (a menu of nine
  * feature pages) and "Pricing". Neither exists as a page on raaydr.com today (both answer 404,
  * checked 22 December 2026) and neither is signed off, so they are left out rather than pointed at
- * nothing. The Who it's for photo menu is step 3. Raised on row 8803's reply.
+ * nothing. The Who it's for photo menu came in step 3 (row 8828).
  *
  * Section anchors (`#how3`, `#who`, `#appb`, `#join`) are the prototype's own section ids. They
  * land as each section is ported, so until then they scroll nowhere.
@@ -23,10 +23,26 @@ import { socialAccounts } from "@/lib/socials";
 const PEOPLE = [
   { href: "/for-listeners", label: "I’m a listener" },
   { href: "/artists", label: "I’m an artist" },
-  { href: "/producers-songwriters", label: "I’m a producer" },
-  { href: "/producers-songwriters", label: "I’m a songwriter" },
+  { href: "/producers", label: "I’m a producer" },
+  { href: "/songwriters", label: "I’m a songwriter" },
   { href: "/tastemakers", label: "I’m a tastemaker" },
 ] as const;
+
+/*
+ * THE WHO IT'S FOR MENU (prototype v0.21 `.mxw`, signed off in full on 20 December, row 8824): five
+ * colour cards, one per audience, each with a generated photo from `public/site-v2/img`. Songwriter
+ * is the one photo that needs brightening (`.br` in the prototype) because the picture is dark.
+ * Every card goes to its own route. It opens on hover and on keyboard focus, as in the prototype;
+ * on a phone the full screen menu below lists the same five as links.
+ */
+type Card = { href: string; c: string; img: string; art: string; role: string; line: string; bright?: boolean };
+const CARDS: readonly Card[] = [
+  { href: "/for-listeners", c: "#3bce7b", img: "h_listeners", art: "I’m a", role: "listener", line: "Get closer to the artists you play" },
+  { href: "/artists", c: "#eba83a", img: "h_singer", art: "I’m an", role: "artist", line: "Paid by the people who play you" },
+  { href: "/producers", c: "#3fc8d6", img: "h_credits", art: "I’m a", role: "producer", line: "Your split, every month" },
+  { href: "/songwriters", c: "#8ab4ff", img: "h_writer", art: "I’m a", role: "songwriter", line: "Your name and your share", bright: true },
+  { href: "/tastemakers", c: "#e585ac", img: "h_tastemakers", art: "I’m a", role: "tastemaker", line: "Put someone on, get paid" },
+];
 
 export default function SiteNav() {
   const [open, setOpen] = useState(false);
@@ -65,9 +81,27 @@ export default function SiteNav() {
         </Link>
         <div className="ls">
           <Link href="/#how3">How it works</Link>
-          <Link href="/#who" data-to="who">
-            Who it’s for
-          </Link>
+          <div className="dd">
+            <Link href="/#who" data-to="who" aria-haspopup="true">
+              Who it’s for
+            </Link>
+            <div className="mxw">
+              <p className="mxh">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/site-v2/img/mark.svg" alt="" />
+                Find your way in
+              </p>
+              {CARDS.map((c) => (
+                <Link key={c.href} href={c.href} style={{ "--c": c.c } as CSSProperties}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className={c.bright ? "ph br" : "ph"} src={`/site-v2/img/${c.img}.webp`} alt="" />
+                  <em>{c.art}</em>
+                  <b>{c.role}</b>
+                  <span>{c.line}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
           <Link href="/pulse">Posts</Link>
         </div>
         <span className="sp" />
@@ -84,7 +118,7 @@ export default function SiteNav() {
         <Link className="lg" href="/#appb" data-to="appb">
           Get the app
         </Link>
-        <Link className="sbtn" href="/#join" data-to="join">
+        <Link className="sbtn" href="#join" data-to="join">
           Sign up now
         </Link>
         <button
@@ -125,7 +159,7 @@ export default function SiteNav() {
         <Link href="/#appb" onClick={() => setOpen(false)}>
           Get the app
         </Link>
-        <Link className="sbtn ink" href="/#join" onClick={() => setOpen(false)}>
+        <Link className="sbtn ink" href="#join" onClick={() => setOpen(false)}>
           Sign up now
         </Link>
       </div>

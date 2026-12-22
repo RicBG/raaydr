@@ -6,6 +6,7 @@ import LenisProvider from "@/components/LenisProvider";
 import RouteTransition from "@/components/RouteTransition";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import AudienceGate from "@/components/AudienceGate";
 import ChromeGate from "@/components/ChromeGate";
 import { LegalFooter, LegalHeader } from "@/components/LegalChrome";
 import WaitlistCtaTracker from "@/components/WaitlistCtaTracker";
@@ -110,9 +111,11 @@ export default function RootLayout({
             <Nav />
           </ChromeGate>
           <RouteTransition>{children}</RouteTransition>
-          <ChromeGate legal={<LegalFooter />}>
-            <Footer />
-          </ChromeGate>
+          <AudienceGate>
+            <ChromeGate legal={<LegalFooter />}>
+              <Footer />
+            </ChromeGate>
+          </AudienceGate>
         </LenisProvider>
         <WaitlistCtaTracker />
         <AttributionCapture />

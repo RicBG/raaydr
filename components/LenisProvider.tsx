@@ -20,7 +20,15 @@ declare global {
  *
  * It is keyed on the pathname so that going from /artists to / by a link turns it off, and back on.
  */
-export const LENIS_OFF_ON = ["/"] as const;
+export const LENIS_OFF_ON = [
+  "/",
+  // the five audience pages (components/site-v2/audience) are the same kind of scroll driven scene
+  "/for-listeners",
+  "/artists",
+  "/tastemakers",
+  "/producers",
+  "/songwriters",
+] as const;
 
 export default function LenisProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();

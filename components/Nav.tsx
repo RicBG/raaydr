@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ctaCopy, platformLoginUrl } from "@/lib/siteConfig";
+import { isAudiencePath } from "@/lib/audiencePaths";
 import { isHomePath } from "@/lib/trackingPaths";
 import { socialAccounts } from "@/lib/socials";
 import styles from "./Nav.module.css";
@@ -64,8 +65,9 @@ export default function Nav() {
   }, [open]);
 
   // The home page (and its short tracking paths) carries its own navigation: the signed off
-  // prototype v0.21's, in components/site-v2. Rows 8789 and 8803. Hooks above still run.
-  if (isHomePath(pathname)) return null;
+  // prototype v0.21's, in components/site-v2. Rows 8789 and 8803. Hooks above still run. So do the five
+  // audience pages (row 8828), which draw the same navigation.
+  if (isHomePath(pathname) || isAudiencePath(pathname)) return null;
 
   return (
     <header

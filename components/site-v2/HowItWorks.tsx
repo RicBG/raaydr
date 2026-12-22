@@ -1,10 +1,14 @@
+import Link from "next/link";
+
 /*
  * HOW IT WORKS (prototype v0.21 `#how3`): three big lines. Each one fills from grey to white as it
  * passes 72% of the way up the screen; `SiteHome` toggles `.on` on the `<li>`s.
  *
- * LEFT OUT, AND WHY. The prototype ends with "See how it works" and "See the price". Their targets,
+ * THE TWO BUTTONS UNDER THE LINES (row 8824, which brought them back). The prototype's own targets,
  * `#how-it-works` and `#pricing`, are whole pages that do not exist on raaydr.com yet (404 on the
- * live site, checked 22 December 2026), and Riz's row 8818 asks for the three lines only.
+ * live site, checked 22 December 2026), so Riz ruled where they go until they do: "See how it works"
+ * to `/#how3`, this section, and "See the price" to the Day One block on `/` (`#join`, the prototype's
+ * own id for it, which lands with its step). Step 2 left them out because their targets were 404s.
  */
 const LINES = [
   {
@@ -30,6 +34,14 @@ export default function HowItWorks() {
           </li>
         ))}
       </ol>
+      <div className="bts" style={{ justifyContent: "flex-start" }}>
+        <Link className="sbtn" href="/#how3">
+          See how it works
+        </Link>
+        <Link className="lk" href="/#join">
+          See the price
+        </Link>
+      </div>
     </section>
   );
 }

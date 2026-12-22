@@ -8,13 +8,16 @@ import { c01, io, mix, P } from "./math";
 import HowItWorks from "./HowItWorks";
 import Marquee from "./Marquee";
 import SiteNav from "./SiteNav";
+import WhoItsFor from "./WhoItsFor";
+import { whoRowShift } from "./whoPanels";
 import WhoWeAre from "./WhoWeAre";
 import "./site-v2.css";
 
 /*
- * THE NEW HOME PAGE. Steps 1 and 2 of the port from prototype v0.21: the stage (one WebGL light
+ * THE NEW HOME PAGE. Steps 1 to 3 of the port from prototype v0.21: the stage (one WebGL light
  * field and its frame loop), the opening, the logo flight and the hero (row 8803), then the Who we
- * are card, the marquee and How it works (row 8818).
+ * are card, the marquee and How it works (row 8818), then Who it's for and the marquee after it
+ * (rows 8824 and 8828).
  *
  * ONE CLIENT COMPONENT OWNS THE SCENE. Riz's ruling on row 8803: the scene is one React client
  * component on `/` and the frame loop lives in a ref-held engine (`engine.ts`), not in React state,
@@ -33,7 +36,7 @@ import "./site-v2.css";
  */
 
 /* The sections whose position the scene needs, in page order. Each is measured, never assumed. */
-const SECTIONS = ["hello", "blurb", "mq1", "how3"] as const;
+const SECTIONS = ["hello", "blurb", "mq1", "how3", "who", "mq2"] as const;
 type SectionId = (typeof SECTIONS)[number];
 type Sec = { e: HTMLElement; t: number; h: number };
 
@@ -42,6 +45,11 @@ const out = (x: number) => 1 - Math.pow(1 - x, 3);
 const MARQUEE_ONE = [
   { text: "Press play", bg: "#f5f2ec", fg: "#15151a", em: "#7c4dff" },
   { text: "Pay the artist", bg: "#15151a", fg: "#f5f2ec", em: "#3fc8d6" },
+] as const;
+
+const MARQUEE_TWO = [
+  { text: "Attention pays", bg: "#3fc8d6", fg: "#15151a", em: "#f5f2ec" },
+  { text: "Your money follows your ears", bg: "#15151a", fg: "#f5f2ec", em: "#7c4dff" },
 ] as const;
 
 const HELLO_FX = [
@@ -68,6 +76,15 @@ export default function SiteHome() {
     const navLogo = root.querySelector<HTMLElement>(".lo");
     if (!main || !hello || !ft || !lgo || !lgoWord || !navLogo) return;
     const how3Items = [...root.querySelectorAll<HTMLElement>("#how3 li")];
+    /* the four Who it's for panels, each with its two giant rows, silhouette and card */
+    const whoPanels = [...root.querySelectorAll<HTMLElement>("#who .pn")].map((e) => ({
+      e,
+      rows: [...e.querySelectorAll<HTMLElement>(".mq")],
+      s: e.querySelector<HTMLElement>(".sl"),
+      c: e.querySelector<HTMLElement>(".ct"),
+    }));
+    /* the width of one repeated word on each giant row, measured when the page is laid out rather than every frame */
+    let whoUnits: number[][] = [];
     const lines = [...root.querySelectorAll<HTMLElement>("#hello [data-a]")].map((e) => ({
       e,
       k: (e.dataset.a ?? "").split(",").map(Number),
@@ -109,6 +126,7 @@ export default function SiteHome() {
         const e = root.querySelector<HTMLElement>("#" + id);
         if (e) secs[id] = { e, t: base + e.offsetTop, h: e.offsetHeight };
       }
+      whoUnits = whoPanels.map((o) => o.rows.map((r) => (r.firstElementChild as HTMLElement | null)?.offsetWidth || W));
     };
 
     const layout = () => {
@@ -164,21 +182,57 @@ export default function SiteHome() {
         bl.e.style.transform = `translateY(0) scale(${1 - 0.08 * out(r)})`;
         bl.e.style.borderRadius = `${radius}px ${radius}px 0 0`;
       }
-      /* the marquee strips slide against each other */
-      const mq = secs.mq1;
-      if (mq && show("mq1", sy)) {
-        const x = (sy - mq.t) * 0.5;
-        const [a, b] = [...mq.e.children].map((d) => d.firstElementChild as HTMLElement | null);
-        if (a) a.style.transform = `translateX(${-W * 0.4 - x}px)`;
-        if (b) b.style.transform = `translateX(${-W * 1.1 + x}px)`;
+      /* the marquee strips slide against each other, on both marquees */
+      for (const id of ["mq1", "mq2"] as const) {
+        const mq = secs[id];
+        if (mq && show(id, sy)) {
+          const x = (sy - mq.t) * 0.5;
+          const [a, b] = [...mq.e.children].map((d) => d.firstElementChild as HTMLElement | null);
+          if (a) a.style.transform = `translateX(${-W * 0.4 - x}px)`;
+          if (b) b.style.transform = `translateX(${-W * 1.1 + x}px)`;
+        }
       }
       /* How it works: each line fills in once it is past 72% of the way up the screen */
       if (show("how3", sy)) {
         for (const l of how3Items) l.classList.toggle("on", l.getBoundingClientRect().top < H * 0.72);
       }
-      /* the nav gets its bar over the dark sections that need one */
-      const h3 = secs.how3;
-      root.classList.toggle("bar", !!h3 && sy + 10 > h3.t && sy + 42 < h3.t + h3.h);
+      /*
+       * Who it's for: four colour panels on one pinned screen. Each after the first opens as a circle
+       * out of the one before; the silhouette rises, the two giant rows slide against each other and
+       * the card fades in. `p` runs 0 to 3.55 across the section, so panel `i` is the whole screen
+       * from about `i + 0.42` and is gone at `i + 1.5` unless it is the last.
+       */
+      const wh = secs.who;
+      if (wh && show("who", sy)) {
+        const p = P(sy, wh.t, wh.t + wh.h - H) * 3.55;
+        whoPanels.forEach((o, i) => {
+          const a = i ? P(p, i - 0.12, i + 0.42) : 1;
+          const vis = a > 0 && (i === 3 || p < i + 1.5);
+          o.e.style.visibility = vis ? "visible" : "hidden";
+          if (!vis) return;
+          o.e.style.clipPath = i ? (a >= 1 ? "none" : `circle(${io(a) * 125}vmax at 50% ${f.ph ? 58 : 62}%)`) : "none";
+          const l = i ? P(p, i, i + 0.62) : P(sy, wh.t - H * 0.75, wh.t + H * 0.05);
+          const gone = P(p, i + 0.86, i + 1.4);
+          if (o.s) {
+            o.s.style.transform = `translate(-50%,${(1 - out(l)) * 78 - gone * 5}%) scale(${1 + gone * 0.1 + Math.max(0, p - i) * 0.03})`;
+          }
+          const m = (p - i) * W * 0.36 + (f.calm ? 0 : t * W * 0.02) + (sy - wh.t) * 0.25;
+          const [u0, u1] = whoUnits[i] ?? [W, W];
+          const [r0, r1] = o.rows;
+          if (r0) r0.style.transform = `translateX(${-whoRowShift(W * 0.08 + m, u0)}px)`;
+          if (r1) r1.style.transform = `translateX(${-whoRowShift(W * 0.95 - m, u1)}px)`;
+          if (o.c) o.c.style.opacity = String(P(l, 0.55, 0.95));
+        });
+      }
+      /* the nav turns to ink over the light Who it's for panels, and gets its bar over the dark sections that need one */
+      root.classList.toggle("lite", !!wh && sy + 42 > wh.t && sy + 42 < wh.t + wh.h);
+      root.classList.toggle(
+        "bar",
+        (["how3", "mq2"] as const).some((id) => {
+          const s = secs[id];
+          return !!s && sy + 10 > s.t && sy + 42 < s.t + s.h;
+        }),
+      );
       /* the logo flight: runs every frame, on the first 42% of a screen of scroll */
       if (LG && NL) {
         const qq = c01(sy / (H * 0.42));
@@ -194,7 +248,7 @@ export default function SiteHome() {
 
     /* a solid section filling the screen hides the light, so skip drawing it */
     const covered = (f: SceneFrame) =>
-      (["mq1", "how3"] as const).some((id) => {
+      (["mq1", "how3", "who", "mq2"] as const).some((id) => {
         const s = secs[id];
         return !!s && s.t <= f.sy && s.t + s.h >= f.sy + f.H;
       });
@@ -300,6 +354,8 @@ export default function SiteHome() {
         <WhoWeAre />
         <Marquee id="mq1" rows={MARQUEE_ONE} />
         <HowItWorks />
+        <WhoItsFor />
+        <Marquee id="mq2" rows={MARQUEE_TWO} />
       </main>
       {opening && <iframe id="op" src="/site-v2/opening.html" title="RAAYDR opening" />}
     </div>

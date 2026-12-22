@@ -1,5 +1,5 @@
 /*
- * THE NEW HOME PAGE, steps 1 and 2: the stage, the nav, the hero, the Who we are card, the marquee and How it works.
+ * THE NEW HOME PAGE, steps 1 to 3: the stage, the nav, the hero, the Who we are card, the marquee, How it works, Who it's for.
  *
  * Copied rule for rule from prototype v0.21 (`site-prototype/index.html`), in the prototype's own
  * order, because the prototype leans on the cascade: `#hello .lgo` is declared three times and the
@@ -11,9 +11,10 @@
  * down. Where the prototype wrote `body.on` or `body.lit` the state classes are on `.sv2` instead,
  * because the layout owns `<body>`.
  *
- * Not in this file yet, and why: the attention clock, the "What artists earn" pill and the Who it
- * is for menu are later steps (they point at sections that are not built); every section below
- * How it works is its own step.
+ * Not in this file yet, and why: the attention clock and the "What artists earn" pill point at the
+ * calculator and the receipt, which are not built, so they come with those (step 4). Step 3 (row
+ * 8828) adds Who it's for, the second marquee and the Who it's for menu; every section below that is
+ * its own step.
  */
 @font-face{font-family:Clash;src:url(/fonts/ClashDisplay-Semibold.woff2);font-weight:600;font-display:swap}
 @font-face{font-family:Clash;src:url(/fonts/ClashDisplay-Medium.woff2);font-weight:500;font-display:swap}
@@ -154,6 +155,50 @@ main .mqb>div{font-size:clamp(30px,4.4vw,76px)}
 #how3 li.on b{background-position:0 0}
 #how3 li span{font-size:clamp(18px,1.5vw,24px);line-height:1.4;color:#cfcbd6;max-width:20em}
 @media(max-width:860px){#how3 li{grid-template-columns:1fr;gap:6px;padding:16px 0}}
+
+/* ---- step 3 (rows 8824 and 8828): Who it's for, the marquee after it, the Who it's for menu. Prototype v0.21 in its own order. ---- */
+main #who .sl{left:62%}
+main #who .ct{background:none;box-shadow:none;transform:none;padding:0;width:min(36vw,580px);bottom:clamp(80px,10vh,130px)}
+main #who .ct{z-index:4}main #who .ct::before{display:none}
+main #who .ct h3{font:600 clamp(42px,4.8vw,92px)/.94 Clash;letter-spacing:-.05em}
+main #who .ct p{font-size:clamp(19px,1.6vw,27px);margin:18px 0 28px;max-width:19em}
+@media(max-width:760px){main #who .sl{left:50%}main #who .ct{left:20px;right:20px;width:auto;bottom:64px}main #who .ct h3{font-size:42px}main #who .ct p{font-size:17px;margin:10px 0 18px}}
+main #who .mw{position:absolute;inset:0;-webkit-mask:radial-gradient(ellipse 30vw 30vh at calc(var(--pad) + 15vw) calc(100% - 22vh),transparent 55%,#000 100%);mask:radial-gradient(ellipse 30vw 30vh at calc(var(--pad) + 15vw) calc(100% - 22vh),transparent 55%,#000 100%)}
+@media(max-width:760px){main #who .sl{bottom:33%;height:52%}main #who .mw{-webkit-mask:linear-gradient(#000 52%,transparent 66%);mask:linear-gradient(#000 52%,transparent 66%)}}
+main #who .ct h3{font-size:clamp(34px,3.6vw,66px)}
+#who{height:calc(var(--H)*4.6);z-index:5}#who .pn{position:absolute;inset:0;overflow:hidden;color:var(--ink);will-change:clip-path}#who .pn::after{content:"";position:absolute;inset:0;background:url(/site-v2/img/grain.webp);background-size:180px;opacity:.5;mix-blend-mode:overlay;pointer-events:none}
+#who .mq{position:absolute;left:0;top:9%;font:600 25vw/.84 Clash;letter-spacing:-.055em;white-space:nowrap;will-change:transform}#who .mq+.mq{top:calc(9% + 21vw)}#who .mq span{display:inline-block;padding-right:.22em}
+#who .sl{position:absolute;bottom:0;left:50%;height:88%;will-change:transform}#who .ct{position:absolute;left:var(--pad);bottom:96px;width:min(33vw,450px);z-index:2;background:var(--bone);padding:30px 28px 18px;transform:rotate(-1.6deg);box-shadow:0 24px 60px rgba(0,0,0,.28)}#who .ct::before{content:"";position:absolute;left:50%;top:-14px;width:92px;height:28px;margin-left:-46px;background:#cdb7ff;transform:rotate(-2deg)}#who .ct p{margin:14px 0 8px;font-weight:500;line-height:1.35;font-size:clamp(18px,1.45vw,25px)}
+@media(max-width:760px){#who .mq{font-size:37vw;top:11%}#who .mq+.mq{top:calc(11% + 31vw)}#who .sl{height:66%;bottom:14%}#who .ct{width:auto;right:20px;left:20px;bottom:88px;padding:26px 20px 10px}#who .ct p{margin:10px 0 2px;font-size:17px}}
+
+/* the Who it's for menu: five colour cards that rise in one after another */
+.dd{position:relative;display:flex}
+.dd>div{position:absolute;left:-18px;top:100%;background:var(--bone);color:var(--ink);border-radius:18px;padding:10px 8px;display:flex;flex-direction:column;min-width:250px;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:20% 0;transition:opacity .16s,transform .3s cubic-bezier(.32,.72,0,1),visibility 0s .2s;box-shadow:0 24px 70px rgba(0,0,0,.4)}
+.dd:hover>div,.dd:focus-within>div{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.dd>div a{padding:0 14px;border-radius:12px}
+.dd>div a:hover{background:rgba(124,77,255,.14)}
+.dd>.mxw{left:50%;transform:translate(-50%,-8px) scale(.98);transform-origin:50% 0;background:#121216;color:var(--bone);border-radius:26px;padding:12px;box-shadow:0 30px 90px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08)}
+.dd:hover>.mxw,.dd:focus-within>.mxw{transform:translate(-50%,0)}
+.dd>.mxw{display:grid;grid-template-columns:repeat(5,150px);gap:8px;min-width:0}
+.dd>.mxw a{position:relative;height:200px;padding:16px 14px!important;border-radius:18px!important;background:var(--c)!important;color:var(--ink);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;line-height:1.2;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.dd>.mxw a b{font:600 19px/1.02 Clash;letter-spacing:-.03em;position:relative;z-index:1}
+.dd>.mxw a span{font-size:13px;margin-top:6px;opacity:.8;position:relative;z-index:1;max-width:9em}
+.dd>.mxw a img{position:absolute;right:-18%;bottom:-6%;height:72%;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.dd>.mxw a:hover{transform:translateY(-4px) rotate(-1deg)}
+.dd>.mxw a:hover img{transform:translateY(-8%) scale(1.06)}
+.dd>.mxw{grid-template-columns:repeat(5,156px);padding:14px}
+.dd>.mxw .mxh{grid-column:1/-1;margin:2px 4px 6px;display:flex;align-items:center;gap:10px;font:12px/1 SpaceM,monospace;text-transform:uppercase;letter-spacing:.12em;color:rgba(245,242,236,.6)}
+.dd>.mxw .mxh img{width:18px;height:18px}
+.dd>.mxw a{height:220px}
+.dd>.mxw a::before{content:"";position:absolute;inset:0;background:url(/site-v2/img/grain.webp);background-size:160px;opacity:.5;mix-blend-mode:overlay;pointer-events:none}
+.dd>.mxw a em{font:12px/1 SpaceM,monospace;font-style:normal;text-transform:uppercase;letter-spacing:.1em;opacity:.7;position:relative;z-index:1}
+.dd>.mxw a b{font-size:26px;margin-top:6px;letter-spacing:-.045em}
+.dd>.mxw a{opacity:0;translate:0 14px;transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .35s,translate .55s cubic-bezier(.16,1,.3,1)}
+.dd:hover>.mxw a,.dd:focus-within>.mxw a{opacity:1;translate:0 0}
+.dd:hover>.mxw a:nth-of-type(2){transition-delay:0s,.04s,.04s}.dd:hover>.mxw a:nth-of-type(3){transition-delay:0s,.08s,.08s}.dd:hover>.mxw a:nth-of-type(4){transition-delay:0s,.12s,.12s}.dd:hover>.mxw a:nth-of-type(5){transition-delay:0s,.16s,.16s}
+.mxw a img.ph{left:0;right:0;bottom:0;width:100%;height:56%;object-fit:cover;object-position:50% 22%;filter:grayscale(1) contrast(1.1) brightness(1.3);mix-blend-mode:multiply;-webkit-mask:linear-gradient(transparent,#000 48%);mask:linear-gradient(transparent,#000 48%)}
+.mxw a:hover img.ph{transform:scale(1.05)}
+.mxw a img.ph.br{filter:grayscale(1) contrast(1.2) brightness(1.9)}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 }
