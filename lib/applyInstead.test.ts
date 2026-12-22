@@ -67,9 +67,22 @@ describe("the producers and songwriters page applies instead of collecting a lis
     expect(applyUrl.producer).toContain("utm_campaign=producer_apply");
   });
 
-  it("is wired to the page's apply button, and the page keeps no waitlist form", () => {
+  it("is wired to both new pages' apply button, and neither keeps a waitlist form", () => {
+    /* Site v2 (row 8820): `/producers` and `/songwriters` are drawn from `audienceData.ts`; their join
+       block is an application link for a role that applies, and the data carries no waitlist for them. */
+    const data = readFileSync(join(import.meta.dirname, "../components/site-v2/audience/audienceData.ts"), "utf8");
+    for (const key of ["producers", "songwriters"]) {
+      const start = data.indexOf(`  ${key}: {`);
+      const block = data.slice(start, data.indexOf("\n  },\n", start));
+      expect(block, key).toContain("kind: \"apply\"");
+      expect(block, key).toContain("href: applyUrl.producer");
+      expect(block, key).not.toContain("kind: \"waitlist\"");
+    }
+  });
+
+  it("keeps the old address alive as a redirect to /producers", () => {
     const page = readFileSync(join(import.meta.dirname, "../app/producers-songwriters/page.tsx"), "utf8");
-    expect(page).toContain("href: applyUrl.producer");
-    expect(page).toContain("applyCta={{");
+    expect(page).toContain("permanentRedirect");
+    expect(page).toContain("/producers");
   });
 });
