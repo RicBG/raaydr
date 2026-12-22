@@ -1,0 +1,646 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAAYDR site prototype</title>
+<meta name="claude:search" content="A moving prototype of the whole raaydr.com site. The opening animation grows into a giant RAAYDR wall of living colour behind a silhouette. A short homepage leads to a products page, six product pages (attention engine, Front Row, tastemakers, Wild Card, community, Signal), four audience pages and pricing. A clock counts your attention and prints a receipt.">
+<style>
+@font-face{font-family:Clash;src:url(fonts/ClashDisplay-Semibold.woff2);font-weight:600;font-display:swap}
+@font-face{font-family:Clash;src:url(fonts/ClashDisplay-Medium.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:General;src:url(fonts/GeneralSans-Regular.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:General;src:url(fonts/GeneralSans-Medium.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:'Reenie Beanie';src:url(fonts/ReenieBeanie.woff2);font-display:swap}
+@font-face{font-family:SpaceM;src:url(fonts/SpaceMono-Regular.woff2);font-display:swap}
+:root{--ink:#15151a;--deep:#000;--bone:#f5f2ec;--vio:#7c4dff;--cy:#3fc8d6;--am:#eba83a;--gr:#3bce7b;--or:#e585ac;--H:100vh;--pad:clamp(20px,3.4vw,56px);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{background:#000}body{margin:0;background:#000;color:var(--bone);font:400 clamp(17px,1.25vw,20px)/1.5 General,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}h1,h2,h3,.big{font-family:Clash,Arial,sans-serif;font-weight:600;letter-spacing:-.04em;line-height:.94;word-spacing:.07em;text-wrap:balance}
+h2,.h2{font-size:clamp(46px,7.4vw,128px)}h3{font-size:clamp(30px,3.2vw,52px);line-height:1}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--cy);outline-offset:4px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:60px;background:var(--vio);color:#fff;font-weight:500;font-size:17px;transition:transform .42s cubic-bezier(.34,1.56,.64,1)}.btn:active{transform:scale(.95)}.btn.ink{background:var(--ink)}.btn.bone{background:var(--bone);color:var(--ink)}
+.lk{display:inline-flex;align-items:center;min-height:44px;font-weight:500;background:linear-gradient(currentColor,currentColor) 0 78%/100% 2px no-repeat;transition:background-size .4s}.lk:hover{background-size:0 2px;background-position:100% 78%}
+.tag{display:inline-block;font:400 12.5px/1 SpaceM,monospace;letter-spacing:.08em;text-transform:uppercase;background:var(--cy);color:#08080a;padding:9px 13px;transform:rotate(-2deg)}
+.note{font-size:14px;line-height:1.45;opacity:.72}
+#li,#dt{position:fixed;left:0;top:0;width:100vw;height:var(--H);pointer-events:none}#li{z-index:0}#dt{z-index:3}
+#gn{position:fixed;inset:0;z-index:60;pointer-events:none;background:url(img/grain.webp);background-size:200px;opacity:.16;mix-blend-mode:overlay}
+main{position:relative}section{position:relative}.pin{position:sticky;top:0;height:var(--H);overflow:hidden}
+.solid{z-index:5}#engine,#front,#taste,#wild{z-index:4}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* nav */
+#nav{position:fixed;left:0;right:0;top:0;z-index:50;height:80px;display:flex;align-items:center;gap:clamp(14px,1.9vw,30px);padding:0 40px;font-size:16px;font-weight:500;opacity:0;transition:opacity .7s,color .3s}.on #nav{opacity:1}#nav::before{content:'';position:absolute;inset:0;z-index:-1;background:rgba(10,8,16,.72);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);opacity:0;transition:opacity .3s}.bar #nav::before{opacity:1}.bar.lite #nav::before{background:rgba(233,228,217,.86)}
+#nav .wm{width:118px;height:21px;position:relative;display:block}#nav .wm img{position:absolute;inset:0;width:100%;transition:opacity .3s}#nav .wm img+img{opacity:0}
+.lite #nav{color:var(--ink)}.lite #nav .wm img{opacity:0}.lite #nav .wm img+img{opacity:1}
+#nav .ls{display:flex;gap:inherit;margin-left:18px}#nav .ls a{min-height:44px;display:flex;align-items:center}#nav .sp{flex:1}#nav .btn{min-height:46px;padding:0 22px;font-size:16px}.lite #nav .btn{background:var(--ink)}
+#mb{display:none;width:48px;height:48px;border-radius:50%;background:rgba(20,18,28,.55);color:#fff;align-items:center;justify-content:center}
+#menu{position:fixed;inset:0;z-index:70;background:#5a2fd6 url(img/flood.webp) center/cover;color:#fff;padding:96px 22px 30px;display:flex;flex-direction:column;gap:2px;overflow:auto;clip-path:circle(0 at calc(100% - 44px) 36px);visibility:hidden;transition:clip-path .55s cubic-bezier(.32,.72,0,1),visibility 0s .55s}#menu.o{clip-path:circle(150% at calc(100% - 44px) 36px);visibility:visible;transition:clip-path .7s cubic-bezier(.32,.72,0,1)}
+#menu a:not(.btn){font:600 clamp(32px,9.4vw,60px)/1.16 Clash;letter-spacing:-.04em}#menu .btn{margin-top:22px;align-self:flex-start}#mx{position:absolute;right:20px;top:12px;width:48px;height:48px;border-radius:50%;background:rgba(0,0,0,.25)}
+@media(max-width:1080px){#nav .ls,#nav .lg{display:none}#mb{display:flex}}@media(max-width:700px){#nav{height:72px;padding:0 16px 0 20px;gap:10px}#nav .wm{width:104px;height:19px}}
+/* the attention clock */
+#clk{position:fixed;left:var(--pad);bottom:22px;z-index:50;display:flex;align-items:center;gap:11px;height:44px;padding:0 17px 0 14px;border-radius:30px;background:rgba(14,12,20,.62);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font-size:14px;font-weight:500;color:#fff;opacity:0;transition:opacity .6s}.on #clk{opacity:1}.rec #clk{opacity:0;pointer-events:none}
+#clk b{font:400 15px SpaceM,monospace;min-width:34px}#clk i{display:flex;gap:2.5px;align-items:center;height:18px}#clk i u{width:3px;border-radius:2px;background:linear-gradient(var(--cy),var(--vio));height:8px;animation:bt 1.1s infinite ease-in-out alternate}#clk i u:nth-child(2){height:16px;animation-delay:-.4s}#clk i u:nth-child(3){height:12px;animation-delay:-.8s}#clk i u:nth-child(4){height:6px;animation-delay:-.2s}@keyframes bt{to{transform:scaleY(.45)}}
+main section:not(.v){display:none!important}
+.dd{position:relative;display:flex}.dd>div{position:absolute;left:-18px;top:100%;background:#f5f2ec;color:var(--ink);border-radius:18px;padding:10px 8px;display:flex;flex-direction:column;min-width:250px;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:20% 0;transition:opacity .16s,transform .3s cubic-bezier(.32,.72,0,1),visibility 0s .2s;box-shadow:0 24px 70px rgba(0,0,0,.4)}.dd:hover>div,.dd:focus-within>div{opacity:1;visibility:visible;transform:none;transition-delay:0s}.dd>div a{padding:0 14px;border-radius:12px}.dd>div a:hover{background:rgba(124,77,255,.14)}
+#menu p{font-size:15px;opacity:.75;margin:16px 0 2px}#menu a:not(.btn){font-size:clamp(25px,7vw,44px)!important}@media(max-width:1180px){#nav .ls>a[data-to],#nav .lg+.lg{display:none}}
+#wp2{position:fixed;inset:0;z-index:75;pointer-events:none;visibility:hidden}
+.lo{display:flex;align-items:center;gap:9px}.lo .mk{width:26px;height:26px}#nav .so{display:flex;gap:2px}#nav .so a{width:40px;height:44px;display:flex;align-items:center;justify-content:center;opacity:.85}#nav .so a:hover{opacity:1}@media(max-width:1280px){#nav .so{display:none}}
+#cp{position:fixed;right:var(--pad);bottom:22px;z-index:50;display:flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 14px;border-radius:30px;background:#7c4dff;color:#fff;font-size:14px;font-weight:500;box-shadow:0 10px 30px rgba(60,20,160,.45);opacity:0;pointer-events:none;transition:opacity .4s,transform .4s;transform:translateY(10px)}#cp.o{opacity:1;pointer-events:auto;transform:none}#cp b{font:600 17px Clash;letter-spacing:-.02em}@media(max-width:760px){#cp{bottom:22px;padding:0 14px 0 12px}#cp span{display:none}}.on #bw{opacity:1}
+#op{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:90;background:none}
+<style>
+main #hello{height:calc(var(--H)*4)}
+main #blurb{margin-top:calc(var(--H)*-1);border-radius:44px 44px 0 0;transform-origin:50% 0;box-shadow:0 -40px 120px rgba(0,0,0,.6);will-change:transform;min-height:calc(var(--H)*.96);display:flex;flex-direction:column;justify-content:center}
+main #blurb .pts{list-style:none;padding:0;margin:clamp(56px,6vw,96px) 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:4vw}
+main #blurb .pts li{font-size:clamp(17px,1.3vw,21px);line-height:1.4;color:#cfcbd6;padding-top:22px;border-top:2px solid var(--c)}
+main #blurb .pts li:nth-child(1){--c:#eba83a}main #blurb .pts li:nth-child(2){--c:#3bce7b}main #blurb .pts li:nth-child(3){--c:#3fc8d6}
+main #blurb .pts b{display:block;font:600 clamp(26px,2.4vw,42px)/1.04 Clash;color:#fff;letter-spacing:-.035em;margin-bottom:10px}
+main .mqb{background:#0b0a10;padding:clamp(60px,7vw,120px) 0;overflow:hidden;position:relative;z-index:5}
+main .mqb>div{background:var(--bg);color:var(--fg);white-space:nowrap;font:600 clamp(40px,6.4vw,118px)/1.3 Clash;letter-spacing:-.04em;transform:rotate(-2.4deg);margin:0 -4vw}
+main .mqb>div+div{transform:rotate(2deg) translateY(-14%);box-shadow:0 10px 50px rgba(0,0,0,.5)}
+main .mqb span{display:inline-block;will-change:transform}.mqb em{font-style:normal;color:var(--em);padding:0 .38em}
+main #who .sl{left:62%}
+main #who .ct{background:none;box-shadow:none;transform:none;padding:0;width:min(36vw,580px);bottom:clamp(80px,10vh,130px)}
+main #who .ct{z-index:4}main #who .ct::before{display:none}
+main #who .ct h3{font:600 clamp(42px,4.8vw,92px)/.94 Clash;letter-spacing:-.05em}
+main #who .ct p{font-size:clamp(19px,1.6vw,27px);margin:18px 0 28px;max-width:19em}
+main .mesh{position:absolute;inset:0;overflow:hidden;background:#120a26;z-index:0;pointer-events:none}
+main .mesh::after{content:"";position:absolute;inset:0;background:url(img/grain.webp);background-size:180px;opacity:.45;mix-blend-mode:overlay}
+main .mesh i{position:absolute;width:64vmax;height:64vmax;border-radius:50%;filter:blur(70px);opacity:.8;animation:mv 18s ease-in-out infinite alternate}
+main .mesh i:nth-child(1){background:#7c4dff;left:-18vmax;top:-30vmax}
+main .mesh i:nth-child(2){background:#d2249f;right:-24vmax;top:-12vmax;animation-duration:23s;animation-delay:-7s}
+main .mesh i:nth-child(3){background:#3fc8d6;left:18%;bottom:-44vmax;animation-duration:27s;animation-delay:-3s}
+main .mesh i:nth-child(4){background:#5a2fd6;right:8%;bottom:-30vmax;width:46vmax;height:46vmax;animation-duration:20s;animation-delay:-12s}
+main #appb .mesh{background:#1c0616}
+main #appb .mesh i:nth-child(1){background:#d2249f}main #appb .mesh i:nth-child(2){background:#f07a2a}main #appb .mesh i:nth-child(3){background:#3fc8d6;opacity:.7}main #appb .mesh i:nth-child(4){background:#ffb02e;opacity:.6}
+main .mesh.warm{background:#1a0703}.mesh.warm i:nth-child(1){background:#f07a2a}.mesh.warm i:nth-child(2){background:#d2249f}.mesh.warm i:nth-child(3){background:#ffcf5a;opacity:.55}.mesh.warm i:nth-child(4){background:#8c2a12}
+@keyframes mv{0%{transform:translate(0,0) scale(1)}50%{transform:translate(12vw,9vh) scale(1.18)}100%{transform:translate(-9vw,-7vh) scale(.88)}}
+@media(prefers-reduced-motion:reduce){.mesh i{animation:none}}
+main #appb{background:#1c0616}main #appb>*:not(.mesh){position:relative;z-index:1}
+main #gh .mesh~.tx{z-index:2}
+main #vs{margin-top:34px;padding-top:28px;border-top:1px solid rgba(255,255,255,.3);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:34px;align-items:start}
+main #vs>div>span{display:block;font-size:17px;line-height:1.35}
+main #vs b{display:block;font:600 clamp(44px,4.4vw,82px)/.95 Clash;letter-spacing:-.05em;margin:8px 0 6px;font-variant-numeric:tabular-nums}
+main #vs em{font-style:normal;font-weight:600}
+main #vs .a::after{content:"";display:block;width:22px;height:22px;border-radius:50%;background:#3fc8d6;margin-top:16px;box-shadow:0 0 0 6px rgba(63,200,214,.25)}
+main #vd{display:flex;flex-wrap:wrap;gap:3px;margin-top:14px}
+main #vd i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.14);transition:background .35s}
+main #vd i.on{background:#fff}
+main #wv{background:#0b0a10;padding:clamp(100px,11vw,170px) var(--pad);z-index:5}
+main #wv .hd{display:grid;grid-template-columns:1.2fr 1fr;gap:5vw;align-items:end}
+main #wv h2{font-size:clamp(48px,7vw,130px)}
+main #wv .hd p{font-size:clamp(18px,1.5vw,24px);line-height:1.45;color:#dcd8e2;max-width:26em}
+main #wv .cv{position:relative;height:clamp(200px,36vh,380px);margin:90px 0 22px}
+main #wvc{width:100%;height:100%;display:block}
+main #wv .tg{position:absolute;top:0;transform:translate(-50%,-80%);opacity:0;transition:opacity .4s,transform .6s cubic-bezier(.34,1.56,.64,1);font-weight:500;font-size:15px;white-space:nowrap;background:#f5f2ec;color:#15151a;padding:9px 15px;border-radius:40px}
+main #wv .tg b{margin-right:8px;color:#5a2fd6}
+main #wv .tg.on{opacity:1;transform:translate(-50%,-125%)}
+main #fri{position:relative;z-index:5;min-height:var(--H);display:flex;align-items:flex-end;overflow:hidden}
+main #fri .tx{position:relative;z-index:2;padding:0 var(--pad) 120px;max-width:1100px}
+main #fri h1{font-size:clamp(76px,14vw,260px);line-height:.86;letter-spacing:-.06em}
+main #fri p{font-size:clamp(19px,1.7vw,28px);line-height:1.36;font-weight:500;margin:26px 0 30px;max-width:25em}
+main #fri .sc{position:absolute;z-index:2;right:var(--pad);bottom:44px;font-size:15px;opacity:.75}
+main #frq{z-index:5;background:#0b0a10;padding:clamp(100px,11vw,170px) var(--pad)}
+main #frq .g{display:grid;grid-template-columns:1.1fr 1fr;gap:6vw;align-items:center}
+main #frq h2{font-size:clamp(52px,8vw,150px)}
+main #frq .g>div>p{font-size:clamp(18px,1.5vw,24px);line-height:1.45;color:#dcd8e2;max-width:24em;margin-top:22px}
+main #frq .rq{max-width:460px;width:100%;justify-self:center;padding:28px;border-radius:30px;background:linear-gradient(160deg,#2b1306,#120806);box-shadow:inset 0 0 0 1px rgba(255,190,110,.25),0 40px 100px rgba(240,122,42,.18)}
+main #frq .tp{display:flex;gap:16px;align-items:center;margin-bottom:26px}
+main #frq .tp i{flex:none;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe27a,#f07a2a 55%,#8c2a12)}
+main #frq .tp b{display:block;font:600 28px/1 Clash;letter-spacing:-.03em}main #frq .tp span{display:block;margin-top:6px;opacity:.8;font-size:15px}
+main #frq .btn{width:100%;background:#f07a2a;color:#15151a;transition:background .4s,transform .42s cubic-bezier(.34,1.56,.64,1)}
+main #frq .btn.dn{background:#3bce7b}
+main #frq #rqm{margin-top:14px;font-size:15px;min-height:1.4em;opacity:.85}
+main #front .row i{height:100%;aspect-ratio:3/4;flex:none;margin:0 -3.4vh;-webkit-mask:var(--m) 50% 100%/contain no-repeat;mask:var(--m) 50% 100%/contain no-repeat;background:linear-gradient(#3a1a08,#0a0605 40%);filter:drop-shadow(0 -2px 0 rgba(255,176,90,.6))}
+main #prods #cols{display:grid;grid-template-columns:.75fr .9fr 2.7fr .9fr .75fr;grid-template-rows:1.28fr .72fr;gap:10px;height:min(84vh,820px);transition:grid-template-columns .9s cubic-bezier(.32,.72,0,1),grid-template-rows .9s cubic-bezier(.32,.72,0,1)}
+main #prods #cols a{flex:none;height:auto;min-width:0;min-height:0;border-radius:20px}
+main #prods #cols .art{left:0;right:0;width:auto;transform:scale(1.06);opacity:.5;transition:opacity .6s,transform 1.4s cubic-bezier(.32,.72,0,1)}
+main #prods #cols .o .art{opacity:1;transform:scale(1)}
+main #prods #cols a::after{background:linear-gradient(transparent 38%,var(--g) 94%)}
+main #prods #cols .nm{transform:none;left:18px;right:18px;bottom:16px;top:auto;font-size:clamp(17px,1.3vw,23px);white-space:normal;transition:font-size .6s cubic-bezier(.32,.72,0,1),bottom .6s}
+main #prods #cols .o .nm{font-size:clamp(30px,2.8vw,52px);bottom:70px}
+main #prods #cols .ds{left:20px;bottom:20px;height:auto;width:min(88%,440px);font-size:17px}
+@media(max-width:760px){
+main #blurb{border-radius:28px 28px 0 0}main #blurb .pts{grid-template-columns:1fr;gap:26px}
+main .mqb>div{font-size:46px}
+main #who .sl{left:50%}main #who .ct{left:20px;right:20px;width:auto;bottom:64px}main #who .ct h3{font-size:42px}main #who .ct p{font-size:17px;margin:10px 0 18px}
+main #vs{grid-template-columns:1fr;gap:26px}
+main #wv .hd{grid-template-columns:1fr;gap:20px}main #wv .tg{font-size:12px;padding:6px 10px}main #wv .tg b{display:block;margin:0}
+main #fri .tx{padding-bottom:110px}main #fri .sc{left:20px;right:auto;bottom:40px}
+main #frq .g{grid-template-columns:1fr;gap:50px}
+main #prods #cols{grid-template-columns:1fr 1fr!important;grid-template-rows:none!important;grid-auto-rows:210px;height:auto;padding:0 12px}
+main #prods #cols .nm,#prods #cols .o .nm{font-size:22px;bottom:16px;left:14px;right:14px;width:auto}
+main #prods #cols .ds{display:none}main #prods #cols .art,#prods #cols .o .art{opacity:1;transform:none;width:auto;left:0;right:0}
+}
+main #money .sl8{width:auto;background:none;transform:none;box-shadow:none;padding:0;margin:22px 0 0;max-width:none;color:#fff}
+main #money .sl8::before,main #money .sl8::after{display:none}
+main #money .sl8 span,main #money .sl8 b{display:inline;font:500 clamp(18px,1.5vw,24px)/1.4 General;letter-spacing:0;margin:0}
+main #money .sl8 b{font-weight:600}
+main #ph .mq{will-change:transform}
+main #pw{z-index:5;background:#edebe4;color:#15151a;min-height:var(--H);display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:4vw;padding:clamp(90px,9vw,140px) var(--pad);overflow:hidden}
+main #pw .rl{display:block;width:72px;height:6px;border-radius:6px;background:var(--c);margin-bottom:34px}
+main #pw h2{font-size:clamp(48px,6.4vw,118px);max-width:8.5em}
+main #pw p{font-size:clamp(19px,1.6vw,26px);line-height:1.42;font-weight:500;max-width:24em;margin-top:24px;color:#3a3833}
+main #pw p+p{margin-top:16px}
+main #pw .btn{margin-top:34px}
+main #pw .vw{justify-self:center;height:min(84vh,880px);aspect-ratio:9/16;max-width:100%}
+main #pw video{width:100%;height:100%;object-fit:cover;display:block;-webkit-mask:radial-gradient(70% 62% at 50% 46%,#000 62%,transparent 100%);mask:radial-gradient(70% 62% at 50% 46%,#000 62%,transparent 100%)}
+@media(max-width:760px){main #pw{grid-template-columns:1fr;gap:10px;padding:90px 20px 70px}main #pw .vw{height:62vh;order:-1}main #pw .rl{margin-bottom:22px}}
+main #who .mw{position:absolute;inset:0;-webkit-mask:radial-gradient(ellipse 30vw 30vh at calc(var(--pad) + 15vw) calc(100% - 22vh),transparent 55%,#000 100%);mask:radial-gradient(ellipse 30vw 30vh at calc(var(--pad) + 15vw) calc(100% - 22vh),transparent 55%,#000 100%)}
+#hello .lgo{position:absolute;left:0;right:0;bottom:calc(100% + var(--lg,60px));display:flex;justify-content:center;align-items:center;gap:clamp(12px,1.2vw,20px);pointer-events:none}
+#hello .lgo img:first-child{height:clamp(44px,4.6vw,78px);width:auto}
+#hello .lgo img+img{height:clamp(38px,4vw,68px);width:auto}
+main #money .cmh{font-size:22px;margin-bottom:22px}
+main #money .cm .r{display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px 20px;padding:16px 0}
+main #money .cm .nm{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:500;padding-bottom:14px}
+main #money .cm .nm img{height:22px}
+main #money .cm #mo{font-size:clamp(70px,9.6vw,176px);margin:0}
+main #money .cm .el b#mel{font:600 clamp(70px,9.6vw,176px)/.9 Clash;letter-spacing:-.065em;color:rgba(255,255,255,.55);font-variant-numeric:tabular-nums}
+main #money .cm .br{grid-column:1/-1;display:block;height:12px;border-radius:12px;background:rgba(20,0,70,.35);overflow:hidden}
+main #money .cm .br b{display:block;height:100%;border-radius:12px;background:#f5f2ec;transition:width .7s cubic-bezier(.32,.72,0,1)}
+main #money .cm .el .br b{background:rgba(255,255,255,.55)}
+main #money .mxn{font-weight:600}main #money .cmx{margin-top:22px;font-size:clamp(18px,1.5vw,23px);line-height:1.45;max-width:30em}
+@media(max-width:760px){main #who .sl{bottom:33%;height:52%}main #who .mw{-webkit-mask:linear-gradient(#000 52%,transparent 66%);mask:linear-gradient(#000 52%,transparent 66%)}main #money .cm #mo,main #money .cm .el b#mel{font-size:64px}main #money .cm .nm{font-size:17px}}
+#hello .lgo{position:absolute;left:0;right:0;top:120px;margin:auto;width:max-content;display:flex;align-items:center;gap:calc(var(--lw) * .0763);transform-origin:0 0;z-index:5;pointer-events:none;opacity:0;--lw:clamp(220px,22vw,340px)}
+body.on #hello .lgo{opacity:1}#hello .lgo .m{opacity:0;transition:opacity .8s .1s}body.on #hello .lgo .m{opacity:1}
+#hello .lgo .m{width:calc(var(--lw) * .2203);height:calc(var(--lw) * .2203)}
+#hello .lgo .w{width:var(--lw);height:auto}
+body.lgofly .lo{opacity:0}
+main h2,main .h2{font-size:clamp(36px,5vw,86px)}
+main #blurb h2{font-size:clamp(32px,3.9vw,66px)}
+main #algo h2{font-size:clamp(44px,6.6vw,120px)}
+main #appb h2{font-size:clamp(38px,5vw,88px)}
+main #money h2{font-size:clamp(36px,4.4vw,76px)}
+main #how3 li b{font-size:clamp(44px,6.8vw,124px)}
+main #hello h1{font-size:clamp(58px,10vw,188px)}
+main .mqb>div{font-size:clamp(30px,4.4vw,76px)}
+main #who .ct h3{font-size:clamp(34px,3.6vw,66px)}
+main #money .cm #mo,main #money .cm .el b#mel{font-size:clamp(56px,7vw,124px)}
+main #money{position:relative;isolation:isolate}
+main #money .dk{position:absolute;inset:0;background:#121216;opacity:0;z-index:-1;pointer-events:none}
+main #money .cm .br{background:rgba(255,255,255,.1)}
+main #money .cm .ra .br b{background:linear-gradient(90deg,#7c4dff,#3fc8d6)}
+#cp{display:flex;align-items:center;gap:6px;height:auto;padding:.2em .3em .2em 1em;background:#121216;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);border-radius:999px}
+#cp a{display:flex;align-items:center;gap:8px;font:13px/1 SpaceM,monospace;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;color:#f2f4f7;padding:.75em .4em .75em 0;transition:transform .2s}
+#cp:hover a{transform:translateY(-2px)}
+#cp a i{width:7px;height:7px;border-radius:50%;background:#9b6bff;flex:none}
+#cp button{width:28px;height:28px;display:grid;place-items:center;border:0;background:none;color:rgba(242,244,247,.55);font-size:18px;line-height:1;border-radius:50%;cursor:pointer}
+#cp button:hover{color:#f2f4f7;background:rgba(242,244,247,.12)}
+#cp.x{display:none!important}#cp em{font-style:normal}#cp .l2{display:none}
+main #cta{position:relative;z-index:5;min-height:calc(var(--H)*.86);display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:clamp(100px,10vw,160px) var(--pad)}
+main #cta .tx{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+main #cta .m{width:54px;height:54px;margin-bottom:30px}
+main #cta h2{font-size:clamp(46px,7.4vw,132px);line-height:.9}
+main #cta p{font-size:clamp(18px,1.5vw,24px);max-width:24em;margin:24px 0 34px;opacity:.92}
+main #cta .bts{display:flex;gap:22px;align-items:center;justify-content:center}
+@media(max-width:760px){#hello .lgo{--lw:200px}#cp{right:12px;transform:translateY(10px)}#cp.o{transform:none}#cp a{font-size:11px;letter-spacing:.06em}#cp .l1{display:none}#cp .l2{display:inline}#cp span{display:inline}}
+.dd>.mxw,.dd>.mxi{left:50%;transform:translate(-50%,-8px) scale(.98);transform-origin:50% 0;background:#121216;color:#f5f2ec;border-radius:26px;padding:12px;box-shadow:0 30px 90px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08)}
+.dd:hover>.mxw,.dd:focus-within>.mxw,.dd:hover>.mxi,.dd:focus-within>.mxi{transform:translate(-50%,0)}
+.dd>.mxw{display:grid;grid-template-columns:repeat(5,150px);gap:8px;min-width:0}
+.dd>.mxw a{position:relative;height:200px;padding:16px 14px!important;border-radius:18px!important;background:var(--c)!important;color:#15151a;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;line-height:1.2;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.dd>.mxw a b{font:600 19px/1.02 Clash;letter-spacing:-.03em;position:relative;z-index:1}
+.dd>.mxw a span{font-size:13px;margin-top:6px;opacity:.8;position:relative;z-index:1;max-width:9em}
+.dd>.mxw a img{position:absolute;right:-18%;bottom:-6%;height:72%;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.dd>.mxw a:hover{transform:translateY(-4px) rotate(-1deg)}
+.dd>.mxw a:hover img{transform:translateY(-8%) scale(1.06)}
+.dd>.mxi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;width:640px;min-width:0}
+.dd>.mxi a{display:grid!important;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:center;padding:12px!important;border-radius:16px!important;line-height:1.25;color:#f5f2ec}
+.dd>.mxi a i{grid-row:1/3;width:44px;height:44px;border-radius:12px;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.dd>.mxi a b{font:600 17px/1.1 Clash;letter-spacing:-.02em}
+.dd>.mxi a span{font-size:13px;opacity:.62}
+.dd>.mxi a:hover{background:rgba(255,255,255,.07)!important}
+.dd>.mxi a:hover i{transform:rotate(-8deg) scale(1.08)}
+.dd>.mxi a.all{grid-column:1/-1;grid-template-columns:1fr;text-align:center;background:rgba(124,77,255,.18);margin-top:6px}
+.dd>.mxi a.all b{font:500 15px General}
+.dd>.mxi a i{display:grid;place-items:center;overflow:hidden}
+.dd>.mxi a i svg,.dd>.mxi a i img{width:26px;height:26px}
+.dd>.mxi a i img{width:34px;height:34px}
+.dd>.mxw{grid-template-columns:repeat(5,156px);padding:14px}
+.dd>.mxw .mxh{grid-column:1/-1;margin:2px 4px 6px;display:flex;align-items:center;gap:10px;font:12px/1 SpaceM,monospace;text-transform:uppercase;letter-spacing:.12em;color:rgba(245,242,236,.6)}
+.dd>.mxw .mxh img{width:18px;height:18px}
+.dd>.mxw a{height:220px}
+.dd>.mxw a::before{content:"";position:absolute;inset:0;background:url(img/grain.webp);background-size:160px;opacity:.5;mix-blend-mode:overlay;pointer-events:none}
+.dd>.mxw a em{font:12px/1 SpaceM,monospace;font-style:normal;text-transform:uppercase;letter-spacing:.1em;opacity:.7;position:relative;z-index:1}
+.dd>.mxw a b{font-size:26px;margin-top:6px;letter-spacing:-.045em}
+.dd>.mxw a{opacity:0;translate:0 14px;transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .35s,translate .55s cubic-bezier(.16,1,.3,1)}
+.dd:hover>.mxw a,.dd:focus-within>.mxw a{opacity:1;translate:0 0}
+.dd:hover>.mxw a:nth-of-type(2){transition-delay:0s,.04s,.04s}.dd:hover>.mxw a:nth-of-type(3){transition-delay:0s,.08s,.08s}.dd:hover>.mxw a:nth-of-type(4){transition-delay:0s,.12s,.12s}.dd:hover>.mxw a:nth-of-type(5){transition-delay:0s,.16s,.16s}
+main #hw2{z-index:5;background:#0b0a10;padding:clamp(80px,9vw,140px) var(--pad)}
+main #hw2 ol{list-style:none;margin:0 auto;padding:0;max-width:1240px}
+main #hw2 li{display:grid;grid-template-columns:clamp(120px,14vw,200px) 1fr;gap:clamp(30px,5vw,80px);align-items:center;padding:clamp(40px,5vw,70px) 0;border-top:1px solid rgba(255,255,255,.12)}
+main #hw2 h2{font-size:clamp(34px,4.4vw,72px)}
+main #hw2 p{font-size:clamp(18px,1.5vw,23px);line-height:1.5;color:#cfcbd6;max-width:34em;margin-top:16px}
+main #hw2 .ic{aspect-ratio:1;border-radius:28px;background:linear-gradient(150deg,#2a1260,#120a26);display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+main #hw2 .eq{display:flex;align-items:center;justify-content:center;gap:8%}
+main #hw2 .eq i{width:8%;height:40%;border-radius:20px;background:linear-gradient(#3fc8d6,#7c4dff);animation:eqb 1.1s ease-in-out infinite alternate}
+main #hw2 .eq i:nth-child(2){animation-delay:-.3s;height:70%}main #hw2 .eq i:nth-child(3){animation-delay:-.6s;height:55%}main #hw2 .eq i:nth-child(4){animation-delay:-.2s;height:80%}main #hw2 .eq i:nth-child(5){animation-delay:-.8s}
+@keyframes eqb{to{transform:scaleY(.35)}}
+main #hw2 .ck b{font:600 clamp(18px,1.9vw,30px)/1 Clash;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#fff}
+main #hw2 .sp{display:flex;flex-direction:column;gap:10px;padding:22%;place-items:stretch}
+main #hw2 .sp i{display:block;height:14px;border-radius:14px;width:var(--w);background:linear-gradient(90deg,#7c4dff,#3fc8d6);transform-origin:0 50%;animation:spw 2.4s cubic-bezier(.32,.72,0,1) infinite}
+main #hw2 .sp i:nth-child(2){opacity:.75;animation-delay:.15s}main #hw2 .sp i:nth-child(3){opacity:.5;animation-delay:.3s}
+@keyframes spw{0%{transform:scaleX(0)}40%,100%{transform:scaleX(1)}}
+main #hw2 .fr{background:radial-gradient(70% 60% at 55% 22%,#ffe27a,#f07a2a 46%,#8c2a12)}
+main #hw2 .fr img{width:72%;animation:frb 3s ease-in-out infinite}
+@keyframes frb{50%{transform:translateY(-6%) rotate(-3deg)}}
+@media(prefers-reduced-motion:reduce){main #hw2 .ic *{animation:none!important}}
+@media(max-width:760px){main #hw2 li{grid-template-columns:84px 1fr;gap:20px;align-items:start}main #hw2 .ic{border-radius:20px}main #hw2 .ck b{font-size:13px}}
+main #ph .mq{z-index:0;will-change:transform;pointer-events:none}main #ph .pa{position:absolute;z-index:1;right:var(--pad);top:50%;transform:translateY(-50%);width:min(40vw,580px);color:#15151a}
+main #ph .pl .card{background:#15151a;color:#f5f2ec;border-radius:30px;padding:26px 26px 30px;box-shadow:0 40px 90px rgba(0,0,0,.25);transform:rotate(-3deg)}
+main #ph .pl .top{display:flex;align-items:center;gap:10px;font:12px/1 SpaceM,monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+main #ph .pl .top img{width:18px}
+main #ph .pl .bars{position:relative;display:flex;align-items:center;gap:3px;height:min(18vw,230px);margin:22px 0 18px}
+main #ph .pl .bars i{flex:1;height:var(--h);border-radius:6px;background:linear-gradient(#3fc8d6,#7c4dff);opacity:.35;animation:plb 4.8s linear infinite;animation-delay:calc(var(--d) * .109s)}
+@keyframes plb{0%{opacity:.35}2%,100%{opacity:1}}
+main #ph .pl .ph{position:absolute;top:-6%;bottom:-6%;width:3px;border-radius:3px;background:#fff;left:0;animation:plp 4.8s linear infinite}
+@keyframes plp{to{left:100%}}
+main #ph .pl .tg{display:inline-block;background:#f5f2ec;color:#15151a;border-radius:40px;padding:10px 16px;font-weight:500;font-size:15px;animation:plt 4.8s linear infinite}
+main #ph .pl .tg b{color:#5a2fd6;margin-right:6px}
+@keyframes plt{0%,28%{opacity:0;transform:translateY(8px)}34%,100%{opacity:1;transform:none}}
+main #ph .pa2 .k{font:13px/1 SpaceM,monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+main #ph .pa2 .num{display:block;font:600 clamp(72px,9vw,160px)/.9 Clash;letter-spacing:-.06em;margin:14px 0 24px;font-variant-numeric:tabular-nums}
+main #ph .pa2 .dots{display:grid;grid-template-columns:repeat(20,1fr);gap:6px;max-width:440px}
+main #ph .pa2 .dots i{aspect-ratio:1;border-radius:50%;background:rgba(21,21,26,.16);transition:background .3s,transform .3s}
+main #ph .pa2 .dots i.on{background:#15151a}
+main #ph .pa .pnt{font-size:14px;margin-top:18px;opacity:.75;max-width:30em}
+main #ph .ps{background:#15151a;color:#f5f2ec;border-radius:30px;padding:28px;transform:rotate(2deg);box-shadow:0 40px 90px rgba(0,0,0,.25)}
+main #ph .ps .song,main #ph .pt .sc{display:flex;gap:14px;align-items:center;margin-bottom:24px}
+main #ph .ps .cv,main #ph .pt .cv{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#7c4dff,#3fc8d6);flex:none}
+main #ph .ps .song b,main #ph .pt .sc b{display:block;font:600 20px/1.1 Clash;letter-spacing:-.02em}
+main #ph .ps .song span,main #ph .pt .sc span{font-size:13px;opacity:.6}
+main #ph .ps .row{margin:14px 0}
+main #ph .ps .row span{display:block;font-size:15px;margin-bottom:8px;opacity:.75}
+main #ph .ps .row.me span{opacity:1;font-weight:600}
+main #ph .ps .row i{display:block;height:14px;border-radius:14px;background:rgba(255,255,255,.1);overflow:hidden}
+main #ph .ps .row b{display:block;height:100%;border-radius:14px;background:rgba(255,255,255,.4);transform-origin:0 50%;animation:psw 4.2s cubic-bezier(.32,.72,0,1) infinite;animation-delay:calc(var(--i) * .25s)}
+main #ph .ps .row.me b{background:var(--c)}
+@keyframes psw{0%{transform:scaleX(0)}35%,100%{transform:scaleX(1)}}
+main #ph .ps .paid{display:inline-block;margin-top:14px;border:2px solid var(--c);color:var(--c);border-radius:40px;padding:8px 16px;font-weight:600;font-size:14px;animation:psp 4.2s ease infinite}
+@keyframes psp{0%,40%{opacity:0;transform:scale(1.3)}48%,100%{opacity:1;transform:none}}
+main #ph .pt .stack{position:relative;height:min(28vw,360px)}
+main #ph .pt .sc{position:absolute;left:0;right:12%;top:calc(var(--i) * 26%);background:#f5f2ec;border-radius:22px;padding:18px;margin:0;box-shadow:0 24px 60px rgba(0,0,0,.18);transform:rotate(calc((var(--i) - 1) * 2.5deg));z-index:calc(3 - var(--i))}
+main #ph .pt .sc:not(:first-child){opacity:.75}
+main #ph .pt .stamp{position:absolute;z-index:5;right:0;top:-8%;width:clamp(120px,11vw,170px);aspect-ratio:1;border-radius:50%;background:#15151a;color:#f5f2ec;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3);animation:pts 4s cubic-bezier(.34,1.56,.64,1) infinite}
+main #ph .pt .stamp img{width:24px}
+main #ph .pt .stamp b{font:600 clamp(18px,1.6vw,24px)/1 Clash;letter-spacing:-.02em}
+main #ph .pt .stamp span{font:11px/1 SpaceM,monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+@keyframes pts{0%,15%{opacity:0;transform:scale(2.2) rotate(-30deg)}25%,85%{opacity:1;transform:scale(1) rotate(-12deg)}100%{opacity:0;transform:scale(1) rotate(-12deg)}}
+@media(prefers-reduced-motion:reduce){main #ph .pa *{animation:none!important}}
+@media(max-width:760px){main #ph .pa{right:20px;left:20px;width:auto;top:96px;transform:none}main #ph .pl .bars{height:120px}main #ph .pa2 .num{font-size:64px;margin:8px 0 14px}main #ph .pa2 .dots{gap:4px}main #ph .pt .stack{height:220px}main #ph .pt .stamp{width:110px}main #ph .ps{padding:20px}main #ph .pa .pnt{display:none}}
+main #appb .ph2{position:relative;height:min(74vh,700px)}
+main #appb .ph2>img,main #appb .ph2 .q2{position:absolute;top:0;aspect-ratio:450/920;border-radius:30px;box-shadow:0 0 0 7px #0b0a10,0 40px 100px rgba(20,0,80,.45)}
+main #appb .ph2>img{object-fit:cover;object-position:top}
+main #appb .ph2 .q1{left:0;top:14%;height:78%;transform:rotate(-8deg);z-index:1}
+main #appb .ph2 .q2{left:20%;top:3%;height:92%;transform:rotate(-2deg);z-index:3;overflow:hidden}
+main #appb .ph2 .q2 img{width:100%;height:100%;display:block;object-fit:cover}
+main #appb .ph2 .q3{left:44%;top:6%;height:88%;transform:rotate(4deg);z-index:2}
+main #appb .ph2 .q4{right:0;top:16%;height:76%;transform:rotate(9deg);z-index:1}
+main #appb .ph2 .wv{position:absolute;left:5.6%;top:70.4%;height:6%;width:2%;background:linear-gradient(90deg,#d2249f,#9b6bff,#3fc8d6);mix-blend-mode:color-dodge;animation:wvf 9s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes wvf{0%{width:4%}70%,100%{width:62%}}
+main #appb .ph2 .tm{position:absolute;left:4.6%;top:79.4%;padding:1px 3px;background:#0b0a10;color:#a8a3b3;font:500 clamp(9px,.75vw,12px)/1.2 General;font-variant-numeric:tabular-nums}
+main #pw{position:relative}
+main #pw>.tx,main #pw>.vw{position:relative;z-index:1}
+main #pw .bleed{position:absolute;left:0;right:0;top:0;height:52vh;pointer-events:none;z-index:0;overflow:hidden;background:linear-gradient(var(--c),color-mix(in srgb,var(--c) 30%,#edebe4) 34%,rgba(237,235,228,0))}
+main #pw .bleed i{position:absolute;top:-24vh;width:46vw;height:46vh;border-radius:50%;filter:blur(70px);background:var(--c);opacity:.85;animation:blf 16s ease-in-out infinite alternate}
+main #pw .bleed i:nth-child(1){left:-10vw}
+main #pw .bleed i:nth-child(2){left:28vw;background:color-mix(in srgb,var(--c) 55%,#fff);animation-duration:19s;animation-delay:-5s}
+main #pw .bleed i:nth-child(3){left:62vw;animation-duration:22s;animation-delay:-9s}
+main #pw .bleed i:nth-child(4){left:40vw;top:-8vh;width:30vw;height:30vh;background:color-mix(in srgb,var(--c) 40%,#7c4dff);opacity:.35;animation-duration:25s}
+@keyframes blf{0%{transform:translate(0,0) scale(1)}50%{transform:translate(6vw,6vh) scale(1.15)}100%{transform:translate(-5vw,2vh) scale(.92)}}
+@media(prefers-reduced-motion:reduce){main #pw .bleed i,main #appb .ph2 .wv{animation:none}}
+@media(max-width:760px){main #appb .ph2{height:420px}main #appb .ph2 .q1,main #appb .ph2 .q4{display:none}main #appb .ph2 .q2{left:4%}main #appb .ph2 .q3{left:auto;right:4%}main #pw .bleed{height:34vh}}
+
+main #appb{grid-template-columns:.9fr 1.25fr}
+main #appb .st2{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px}
+main #appb .ph2{position:relative;width:100%;height:min(66vh,720px)}
+main #appb .ph2 .pp{position:absolute;left:50%;top:0;height:100%;aspect-ratio:450/920;border-radius:34px;overflow:hidden;box-shadow:0 0 0 7px #0b0a10,0 40px 100px rgba(20,0,40,.5);transform-origin:50% 100%;transition:transform .9s cubic-bezier(.2,.8,.2,1),filter .9s,opacity .9s;container-type:inline-size}
+main #appb .ph2 .pp img{position:absolute;inset:0;left:0;right:auto;top:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block;transform:none;border-radius:0;box-shadow:none}
+main #appb .ph2 .pp.s0{transform:translateX(-50%);z-index:4}
+main #appb .ph2 .pp.s1{transform:translateX(18%) scale(.8) rotate(6deg);z-index:3;filter:brightness(.5) saturate(.8)}
+main #appb .ph2 .pp.s3{transform:translateX(-118%) scale(.8) rotate(-6deg);z-index:3;filter:brightness(.5) saturate(.8)}
+main #appb .ph2 .pp.s2{transform:translateX(-50%) scale(.66);z-index:1;opacity:0}
+main #appb .ph2 .pl .pw{clip-path:inset(0 60% 0 0)}
+main #appb .ph2 .pl .hd{position:absolute;top:70.3%;height:6.3%;width:2px;margin-left:-1px;background:#ffd6ff;box-shadow:0 0 8px #ff7ae6;left:30%}
+main #appb .ph2 .pl .tm{position:absolute;left:5.4%;top:79.4%;color:#7d7a86;font:400 2.95cqw/1.3 General;font-variant-numeric:tabular-nums;background:#08080a;padding-right:2px}
+main #appb .tb{display:flex;gap:6px;padding:5px;border-radius:40px;background:rgba(10,0,20,.35);backdrop-filter:blur(10px)}
+main #appb .tb button{border:0;cursor:pointer;height:38px;padding:0 16px;border-radius:30px;background:none;color:#fff;font:600 14px/1 General;opacity:.75;transition:background .3s,color .3s,opacity .3s}
+main #appb .tb button:hover{opacity:1}
+main #appb .tb button[aria-selected=true]{background:#fff;color:#15151a;opacity:1}
+main #appb .tb button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+main #appb .cp{margin:0!important;font-size:17px!important;font-weight:500;min-height:1.4em;text-align:center;max-width:26em;opacity:.92}
+@media(max-width:860px){main #appb{grid-template-columns:1fr}main #appb .ph2{height:470px}main #appb .ph2 .pp.s1{transform:translateX(30%) scale(.78) rotate(6deg)}main #appb .ph2 .pp.s3{transform:translateX(-130%) scale(.78) rotate(-6deg)}main #appb .tb button{padding:0 11px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){main #appb .ph2 .pp{transition:none}}
+
+.mxw a img.ph{left:0;right:0;bottom:0;width:100%;height:56%;object-fit:cover;object-position:50% 22%;filter:grayscale(1) contrast(1.1) brightness(1.3);mix-blend-mode:multiply;-webkit-mask:linear-gradient(transparent,#000 48%);mask:linear-gradient(transparent,#000 48%)}
+.mxw a img.ph.sv{object-fit:contain;object-position:100% 100%;filter:grayscale(1) brightness(.6);-webkit-mask:none;mask:none;height:54%;left:auto;right:-4%;width:80%}
+.mxw a:hover img.ph{transform:scale(1.05)}
+
+main #appb .ph2 .pl .aw{position:absolute;inset:0;width:100%;height:100%}
+main #appb .ph2 .pl .rp{position:absolute;left:73.2%;top:67.4%;transform:translate(-50%,-100%) translateY(6px);opacity:0;white-space:nowrap;font:500 2.7cqw/1 General;font-style:normal;color:#f5f2ec;background:#15131b;padding:1.4cqw 2.6cqw;border-radius:40px;box-shadow:inset 0 0 0 1px rgba(242,240,234,.16),0 6px 20px rgba(0,0,0,.5);transition:opacity .5s,transform .5s cubic-bezier(.34,1.4,.64,1)}
+main #appb .ph2 .pl .rp.on{opacity:1;transform:translate(-50%,-100%)}
+main #appb .ph2 .dz{background:#0b0a10}
+main #appb .ph2 .dzi{position:absolute;inset:0;color:#f5f2ec;font-family:General}
+main #appb .ph2 .dz .dh{position:absolute;left:4cqw;right:4cqw;top:12cqw;display:flex;align-items:center;justify-content:space-between}
+main #appb .ph2 .dz .dh b{font:600 8cqw/1 Clash;letter-spacing:-.04em}
+main #appb .ph2 .dz .av{width:8cqw;height:8cqw;border-radius:50%;background:url(img/d_banner.webp) 30% 20%/400% no-repeat;box-shadow:0 0 0 .4cqw rgba(255,255,255,.15)}
+main #appb .ph2 .dz .sb{position:absolute;left:4cqw;right:4cqw;top:25cqw;height:10cqw;border-radius:5cqw;background:#1b1a22;display:flex;align-items:center;gap:2.4cqw;padding:0 3.6cqw;font-size:3.6cqw;color:#8d8996;box-shadow:inset 0 0 0 .25cqw rgba(242,240,234,.07)}
+main #appb .ph2 .dz .sb svg{width:4.4cqw;height:4.4cqw}
+main #appb .ph2 .dz img.bn{inset:auto;left:4cqw;top:39cqw;width:92cqw;height:80.8cqw;border-radius:4.5cqw;object-fit:cover}
+main #appb .ph2 .dz .wi{position:absolute;left:4cqw;top:124.5cqw;margin:0!important;font:400 2.7cqw/1 SpaceM,monospace!important;letter-spacing:.14em;text-transform:uppercase;color:#8d8996;opacity:1;max-width:none}
+main #appb .ph2 .dz .gd{position:absolute;left:4cqw;right:4cqw;top:129cqw;height:44cqw;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2.4cqw}main #appb .ph2 .dz .gd .dsg{grid-area:1/1/3/2}main #appb .ph2 .dz .gd .dtm{grid-area:1/2/2/3}main #appb .ph2 .dz .gd .dmd{grid-area:2/2/3/3}
+main #appb .ph2 .dz .dt{position:relative;border-radius:4cqw;overflow:hidden;background:#17161d}
+main #appb .ph2 .dz .dt img{object-fit:cover}
+main #appb .ph2 .dz .dt span{position:absolute;left:3cqw;bottom:2.6cqw;font:600 3.5cqw/1.1 General;text-shadow:0 1px 8px rgba(0,0,0,.6);z-index:1}
+main #appb .ph2 .dz .dsg{grid-row:1/3}
+main #appb .ph2 .dz .dsg::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.7))}
+main #appb .ph2 .dz .dtm{background:radial-gradient(70% 60% at 70% 30%,#f3b6cf,#ede8df 70%)}
+main #appb .ph2 .dz .dtm em{position:absolute;left:-6%;right:-6%;height:4.4cqw;background:#15151a;color:#ede8df;font:400 2cqw/4.4cqw SpaceM,monospace;font-style:normal;letter-spacing:.12em;text-transform:uppercase;text-align:center;transform:rotate(-7deg);top:3.4cqw}
+main #appb .ph2 .dz .dtm em+em{top:9.6cqw;transform:rotate(4deg)}
+main #appb .ph2 .dz .dtm span{color:#15151a;text-shadow:none}
+main #appb .ph2 .dz .dmd img{object-position:50% 30%}
+main #appb .ph2 .dz .dnr{position:absolute;left:4cqw;right:4cqw;top:176cqw;height:14.5cqw;border-radius:0;background:none}
+main #appb .ph2 .dz .dnr img{object-position:0 0}
+main #appb .ph2 .dz .tbr{position:absolute;left:0;right:0;bottom:0;height:13cqw;display:flex;justify-content:space-around;align-items:center;background:rgba(11,10,16,.94);box-shadow:0 -1px 0 rgba(242,240,234,.06);font-size:2.6cqw;color:#8d8996;padding-bottom:2cqw}
+main #appb .ph2 .dz .tbr .on{color:#a98bff;font-weight:600}
+
+main #appb .ph2 .dz .dh{top:13cqw}
+main #appb .ph2 .dz .sr{width:9cqw;height:9cqw;border-radius:50%;background:#1b1a22;display:grid;place-items:center;color:#c9c5d2;box-shadow:inset 0 0 0 .25cqw rgba(242,240,234,.08)}
+main #appb .ph2 .dz .sr svg{width:4.2cqw;height:4.2cqw}
+main #appb .ph2 .dz img.bn{top:25cqw}
+main #appb .ph2 .dz .wi{top:110.5cqw}
+main #appb .ph2 .dz .dup{position:absolute;left:4cqw;right:4cqw;top:115cqw;height:22cqw;display:flex;align-items:center;gap:3.4cqw;padding:2.6cqw;background:linear-gradient(100deg,#2a0f2c,#17161d 70%);box-shadow:inset 0 0 0 .25cqw rgba(242,240,234,.08)}
+main #appb .ph2 .dz .dup img{position:relative;inset:auto;width:16.8cqw;height:16.8cqw;border-radius:2.4cqw;flex:none}
+main #appb .ph2 .dz .dup div{display:flex;flex-direction:column;gap:1cqw}
+main #appb .ph2 .dz .dup em{font:400 2.3cqw/1 SpaceM,monospace;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#e86fce}
+main #appb .ph2 .dz .dup b{font:600 4.6cqw/1 Clash;letter-spacing:-.02em}
+main #appb .ph2 .dz .dup span{position:static;font:400 3cqw/1 General;color:#a19dab;text-shadow:none}
+main #appb .ph2 .dz .dup i{margin-left:auto;font:600 3cqw/1 General;font-style:normal;color:#15151a;background:#e86fce;border-radius:4cqw;padding:1.6cqw 3cqw}
+main #appb .ph2 .dz .gd{top:139.5cqw;height:33cqw;grid-template-rows:1fr}
+main #appb .ph2 .dz .gd .dtm{grid-area:1/1/2/2}
+main #appb .ph2 .dz .gd .dmd{grid-area:1/2/2/3}
+main #appb .ph2 .dz .dtm em{top:5cqw}
+main #appb .ph2 .dz .dtm em+em{top:12cqw}
+main #appb .ph2 .dz .dnr{top:176.5cqw}
+
+main #appb .ph2 .dz .dmd img{object-position:50% 0}
+main #appb .ph2 .dz .dmd::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(0,0,0,.6))}
+.mxw a img.ph.br{filter:grayscale(1) contrast(1.2) brightness(1.9)}
+
+main #appb .ph2 .dz img.bn{top:25cqw;height:77.7cqw}
+main #appb .ph2 .dz .wi{top:107cqw}
+main #appb .ph2 .dz .w3{position:absolute;left:4cqw;right:4cqw;top:111cqw;height:28cqw;display:grid;grid-template-columns:repeat(3,1fr);gap:2.4cqw}
+main #appb .ph2 .dz .w3 .k3{position:relative;height:100%;border-radius:4cqw;overflow:hidden;background:#17161d}
+main #appb .ph2 .dz .w3 .k3>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:none;left:0;top:0}
+main #appb .ph2 .dz .w3 b{position:absolute;left:2.6cqw;right:2.6cqw;bottom:2.4cqw;font:600 3.5cqw/1.05 Clash;letter-spacing:-.01em;color:#f5f2ec;z-index:2}
+main #appb .ph2 .dz .w3 b small{display:block;margin-top:.8cqw;font:400 2.4cqw/1.1 General;color:rgba(245,242,236,.75)}
+main #appb .ph2 
+main #appb .ph2 .dz .ku::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(8,8,10,.85));z-index:1}
+main #appb .ph2 .dz .ku em{position:absolute;left:2.6cqw;top:2.6cqw;z-index:2;font:400 2cqw/1 SpaceM,monospace;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#f5f2ec;background:#d2249f;padding:1cqw 1.6cqw;border-radius:3cqw}
+main #appb .ph2 .dz .kt{background:#F5F2EC!important}
+main #appb .ph2 .dz .kt .g{position:absolute;inset:0;background:radial-gradient(70% 60% at 78% 8%,rgba(240,58,198,.55),transparent 68%),radial-gradient(60% 55% at 8% 36%,rgba(229,133,172,.6),transparent 70%),radial-gradient(40% 40% at 60% 55%,rgba(240,58,198,.18),transparent 70%)}
+main #appb .ph2 .dz .kt .bds{position:absolute;left:-25%;right:-25%;top:6%}
+main #appb .ph2 .dz .kt .bd{overflow:hidden;white-space:nowrap;padding:1.2cqw 0;display:flex;gap:3cqw;box-shadow:0 2cqw 4cqw -2cqw rgba(21,21,26,.35)}
+main #appb .ph2 .dz .kt .bd span{font:600 2.4cqw/1 Clash;letter-spacing:-.02em;flex:none}
+main #appb .ph2 .dz .kt .bd i{font:700 1.9cqw SpaceM,monospace;font-style:normal;color:#9B6BFF;margin-right:1.4cqw}
+main #appb .ph2 .dz .kt .b1{background:#F5F2EC;color:#15151A;transform:rotate(-5deg);box-shadow:0 0 0 1px rgba(21,21,26,.10),0 2cqw 4cqw -2cqw rgba(21,21,26,.35)}
+main #appb .ph2 .dz .kt .b2{background:#15151A;color:#F5F2EC;transform:rotate(2.5deg);margin-top:-.6cqw}
+main #appb .ph2 .dz .kt b{color:#15151A}
+main #appb .ph2 .dz .kt b small{color:#3D3A35}
+main #appb .ph2 .dz .km img{object-position:50% 0}
+main #appb .ph2 .dz .km::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,8,10,.7),transparent 45%);z-index:1}
+main #appb .ph2 .dz .km b{top:2.6cqw;bottom:auto}
+main #appb .ph2 .dz img.rr{inset:auto;left:0;top:141.5cqw;width:100%;height:47.2cqw;object-fit:cover}
+
+main #ph .pt .sc img.cv{object-fit:cover;background:none;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+main #ph .pl2 .pass{background:#15151a;color:#f5f2ec;border-radius:30px;padding:24px 24px 22px;box-shadow:0 40px 90px rgba(0,0,0,.25);transform:rotate(-2deg)}
+main #ph .pl2 .hd{display:flex;align-items:center;gap:14px}
+main #ph .pl2 .hd img{width:58px;height:58px;border-radius:14px;object-fit:cover}
+main #ph .pl2 .hd span{display:block;font:12px/1 SpaceM,monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin-bottom:6px}
+main #ph .pl2 .hd b{font:600 24px/1 Clash;letter-spacing:-.02em}
+main #ph .pl2 .meter{position:relative;height:10px;border-radius:10px;background:rgba(245,242,236,.1);margin:22px 0 10px;overflow:hidden}
+main #ph .pl2 .fl{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:10px;background:linear-gradient(90deg,#7c4dff,#3fc8d6);box-shadow:0 0 18px rgba(63,200,214,.5)}
+main #ph .pl2 .bnd{display:grid;grid-template-columns:repeat(4,1fr);font:11px/1.2 SpaceM,monospace;letter-spacing:.06em;text-transform:uppercase;color:rgba(245,242,236,.4)}
+main #ph .pl2 .bnd span{transition:color .4s}
+main #ph .pl2 .bnd span.on{color:#3bce7b}
+main #ph .pl2 .bnd span:last-child{text-align:right}
+main #ph .pl2 .perks{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+main #ph .pl2 .perks li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;background:rgba(245,242,236,.05);box-shadow:inset 0 0 0 1px rgba(245,242,236,.08);font-size:14px;font-weight:500;color:rgba(245,242,236,.4);transition:background .5s,color .5s,box-shadow .5s,transform .5s cubic-bezier(.34,1.4,.64,1)}
+main #ph .pl2 .perks li:last-child{grid-column:1/-1}
+main #ph .pl2 .perks svg{width:18px;height:18px;flex:none}
+main #ph .pl2 .perks .sh{transition:transform .45s cubic-bezier(.34,1.4,.64,1);transform-origin:16px 11px}
+main #ph .pl2 .perks li.on{color:#f5f2ec;background:rgba(59,206,123,.14);box-shadow:inset 0 0 0 1px rgba(59,206,123,.45);transform:translateY(-1px)}
+main #ph .pl2 .perks li.on svg{color:#3bce7b}
+main #ph .pl2 .perks li.on .sh{transform:translateY(-3px) rotate(-28deg)}
+main #ph .pl2 .perks li:last-child.on{background:linear-gradient(90deg,rgba(124,77,255,.35),rgba(63,200,214,.3));box-shadow:inset 0 0 0 1px rgba(63,200,214,.6)}
+@media(max-width:760px){main #ph .pl2 .perks li{padding:8px 10px;font-size:12.5px}main #ph .pl2 .perks{gap:6px;margin-top:12px}main #ph .pl2 .hd img{width:44px;height:44px}main #ph .pl2 .hd b{font-size:19px}}
+
+main #ph .pl2 .bnd{position:relative;z-index:1}
+@media(max-width:760px){main #ph .pl2 .perks li:nth-child(5),main #ph .pl2 .perks li:nth-child(6){display:none}main #ph .pl2 .pass{padding:18px}main #ph .pl2 .meter{margin:14px 0 8px}main #ph .pt .stack{height:250px}main #ph .pt .sc{top:calc(var(--i) * 33%);padding:12px}}
+
+#power{z-index:5;background:#0b0a10;color:#f5f2ec;padding:clamp(100px,11vw,170px) var(--pad);overflow:hidden;position:relative}
+#power::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 85% 30%,rgba(59,206,123,.22),transparent 70%),radial-gradient(50% 60% at 10% 90%,rgba(124,77,255,.18),transparent 70%);pointer-events:none}
+#power .g{position:relative;display:grid;grid-template-columns:1.1fr 1fr;gap:6vw;align-items:center}
+#power h2{font-size:clamp(48px,6.4vw,118px);line-height:.95}
+#power p{margin-top:24px;font-size:clamp(17px,1.4vw,21px);max-width:28em;opacity:.85}
+#power .btn{margin-top:34px}
+#power .ch{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+#power .ch li{display:flex;align-items:center;gap:18px;padding:16px 20px 16px 16px;border-radius:22px;background:rgba(245,242,236,.05);box-shadow:inset 0 0 0 1px rgba(245,242,236,.09);animation:tup 6s cubic-bezier(.34,1.4,.64,1) infinite;animation-delay:calc(var(--i) * 1.2s)}
+#power .ch img{width:clamp(64px,6vw,92px);height:clamp(64px,6vw,92px);border-radius:14px;object-fit:cover;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#power .ch b{display:block;font:600 clamp(20px,1.8vw,28px)/1.1 Clash;letter-spacing:-.02em}
+#power .ch span{font-size:15px;opacity:.65}
+#power .ch i{margin-left:auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(59,206,123,.16);color:#3bce7b}
+#power .ch i svg{width:22px;height:22px}
+@keyframes tup{0%,70%,100%{transform:none;box-shadow:inset 0 0 0 1px rgba(245,242,236,.09)}12%{transform:translateY(-8px);box-shadow:inset 0 0 0 1px rgba(59,206,123,.6),0 20px 50px rgba(59,206,123,.18)}}
+@media(max-width:860px){#power .g{grid-template-columns:1fr;gap:48px}}
+@media(prefers-reduced-motion:reduce){#power .ch li{animation:none}}
+main #ph .pt .stamp{width:clamp(120px,10vw,150px);background:linear-gradient(140deg,#E585AC 0%,#F5C2D6 55%,#FFF1F6 100%);color:#15151a;box-shadow:0 0 0 6px #15151a,0 24px 60px rgba(21,21,26,.45);top:-14%;right:-4%}
+main #ph .pt .stamp img{filter:brightness(0)}
+main #ph .pt .stamp{animation:ptin .9s cubic-bezier(.34,1.56,.64,1) .8s both;top:-22%;right:2%}
+@keyframes ptin{0%{opacity:0;transform:scale(2.2) rotate(-30deg)}100%{opacity:1;transform:scale(1) rotate(-12deg)}}
+@media(max-width:760px){main #ph .pt .stamp{width:96px;top:-6%;right:-2%}}
+@media(prefers-reduced-motion:reduce){main #ph .pt .stamp{animation:none;transform:rotate(-12deg)}}
+main #ph .pt .stamp span{opacity:.75}
+main #ph .ps .song img.cv{object-fit:cover;background:none}
+main #ex{background:var(--c);color:#15151a;position:relative}
+main #ex::before{content:"";position:absolute;inset:0;background:url(img/grain.webp);background-size:180px;opacity:.35;mix-blend-mode:overlay;pointer-events:none}
+main #ex .g{position:relative}
+main #ex h2{font-size:clamp(52px,7.4vw,140px);line-height:.92;letter-spacing:-.04em}
+main #ex p{font-size:clamp(18px,1.5vw,22px);font-weight:500;max-width:24em}
+main #ex .sp{background:#15151a;color:#f5f2ec;border-radius:28px;padding:44px 38px 34px;transform:rotate(-1.6deg);box-shadow:0 40px 100px rgba(0,0,0,.35);max-width:680px}
+main #ex .sp::before{background:#f5f2ec;opacity:.9}
+main #ex .r{border-bottom:2px dashed rgba(245,242,236,.16)}
+main #ex .r span{opacity:.75}
+main #ex .r b{font-size:clamp(40px,4.6vw,78px)}
+main #ex .r.tot{border:0;padding-top:22px}
+main #ex .r.tot span{opacity:1;font-weight:600}
+main #ex .r.tot b{font-size:clamp(64px,7.6vw,140px);background:linear-gradient(180deg,#fff,var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+main #ex .note{color:rgba(245,242,236,.6);margin-top:16px}
+@media(max-width:760px){main #ex .sp{padding:34px 22px 24px}main #ex .r b{font-size:38px}main #ex .r.tot b{font-size:60px}}
+</style></head><body>
+<canvas id="li" aria-hidden="true"></canvas><canvas id="dt" aria-hidden="true"></canvas><div id="gn" aria-hidden="true"></div>
+<nav id="nav" aria-label="Main"><a class="lo" href="#home" aria-label="RAAYDR home"><img class="mk" src="img/mark.svg" alt=""><span class="wm"><img src="img/word.svg" alt=""><img src="img/word-ink.svg" alt=""></span></a>
+<div class="ls"><a href="#how-it-works">How it works</a><div class="dd"><a href="#inside" aria-haspopup="true">Inside RAAYDR</a><div class="mxi" id="mxi"></div></div><div class="dd"><a href="#home" data-to="who" aria-haspopup="true">Who it’s for</a><div class="mxw"><p class="mxh"><img src="img/mark.svg" alt="">Find your way in</p><a href="#listeners" style="--c:#3bce7b"><img class="ph" src="img/h_listeners.webp" alt=""><em>I’m a</em><b>listener</b><span>Get closer to the artists you play</span></a><a href="#artists" style="--c:#eba83a"><img class="ph" src="img/h_singer.webp" alt=""><em>I’m an</em><b>artist</b><span>Paid by the people who play you</span></a><a href="#producers" style="--c:#3fc8d6"><img class="ph" src="img/h_credits.webp" alt=""><em>I’m a</em><b>producer</b><span>Your split, every month</span></a><a href="#songwriters" style="--c:#8ab4ff"><img class="ph br" src="img/h_writer.webp" alt=""><em>I’m a</em><b>songwriter</b><span>Your name and your share</span></a><a href="#for-tastemakers" style="--c:#e585ac"><img class="ph" src="img/h_tastemakers.webp" alt=""><em>I’m a</em><b>tastemaker</b><span>Put someone on, get paid</span></a></div></div><a href="#pricing">Pricing</a><a href="https://raaydr.com/blog">Posts</a></div><span class="sp"></span><span class="so"><a href="https://instagram.com/raaydrmusic" aria-label="RAAYDR on Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://tiktok.com/@raaydrmusic" aria-label="RAAYDR on TikTok"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M14.5 2h3c.3 2.3 1.8 3.9 4 4.1v3.1a7.4 7.4 0 0 1-4-1.3v6.6a6 6 0 1 1-6-6v3.2a2.8 2.8 0 1 0 3 2.8z"/></svg></a><a href="https://www.threads.net/@raaydrmusic" aria-label="RAAYDR on Threads"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16.5 11.2c-.4-2.6-2.1-3.9-4.4-3.9-2.6 0-4.3 1.8-4.3 4.7 0 3.1 1.8 4.8 4.4 4.8 2.4 0 4-1.5 4-3.6 0-2.4-2.4-3.2-4.6-2.7-1.7.4-2.6 1.6-2.4 2.9.3 1.5 2.2 2.1 3.7 1.3 1.6-.9 2.2-3 2-5.2"/><path d="M19.8 15.5C18.6 19 15.6 21 12 21c-5 0-8.5-3.6-8.5-9S7 3 12 3c4.3 0 7.4 2.5 8.3 6.6"/></svg></a></span><a class="lg" href="https://app.raaydr.com">Log in</a><a class="lg" href="#home" data-to="appb">Get the app</a><a class="btn" data-join href="#home" data-to="join">Sign up now</a>
+<button id="mb" aria-label="Open menu" aria-expanded="false"><svg width="20" height="14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M1 2h18M1 12h12"/></svg></button></nav>
+<div id="menu" role="dialog" aria-label="Menu"><button id="mx" aria-label="Close menu"><svg width="18" height="18" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M2 2l14 14M16 2L2 16"/></svg></button><a href="#home">Home</a><a href="#how-it-works">How it works</a><a href="#why">Why RAAYDR</a><p>Inside RAAYDR</p><a href="#attention-wave">The attention wave</a><a href="#front-row">Front Row</a><a href="#tastemakers">Tastemakers</a><a href="#wild-card">Wild Card</a><a href="#moods">Moods</a><a href="#splits">Splits</a><a href="#day-one">Day One tapes</a><a href="#community">Community</a><a href="#signal">Signal</a><p>Who it’s for</p><a href="#listeners">I’m a listener</a><a href="#artists">I’m an artist</a><a href="#producers">I’m a producer</a><a href="#songwriters">I’m a songwriter</a><a href="#for-tastemakers">I’m a tastemaker</a><p>Join</p><a href="#pricing">Pricing</a><a href="https://raaydr.com/blog">Posts</a><a href="#home" data-to="appb">Get the app</a><a class="btn ink" data-join href="#home" data-to="join">Sign up now</a></div>
+<div id="cp"><a href="#home" data-to="money" aria-label="See what artists earn. Open the calculator"><i></i><em class="l1">What artists earn</em><em class="l2">Artist pay</em> <span aria-hidden="true">→</span></a><button type="button" aria-label="Hide this">×</button></div><a id="clk" href="#home" data-to="receipt" aria-label="Your attention so far. See your receipt"><i aria-hidden="true"><u></u><u></u><u></u><u></u></i><span><b id="ct">0:00</b> of your attention</span></a><div id="wp2" aria-hidden="true"></div>
+
+<main>
+<style>
+#hello{height:calc(var(--H)*3)}#hello .ln{position:absolute;left:var(--pad);right:var(--pad);top:50%;transform:translateY(-50%);text-align:center;font:600 clamp(44px,7.4vw,136px)/.95 Clash;letter-spacing:-.05em;text-wrap:balance;opacity:0;z-index:4;text-shadow:0 2px 18px rgba(10,0,40,.55),0 4px 80px rgba(10,0,40,.6)}#hello .kk{font-size:clamp(17px,1.4vw,22px)!important;margin:0 0 14px!important;opacity:.9}#hello .in{opacity:0;transition:opacity 1.2s}.lit #hello .in{opacity:1}
+#ring{position:absolute;left:50%;top:calc(var(--H)*.40);width:var(--rd);height:var(--rd);margin:calc(var(--rd)/-2) 0 0 calc(var(--rd)/-2);will-change:transform}#ring i{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.34)}#ring i+i{inset:-4.5%;border:0;background:repeating-conic-gradient(rgba(255,255,255,.55) 0 .35deg,transparent .35deg 4deg);-webkit-mask:radial-gradient(closest-side,transparent 95.2%,#000 95.6%);mask:radial-gradient(closest-side,transparent 95.2%,#000 95.6%);animation:spin 90s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
+#hello .ft{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(var(--H)*.06 + 40px);text-align:center;display:flex;flex-direction:column;align-items:center;z-index:4}#hello h1{font-size:clamp(70px,13vw,250px);line-height:.88;text-shadow:0 2px 50px rgba(0,0,0,.6);max-width:12em}#hello .ft p{font-size:clamp(18px,1.5vw,24px);line-height:1.35;margin:18px 0 24px;font-weight:500;text-shadow:0 1px 20px rgba(0,0,0,.8)}.bts{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}.btn.gl{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}#hello small{margin-top:16px;font-size:14px;opacity:.8}
+@media(max-width:760px){#ring{top:calc(var(--H)*.32)}#hello .ft{bottom:80px}#hello h1{font-size:19vw}#hello .ft p{margin:12px 0 18px;font-size:16.5px}}
+</style>
+<section id="hello" data-k="RAAYDR" aria-label="RAAYDR"><div class="pin"><div class="ft in"><h1>Attention pays.</h1><p>Music streaming where your subscription goes to the artists you play. The more you listen, the closer you get.</p><div class="bts"><a class="btn bone" data-join href="#home" data-to="join">Sign up now</a><a class="btn gl" href="#home" data-to="appb">Get the app</a></div><small>From £6.99 a month. Cancel whenever you like.</small></div><div class="lgo" aria-label="RAAYDR"><img class="m" src="img/mark.svg" alt=""><img class="w" src="img/word.svg" alt="RAAYDR"></div><div class="ln" data-a="0.17,0.25,0.38,0.44">We fixed streaming.</div><div class="ln" data-a="0.45,0.53,2,3">Now everyone wins.</div><div id="rw" hidden></div><img id="bw" hidden alt=""><img id="hm" hidden alt=""></div></section>
+
+<style>
+#ph{overflow:hidden;min-height:var(--H);color:var(--ink);display:flex;align-items:flex-end;z-index:5}#ph::after{content:"";position:absolute;inset:0;background:url(img/grain.webp);background-size:180px;opacity:.5;mix-blend-mode:overlay;pointer-events:none}#ph .mq{position:absolute;left:0;top:11%;font:600 25vw/.84 Clash;letter-spacing:-.055em;white-space:nowrap;color:rgba(255,255,255,.34)}#ph .mq+.mq{top:calc(11% + 21vw)}#ph .sl{position:absolute;right:3vw;bottom:0;height:min(88%,66vw);animation:up 1.1s cubic-bezier(.16,1,.3,1) both}@keyframes up{from{transform:translateY(60%)}}#ph .tx{position:relative;z-index:2;padding:0 var(--pad) 96px;width:min(58vw,960px)}#ph h1{font-size:clamp(46px,6.6vw,120px)}#ph p{font-size:clamp(18px,1.55vw,26px);line-height:1.35;font-weight:500;margin:22px 0 26px;max-width:25em}
+@media(max-width:760px){#ph .tx{width:auto;padding-bottom:88px}#ph .sl{height:56%;right:-8vw;bottom:37%}#ph .mq{font-size:38vw;top:10%}#ph .mq+.mq{top:calc(10% + 32vw)}#ph .tx{background:linear-gradient(transparent,var(--c) 70px);padding-top:80px;width:100%}}
+#pt{padding:calc(clamp(110px,15vw,230px)) var(--pad) clamp(40px,5vw,80px);z-index:4}#pt h1{font-size:clamp(58px,12vw,220px);letter-spacing:-.055em}#pt p{margin-top:28px;font-size:clamp(19px,1.75vw,29px);line-height:1.35;max-width:29em}
+#what{height:calc(var(--H)*2.1);z-index:4}#what .say{position:absolute;left:var(--pad);top:50%;width:min(42vw,680px);transform:translateY(-50%)}#what h2{font-size:clamp(42px,5.6vw,100px)}#what p{margin-top:22px;max-width:26em;color:#e2dee8}#what .lk{margin-top:14px}
+@media(max-width:760px){#what .say{top:88px;transform:none;width:auto;right:var(--pad)}#what p{margin-top:12px;font-size:16.5px;line-height:1.42}#what .lk{margin-top:4px}#what .note{font-size:13px}}
+</style>
+<style>
+#blurb{z-index:5;background:#0b0a10;padding:clamp(100px,12vw,190px) var(--pad) clamp(70px,8vw,120px)}#blurb .g{display:grid;grid-template-columns:1.3fr 1fr;gap:5vw;align-items:end}#blurb h2{font-size:clamp(40px,5.4vw,96px)}#blurb p{font-size:clamp(18px,1.5vw,24px);line-height:1.45;color:#dcd8e2;max-width:27em}#blurb .bts{justify-content:flex-start;margin-top:26px}
+#algo{z-index:5;background:#140a33;color:#fff;min-height:var(--H);display:flex;align-items:center;overflow:hidden;padding:clamp(96px,14vw,200px) var(--pad)}#algo .gb{position:absolute;inset:-20%}#algo .gb i{position:absolute;width:70%;height:70%;border-radius:50%;filter:blur(60px);opacity:.75;animation:dr 18s ease-in-out infinite alternate}#algo .gb i:nth-child(1){background:#7c4dff;left:0;top:0}#algo .gb i:nth-child(2){background:#3fc8d6;right:0;top:10%;animation-duration:23s;opacity:.45}#algo .gb i:nth-child(3){background:#d2249f;left:20%;bottom:0;animation-duration:27s;opacity:.5}#algo .gb i:nth-child(4){background:#5a2fd6;right:10%;bottom:5%;animation-duration:31s}@keyframes dr{50%{transform:translate(12%,8%) scale(1.15)}to{transform:translate(-8%,12%) scale(.9)}}
+#algo .pl{position:absolute;left:50%;top:50%;width:60vmin;height:60vmin;margin:-30vmin;border-radius:50%;border:2px solid #3fc8d6;opacity:0;animation:pl 4.5s cubic-bezier(.2,.6,.3,1) infinite}@keyframes pl{0%{transform:scale(.15);opacity:.5}to{transform:scale(2.6);opacity:0}}
+#algo .in2{position:relative;z-index:2}#algo h2{font-size:clamp(56px,9.6vw,184px);max-width:8em}#algo p{margin:28px 0 16px;font-size:clamp(18px,1.6vw,26px);line-height:1.5;max-width:30em}
+@media(max-width:860px){#blurb .g{grid-template-columns:1fr;gap:20px}#algo .cr{position:relative;left:auto;right:auto;height:300px;margin:40px -20px -120px}}
+#how3{z-index:5;background:#0b0a10;padding:clamp(100px,11vw,170px) var(--pad)}#how3 .ey{font-size:clamp(17px,1.4vw,22px);opacity:.7}#how3 ol{list-style:none;margin:18px 0 44px;padding:0}#how3 li{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:4vw;align-items:center;padding:clamp(10px,1.4vw,22px) 0;border-bottom:1px solid rgba(255,255,255,.16)}#how3 li b{font:600 clamp(56px,10vw,190px)/.92 Clash;letter-spacing:-.055em;background:linear-gradient(90deg,#fff 40%,rgba(255,255,255,.28) 60%) 100% 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;transition:background-position 1.2s cubic-bezier(.32,.72,0,1)}#how3 li.on b{background-position:0 0}#how3 li span{font-size:clamp(18px,1.5vw,24px);line-height:1.4;color:#cfcbd6;max-width:20em}
+@media(max-width:860px){#how3 li{grid-template-columns:1fr;gap:6px;padding:16px 0}}
+#gh{z-index:4;min-height:var(--H);overflow:hidden;display:flex;align-items:flex-end;color:var(--t)}#gh .art{left:44%}#gh .tx{position:relative;z-index:2;padding:0 var(--pad) 96px;width:min(56vw,900px)}#gh h1{font-size:clamp(56px,9vw,170px)}#gh p{font-size:clamp(19px,1.6vw,27px);line-height:1.35;font-weight:500;margin:22px 0 26px;max-width:24em}
+@media(max-width:860px){#gh{flex-direction:column;align-items:stretch;justify-content:flex-end}#gh .art{position:relative;left:0;height:46vh;inset:auto;margin-top:80px}#gh .tx{width:auto;padding:0 20px 90px}}
+#appb{z-index:5;background:linear-gradient(135deg,#7c4dff,#3fc8d6);color:#fff;overflow:hidden;padding:clamp(100px,11vw,170px) var(--pad);display:grid;grid-template-columns:1.1fr 1fr;gap:5vw;align-items:center}#appb h2{font-size:clamp(50px,7.6vw,138px)}#appb p{margin:22px 0 26px;font-size:clamp(18px,1.5vw,24px);font-weight:500;max-width:22em}#appb .bts{justify-content:flex-start}.st{display:inline-flex;align-items:center;gap:10px;height:58px;padding:0 20px;border-radius:14px;background:#0b0a10;color:#fff;text-align:left;font:600 19px/1 General}.st small{display:block;font:400 11px/1.2 General;opacity:.8}.cs{display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:30px;background:rgba(10,0,50,.25);font-size:14px}.ph2{position:relative;height:min(76vh,700px)}.ph2 img{position:absolute;top:0;height:100%;border-radius:36px;box-shadow:0 0 0 8px #0b0a10,0 40px 100px rgba(20,0,80,.45)}.ph2 img:first-child{left:4%;transform:rotate(-6deg)}.ph2 img+img{right:4%;top:8%;height:92%;transform:rotate(5deg)}#appb .note{margin-top:14px;opacity:.9}
+@media(max-width:860px){#appb{grid-template-columns:1fr}.ph2{height:440px;margin-top:20px}}
+#end .cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:30px;margin-top:100px}#end .cols h4{margin:0 0 10px;font:500 15px General;opacity:.6}#end .cols a{display:flex;align-items:center;min-height:40px;font-size:16px}#end .fs{display:flex;gap:8px;margin:2px 0 6px}#end .fs a{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);justify-content:center}#end .legal{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:14px;opacity:.72;margin-top:8px}
+@media(max-width:860px){#end .cols{grid-template-columns:1fr 1fr}}
+</style>
+<section id="blurb" class="solid" data-k="Who we are" aria-label="Who we are"><div class="g"><h2>Music streaming where your money follows your ears.</h2><div><p>RAAYDR (say it “radar”) is music working the way it always should have. You listen, we count every second, and your subscription goes to the artists you actually play. Show up for an artist and they see you. Find something early and the people who put you on get paid too. One platform for the music, the artists and everyone who moves it.</p><div class="bts"><a class="btn" data-join href="#home" data-to="join">Sign up now</a><a class="lk" href="#why">Why RAAYDR</a></div></div></div><ul class="pts"><li><b>Artists get paid properly.</b> Your subscription follows your listening, to the second.</li><li><b>Your artist knows your name.</b> Show up for them and you’re on their radar.</li><li><b>Your people are here.</b> Fans, DJs and curators putting each other on.</li></ul></section>
+<section id="mq1" class="solid mqb" aria-hidden="true"><div style="--bg:#f5f2ec;--fg:#15151a;--em:#7c4dff"><span>Press play</span></div><div style="--bg:#15151a;--fg:#f5f2ec;--em:#3fc8d6"><span>Pay the artist</span></div></section>
+<section id="how3" class="solid" data-k="How it works" aria-label="How it works"><p class="ey">How it works</p><ol><li><b>You listen.</b><span>It’s a streaming platform. You know the drill. All the music’s here, go and enjoy it.</span></li><li><b>We count it.</b><span>Every second is counted, and every second is rewarded.</span></li><li><b>You get closer.</b><span>Your money lands with the artists you play. They see who showed up, your likes and shares push them up the chart, and the more you listen, the more opens up: early drops, bonus tracks, money off merch and shows, and plenty more.</span></li></ol><div class="bts" style="justify-content:flex-start"><a class="btn" href="#how-it-works">See how it works</a><a class="lk" href="#pricing">See the price</a></div></section><section id="who" class="solid" data-k="Who it’s for" aria-label="Who RAAYDR is for"><div class="pin" id="wp"></div></section><section id="mq2" class="solid mqb" aria-hidden="true"><div style="--bg:#3fc8d6;--fg:#15151a;--em:#f5f2ec"><span>Attention pays</span></div><div style="--bg:#15151a;--fg:#f5f2ec;--em:#7c4dff"><span>Your money follows your ears</span></div></section>
+<section id="gh" aria-label="Introduction"></section><section id="hw2" class="solid" aria-label="How RAAYDR works"><ol>
+<li><div class="ic eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div><h2>You press play.</h2><p>Anything you like, in any genre, as much as you like.</p></div></li>
+<li><div class="ic ck" aria-hidden="true"><b>00:00:00</b></div><div><h2>We count every second.</h2><p>Seconds, not plays. RAAYDR keeps a running tally of how long you spend with each artist, and nobody else’s listening touches yours.</p></div></li>
+<li><div class="ic sp" aria-hidden="true"><i style="--w:50%"></i><i style="--w:30%"></i><i style="--w:20%"></i></div><div><h2>Your money follows.</h2><p>Each month the artist share of your subscription splits the same way your seconds did. Spend half your time with one artist and half goes to them. Tastemakers who put you on share up to 10%.</p></div></li>
+<li><div class="ic fr" aria-hidden="true"><img src="img/fr-mark.svg" alt=""></div><div><h2>You get closer.</h2><p>Play someone enough and you show up for them. Their Front Row opens: early drops, bonus tracks, first word on shows. Nobody can buy a way in.</p></div></li>
+</ol></section>
+<section id="ph" class="solid lt" aria-label="Introduction"></section><section id="pt"><h1>Inside RAAYDR.</h1><p>RAAYDR is a music streaming platform. You say it “radar”. Your subscription goes to the artists you play, and everything else is built to bring you closer to them.</p></section>
+<section id="what" data-k="What RAAYDR is" aria-label="What RAAYDR is"><div class="pin"><div class="say" data-a="0.02,0.28,2,3"><h2>It pays who you play.</h2><p>Most streaming services put everyone’s money in one pot and share it by total plays. On RAAYDR, your subscription follows your own listening. Tap someone to play them more.</p><a class="lk" href="#how-it-works">How the attention engine works</a></div></div></section>
+<style>
+#engine{height:calc(var(--H)*5)}#engine .say{position:absolute;left:var(--pad);top:50%;width:min(40vw,640px);transform:translateY(-50%);opacity:0}#engine .say p{margin-top:24px;max-width:25em;color:#d9d5df}
+#engine h2,#engine .h2{font-size:clamp(42px,5.9vw,104px)}#eg .f{position:absolute;-webkit-mask:var(--m) 50% 100%/contain no-repeat;mask:var(--m) 50% 100%/contain no-repeat;background:linear-gradient(var(--a),var(--b));transition:left .9s cubic-bezier(.34,1.3,.5,1),top .9s cubic-bezier(.34,1.3,.5,1),width .9s cubic-bezier(.34,1.3,.5,1),height .9s cubic-bezier(.34,1.3,.5,1),opacity .5s;opacity:0}#tr{position:absolute;inset:0;opacity:0;pointer-events:none;z-index:4}#tr.o{pointer-events:auto}#tr button{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;touch-action:manipulation}#tr b{font:600 clamp(38px,5vw,84px)/1 Clash;letter-spacing:-.05em;font-variant-numeric:tabular-nums}#tr span{font-size:clamp(14px,1.1vw,18px);line-height:1.2;margin-top:4px}
+@media(max-width:760px){#engine .say{top:92px;transform:none;width:auto;right:var(--pad)}#engine .say p{margin-top:14px;font-size:16.5px;line-height:1.42}}
+</style>
+<section id="wv" class="solid" data-k="The attention wave" aria-label="The attention wave"><div class="hd"><h2>Every song has a wave.</h2><p>The peaks are the moments people lock in and run back. Everyone sees it in the player. Artists see which line, run or drop landed.</p></div><div class="cv"><canvas id="wvc"></canvas><div class="tg" id="t1"><b>0:48</b>Everyone ran this bit back</div><div class="tg" id="t2"><b>2:12</b>The drop</div><div class="tg" id="t3"><b>3:05</b>That last run</div></div><p class="note">An example song.</p></section><section id="fri" class="solid" data-k="Front Row" aria-label="What Front Row is"><div class="mesh warm" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="tx"><h1>Front Row.</h1><p>Every artist has one. Show up for them and you move to the front: early drops, bonus tracks, first word on shows, and an artist who knows you’re there. Nobody can buy a way in.</p><a class="btn ink" data-join href="#front-row" data-to="join">Sign up now</a></div><span class="sc" aria-hidden="true">Scroll to get to the front</span></section><section id="engine" data-k="The attention engine" aria-label="The attention engine"><div class="pin">
+<div class="say" data-a="-1,-.5,0.24,0.3"><h1 class="h2">The attention engine</h1><p>This is you. You pay for music every month. So where does that money go?</p></div>
+<div class="say" data-a="0.36,0.42,0.56,0.62"><h2>Everywhere else, one big pot.</h2><p>Everybody’s money goes in together. The most played names on the planet take most of it out, whether you played them or not.</p></div>
+<div class="say" data-a="0.7,0.77,2,3"><h2>Here, it goes to who you play.</h2><p>That’s the attention engine. It listens to what you listen to, down to the second, then splits your artist money the same way. Tap someone to play them more.</p><p class="note">An example month. 55% of what’s left after tax, royalties and card fees goes to artists.</p></div>
+<div id="eg" aria-hidden="true"><i class="f" id="eyou"></i><i class="f"></i><i class="f"></i><i class="f"></i></div><div id="tr"></div></div></section>
+<style>
+#front{height:calc(var(--H)*4.8)}#front .row{position:absolute;left:-30vw;right:-30vw;bottom:0;height:62%;display:flex;justify-content:center;align-items:flex-end;will-change:transform,opacity;transform-origin:50% 22%}#front .row::after{content:'';position:absolute;left:0;right:0;top:99%;height:130%;background:linear-gradient(rgba(5,4,7,.985),rgba(5,4,7,.97))}#front .row img{height:100%;width:auto;margin:0 -3.4vh;flex:none}
+#front h2{position:absolute;left:0;right:0;top:13%;text-align:center;font-size:clamp(64px,15.4vw,300px);letter-spacing:-.055em;will-change:transform,opacity}
+#front .cp{position:absolute;z-index:14;left:var(--pad);right:var(--pad);bottom:104px;text-align:center;font-size:clamp(20px,2.1vw,34px);line-height:1.25;font-weight:500;opacity:0}#front .cp span{display:inline-block;max-width:21em}
+#ps{position:absolute;left:50%;top:50%;width:min(460px,86vw);opacity:0}#ps img{display:block;width:100%;border-radius:20px;box-shadow:0 50px 120px rgba(0,0,0,.7)}#ps i{position:absolute;left:50%;bottom:99%;width:15px;height:120vh;margin-left:-7px;background:linear-gradient(90deg,#5a2fd6,#7c4dff 40%,#5a2fd6)}
+#fe{position:absolute;left:var(--pad);right:var(--pad);bottom:96px;text-align:center;opacity:0;font-weight:500;font-size:clamp(18px,1.5vw,24px)}
+@media(max-width:760px){#front h2{font-size:27vw;top:15%;line-height:.82}#front .row{height:50%;left:-120vw;right:-120vw}}
+</style>
+<section id="front" data-k="Front Row" aria-label="Front Row"><div class="pin"><h2 id="fh">Front Row</h2><p class="cp" data-a="-1,-.5,0.17,0.22"><span>Every artist has one. You start at the back like everyone else.</span></p><p class="cp" data-a="0.24,0.29,0.41,0.46"><span>Play them more and the crowd moves for you.</span></p><p class="cp" data-a="0.48,0.53,0.64,0.69"><span>Nobody can buy a way in.</span></p><div id="crowd" aria-hidden="true"></div>
+<div id="ps"><i></i><img src="img/frontrow.webp" alt="Streetbwoy’s Front Row in the RAAYDR app. Early drops, exclusives and first word on shows"></div><p id="fe">Early drops. Bonus tracks. First word on shows. And the artist knows you’re there.</p></div></section>
+<style>
+#taste{height:calc(var(--H)*3.2)}#taste .say{position:absolute;left:var(--pad);right:var(--pad);top:15%;opacity:0}#taste .say p{margin-top:22px;max-width:27em}#taste h2{font-size:clamp(50px,9.4vw,168px);max-width:8.6em}
+#tp{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:pan-y}.bands{position:absolute;left:-6vw;right:-6vw;bottom:15%;pointer-events:none;opacity:0}.bands div{white-space:nowrap;overflow:hidden;font:600 clamp(30px,4.6vw,80px)/1.34 Clash;letter-spacing:-.035em;will-change:transform}.bands div:nth-child(1){background:var(--bone);color:var(--ink);transform:rotate(-2.4deg)}.bands div:nth-child(2){background:var(--ink);color:var(--bone);transform:rotate(2deg) translateY(-10%);box-shadow:0 10px 50px rgba(0,0,0,.5)}.bands span{display:inline-block;will-change:transform}.bands em{font-style:normal;color:var(--vio);padding:0 .38em}
+</style>
+<section id="frq" class="solid" aria-label="Ask for a place"><div class="g"><div><h2>Or just ask.</h2><p>Request a place in any artist’s Front Row. They see your name and say yes. You’re in for good, even if you take a week off.</p></div><div class="rq"><div class="tp"><i></i><div><b>Front Row</b><span>Early drops, bonus tracks, first word on shows</span></div></div><button id="rqb" class="btn" type="button">Request a place</button><p id="rqm" role="status"></p></div></div></section><section id="taste" data-k="Tastemakers" aria-label="Tastemakers"><div class="pin"><button id="tp" aria-label="Back a song. Tap anywhere in the field"></button>
+<div class="say" data-a="-1,-.5,0.3,0.38" style="pointer-events:none"><h2>Somebody heard it first.</h2><p>That’s a tastemaker. Before the numbers. Before anyone you know.</p></div>
+<div class="say" data-a="0.46,0.54,2,3" style="pointer-events:none"><h2>Then everybody did.</h2><p>Tastemakers are DJs, curators and that friend who always knew. They name a Must hear, it lands in front of you, and they earn when you listen. Tap the field and back something.</p></div>
+<div class="bands" aria-hidden="true"><div><span></span></div><div><span></span></div></div></div></section>
+<style>
+#wild{height:calc(var(--H)*2.6)}#wild .pin{display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:1fr auto;align-items:center;gap:0 4vw;padding:100px var(--pad) 92px}
+#wl{font-size:min(16.2vw,36vh);line-height:.8;letter-spacing:0;justify-self:start;white-space:nowrap}#wl span{display:inline-block;will-change:transform;margin-right:-.045em}
+#hand{position:relative;height:min(56vh,540px);perspective:1300px}#hand div{position:absolute;left:50%;top:50%;width:min(19vw,270px);aspect-ratio:3/4.3;margin:calc(min(19vw,270px)*-.717) 0 0 calc(min(19vw,270px)*-.5);border-radius:20px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55);transition:transform .62s cubic-bezier(.34,1.3,.5,1);color:var(--ink)}#hand img{position:absolute;left:50%;bottom:0;height:78%;transform:translateX(-50%)}#hand b{position:absolute;left:16px;top:15px;right:10px;font:600 clamp(19px,1.75vw,29px)/.98 Clash;letter-spacing:-.03em;z-index:1}
+#wc{grid-column:1/-1;display:grid;grid-template-columns:1.15fr 1fr;gap:4vw;align-items:end}#wc h3{min-height:1em}#wc p{margin-top:10px;max-width:27em}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;cursor:grab;touch-action:pan-y}input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:var(--tr,rgba(255,255,255,.28))}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;border-radius:50%;background:#fff;margin-top:-16px;box-shadow:0 4px 18px rgba(0,0,0,.4)}input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:var(--tr,rgba(255,255,255,.28))}input[type=range]::-moz-range-thumb{width:38px;height:38px;border:0;border-radius:50%;background:#fff}
+#wc .en{display:flex;justify-content:space-between;font-size:15px;opacity:.8}
+@media(max-width:760px){#wild .pin{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;padding:92px 20px 84px}#wl{font-size:26vw;justify-self:start}#hand{height:100%}#hand div{width:43vw;margin:-30.8vw 0 0 -21.5vw}#wc{grid-template-columns:1fr;gap:8px}#wc p{min-height:3em}}
+</style>
+<section id="wild" data-k="Wild Card" aria-label="Wild Card"><div class="pin"><h2 id="wl" aria-label="Wild Card"></h2><div id="hand" aria-hidden="true"></div><div id="wc"><div><h3 id="wt">Close to home</h3><p id="wd">New artists in the sound you play most.</p></div><div><label for="wr" class="en"><span>Close to home</span><span>Fully wild</span></label><input id="wr" type="range" min="0" max="3" step="0.01" value="0" aria-label="How wild?"></div></div></div></section>
+<style>
+#wall{background:#120b24;color:#fff;z-index:5;overflow:hidden;padding:clamp(100px,11vw,170px) var(--pad) 120px;min-height:calc(var(--H)*1.1)}#wall .bk{position:absolute;inset:-4% -10%;font:600 19vw/.82 Clash;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.10);white-space:nowrap;pointer-events:none;transform:rotate(-4deg)}#wall .hd{position:relative;z-index:2;max-width:820px;pointer-events:none}#wall .hd *{pointer-events:auto}#wall .hd p{margin:22px 0 18px;max-width:27em}
+#nf{display:flex;gap:10px;max-width:520px;flex-wrap:wrap}#nf input{flex:1 1 220px;height:54px;border-radius:40px;border:0;background:#fff;padding:0 22px;color:var(--ink);font-size:17px}#nf input::placeholder{color:#69645a}
+.nt{position:absolute;width:clamp(200px,19vw,300px);padding:22px 22px 18px;background:var(--tp,#cdb7ff);color:#15151a;border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.35);font:600 clamp(21px,1.7vw,28px)/1.08 Clash;letter-spacing:-.025em;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;z-index:3;overflow-wrap:anywhere}.nt::before{content:"";position:absolute;left:22px;bottom:-11px;border:12px solid transparent;border-top-color:var(--tp,#cdb7ff);border-bottom:0}.nt small{display:block;font:500 14px General;margin-top:14px;opacity:.72}.nt.dg{cursor:grabbing;box-shadow:0 34px 70px rgba(40,30,10,.34)}
+#nts{position:relative;height:clamp(400px,42vw,620px);margin-top:26px}
+@media(min-width:1000px){#nts{position:absolute;left:0;right:0;top:0;bottom:0;height:auto;margin:0;pointer-events:none}.nt{pointer-events:auto}#wall{min-height:calc(var(--H)*1.15);display:flex;align-items:center}#wall .hd{max-width:min(46vw,760px)}}
+</style>
+<section id="wall" class="solid" data-k="Community" aria-label="Community: Fan Wall and Rooms"><div class="bk" aria-hidden="true">Fan Wall Fan Wall<br>Rooms Rooms Rooms<br>Fan Wall Fan Wall<br>Rooms Rooms Rooms<br>Fan Wall Fan Wall<br>Rooms Rooms Rooms</div><div class="hd"><span class="tag">Landing after launch</span><h2 style="margin-top:22px">They’ll know your name.</h2><p>Leave a note on an artist’s wall and they can write back. Find your people in a Room for the sound you love. Go on, leave one.</p><form id="nf"><input id="ni" maxlength="70" placeholder="Write them a note" aria-label="Write a note" autocomplete="off"><button class="btn">Post it</button></form><p class="note" style="margin-top:12px">These notes are examples. Yours stays on this page.</p></div><div id="nts"></div></section>
+<style>
+#signal{height:calc(var(--H)*6.4);z-index:4}#signal .pin{perspective:900px}#sw{position:absolute;left:0;right:0;top:50%;text-align:center;font:600 27vw/.8 Clash;letter-spacing:-.06em;transform:translateY(-50%);opacity:0;will-change:transform,opacity}#signal .ln{position:absolute;left:var(--pad);right:var(--pad);top:50%;transform:translateY(-50%);text-align:center;font:600 clamp(44px,8.2vw,150px)/.92 Clash;letter-spacing:-.05em;opacity:0;z-index:4;text-shadow:0 2px 14px rgba(0,0,0,.45),0 4px 70px rgba(0,0,0,.8);text-wrap:balance}
+.cl{position:absolute;left:50%;top:50%;width:300px;height:533px;margin:-266px 0 0 -150px;border-radius:30px;overflow:hidden;background:#111;box-shadow:0 0 0 1.5px rgba(255,255,255,.22),0 30px 90px rgba(0,0,0,.6);will-change:transform,opacity;visibility:hidden}.cl::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,4,20,.12),rgba(8,4,20,.5))}.cl video,.cl img{width:100%;height:100%;object-fit:cover;display:block}
+#sf{position:absolute;left:54%;top:50%;height:min(80vh,820px);aspect-ratio:515/994;opacity:0;z-index:5}#sf img{width:100%;height:100%;border-radius:34px;box-shadow:0 0 0 8px #000,0 0 0 9.5px rgba(255,255,255,.3),0 40px 140px rgba(0,0,0,.8)}#se{position:absolute;left:var(--pad);top:50%;width:min(44vw,720px);opacity:0;z-index:5}#se h2{font-size:clamp(46px,6.5vw,116px);margin-top:22px}#se p{margin-top:22px;max-width:25em}
+@media(max-width:760px){.cl{width:210px;height:373px;margin:-186px 0 0 -105px;border-radius:24px}#sf{left:50%;top:auto;bottom:-6%;height:54%;margin-left:calc(var(--H)*-.14)}#se{top:86px;width:auto;right:var(--pad)}#se h2{margin-top:14px;font-size:43px}#se p{margin-top:12px;font-size:16.5px;line-height:1.4}#sw{font-size:31vw}}
+</style>
+<section id="signal" data-k="Signal" aria-label="Signal"><div class="pin"><div class="ln" data-a="-1,-.5,0.09,0.115" style="top:32%">Where artists get found.</div><h2 id="sw">Signal</h2><div id="tun" aria-hidden="true"></div><div class="ln" data-a="0.43,0.46,0.51,0.54">The studio at 3am.</div><div class="ln" data-a="0.56,0.59,0.64,0.67">The story behind the verse.</div><div class="ln" data-a="0.69,0.72,0.77,0.8">The person behind the song.</div>
+<div id="se"><span class="tag">Landing after launch</span><h2>Social, with the music in it.</h2><p>Signal is where artists get found for who they are. They post it, you find them, and one tap takes you into the full song. Artists are filling it now.</p></div><div id="sf"><img src="img/signal.webp" alt="A Signal post from Streetbwoy, playing East Side Freestyle"></div></div></section>
+<style>
+.art{position:absolute;inset:0;container-type:size;overflow:hidden}.art>*{position:absolute}.art .f{bottom:0;background:linear-gradient(var(--a),var(--b));-webkit-mask:var(--m) 50% 100%/contain no-repeat;mask:var(--m) 50% 100%/contain no-repeat;aspect-ratio:3/4}.art .cr{bottom:-6%;height:62cqh}.art .gc{width:min(46cqw,32cqh);aspect-ratio:3/4.3;border-radius:16px;overflow:hidden;color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.45)}.art .gc img{position:absolute;left:50%;bottom:0;height:76%;transform:translateX(-50%)}.art .gc b{position:absolute;left:12px;top:12px;font:600 min(5cqw,22px)/1 Clash;letter-spacing:-.03em}.art .tp{left:-10%;right:-10%;white-space:nowrap;font:600 min(11cqw,62px)/1.4 Clash;letter-spacing:-.035em}.art .nn{width:min(62cqw,260px);background:var(--tp);color:var(--ink);padding:18px;border-radius:22px;font:600 min(6cqw,26px)/1.08 Clash;letter-spacing:-.025em;box-shadow:0 16px 40px rgba(0,0,0,.25)}.art .vd{height:min(84cqh,150cqw);aspect-ratio:9/16;border-radius:24px;object-fit:cover;box-shadow:0 0 0 1.5px rgba(255,255,255,.3),0 30px 80px rgba(0,0,0,.5)}
+#prods{background:#0b0a10;z-index:5;padding:clamp(90px,10vw,160px) 0 clamp(70px,8vw,130px)}#prods h2{padding:0 var(--pad)}#prods>p{padding:22px var(--pad) 0;max-width:34em}#cols{display:flex;gap:10px;height:min(78vh,760px);padding:0 var(--pad);margin-top:54px}
+#cols a{position:relative;flex:1 1 0;overflow:hidden;border-radius:22px;transition:flex-grow .62s cubic-bezier(.32,.72,0,1);color:var(--t)}#cols a.o{flex-grow:5.4}#cols .art{left:50%;right:auto;width:min(48vw,700px);transform:translateX(-50%);transition:opacity .4s;opacity:.5}#cols .o .art{opacity:1}#cols a::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 46%,var(--g) 88%)}
+#cols .nm{position:absolute;left:24px;bottom:22px;z-index:2;font:600 clamp(24px,2.1vw,34px)/1 Clash;letter-spacing:-.035em;white-space:nowrap;transform-origin:0 100%;transform:translate(26px,0) rotate(-90deg);transition:transform .5s cubic-bezier(.32,.72,0,1)}#cols .o .nm{transform:translate(4px,-92px) scale(1.7)}#cols .ds{position:absolute;left:28px;bottom:26px;z-index:2;width:min(34vw,460px);height:76px;font-size:18px;line-height:1.35;font-weight:500;opacity:0;transition:opacity .2s}#cols .o .ds{opacity:1;transition:opacity .4s .25s}
+@media(max-width:860px){#cols{flex-direction:column;height:auto;padding:0 12px;margin-top:34px}#cols a,#cols a.o{flex:none;height:236px}#cols .art{left:auto;right:0;width:62%;transform:none;opacity:1}#cols a::after{background:linear-gradient(90deg,var(--g) 18%,transparent 78%)}#cols .nm,#cols .o .nm{transform:none;left:20px;top:22px;bottom:auto;font-size:30px;white-space:normal;width:60%}#cols .ds,#cols .o .ds{opacity:1;left:20px;bottom:18px;height:auto;width:56%;font-size:15.5px;line-height:1.35}}
+#plist{z-index:5}#plist a{position:relative;display:block;min-height:min(86vh,860px);overflow:hidden;color:var(--t)}#plist .art{left:42%}#plist a:nth-child(even) .art{left:0;right:42%}#plist .tx{position:relative;z-index:2;width:min(50%,760px);min-height:inherit;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:80px 0 80px var(--pad)}#plist a:nth-child(even) .tx{margin-left:auto;padding:80px var(--pad) 80px 4vw}#plist h2{font-size:clamp(50px,7vw,128px)}#plist p{margin:22px 0 14px;font-size:clamp(18px,1.5vw,25px);line-height:1.4;max-width:24em;font-weight:500}
+@media(max-width:860px){#plist a{display:flex;flex-direction:column;min-height:0}#plist .art,#plist a:nth-child(even) .art{position:relative;left:0;right:0;inset:auto;height:360px;order:-1}#plist .tx,#plist a:nth-child(even) .tx{width:auto;margin:0;padding:34px 20px 64px;min-height:0}}
+</style>
+<section id="plist" class="solid" aria-label="Products"></section>
+<section id="prods" class="solid" data-k="Products" aria-label="Products"><h2>Inside RAAYDR.</h2><p>Every part of it, built so the people who listen and the people who make it get closer.</p><div id="cols"></div></section>
+<style>
+#who{height:calc(var(--H)*4.6);z-index:5}#who .pn{position:absolute;inset:0;overflow:hidden;color:var(--ink);will-change:clip-path}#who .pn::after{content:"";position:absolute;inset:0;background:url(img/grain.webp);background-size:180px;opacity:.5;mix-blend-mode:overlay;pointer-events:none}
+#who .mq{position:absolute;left:0;top:9%;font:600 25vw/.84 Clash;letter-spacing:-.055em;white-space:nowrap;will-change:transform}#who .mq+.mq{top:calc(9% + 21vw)}#who .mq span{display:inline-block;padding-right:.22em}
+#who .sl{position:absolute;bottom:0;left:50%;height:88%;will-change:transform}#who .ct{position:absolute;left:var(--pad);bottom:96px;width:min(33vw,450px);z-index:2;background:var(--bone);padding:30px 28px 18px;transform:rotate(-1.6deg);box-shadow:0 24px 60px rgba(0,0,0,.28)}#who .ct::before{content:"";position:absolute;left:50%;top:-14px;width:92px;height:28px;margin-left:-46px;background:#cdb7ff;transform:rotate(-2deg)}#who .ct p{margin:14px 0 8px;font-weight:500;line-height:1.35;font-size:clamp(18px,1.45vw,25px)}
+#who .fv{position:absolute;right:calc(var(--pad) + 2vw);top:15%;width:min(15vw,230px);aspect-ratio:9/16;border-radius:22px;object-fit:cover;box-shadow:0 30px 70px rgba(0,0,0,.35);transform:rotate(4deg);z-index:2}@media(max-width:760px){#who .fv{width:28vw;right:16px;top:86px;border-radius:16px}}#who .an{position:absolute;width:1px;height:1px;left:0}
+@media(max-width:760px){#who .mq{font-size:37vw;top:11%}#who .mq+.mq{top:calc(11% + 31vw)}#who .sl{height:66%;bottom:14%}#who .ct{width:auto;right:20px;left:20px;bottom:88px;padding:26px 20px 10px}#who .ct p{margin:10px 0 2px;font-size:17px}}
+</style>
+
+<style>
+#money{background:#6a3cf0 url(img/flood.webp) center/cover;z-index:5;overflow:hidden;padding:clamp(110px,11vw,170px) var(--pad);min-height:var(--H);display:flex;align-items:center}#money .bk{position:absolute;inset:-6% -12%;font:600 15vw/.9 Clash;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.14);white-space:nowrap;transform:rotate(-5deg);pointer-events:none}#money .bk div{will-change:transform}
+#money .g{position:relative;display:grid;grid-template-columns:1fr 1.16fr;gap:clamp(40px,6vw,110px);width:100%;max-width:1560px;margin:auto;align-items:center}#money h2{font-size:clamp(46px,6vw,108px)}#money label{display:flex;justify-content:space-between;align-items:baseline;margin-top:30px}.lv{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.lv button{min-height:48px;padding:0 20px;border-radius:40px;background:rgba(10,0,50,.35);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45);font-weight:500}.lv [aria-checked=true]{background:#fff;color:var(--ink)}#money label b{font:600 32px Clash;letter-spacing:-.03em}#mo{display:block;font:600 clamp(78px,13.4vw,250px)/.9 Clash;letter-spacing:-.065em;margin:8px -4px;font-variant-numeric:tabular-nums}
+.sl8{position:relative;background:#f5efdf;color:var(--ink);padding:30px 26px 24px;width:min(380px,100%);transform:rotate(2deg);margin:26px 0 24px auto;box-shadow:0 24px 60px rgba(20,0,80,.4)}.sl8::before{content:"";position:absolute;left:50%;top:-15px;width:96px;height:30px;margin-left:-48px;background:#e3d5b6}.sl8 b{display:block;font:600 clamp(32px,2.9vw,44px)/1 Clash;letter-spacing:-.04em;margin:6px 0}
+@media(max-width:860px){#money .g{grid-template-columns:1fr}}
+</style>
+<section id="money" class="solid" data-k="The maths" aria-label="What attention pays"><i class="dk" aria-hidden="true"></i><div class="bk" aria-hidden="true"></div><div class="g"><div><h2>Attention pays. Here’s how much.</h2><p style="margin-top:22px;max-width:25em">Slide it. This is what one artist earns from fans who play them.</p><label for="f1"><span>Fans listening</span><b id="f1o">2,000</b></label><input id="f1" type="range" min="50" max="10000" step="50" value="2000"><p style="margin-top:30px">How much do they play this artist?</p><div class="lv" role="radiogroup" aria-label="How much they play this artist"><button role="radio" aria-checked="false" data-v="10">Now and then</button><button role="radio" aria-checked="true" data-v="30">Regularly</button><button role="radio" aria-checked="false" data-v="60">On repeat</button></div><input type="hidden" id="f2" value="30"></div>
+<div><p class="cmh">What those fans pay one artist in a month</p><div class="cm"><div class="r ra"><span class="nm"><img src="img/mark.svg" alt="">On RAAYDR</span><output id="mo" for="f1 f2">£2,136</output><i class="br"><b id="bra"></b></i></div><div class="r el"><span class="nm">Elsewhere</span><b id="mel">£96</b><i class="br"><b id="brb"></b></i></div></div><p class="cmx">That’s <span id="mxv" class="mxn">22</span> times more for the same fans. To earn <span id="mo2">£2,136</span> elsewhere, they’d need <b><span id="pl">712,000</span> plays</b> a month.</p><div class="bts" style="justify-content:flex-start;margin-top:26px"><a class="btn bone" data-join href="#home" data-to="join">Sign up now</a><a class="lk" href="#artists">For artists</a></div><p class="note" style="opacity:.9;max-width:36em">An estimate on the £9.99 plan. Elsewhere assumes each fan plays the artist <span id="plf">16</span> times a month at around £0.003 a play. Real earnings depend on who listens and for how long.</p></div></div></section><section id="algo" class="solid" data-k="People are the algorithm" aria-label="People are the algorithm"><div class="gb" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="pl" aria-hidden="true"></div><div class="in2"><h2>People are the algorithm.</h2><p>No black box deciding who gets heard. Real people, real taste, real money following both. The listeners who find it first. The tastemakers who back it early. The community that rates it. They are the engine.</p><a class="lk" href="#home" data-to="money">See the maths</a></div></section>
+<style>
+#fx{background:#0b0a10;z-index:5;padding:clamp(90px,10vw,160px) var(--pad)}#fx h2{font-size:clamp(44px,6.2vw,112px);max-width:10em;margin-bottom:clamp(34px,4vw,64px)}#fx dl{margin:0}#fx dl>div{display:grid;grid-template-columns:1fr 1.15fr;gap:8px 5vw;padding:26px 0;border-top:1px solid rgba(255,255,255,.22);align-items:baseline}#fx dt{font:600 clamp(26px,2.9vw,48px)/1.02 Clash;letter-spacing:-.035em}#fx dd{margin:0;font-size:clamp(17px,1.4vw,23px);line-height:1.45;max-width:31em;color:#dcd8e2}
+@media(max-width:760px){#fx dl>div{grid-template-columns:1fr;padding:22px 0}}
+#ex{z-index:5;background:#e9e4d9;color:var(--ink);padding:clamp(90px,10vw,160px) var(--pad);overflow:hidden}#ex .g{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}#ex h2{font-size:clamp(44px,6.2vw,112px)}#ex p{margin-top:22px;max-width:27em}#ex .sp{background:#fffdf6;padding:44px 34px 34px;transform:rotate(1.6deg);box-shadow:0 30px 70px rgba(40,30,10,.2);position:relative;max-width:640px}#ex .sp::before{content:"";position:absolute;left:50%;top:-16px;width:110px;height:34px;margin-left:-55px;background:var(--c);opacity:.85;transform:rotate(-2deg)}#ex .r{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:14px 0;border-bottom:2px dashed rgba(21,21,26,.2)}#ex .r:last-of-type{border:0}#ex .r b{flex:none;font:600 clamp(40px,5.2vw,88px)/.95 Clash;letter-spacing:-.05em}#ex .r span{max-width:13em;line-height:1.3}
+@media(max-width:860px){#ex .g{grid-template-columns:1fr;gap:54px}#ex .sp{padding:40px 22px 26px}#ex .r b{font-size:40px}}
+#price{z-index:5;background:#6a3cf0 url(img/flood.webp) center/cover;padding:clamp(120px,13vw,210px) var(--pad) clamp(80px,8vw,130px)}#price h1{font-size:clamp(52px,9.4vw,170px)}#price .g{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;margin:60px 0}#price .b{padding:34px 32px;border-radius:26px;background:var(--bone);color:var(--ink)}#price .b+.b{background:rgba(10,4,40,.42);color:#fff}#price .b b{display:block;font:600 clamp(76px,11vw,200px)/.9 Clash;letter-spacing:-.065em;margin:14px 0 10px -4px}#price .b h3{font-size:30px}#price .sh{display:flex;height:74px;border-radius:18px;overflow:hidden;margin:26px 0 22px;font:600 clamp(19px,2vw,32px)/74px Clash}#price .sh i{font-style:normal;padding-left:18px;color:var(--ink)}#price dl{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:0}#price dt{font-weight:500;font-size:20px}#price dd{margin:6px 0 0;opacity:.88}
+@media(max-width:760px){#price .g,#price dl{grid-template-columns:1fr}}
+#nx{z-index:5}#nx a{display:block;position:relative;min-height:min(64vh,600px);overflow:hidden;color:var(--t);padding:44px var(--pad)}#nx .art{left:46%}#nx .tx{position:relative;z-index:2}#nx .tx b{display:block;font:600 clamp(56px,10.4vw,190px)/.88 Clash;letter-spacing:-.055em;margin-top:14px;max-width:6em}
+@media(max-width:760px){#nx .art{left:20%;top:34%}}
+</style>
+<section id="pw" class="solid lt" aria-label="What it is for you"></section><section id="fx" class="solid" aria-label="Details"></section><section id="ex" class="solid lt" aria-label="Worked example"></section>
+<style>
+#also{background:#0b0a10;padding:clamp(90px,11vw,170px) 0 clamp(80px,9vw,140px);z-index:5}#also h2{padding:0 var(--pad);max-width:10em}#rl{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:56px var(--pad) 20px;scroll-padding:var(--pad);scrollbar-width:none}#rl::-webkit-scrollbar{display:none}
+#rl article{flex:0 0 min(84vw,520px);scroll-snap-align:start}#rl .fr{height:min(64vh,580px);border-radius:26px;overflow:hidden;position:relative}#rl h3{margin:22px 0 8px}#rl p{max-width:23em;color:#cfcbd6;font-size:17px}#rl img{position:absolute}
+</style>
+<section id="also" class="solid" data-k="Moods, tapes and the wave" aria-label="Moods, tapes, the attention wave and splits"><h2>And it plays like a dream.</h2><div id="rl" tabindex="0" aria-label="More features, scroll sideways">
+<article><div class="fr" style="background:radial-gradient(90% 70% at 50% 100%,#5b1c6e,#16101f)"><img src="img/player.webp" alt="The RAAYDR player with the attention wave on a song" style="left:50%;top:9%;width:74%;transform:translateX(-50%);border-radius:30px 30px 0 0"></div><h3>The attention wave</h3><p>Every song has a wave. The peaks are the bits people run back.</p></article>
+<article><div class="fr" style="background:linear-gradient(150deg,#1b0a22,#0d1f17)"><img src="img/tape_friday.webp" alt="Friday Night tape" style="width:52%;left:4%;top:15%;transform:rotate(-8deg);mix-blend-mode:lighten"><img src="img/tape_dayone.webp" alt="Meet the Day One tape" style="width:50%;right:3%;top:21%;transform:rotate(7deg);mix-blend-mode:lighten"></div><h3>Tapes</h3><p>Mixtapes made by RAAYDR, starting with Meet the Day One.</p></article>
+<article><div class="fr"><img src="img/moods.webp" alt="Moods in the RAAYDR app, showing Late Night" style="width:100%;height:100%;object-fit:cover;object-position:50% 30%"></div><h3>Moods</h3><p>Late Night, Heartbreak, Feel Good. Pick one, press play, leave it running.</p></article>
+<article><div class="fr"><img src="img/h_credits.webp" alt="Hands on a drum machine in a dark studio" style="width:100%;height:100%;object-fit:cover"></div><h3>Splits</h3><p>Set when the song goes up. Artist, producer and songwriter get their share every month.</p></article>
+</div></section>
+<section id="mq3" class="solid mqb" aria-hidden="true"><div style="--bg:#f5f2ec;--fg:#15151a;--em:#d2249f"><span>Get closer</span></div><div style="--bg:#7c4dff;--fg:#fff;--em:#15151a"><span>People are the algorithm</span></div></section><section id="appb" class="solid" data-k="Get the app" aria-label="Get the app"><div class="mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><h2>RAAYDR in your pocket.</h2><p>On iPhone, Android and the web. Your library, your Front Rows and your tapes go wherever you do.</p><div class="bts"><button class="st" type="button" data-soon><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.4 1.96-3.55 2.05-3.6-1.12-1.63-2.86-1.86-3.48-1.88-1.48-.15-2.9.87-3.65.87-.76 0-1.92-.85-3.15-.83-1.62.02-3.12.94-3.95 2.4-1.69 2.92-.43 7.24 1.21 9.61.8 1.16 1.76 2.46 3.01 2.41 1.21-.05 1.67-.78 3.13-.78 1.46 0 1.87.78 3.15.76 1.3-.02 2.12-1.18 2.91-2.35.92-1.34 1.3-2.65 1.31-2.72-.03-.01-2.52-.97-2.54-3.89zM13.97 5.55c.66-.81 1.11-1.92.99-3.04-.96.04-2.12.64-2.81 1.44-.61.71-1.16 1.85-1.01 2.94 1.07.08 2.16-.54 2.83-1.34z"/></svg><span><small>Download on the</small>App Store</span></button><button class="st" type="button" data-soon><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4.2 2.4 13.6 12l-9.4 9.6c-.4-.2-.7-.7-.7-1.2V3.6c0-.5.3-1 .7-1.2z" fill="#3fc8d6"/><path d="M16.8 8.8 13.6 12 4.2 2.4c.3-.2.8-.2 1.2 0z" fill="#3bce7b"/><path d="M16.8 15.2 5.4 21.6c-.4.2-.9.2-1.2 0l9.4-9.6z" fill="#ff5c8a"/><path d="m16.8 8.8 3.6 2c.9.5.9 1.8 0 2.3l-3.6 2.1-3.2-3.2z" fill="#f3c15c"/></svg><span><small>Get it on</small>Google Play</span></button></div><div class="bts" style="margin-top:12px"><a class="btn gl" href="https://app.raaydr.com">Open in your browser</a><span class="cs">Desktop app coming soon</span></div><p class="note" id="soon" role="status"></p></div><div class="st2"><div class="ph2" aria-hidden="true"><div class="pp dz"><div class="dzi"><div class="dh"><b>Discover</b><i class="sr"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></div><img class="bn" src="img/d_banner.webp" alt=""><p class="wi">Ways in</p><div class="w3"><div class="k3 ku"><img src="img/d_up.webp" alt=""><em>Upcoming</em><b>Out Friday<small>3 days to go</small></b></div><div class="k3 kt"><i class="g"></i><div class="bds"><div class="bd b1"><span><i>//</i>Ears only</span><span><i>//</i>Ears only</span><span><i>//</i>Ears only</span><span><i>//</i>Ears only</span><span><i>//</i>Ears only</span><span><i>//</i>Ears only</span></div><div class="bd b2"><span><i>//</i>Tastemaker picks inside</span><span><i>//</i>Tastemaker picks inside</span><span><i>//</i>Tastemaker picks inside</span><span><i>//</i>Tastemaker picks inside</span><span><i>//</i>Tastemaker picks inside</span><span><i>//</i>Tastemaker picks inside</span></div></div><b>Tastemaker Picks<small>View the picks</small></b></div><div class="k3 km"><img src="img/d_moods2.webp" alt=""><b>Moods</b></div></div><img class="rr" src="img/d_radar2.webp" alt=""><nav class="tbr"><span class="on">Discover</span><span>Search</span><span>Library</span><span>Signal</span><span>Create</span></nav></div></div><div class="pp pl"><img src="img/player3.webp" alt=""><svg class="aw" viewBox="0 0 900 1841" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="awu" x1="0" y1="1298" x2="0" y2="1404" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3a1632"/><stop offset="1" stop-color="#2a1238"/></linearGradient><linearGradient id="awp" x1="0" y1="1298" x2="0" y2="1404" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e270ce"/><stop offset="1" stop-color="#8424a0"/></linearGradient><clipPath id="awc"><rect id="awr" x="0" y="1200" width="300" height="300"/></clipPath><filter id="awg" x="-5%" y="-40%" width="110%" height="180%"><feGaussianBlur stdDeviation="6"/></filter></defs><path d="M48.0,1372.2 C53.4,1370.1 69.4,1363.9 80.2,1359.5 C90.9,1355.1 98.9,1348.9 112.3,1345.7 C125.7,1342.5 144.5,1341.6 160.6,1340.4 C176.6,1339.2 194.1,1337.9 208.8,1338.3 C223.5,1338.6 235.6,1340.2 249.0,1342.5 C262.4,1344.8 277.1,1354.2 289.2,1352.1 C301.3,1349.9 310.6,1337.4 321.4,1329.8 C332.1,1322.2 342.8,1311.2 353.5,1306.5 C364.2,1301.7 375.0,1300.5 385.7,1301.2 C396.4,1301.9 407.1,1306.3 417.8,1310.7 C428.6,1315.1 437.9,1324.1 450.0,1327.7 C462.1,1331.2 476.8,1327.5 490.2,1331.9 C503.6,1336.3 518.3,1348.4 530.4,1354.2 C542.5,1360.0 551.8,1366.4 562.6,1366.9 C573.3,1367.4 584.0,1365.0 594.7,1357.4 C605.4,1349.8 616.2,1331.2 626.9,1321.3 C637.6,1311.4 648.3,1301.0 659.0,1298.0 C669.8,1295.0 679.1,1299.8 691.2,1303.3 C703.3,1306.8 718.0,1313.4 731.4,1319.2 C744.8,1325.0 758.2,1332.1 771.6,1338.3 C785.0,1344.5 798.4,1350.6 811.8,1356.3 C825.2,1362.0 845.3,1369.5 852.0,1372.2 L852,1404 L48,1404 Z" fill="url(#awu)"/><path d="M48.0,1372.2 C53.4,1370.1 69.4,1363.9 80.2,1359.5 C90.9,1355.1 98.9,1348.9 112.3,1345.7 C125.7,1342.5 144.5,1341.6 160.6,1340.4 C176.6,1339.2 194.1,1337.9 208.8,1338.3 C223.5,1338.6 235.6,1340.2 249.0,1342.5 C262.4,1344.8 277.1,1354.2 289.2,1352.1 C301.3,1349.9 310.6,1337.4 321.4,1329.8 C332.1,1322.2 342.8,1311.2 353.5,1306.5 C364.2,1301.7 375.0,1300.5 385.7,1301.2 C396.4,1301.9 407.1,1306.3 417.8,1310.7 C428.6,1315.1 437.9,1324.1 450.0,1327.7 C462.1,1331.2 476.8,1327.5 490.2,1331.9 C503.6,1336.3 518.3,1348.4 530.4,1354.2 C542.5,1360.0 551.8,1366.4 562.6,1366.9 C573.3,1367.4 584.0,1365.0 594.7,1357.4 C605.4,1349.8 616.2,1331.2 626.9,1321.3 C637.6,1311.4 648.3,1301.0 659.0,1298.0 C669.8,1295.0 679.1,1299.8 691.2,1303.3 C703.3,1306.8 718.0,1313.4 731.4,1319.2 C744.8,1325.0 758.2,1332.1 771.6,1338.3 C785.0,1344.5 798.4,1350.6 811.8,1356.3 C825.2,1362.0 845.3,1369.5 852.0,1372.2" fill="none" stroke="#5e3458" stroke-width="2"/><line x1="48" y1="1405" x2="852" y2="1405" stroke="#4a3450" stroke-width="2"/><g clip-path="url(#awc)"><path d="M48.0,1372.2 C53.4,1370.1 69.4,1363.9 80.2,1359.5 C90.9,1355.1 98.9,1348.9 112.3,1345.7 C125.7,1342.5 144.5,1341.6 160.6,1340.4 C176.6,1339.2 194.1,1337.9 208.8,1338.3 C223.5,1338.6 235.6,1340.2 249.0,1342.5 C262.4,1344.8 277.1,1354.2 289.2,1352.1 C301.3,1349.9 310.6,1337.4 321.4,1329.8 C332.1,1322.2 342.8,1311.2 353.5,1306.5 C364.2,1301.7 375.0,1300.5 385.7,1301.2 C396.4,1301.9 407.1,1306.3 417.8,1310.7 C428.6,1315.1 437.9,1324.1 450.0,1327.7 C462.1,1331.2 476.8,1327.5 490.2,1331.9 C503.6,1336.3 518.3,1348.4 530.4,1354.2 C542.5,1360.0 551.8,1366.4 562.6,1366.9 C573.3,1367.4 584.0,1365.0 594.7,1357.4 C605.4,1349.8 616.2,1331.2 626.9,1321.3 C637.6,1311.4 648.3,1301.0 659.0,1298.0 C669.8,1295.0 679.1,1299.8 691.2,1303.3 C703.3,1306.8 718.0,1313.4 731.4,1319.2 C744.8,1325.0 758.2,1332.1 771.6,1338.3 C785.0,1344.5 798.4,1350.6 811.8,1356.3 C825.2,1362.0 845.3,1369.5 852.0,1372.2" fill="none" stroke="#ff7ae6" stroke-width="10" opacity=".45" filter="url(#awg)"/><path d="M48.0,1372.2 C53.4,1370.1 69.4,1363.9 80.2,1359.5 C90.9,1355.1 98.9,1348.9 112.3,1345.7 C125.7,1342.5 144.5,1341.6 160.6,1340.4 C176.6,1339.2 194.1,1337.9 208.8,1338.3 C223.5,1338.6 235.6,1340.2 249.0,1342.5 C262.4,1344.8 277.1,1354.2 289.2,1352.1 C301.3,1349.9 310.6,1337.4 321.4,1329.8 C332.1,1322.2 342.8,1311.2 353.5,1306.5 C364.2,1301.7 375.0,1300.5 385.7,1301.2 C396.4,1301.9 407.1,1306.3 417.8,1310.7 C428.6,1315.1 437.9,1324.1 450.0,1327.7 C462.1,1331.2 476.8,1327.5 490.2,1331.9 C503.6,1336.3 518.3,1348.4 530.4,1354.2 C542.5,1360.0 551.8,1366.4 562.6,1366.9 C573.3,1367.4 584.0,1365.0 594.7,1357.4 C605.4,1349.8 616.2,1331.2 626.9,1321.3 C637.6,1311.4 648.3,1301.0 659.0,1298.0 C669.8,1295.0 679.1,1299.8 691.2,1303.3 C703.3,1306.8 718.0,1313.4 731.4,1319.2 C744.8,1325.0 758.2,1332.1 771.6,1338.3 C785.0,1344.5 798.4,1350.6 811.8,1356.3 C825.2,1362.0 845.3,1369.5 852.0,1372.2 L852,1404 L48,1404 Z" fill="url(#awp)"/><path d="M48.0,1372.2 C53.4,1370.1 69.4,1363.9 80.2,1359.5 C90.9,1355.1 98.9,1348.9 112.3,1345.7 C125.7,1342.5 144.5,1341.6 160.6,1340.4 C176.6,1339.2 194.1,1337.9 208.8,1338.3 C223.5,1338.6 235.6,1340.2 249.0,1342.5 C262.4,1344.8 277.1,1354.2 289.2,1352.1 C301.3,1349.9 310.6,1337.4 321.4,1329.8 C332.1,1322.2 342.8,1311.2 353.5,1306.5 C364.2,1301.7 375.0,1300.5 385.7,1301.2 C396.4,1301.9 407.1,1306.3 417.8,1310.7 C428.6,1315.1 437.9,1324.1 450.0,1327.7 C462.1,1331.2 476.8,1327.5 490.2,1331.9 C503.6,1336.3 518.3,1348.4 530.4,1354.2 C542.5,1360.0 551.8,1366.4 562.6,1366.9 C573.3,1367.4 584.0,1365.0 594.7,1357.4 C605.4,1349.8 616.2,1331.2 626.9,1321.3 C637.6,1311.4 648.3,1301.0 659.0,1298.0 C669.8,1295.0 679.1,1299.8 691.2,1303.3 C703.3,1306.8 718.0,1313.4 731.4,1319.2 C744.8,1325.0 758.2,1332.1 771.6,1338.3 C785.0,1344.5 798.4,1350.6 811.8,1356.3 C825.2,1362.0 845.3,1369.5 852.0,1372.2" fill="none" stroke="#ffb4f0" stroke-width="2.5"/></g><line id="awh" x1="300" y1="1290" x2="300" y2="1407" stroke="#ffe6ff" stroke-width="3"/><text x="450" y="1488" text-anchor="middle" fill="#6f6b78" font-family="SpaceM,monospace" font-size="21" letter-spacing="1.5">WHERE LISTENERS LOCK IN</text></svg><em class="rp">Replayed most · 1:50</em><b class="tm">1:24</b></div><div class="pp"><img src="img/sigscreen.webp" alt=""></div><div class="pp"><img src="img/fanwall.webp" alt=""></div></div><div class="tb" role="tablist" aria-label="Screens"><button role="tab" data-i="0">Discover</button><button role="tab" data-i="1">The player</button><button role="tab" data-i="2">Signal</button><button role="tab" data-i="3">Fan Wall</button></div><p class="cp" aria-live="polite"></p></div></section>
+<section id="price" class="solid" data-k="Pricing" aria-label="Pricing"><h1>One price. The whole thing.</h1><div class="g"><div class="b"><h3>Day One</h3><b>£6.99</b><p>a month for the first 100 listeners, held for as long as you stay subscribed.</p></div><div class="b"><h3>Everyone after</h3><b>£9.99</b><p>a month, once the first 100 places have gone. Cancel whenever you like.</p></div></div><h3>Where your money goes</h3><div class="sh" aria-hidden="true"><i style="width:55%;background:#eba83a">55%</i><i style="width:10%;background:#e585ac;padding-left:8px">10%</i><i style="width:35%;background:#f5f2ec">35%</i></div><dl><div><dt>55% to artists</dt><dd>Shared by how long you listen to each one. Producers and songwriters are paid from their songs.</dd></div><div><dt>Up to 10% to tastemakers</dt><dd>Anything nobody earns goes to the artists.</dd></div><div><dt>35% to RAAYDR</dt><dd>Keeps the lights on and pays for referrals.</dd></div></dl><p class="note" style="margin-top:24px">After tax, royalties and card fees come off.</p></section>
+<section id="nx" class="solid" aria-label="Next product"></section>
+<style>
+#receipt{height:calc(var(--H)*2.3);background:#0b0a10;z-index:5}#receipt .pin{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw;padding:80px var(--pad) 0}#receipt h2{font-size:clamp(44px,6.1vw,108px)}#receipt .tx p{margin-top:24px;max-width:25em}
+#slot{position:relative;justify-self:center;width:min(440px,100%);height:100%;overflow:hidden;padding-top:15vh}#slot::before{content:"";position:absolute;left:0;right:0;top:15vh;height:12px;border-radius:12px;background:#000;box-shadow:0 1px 0 rgba(255,255,255,.3),inset 0 2px 6px #000;z-index:1}#slot>div{overflow:hidden;height:100%;margin-top:6px;padding:0 18px}
+#rc{background:#f7f4ea;color:var(--ink);padding:34px 26px 48px;will-change:transform;--z:10px;-webkit-mask:conic-gradient(from -45deg at 50% 100%,transparent 0 90deg,#000 0) 50% 100%/20px 10px repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - 9.5px) no-repeat;mask:conic-gradient(from 135deg at 50% 0,#000 0 90deg,transparent 0) 50% 100%/20px 10px repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - 9.5px) no-repeat}
+#rc img{width:150px;display:block}#rc .r{display:grid;grid-template-columns:1fr auto auto;gap:2px 14px;font-size:16px;line-height:1.3;padding:8px 0}#rc .r span:nth-child(n+2){font:400 15px/1.4 SpaceM,monospace;text-align:right;min-width:3em}#rc .r i{grid-column:1/-1;height:7px;border-radius:7px;background:rgba(21,21,26,.1);overflow:hidden}#rc .r i u{display:block;height:100%;border-radius:7px;transition:width .5s}#rc hr{border:0;border-top:2px dashed rgba(21,21,26,.35);margin:16px 0}#rc .tt{display:flex;justify-content:space-between;font:600 34px/1 Clash;letter-spacing:-.03em}
+@media(max-width:760px){#receipt .pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:18px;padding:88px 20px 0}#receipt h2{font-size:42px}#receipt .tx p{margin-top:12px;font-size:16px;line-height:1.4}#slot{padding-top:0}#slot::before{top:0}#rc{padding:24px 20px 40px}#rc .r{padding:5px 0;font-size:15px}#rc .tt{font-size:28px}#rc hr{margin:10px 0}}
+</style>
+<section id="receipt" class="solid" data-k="" aria-label="Your attention receipt"><div class="pin"><div class="tx"><h2>You’ve been paying this whole time.</h2><p>We clocked where your attention went on this page. If this was your month on RAAYDR, that’s exactly how your artist money would split.</p><p class="note">Counted in your browser. Nothing is saved or sent.</p></div><div id="slot"><div><div id="rc"></div></div></div></div></section>
+<style>
+#join{height:calc(var(--H)*1.9);z-index:4}#dp{position:absolute;inset:0;width:100%;height:100%;z-index:-2}#join .pin::before{content:'';position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(transparent,rgba(6,3,16,.62) 55%);z-index:-1}#join .pin{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0 20px 8vh}#join h2{font-size:clamp(50px,8.6vw,158px)}#join h2.lg{font-size:clamp(42px,6vw,104px)}#join .pr{font-size:clamp(18px,1.5vw,24px);max-width:29em;margin:18px 0 24px;font-weight:500;text-shadow:0 1px 20px rgba(0,0,0,.6)}#jf{display:flex;gap:10px;width:min(560px,100%)}#jf input{flex:1;height:60px;border-radius:60px;border:0;background:#fff;color:var(--ink);padding:0 26px;font-size:17px}#jf input::placeholder{color:#666170}#jf .btn{min-height:60px;background:var(--ink)}#jm{min-height:1.6em;margin-top:14px;font-size:15px}
+@media(max-width:560px){#jf{flex-direction:column}#jf input{flex:none}}
+#end{background:#0b0a10;z-index:5;padding:clamp(80px,9vw,140px) var(--pad) 40px}#end .fq{display:grid;grid-template-columns:1fr 1.5fr;gap:5vw}#end h2{font-size:clamp(40px,4.8vw,82px)}details{border-bottom:1px solid rgba(255,255,255,.24)}summary{list-style:none;cursor:pointer;min-height:76px;display:flex;justify-content:space-between;align-items:center;gap:20px;font:500 clamp(20px,1.7vw,28px)/1.15 Clash;letter-spacing:-.015em}summary::-webkit-details-marker{display:none}summary::after{content:"+";font:400 34px General;color:#a98bff;transition:transform .3s}details[open] summary::after{transform:rotate(45deg)}details p{padding:0 40px 26px 0;max-width:40em;color:#d3cfda}
+#end .fo{display:flex;flex-wrap:wrap;gap:6px 30px;margin-top:100px;font-size:16px}#end .fo a{min-height:44px;display:flex;align-items:center}#end .w{display:block;width:100%;margin:30px 0 22px}
+@media(max-width:760px){#end .fq{grid-template-columns:1fr;gap:24px}}
+</style>
+<section id="join" data-k="" aria-label="Subscribe"><div class="pin"><canvas id="dp" aria-hidden="true"></canvas><h2>Be a Day One.</h2><p class="pr">£6.99 a month for the first 100 listeners, held for as long as you stay subscribed, with your own numbered tape. After that it’s £9.99.</p><form id="jf" novalidate><input id="je" type="email" placeholder="Your email" aria-label="Your email" autocomplete="off"><button class="btn">Sign up now</button></form><p id="jm" role="status"></p></div></section>
+<section id="cta" class="solid" aria-label="Join RAAYDR"><div class="mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="tx"><img class="m" src="img/mark.svg" alt=""><h2>Your ears.<br>Their money.</h2><p>Join RAAYDR and every second you listen goes to the artists you play.</p><div class="bts"><a class="btn bone" data-join href="#home" data-to="join">Join now</a><a class="lk" href="#home" data-to="appb">Get the app</a></div></div></section><section id="power" class="solid" aria-label="Your taste has power here"><div class="g"><div class="tx"><h2>Your taste has power here.</h2><p>Every play, like and share moves an artist up. You decide what rises, alongside the tastemakers who put you on first and the people listening right next to you.</p><p>You’re not funding this from the sidelines. You’re part of how RAAYDR decides what’s next.</p><a class="btn" data-join href="#listeners" data-to="join">Sign up now</a></div><ol class="ch" aria-label="Songs moving up"><li style="--i:0"><img src="img/cv_timespace.webp" alt=""><div><b>Time &amp; Space</b><span>Flixton</span></div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></li><li style="--i:1"><img src="img/cv_youare.webp" alt=""><div><b>You Are (Live)</b><span>James Thompson</span></div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></li><li style="--i:2"><img src="img/cv_smoke.webp" alt=""><div><b>Smoke Sign</b><span>Grant Morriss</span></div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></li></ol></div></section><section id="end" class="solid" data-k=""><div class="fq"><h2>Quick questions.</h2><div><details open><summary>What is RAAYDR?</summary><p>A music streaming platform where the artist part of your subscription goes to the artists you play, split by how long you listen.</p></details><details><summary>Can I try it free?</summary><p>Yes. Sign up free and play the songs artists have set free, in full. Everything else needs a subscription.</p></details><details><summary>What do Day Ones get?</summary><p>The £6.99 price for as long as you stay subscribed, a numbered Day One tape, and a place in the first 100 that’s yours for good.</p></details><details><summary>I make music. How do I get on?</summary><p>Apply as an artist, producer or songwriter. Uploading is free, your masters stay yours, and your music is never used to train AI.</p></details></div></div><div class="cols"><div><h4>RAAYDR</h4><a href="#how-it-works">How it works</a><a href="#inside">Inside RAAYDR</a><a href="#why">Why RAAYDR</a><a href="#pricing">Pricing</a><a href="#home" data-to="money">Calculator</a></div><div><h4>Who it’s for</h4><a href="#listeners">I’m a listener</a><a href="#artists">I’m an artist</a><a href="#producers">I’m a producer</a><a href="#songwriters">I’m a songwriter</a><a href="#for-tastemakers">I’m a tastemaker</a></div><div><h4>Get RAAYDR</h4><a data-join href="#home" data-to="join">Sign up now</a><a href="#home" data-to="appb">Get the app</a><a href="https://app.raaydr.com">Log in</a></div><div><h4>Company</h4><a href="https://raaydr.com/blog">Posts</a><a href="https://raaydr.com/help">Help</a><a href="#why">About</a><a href="mailto:help@raaydr.com">help@raaydr.com</a></div><div><h4>Follow RAAYDR</h4><div class="fs"><a href="https://instagram.com/raaydrmusic" aria-label="RAAYDR on Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://tiktok.com/@raaydrmusic" aria-label="RAAYDR on TikTok"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M14.5 2h3c.3 2.3 1.8 3.9 4 4.1v3.1a7.4 7.4 0 0 1-4-1.3v6.6a6 6 0 1 1-6-6v3.2a2.8 2.8 0 1 0 3 2.8z"/></svg></a><a href="https://www.threads.net/@raaydrmusic" aria-label="RAAYDR on Threads"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16.5 11.2c-.4-2.6-2.1-3.9-4.4-3.9-2.6 0-4.3 1.8-4.3 4.7 0 3.1 1.8 4.8 4.4 4.8 2.4 0 4-1.5 4-3.6 0-2.4-2.4-3.2-4.6-2.7-1.7.4-2.6 1.6-2.4 2.9.3 1.5 2.2 2.1 3.7 1.3 1.6-.9 2.2-3 2-5.2"/><path d="M19.8 15.5C18.6 19 15.6 21 12 21c-5 0-8.5-3.6-8.5-9S7 3 12 3c4.3 0 7.4 2.5 8.3 6.6"/></svg></a></div><a href="https://instagram.com/raaydrmusic">Instagram</a><a href="https://tiktok.com/@raaydrmusic">TikTok</a><a href="https://www.threads.net/@raaydrmusic">Threads</a></div></div><img class="w" src="img/word.svg" alt="RAAYDR"><div class="legal"><a href="https://raaydr.com/terms">Terms</a><a href="https://raaydr.com/privacy">Privacy</a><a href="https://raaydr.com/cookies">Cookies</a><span>© 2026 RAAYDR LIMITED. Registered in England and Wales, 17418893. Member of Music Technology UK.</span></div><p class="note" style="margin-top:14px">Prototype. The forms are not connected. <a href="#home" data-replay style="color:inherit">Replay the intro</a></p></section>
+</main><iframe id="op" src="opening.html" title="RAAYDR opening"></iframe>
+<script src="points.js"></script><script src="main.js"></script></body></html>
