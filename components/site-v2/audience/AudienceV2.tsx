@@ -458,8 +458,8 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
               loop
               playsInline
               preload="none"
-              poster={`/site-v2/img/p_${filmName}.webp`}
-              src={`/site-v2/film/${filmName}.mp4`}
+              poster={`/site-v2/img/p_${filmName}-key.webp`}
+              src={`/site-v2/film/${filmName}-key.mp4`}
               aria-hidden="true"
             />
           </div>

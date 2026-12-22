@@ -24,6 +24,8 @@
 .sv2a #pw p+p{margin-top:16px}
 .sv2a #pw .sbtn{margin-top:34px}
 .sv2a #pw .vw{justify-self:center;height:min(84vh,880px);aspect-ratio:9/16;max-width:100%}
+/* THE KEYED FILMS (row 8862): the four `-key` films have a pure white (255) background and a solid black silhouette, so `multiply` makes the white vanish into whatever colour sits behind and keeps the black black. Unlike alpha WebM it works on iPhone Safari. The blend sits on `.vw`, not the video, because `.vw` is positioned with a z-index and so is its own stacking context: a blend on the video would only meet `.vw`'s own empty backdrop and the white would stay. */
+.sv2a #pw .vw{mix-blend-mode:multiply}
 .sv2a #pw video{width:100%;height:100%;object-fit:cover;display:block;-webkit-mask:radial-gradient(70% 62% at 50% 46%,#000 62%,transparent 100%);mask:radial-gradient(70% 62% at 50% 46%,#000 62%,transparent 100%)}
 @media(max-width:760px){.sv2a #pw{grid-template-columns:1fr;gap:10px;padding:90px 20px 70px}.sv2a #pw .vw{height:62vh;order:-1}.sv2a #pw .rl{margin-bottom:22px}}
 .sv2a .mqb>div{font-size:clamp(30px,4.4vw,76px)}
@@ -181,7 +183,7 @@
 .sv2a #jf .sbtn{min-height:60px;background:var(--ink)}
 .sv2a #jm{min-height:1.6em;margin-top:14px;font-size:15px}
 @media(max-width:560px){.sv2a #jf{flex-direction:column}.sv2a #jf input{flex:none}}
-.sv2a #end{background:#0b0a10;z-index:5;padding:clamp(80px,9vw,140px) var(--pad) 40px}
+.sv2a #end{background:#000;z-index:5;padding:clamp(80px,9vw,140px) var(--pad) 40px}
 .sv2a #end .fq{display:grid;grid-template-columns:1fr 1.5fr;gap:5vw}
 .sv2a #end h2{font-size:clamp(40px,4.8vw,82px)}
 .sv2a #end details{border-bottom:1px solid rgba(255,255,255,.24)}

@@ -147,7 +147,16 @@ export default function SiteHome() {
       lgo.style.transform = "";
       const ftTop = H - parseFloat(getComputedStyle(ft).bottom) - ft.offsetHeight;
       const nb = ph ? 72 : 84;
-      lgo.style.top = Math.max(nb + 12, (nb + ftTop) / 2 - lgo.offsetHeight / 2) + "px";
+      const gapMid = (nb + ftTop) / 2 - lgo.offsetHeight / 2;
+      /*
+       * PHONE ONLY (Ric, 22 December, row 8862): the middle of the gap between the nav and the headline
+       * read as too high, right under the nav bar. So on a phone the mark sits at 40% of the screen,
+       * held 72px clear of the headline so a short screen never lets it touch, and never above the
+       * middle of the gap. The flight to the nav logo reads LG from this, so it follows.
+       */
+      const half = lgoWord.offsetHeight / 2;
+      const phoneMid = Math.max(gapMid, Math.min(H * 0.4, ftTop - 72 - half));
+      lgo.style.top = Math.max(nb + 12, ph ? phoneMid : gapMid) + "px";
       const r = lgo.getBoundingClientRect();
       const w = lgoWord.getBoundingClientRect();
       const k = navLogo.getBoundingClientRect();
