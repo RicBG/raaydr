@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { scrollBus } from "@/lib/scrollBus";
@@ -11,10 +12,24 @@ declare global {
   }
 }
 
+/**
+ * Smooth scrolling is OFF on the home page. The new home page (components/site-v2) is a scroll driven
+ * scene, ported from a prototype that runs on native scroll, and every line of it is timed against
+ * the real scroll position. Lenis lags behind that position by design, which is exactly why the
+ * scene looked a beat late on the first build (Riz, row 8818, answer 3). Every other page keeps it.
+ *
+ * It is keyed on the pathname so that going from /artists to / by a link turns it off, and back on.
+ */
+export const LENIS_OFF_ON = ["/"] as const;
+
 export default function LenisProvider({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return; // native scrolling; ScrollTrigger works against it directly
+    }
+    if ((LENIS_OFF_ON as readonly string[]).includes(pathname)) {
+      return; // the home page scene runs on native scroll
     }
 
     // Tuned for a weighty-but-responsive "luxury" glide: a slightly lower lerp
@@ -61,7 +76,7 @@ export default function LenisProvider({ children }: { children: ReactNode }) {
       delete window.__lenis;
       scrollBus.velocity = 0;
     };
-  }, []);
+  }, [pathname]);
 
   return <>{children}</>;
 }

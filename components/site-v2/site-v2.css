@@ -1,5 +1,5 @@
 /*
- * THE NEW HOME PAGE, step 1: the stage, the nav and the hero.
+ * THE NEW HOME PAGE, steps 1 and 2: the stage, the nav, the hero, the Who we are card, the marquee and How it works.
  *
  * Copied rule for rule from prototype v0.21 (`site-prototype/index.html`), in the prototype's own
  * order, because the prototype leans on the cascade: `#hello .lgo` is declared three times and the
@@ -12,7 +12,8 @@
  * because the layout owns `<body>`.
  *
  * Not in this file yet, and why: the attention clock, the "What artists earn" pill and the Who it
- * is for menu are later steps; every section below the hero is its own step.
+ * is for menu are later steps (they point at sections that are not built); every section below
+ * How it works is its own step.
  */
 @font-face{font-family:Clash;src:url(/fonts/ClashDisplay-Semibold.woff2);font-weight:600;font-display:swap}
 @font-face{font-family:Clash;src:url(/fonts/ClashDisplay-Medium.woff2);font-weight:500;font-display:swap}
@@ -93,7 +94,6 @@ section{position:relative}
 #op{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:90;background:none}
 
 /* the hero */
-main #hello{height:calc(var(--H)*4)}
 #hello .lgo{position:absolute;left:0;right:0;bottom:calc(100% + var(--lg,60px));display:flex;justify-content:center;align-items:center;gap:clamp(12px,1.2vw,20px);pointer-events:none}
 #hello .lgo img:first-child{height:clamp(44px,4.6vw,78px);width:auto}
 #hello .lgo img+img{height:clamp(38px,4vw,68px);width:auto}
@@ -106,6 +106,7 @@ main #hello{height:calc(var(--H)*4)}
 &.lgofly .lo{opacity:0}
 main #hello h1{font-size:clamp(58px,10vw,188px)}
 @media(max-width:760px){#hello .lgo{--lw:200px}}
+/* THREE screens, not four: the prototype's `main #hello` rule says four but the page measures 2700px at 900 high, and the Who we are card is pulled up over the last screen. Step 1 kept the four and the scroll ran a screen late (row 8818). */
 #hello{height:calc(var(--H)*3)}
 #hello .ln{position:absolute;left:var(--pad);right:var(--pad);top:50%;transform:translateY(-50%);text-align:center;font:600 clamp(44px,7.4vw,136px)/.95 Clash;letter-spacing:-.05em;text-wrap:balance;opacity:0;z-index:4;text-shadow:0 2px 18px rgba(10,0,40,.55),0 4px 80px rgba(10,0,40,.6)}
 #hello .in{opacity:0;transition:opacity 1.2s}
@@ -117,6 +118,42 @@ main #hello h1{font-size:clamp(58px,10vw,188px)}
 .sbtn.gl{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 #hello small{margin-top:16px;font-size:14px;opacity:.8}
 @media(max-width:760px){#hello .ft{bottom:80px}#hello h1{font-size:19vw}#hello .ft p{margin:12px 0 18px;font-size:16.5px}}
+
+/* ---- step 2 (row 8818): the Who we are card, the marquee and How it works. Prototype v0.21 in its own order. ---- */
+.solid{z-index:5}
+.lk{display:inline-flex;align-items:center;min-height:44px;font-weight:500;background:linear-gradient(currentColor,currentColor) 0 78%/100% 2px no-repeat;transition:background-size .4s}
+.lk:hover{background-size:0 2px;background-position:100% 78%}
+main #blurb{margin-top:calc(var(--H)*-1);border-radius:44px 44px 0 0;transform-origin:50% 0;box-shadow:0 -40px 120px rgba(0,0,0,.6);will-change:transform;min-height:calc(var(--H)*.96);display:flex;flex-direction:column;justify-content:center}
+main #blurb .pts{list-style:none;padding:0;margin:clamp(56px,6vw,96px) 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:4vw}
+main #blurb .pts li{font-size:clamp(17px,1.3vw,21px);line-height:1.4;color:#cfcbd6;padding-top:22px;border-top:2px solid var(--c)}
+main #blurb .pts li:nth-child(1){--c:#eba83a}
+main #blurb .pts li:nth-child(2){--c:#3bce7b}
+main #blurb .pts li:nth-child(3){--c:#3fc8d6}
+main #blurb .pts b{display:block;font:600 clamp(26px,2.4vw,42px)/1.04 Clash;color:#fff;letter-spacing:-.035em;margin-bottom:10px}
+main .mqb{background:#0b0a10;padding:clamp(60px,7vw,120px) 0;overflow:hidden;position:relative;z-index:5}
+main .mqb>div{background:var(--bg);color:var(--fg);white-space:nowrap;font:600 clamp(40px,6.4vw,118px)/1.3 Clash;letter-spacing:-.04em;transform:rotate(-2.4deg);margin:0 -4vw}
+main .mqb>div+div{transform:rotate(2deg) translateY(-14%);box-shadow:0 10px 50px rgba(0,0,0,.5)}
+main .mqb span{display:inline-block;will-change:transform}
+.mqb em{font-style:normal;color:var(--em);padding:0 .38em}
+@media(max-width:760px){main #blurb{border-radius:28px 28px 0 0}main #blurb .pts{grid-template-columns:1fr;gap:26px}main .mqb>div{font-size:46px}}
+main h2,main .h2{font-size:clamp(36px,5vw,86px)}
+main #blurb h2{font-size:clamp(32px,3.9vw,66px)}
+main #how3 li b{font-size:clamp(44px,6.8vw,124px)}
+main .mqb>div{font-size:clamp(30px,4.4vw,76px)}
+#blurb{z-index:5;background:#0b0a10;padding:clamp(100px,12vw,190px) var(--pad) clamp(70px,8vw,120px)}
+#blurb .g{display:grid;grid-template-columns:1.3fr 1fr;gap:5vw;align-items:end}
+#blurb h2{font-size:clamp(40px,5.4vw,96px)}
+#blurb p{font-size:clamp(18px,1.5vw,24px);line-height:1.45;color:#dcd8e2;max-width:27em}
+#blurb .bts{justify-content:flex-start;margin-top:26px}
+@media(max-width:860px){#blurb .g{grid-template-columns:1fr;gap:20px}}
+#how3{z-index:5;background:#0b0a10;padding:clamp(100px,11vw,170px) var(--pad)}
+#how3 .ey{font-size:clamp(17px,1.4vw,22px);opacity:.7}
+#how3 ol{list-style:none;margin:18px 0 44px;padding:0}
+#how3 li{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:4vw;align-items:center;padding:clamp(10px,1.4vw,22px) 0;border-bottom:1px solid rgba(255,255,255,.16)}
+#how3 li b{font:600 clamp(56px,10vw,190px)/.92 Clash;letter-spacing:-.055em;background:linear-gradient(90deg,#fff 40%,rgba(255,255,255,.28) 60%) 100% 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;transition:background-position 1.2s cubic-bezier(.32,.72,0,1)}
+#how3 li.on b{background-position:0 0}
+#how3 li span{font-size:clamp(18px,1.5vw,24px);line-height:1.4;color:#cfcbd6;max-width:20em}
+@media(max-width:860px){#how3 li{grid-template-columns:1fr;gap:6px;padding:16px 0}}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 }

@@ -5,12 +5,16 @@ import { useEffect, useRef, useState } from "react";
 import { PRICING } from "@/lib/raaydrRates";
 import { createEngine, type LightState, type SceneFrame } from "./engine";
 import { c01, io, mix, P } from "./math";
+import HowItWorks from "./HowItWorks";
+import Marquee from "./Marquee";
 import SiteNav from "./SiteNav";
+import WhoWeAre from "./WhoWeAre";
 import "./site-v2.css";
 
 /*
- * THE NEW HOME PAGE. Step 1 of the port from prototype v0.21: the stage (one WebGL light field and
- * its frame loop), the opening, the logo flight and the hero. Board rows 8789 and 8803.
+ * THE NEW HOME PAGE. Steps 1 and 2 of the port from prototype v0.21: the stage (one WebGL light
+ * field and its frame loop), the opening, the logo flight and the hero (row 8803), then the Who we
+ * are card, the marquee and How it works (row 8818).
  *
  * ONE CLIENT COMPONENT OWNS THE SCENE. Riz's ruling on row 8803: the scene is one React client
  * component on `/` and the frame loop lives in a ref-held engine (`engine.ts`), not in React state,
@@ -28,6 +32,18 @@ import "./site-v2.css";
  * ever one.
  */
 
+/* The sections whose position the scene needs, in page order. Each is measured, never assumed. */
+const SECTIONS = ["hello", "blurb", "mq1", "how3"] as const;
+type SectionId = (typeof SECTIONS)[number];
+type Sec = { e: HTMLElement; t: number; h: number };
+
+const out = (x: number) => 1 - Math.pow(1 - x, 3);
+
+const MARQUEE_ONE = [
+  { text: "Press play", bg: "#f5f2ec", fg: "#15151a", em: "#7c4dff" },
+  { text: "Pay the artist", bg: "#15151a", fg: "#f5f2ec", em: "#3fc8d6" },
+] as const;
+
 const HELLO_FX = [
   { k: [0.17, 0.25, 0.38, 0.44], text: "We fixed streaming." },
   { k: [0.45, 0.53, 2, 3], text: "Now everyone wins." },
@@ -44,12 +60,14 @@ export default function SiteHome() {
     const root = rootRef.current;
     const canvas = canvasRef.current;
     if (!root || !canvas) return;
+    const main = root.querySelector<HTMLElement>("main");
     const hello = root.querySelector<HTMLElement>("#hello");
     const ft = root.querySelector<HTMLElement>("#hello .ft");
     const lgo = root.querySelector<HTMLElement>("#hello .lgo");
     const lgoWord = root.querySelector<HTMLElement>("#hello .lgo .w");
     const navLogo = root.querySelector<HTMLElement>(".lo");
-    if (!hello || !ft || !lgo || !lgoWord || !navLogo) return;
+    if (!main || !hello || !ft || !lgo || !lgoWord || !navLogo) return;
+    const how3Items = [...root.querySelectorAll<HTMLElement>("#how3 li")];
     const lines = [...root.querySelectorAll<HTMLElement>("#hello [data-a]")].map((e) => ({
       e,
       k: (e.dataset.a ?? "").split(",").map(Number),
@@ -60,8 +78,7 @@ export default function SiteHome() {
     let W = innerWidth;
     let H = innerHeight;
     let ph = W <= 760;
-    let top = 0;
-    let height = 1;
+    const secs: Partial<Record<SectionId, Sec>> = {};
     let LG: Box | null = null;
     let NL: Box | null = null;
     let open = false;
@@ -85,9 +102,13 @@ export default function SiteHome() {
       );
     };
 
+    /* offsetTop ignores transforms, which the Who we are card carries while it rises */
     const measure = () => {
-      top = hello.getBoundingClientRect().top + scrollY;
-      height = hello.offsetHeight;
+      const base = main.getBoundingClientRect().top + scrollY;
+      for (const id of SECTIONS) {
+        const e = root.querySelector<HTMLElement>("#" + id);
+        if (e) secs[id] = { e, t: base + e.offsetTop, h: e.offsetHeight };
+      }
     };
 
     const layout = () => {
@@ -100,13 +121,17 @@ export default function SiteHome() {
       engine.resize();
     };
 
-    const show = (sy: number) => sy > top - H && sy < top + height;
+    const show = (id: SectionId, sy: number) => {
+      const s = secs[id];
+      return !!s && sy > s.t - H && sy < s.t + s.h;
+    };
 
     const scene = (f: SceneFrame): LightState | null => {
       const { sy, t } = f;
       let g: LightState | null = null;
-      if (show(sy)) {
-        const p = (sy - top) / (height - H);
+      const hs = secs.hello;
+      if (hs && show("hello", sy)) {
+        const p = (sy - hs.t) / (hs.h - H);
         const z = io(P(p, 0.02, 0.9));
         const R = f.ph ? 0.3 : 0.36;
         const ry = f.ph ? -0.16 : -0.08;
@@ -131,6 +156,29 @@ export default function SiteHome() {
           e.style.translate = `0 ${(1 - P(p, k[0], k[1])) * 40 - P(p, k[2], k[3]) * 40}px`;
         }
       }
+      /* the Who we are card: it rises over the last screen of the hero, scaling up and squaring its corners */
+      const bl = secs.blurb;
+      if (bl && show("blurb", sy)) {
+        const r = c01((bl.t - sy) / H);
+        const radius = 44 * Math.min(1, r * 3);
+        bl.e.style.transform = `translateY(0) scale(${1 - 0.08 * out(r)})`;
+        bl.e.style.borderRadius = `${radius}px ${radius}px 0 0`;
+      }
+      /* the marquee strips slide against each other */
+      const mq = secs.mq1;
+      if (mq && show("mq1", sy)) {
+        const x = (sy - mq.t) * 0.5;
+        const [a, b] = [...mq.e.children].map((d) => d.firstElementChild as HTMLElement | null);
+        if (a) a.style.transform = `translateX(${-W * 0.4 - x}px)`;
+        if (b) b.style.transform = `translateX(${-W * 1.1 + x}px)`;
+      }
+      /* How it works: each line fills in once it is past 72% of the way up the screen */
+      if (show("how3", sy)) {
+        for (const l of how3Items) l.classList.toggle("on", l.getBoundingClientRect().top < H * 0.72);
+      }
+      /* the nav gets its bar over the dark sections that need one */
+      const h3 = secs.how3;
+      root.classList.toggle("bar", !!h3 && sy + 10 > h3.t && sy + 42 < h3.t + h3.h);
       /* the logo flight: runs every frame, on the first 42% of a screen of scroll */
       if (LG && NL) {
         const qq = c01(sy / (H * 0.42));
@@ -144,7 +192,14 @@ export default function SiteHome() {
       return g;
     };
 
-    const engine = createEngine({ canvas, host: { scene }, still: q.has("still") });
+    /* a solid section filling the screen hides the light, so skip drawing it */
+    const covered = (f: SceneFrame) =>
+      (["mq1", "how3"] as const).some((id) => {
+        const s = secs[id];
+        return !!s && s.t <= f.sy && s.t + s.h >= f.sy + f.H;
+      });
+
+    const engine = createEngine({ canvas, host: { scene, covered }, still: q.has("still") });
 
     const light = () => {
       engine.light();
@@ -242,6 +297,9 @@ export default function SiteHome() {
             ))}
           </div>
         </section>
+        <WhoWeAre />
+        <Marquee id="mq1" rows={MARQUEE_ONE} />
+        <HowItWorks />
       </main>
       {opening && <iframe id="op" src="/site-v2/opening.html" title="RAAYDR opening" />}
     </div>
