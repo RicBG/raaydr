@@ -99,9 +99,15 @@ describe("the footnote says only what is true for the reader", () => {
     expect(line).not.toMatch(/not switched on|yet|until/i);
   });
 
-  it("is on the artists page and the tastemaker page, each with its own audience", () => {
+  it("is on its own tool page, and the artists and tastemaker pages carry the signed off card instead", () => {
+    /* Site v2 (row 8820): prototype v0.21 replaces the interactive slider on /artists and /tastemakers
+       with a static "Bring your fans" card whose figures are read from the same REFERRAL_REWARD. The
+       slider stays on its own page, which is linked from the sitemap. */
     const read = (p: string) => fs.readFileSync(path.join(process.cwd(), p), "utf8");
-    expect(read("app/artists/page.tsx")).toContain("<ReferralCalculator />");
-    expect(read("app/tastemakers/page.tsx")).toContain('<ReferralCalculator audience="tastemaker" />');
+    expect(read("app/tools/referral-calculator/page.tsx")).toContain("<ReferralCalculator />");
+    expect(read("app/artists/page.tsx")).toContain("AUDIENCES.artists");
+    expect(read("app/tastemakers/page.tsx")).toContain("AUDIENCES.tastemakers");
+    const data = read("components/site-v2/audience/audienceData.ts");
+    expect(data).toContain("REFERRAL_REWARD.gbp");
   });
 });
