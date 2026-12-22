@@ -101,3 +101,4 @@ repository's own records; `raaydr-platform`'s table is the one in its own copy o
 > from each record's own `About:` line and regenerates it on `main` so branches never touch it.
 > Porting it here is a real job with an owner, not a line to add while passing. Raised on the
 > board.
+| 2026-12-22 | [site-v2-is-ported-from-the-prototype-in-steps](2026-12-22-site-v2-is-ported-from-the-prototype-in-steps.md) | The signed-off pages are ported from prototype v0.21 in steps, assets first, on `deuce/site-v2`. |
