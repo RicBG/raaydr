@@ -4,8 +4,6 @@
 
 import { Fragment, useEffect, useLayoutEffect, useRef, type CSSProperties } from "react";
 import WaitlistForm from "@/components/WaitlistForm";
-import { createEngine, type LightState, type SceneFrame } from "../engine";
-import { io, mix, P } from "../math";
 import SiteNav from "../SiteNav";
 import { ARTIST_HERO, type Audience } from "./audienceData";
 import { createDayOneDots } from "./dayOneDots";
@@ -24,11 +22,12 @@ import "./audience.css";
  * a marquee, the Day One / Sign up block, and the FAQ with the footer. The listener page adds "Your
  * taste has power here" and drops the calculator and the marquee (row 8737).
  *
- * THE SCENE IS THE HOME PAGE'S ENGINE, IMPORTED READ ONLY. It draws the one light field, and the only
- * section here that lets it show through is Join. Every other section is opaque, so `covered` skips the
- * draw until the Join block is a screen away. Everything that follows scroll (the drifting words, the
- * listener pass, the nav going light over the pale sections, the marquee, the dots) runs in the same
- * per frame callback, not in React state, so scrolling never re-renders.
+ * NO LIGHT FIELD HERE ANY MORE. Until row 8838 these pages borrowed the home page's WebGL light engine, and the
+ * only place it showed was a coloured glow behind the Join block. Ric took that out (19:45, 22 December): the
+ * block is plain black with the moving dots only, on all five pages. So the page now runs its own small frame
+ * loop for what follows scroll (the drifting words, the listener pass, the nav going light over the pale
+ * sections, the marquee, the dots), in the same per frame callback and not in React state, so scrolling never
+ * re-renders. The engine, its canvas and its WebGL context are gone from these routes.
  *
  * WHAT IS DELIBERATELY NOT THE PROTOTYPE:
  *  - The Join form is the site's own `WaitlistForm` (bot checks, consent, attribution, the artist
@@ -38,6 +37,9 @@ import "./audience.css";
  *  - Songs use the real artwork in `public/covers` where the export has it; the three tracks it does not
  *    carry keep the prototype's art until Codey's export does.
  */
+
+/** What the per frame callback is given: the scroll position, the clock and the window. */
+type Frame = { sy: number; t: number; n: number; W: number; H: number; ph: boolean };
 
 type Cover = { src: string; title: string; artist: string };
 
@@ -214,7 +216,6 @@ function Marquee() {
 
 export default function AudienceV2({ audience }: { audience: Audience }) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const lightRef = useRef<HTMLCanvasElement>(null);
   const dotsRef = useRef<HTMLCanvasElement>(null);
   const { colour } = audience;
 
@@ -234,8 +235,7 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
 
   useEffect(() => {
     const root = rootRef.current;
-    const canvas = lightRef.current;
-    if (!root || !canvas) return;
+    if (!root) return;
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const q = (sel: string) => root.querySelector<HTMLElement>(sel);
     const all = (sel: string) => [...root.querySelectorAll<HTMLElement>(sel)];
@@ -330,8 +330,8 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
     const words = all("#ph .mq");
     const mqStrips = sections.mq3 ? [...sections.mq3.children].map((d) => d.firstElementChild as HTMLElement | null) : [];
 
-    const scene = (f: SceneFrame): LightState | null => {
-      const { sy, t, n, W, ph } = f;
+    const scene = (f: Frame) => {
+      const { sy, t, n, W } = f;
       H = f.H;
       const top = sy + 42;
 
@@ -375,42 +375,25 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
         if (mqStrips[1]) mqStrips[1].style.transform = `translateX(${-W * 1.1 + x}px)`;
       }
 
-      /* Join: the light comes up behind the dots */
+      /* Join: plain black with the moving dots and nothing behind them (Ric, row 8838). The coloured light
+         field that used to come up behind the dots is gone from this block on all five pages. */
       const join = where("join", sy);
-      if (join && sy > join.t - H && sy < join.t + join.h) {
-        dayOne?.draw(calm ? 3 : t);
-        const p = P(sy, join.t - H * 0.8, join.t + join.h - H);
-        return {
-          w: 0.98 * P(p, 0, 0.34),
-          f: mix(0.5, ph ? 0.62 : 0.8, p),
-          x: 0,
-          y: (ph ? 0.28 : 0.3) - 0.5,
-          e: mix(0.02, ph ? 0.17 : 0.235, io(P(p, 0.45, 1))),
-          k: 0,
-          c: [1, 1, 1],
-          ax: ph ? 1.1 : 0.86,
-        };
-      }
-      return null;
+      if (join && sy > join.t - H && sy < join.t + join.h) dayOne?.draw(calm ? 3 : t);
     };
 
-    const nearJoin = (sy: number) => {
-      const join = where("join", sy);
-      return !!join && sy > join.t - H * 1.2 && sy < join.t + join.h + H * 0.2;
+    /* The frame loop. The page used to borrow the home page's light engine for this, which also drew the
+       light field behind Join; with that gone it needs only the scroll position and the clock. */
+    const T0 = performance.now();
+    let raf = 0;
+    const loop = (n: number) => {
+      scene({ sy: scrollY, t: (n - T0) / 1000, n, W: innerWidth, H: innerHeight, ph: innerWidth <= 760 });
+      raf = requestAnimationFrame(loop);
     };
-
-    const engine = createEngine({
-      canvas,
-      host: { scene, covered: (f) => !nearJoin(f.sy) },
-      still: false,
-    });
-    engine.light();
-    engine.opened();
+    raf = requestAnimationFrame(loop);
 
     const onResize = () => {
       H = innerHeight;
       root.style.setProperty("--H", `${H}px`);
-      engine.resize();
       dayOne?.size();
     };
     addEventListener("resize", onResize);
@@ -422,7 +405,7 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
       cancelAnimationFrame(countFrame);
       exObserver?.disconnect();
       videoObserver.disconnect();
-      engine.destroy();
+      cancelAnimationFrame(raf);
       dayOne?.destroy();
     };
   }, []);
@@ -433,7 +416,6 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
 
   return (
     <div className="sv2 sv2a on" ref={rootRef} style={style({ "--c": colour })}>
-      <canvas id="li" ref={lightRef} aria-hidden="true" />
       <div id="gn" aria-hidden="true" />
       <SiteNav />
       <main>
