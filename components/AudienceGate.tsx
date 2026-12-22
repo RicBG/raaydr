@@ -5,11 +5,13 @@ import type { ReactNode } from "react";
 import { isAudiencePath } from "@/lib/audiencePaths";
 
 /**
- * Shows nothing on the five audience pages (`lib/audiencePaths.ts`) and `children` everywhere else.
- * The audience pages end with their own footer, so the site's older one stands down, exactly as the
+ * Shows nothing on the home page and the five audience pages (`lib/audiencePaths.ts`) and `children`
+ * everywhere else. All six end with their own footer, so the site's older one stands down, exactly as the
  * older header does inside `Nav.tsx`. It wraps the footer's `ChromeGate` rather than changing it,
- * so the legal only pages keep the choice that row 7729 gave them. Row 8828.
+ * so the legal only pages keep the choice that row 7729 gave them. Rows 8828 and 8838 (the home page
+ * got its own footer in step 4).
  */
 export default function AudienceGate({ children }: { children: ReactNode }) {
-  return isAudiencePath(usePathname()) ? null : children;
+  const pathname = usePathname();
+  return pathname === "/" || isAudiencePath(pathname) ? null : children;
 }

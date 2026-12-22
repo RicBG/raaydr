@@ -80,7 +80,9 @@ export default function SiteNav() {
           </span>
         </Link>
         <div className="ls">
-          <Link href="/#how3">How it works</Link>
+          <Link href="/#how3" data-to="how3">
+            How it works
+          </Link>
           <div className="dd">
             <Link href="/#who" data-to="who" aria-haspopup="true">
               Who it’s for
@@ -143,7 +145,7 @@ export default function SiteNav() {
         <Link href="/" onClick={() => setOpen(false)}>
           Home
         </Link>
-        <Link href="/#how3" onClick={() => setOpen(false)}>
+        <Link href="/#how3" data-to="how3" onClick={() => setOpen(false)}>
           How it works
         </Link>
         <p>Who it’s for</p>
@@ -156,10 +158,10 @@ export default function SiteNav() {
         <Link href="/pulse" onClick={() => setOpen(false)}>
           Posts
         </Link>
-        <Link href="/#appb" onClick={() => setOpen(false)}>
+        <Link href="/#appb" data-to="appb" onClick={() => setOpen(false)}>
           Get the app
         </Link>
-        <Link className="sbtn ink" href="#join" onClick={() => setOpen(false)}>
+        <Link className="sbtn ink" href="#join" data-to="join" onClick={() => setOpen(false)}>
           Sign up now
         </Link>
       </div>

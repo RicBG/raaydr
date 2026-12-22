@@ -2,22 +2,39 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { IDLE_AFTER_MS, createTally, mmss } from "@/lib/attentionTally";
 import { PRICING } from "@/lib/raaydrRates";
+import AudienceEnd from "./audience/AudienceEnd";
+import { createDayOneDots } from "./audience/dayOneDots";
+import Calculator from "./Calculator";
 import { createEngine, type LightState, type SceneFrame } from "./engine";
 import { c01, io, mix, P } from "./math";
+import HomeJoin from "./HomeJoin";
 import HowItWorks from "./HowItWorks";
+import JoinBand from "./JoinBand";
 import Marquee from "./Marquee";
+import Pocket from "./Pocket";
+import Receipt from "./Receipt";
 import SiteNav from "./SiteNav";
 import WhoItsFor from "./WhoItsFor";
 import { whoRowShift } from "./whoPanels";
 import WhoWeAre from "./WhoWeAre";
 import "./site-v2.css";
+import "./audience/audience.css";
+import "./home-lower.css";
 
 /*
- * THE NEW HOME PAGE. Steps 1 to 3 of the port from prototype v0.21: the stage (one WebGL light
+ * THE NEW HOME PAGE. Steps 1 to 4 of the port from prototype v0.21: the stage (one WebGL light
  * field and its frame loop), the opening, the logo flight and the hero (row 8803), then the Who we
  * are card, the marquee and How it works (row 8818), then Who it's for and the marquee after it
- * (rows 8824 and 8828).
+ * (rows 8824 and 8828), then the rest of the page (row 8838): the calculator, RAAYDR in your pocket,
+ * the receipt, Day One, the Join now band, the questions and the footer, with the attention clock
+ * and the "What artists earn" pill that point at them.
+ *
+ * THE HOME PAGE SHARES THE AUDIENCE PAGES' DAY ONE BLOCK AND FOOTER. The root carries `sv2a` as well
+ * as `sv2` so `audience/audience.css` (the prototype's `#join` and `#end` rules) reaches them, and the
+ * same `body:has(.sv2a)` rule that stands the site's older header and footer down on those pages does
+ * it here too.
  *
  * ONE CLIENT COMPONENT OWNS THE SCENE. Riz's ruling on row 8803: the scene is one React client
  * component on `/` and the frame loop lives in a ref-held engine (`engine.ts`), not in React state,
@@ -36,7 +53,7 @@ import "./site-v2.css";
  */
 
 /* The sections whose position the scene needs, in page order. Each is measured, never assumed. */
-const SECTIONS = ["hello", "blurb", "mq1", "how3", "who", "mq2"] as const;
+const SECTIONS = ["hello", "blurb", "mq1", "how3", "who", "mq2", "money", "appb", "receipt", "join", "cta", "end"] as const;
 type SectionId = (typeof SECTIONS)[number];
 type Sec = { e: HTMLElement; t: number; h: number };
 
@@ -63,6 +80,9 @@ export default function SiteHome() {
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [opening, setOpening] = useState(true);
+  const [tally] = useState(createTally);
+  const cpRef = useRef<HTMLDivElement>(null);
+  const ctRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -76,6 +96,13 @@ export default function SiteHome() {
     const navLogo = root.querySelector<HTMLElement>(".lo");
     if (!main || !hello || !ft || !lgo || !lgoWord || !navLogo) return;
     const how3Items = [...root.querySelectorAll<HTMLElement>("#how3 li")];
+    const moneyDark = root.querySelector<HTMLElement>("#money .dk");
+    const moneyWords = [...root.querySelectorAll<HTMLElement>("#money .bk div")];
+    const rc = root.querySelector<HTMLElement>("#rc");
+    const cp = cpRef.current;
+    const ct = ctRef.current;
+    const dp = root.querySelector<HTMLCanvasElement>("#dp");
+    const dayOne = dp ? createDayOneDots(dp) : null;
     /* the four Who it's for panels, each with its two giant rows, silhouette and card */
     const whoPanels = [...root.querySelectorAll<HTMLElement>("#who .pn")].map((e) => ({
       e,
@@ -90,8 +117,16 @@ export default function SiteHome() {
       k: (e.dataset.a ?? "").split(",").map(Number),
     }));
 
+    try {
+      if (sessionStorage.getItem("rd-cp-x") === "1") cp?.classList.add("x");
+    } catch {
+      /* storage can be refused; the pill simply shows */
+    }
     const q = new URLSearchParams(location.search);
-    const skip = q.has("skip") || q.has("still");
+    /* a link straight to a part of the page (`/#join`, `/#appb`, from another page) skips the opening, as it does in the prototype */
+    const hash = location.hash.slice(1);
+    const skip = q.has("skip") || q.has("still") || hash !== "";
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let W = innerWidth;
     let H = innerHeight;
     let ph = W <= 760;
@@ -99,6 +134,11 @@ export default function SiteHome() {
     let LG: Box | null = null;
     let NL: Box | null = null;
     let open = false;
+    /* the attention clock: last time the visitor did anything, the frame before this one, the text on the chip, the part of the page nearest the middle of the screen */
+    let lastActive = performance.now();
+    let prevN = lastActive;
+    let clockText = "";
+    let nearReceipt = false;
 
     const frameEl = () => document.querySelector<HTMLIFrameElement>("#op");
 
@@ -137,7 +177,39 @@ export default function SiteHome() {
       lgoPos();
       measure();
       engine.resize();
+      dayOne?.size();
     };
+
+    /* where to scroll to for a `data-to` link or a `#hash`: the top of the part, except the receipt and Day One, which are tall and pinned and read best late in their travel */
+    const jumpY = (to: string): number | null => {
+      const s = secs[to as SectionId];
+      if (!s) return null;
+      const k = to === "receipt" ? 0.9 : to === "join" ? 0.8 : 0;
+      return s.t + k * (s.h - H);
+    };
+    const scrollToPart = (to: string, instant: boolean) => {
+      const y = jumpY(to);
+      if (y === null) return false;
+      scrollTo({ top: y, behavior: !instant && !calm && Math.abs(y - scrollY) < H * 2.5 ? "smooth" : "instant" });
+      return true;
+    };
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element | null)?.closest<HTMLElement>("a[data-to]");
+      if (!a || !root.contains(a)) return;
+      if (jumpY(a.dataset.to ?? "") === null) return;
+      /* capture phase, and stopped here, so the router does not also run its own jump to the hash */
+      e.preventDefault();
+      e.stopPropagation();
+      if (a.closest("#menu")) root.querySelector<HTMLElement>("#mx")?.click();
+      scrollToPart(a.dataset.to ?? "", false);
+    };
+    root.addEventListener("click", onClick, true);
+    const onActive = () => {
+      lastActive = performance.now();
+    };
+    const ACTIVE = ["scroll", "keydown", "touchstart", "wheel", "pointermove", "pointerdown"] as const;
+    for (const ev of ACTIVE) addEventListener(ev, onActive, { passive: true });
 
     const show = (id: SectionId, sy: number) => {
       const s = secs[id];
@@ -224,15 +296,76 @@ export default function SiteHome() {
           if (o.c) o.c.style.opacity = String(P(l, 0.55, 0.95));
         });
       }
+      /* the calculator: the section darkens as it comes up, and its two giant words slide against each other */
+      const mo = secs.money;
+      if (mo && show("money", sy)) {
+        if (moneyDark) moneyDark.style.opacity = String(f.calm ? 1 : c01((H - (mo.t - sy)) / (H * 0.85)));
+        moneyWords.forEach((d, i) => {
+          d.style.transform = `translateX(${(i % 2 ? 1 : -1) * (sy - mo.t) * 0.16 - (i % 2 ? W * 0.3 : 0)}px)`;
+        });
+      }
+      /* the receipt slides out of its slot over the first three quarters of its travel */
+      const rs = secs.receipt;
+      if (rs && rc && show("receipt", sy)) {
+        const p = P(sy, rs.t, rs.t + rs.h - H);
+        rc.style.transform = `translateY(${-(1 - io(P(p, 0.02, 0.72))) * 101}%)`;
+      }
+      /*
+       * The attention clock. The part of the page across the middle of the screen is the one being
+       * paid attention to, unless the visitor has not touched anything for 30 seconds or the tab is
+       * hidden. The receipt, Day One and the footer are not parts of the page you can be said to read,
+       * so they count for nothing (the prototype's rule).
+       */
+      const mid = sy + H * 0.5;
+      let cur: string | null = null;
+      for (const id of SECTIONS) {
+        const s = secs[id];
+        if (s && mid >= s.t && mid < s.t + s.h) {
+          cur = id === "receipt" || id === "join" || id === "end" ? null : s.e.dataset.k || "RAAYDR";
+        }
+      }
+      const dt = Math.max(0, Math.min(0.1, (f.n - prevN) / 1000));
+      prevN = f.n;
+      if (open && !document.hidden && f.n - lastActive <= IDLE_AFTER_MS && cur) tally.add(cur, dt);
+      const text = mmss(tally.total());
+      const rsNear = !!rs && sy > rs.t - H * 1.2 && sy < rs.t + rs.h;
+      if (text !== clockText) {
+        clockText = text;
+        if (ct) ct.textContent = text;
+        if (rsNear) tally.publish();
+      } else if (rsNear && !nearReceipt) tally.publish();
+      nearReceipt = rsNear;
+      root.classList.toggle("rec", !!rs && sy > rs.t - H * 0.5);
+      /* the "What artists earn" pill shows once you are past the first screen, and steps aside over the calculator and the receipt */
+      if (cp) {
+        const inMoney = !!mo && sy > mo.t - H * 0.8 && sy < mo.t + mo.h;
+        cp.classList.toggle("o", open && sy > H * 0.5 && !inMoney && !(rs && sy > rs.t - H));
+      }
       /* the nav turns to ink over the light Who it's for panels, and gets its bar over the dark sections that need one */
       root.classList.toggle("lite", !!wh && sy + 42 > wh.t && sy + 42 < wh.t + wh.h);
       root.classList.toggle(
         "bar",
-        (["how3", "mq2"] as const).some((id) => {
+        (["how3", "mq2", "money", "appb", "end"] as const).some((id) => {
           const s = secs[id];
           return !!s && sy + 10 > s.t && sy + 42 < s.t + s.h;
         }),
       );
+      /* Day One: the dots draw, and the light comes up behind them */
+      const jn = secs.join;
+      if (jn && show("join", sy)) {
+        dayOne?.draw(f.calm ? 3 : t);
+        const p = P(sy, jn.t - H * 0.8, jn.t + jn.h - H);
+        g = {
+          w: 0.98 * P(p, 0, 0.34),
+          f: mix(0.5, f.ph ? 0.62 : 0.8, p),
+          x: 0,
+          y: (f.ph ? 0.28 : 0.3) - 0.5,
+          e: mix(0.02, f.ph ? 0.17 : 0.235, io(P(p, 0.45, 1))),
+          k: 0,
+          c: [1, 1, 1],
+          ax: f.ph ? 1.1 : 0.86,
+        };
+      }
       /* the logo flight: runs every frame, on the first 42% of a screen of scroll */
       if (LG && NL) {
         const qq = c01(sy / (H * 0.42));
@@ -248,7 +381,7 @@ export default function SiteHome() {
 
     /* a solid section filling the screen hides the light, so skip drawing it */
     const covered = (f: SceneFrame) =>
-      (["mq1", "how3", "who", "mq2"] as const).some((id) => {
+      (["mq1", "how3", "who", "mq2", "money", "appb", "receipt", "cta", "end"] as const).some((id) => {
         const s = secs[id];
         return !!s && s.t <= f.sy && s.t + s.h >= f.sy + f.H;
       });
@@ -287,6 +420,7 @@ export default function SiteHome() {
       timer = window.setTimeout(go, 9000);
     }
 
+    let hashDone = false;
     let lw = innerWidth;
     const onResize = () => {
       if (innerWidth === lw && ph) return;
@@ -296,7 +430,13 @@ export default function SiteHome() {
     addEventListener("resize", onResize);
     const onFrameLoad = () => lgoPos();
     frameEl()?.addEventListener("load", onFrameLoad);
-    void document.fonts.ready.then(layout);
+    void document.fonts.ready.then(() => {
+      layout();
+      if (hash && !hashDone) {
+        hashDone = true;
+        scrollToPart(hash, true);
+      }
+    });
     addEventListener("load", measure);
 
     return () => {
@@ -304,21 +444,56 @@ export default function SiteHome() {
       removeEventListener("message", onMessage);
       removeEventListener("resize", onResize);
       removeEventListener("load", measure);
+      root.removeEventListener("click", onClick, true);
+      for (const ev of ACTIVE) removeEventListener(ev, onActive);
       frameEl()?.removeEventListener("load", onFrameLoad);
       document.body.style.overflow = "";
       history.scrollRestoration = prevRestoration;
       engine.destroy();
+      dayOne?.destroy();
     };
-  }, []);
+  }, [tally]);
 
   return (
-    <div className="sv2" ref={rootRef}>
+    <div className="sv2 sv2a" ref={rootRef}>
       <noscript>
         <style>{`.sv2 #hello .in,.sv2 #nav{opacity:1}`}</style>
       </noscript>
       <canvas id="li" ref={canvasRef} aria-hidden="true" />
       <div id="gn" aria-hidden="true" />
       <SiteNav />
+      <div id="cp" ref={cpRef}>
+        <Link href="/#money" data-to="money" aria-label="See what artists earn. Open the calculator">
+          <i />
+          <em className="l1">What artists earn</em>
+          <em className="l2">Artist pay</em> <span aria-hidden="true">→</span>
+        </Link>
+        <button
+          type="button"
+          aria-label="Hide this"
+          onClick={() => {
+            cpRef.current?.classList.add("x");
+            try {
+              sessionStorage.setItem("rd-cp-x", "1");
+            } catch {
+              /* storage can be refused; the pill is hidden for this visit either way */
+            }
+          }}
+        >
+          ×
+        </button>
+      </div>
+      <Link id="clk" href="/#receipt" data-to="receipt" aria-label="Your attention so far. See your receipt">
+        <i aria-hidden="true">
+          <u />
+          <u />
+          <u />
+          <u />
+        </i>
+        <span>
+          <b ref={ctRef}>0:00</b> of your attention
+        </span>
+      </Link>
       <main>
         <section id="hello" data-k="RAAYDR" aria-label="RAAYDR">
           <div className="pin">
@@ -356,6 +531,12 @@ export default function SiteHome() {
         <HowItWorks />
         <WhoItsFor />
         <Marquee id="mq2" rows={MARQUEE_TWO} />
+        <Calculator />
+        <Pocket />
+        <Receipt tally={tally} />
+        <HomeJoin />
+        <JoinBand />
+        <AudienceEnd />
       </main>
       {opening && <iframe id="op" src="/site-v2/opening.html" title="RAAYDR opening" />}
     </div>

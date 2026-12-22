@@ -36,6 +36,8 @@ describe("the five audience pages stand in for the old header, footer and curtai
   it("gates the old footer in the layout", () => {
     expect(read("app/layout.tsx")).toMatch(/<AudienceGate>\s*<ChromeGate legal=\{<LegalFooter \/>\}>\s*<Footer \/>/);
     expect(read("components/AudienceGate.tsx")).toContain("isAudiencePath");
+    /* and on the home page, which has its own footer from step 4 (row 8838) */
+    expect(read("components/AudienceGate.tsx")).toMatch(/pathname === "\/" \|\| isAudiencePath\(pathname\)/);
   });
 
   it("stands the boot curtain down on all five", () => {

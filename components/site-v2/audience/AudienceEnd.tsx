@@ -9,6 +9,9 @@ import { AUDIENCE_FAQ } from "./audienceData";
 /*
  * THE END OF EVERY AUDIENCE PAGE: the quick questions and the footer (prototype v0.21 `#end`, row 8820).
  *
+ * `data-to` marks the links that, on the home page, scroll to a part of the page (the home page's own
+ * click handler reads it). On an audience page it does nothing, and "Sign up now" is the page's own `#join`.
+ *
  * THE LINKS ARE REAL ROUTES. The prototype's footer points at hash pages that do not exist on raaydr.com
  * ("Inside RAAYDR", "Why RAAYDR", "Pricing"); those are left out for the same reason `SiteNav` leaves
  * them out (rows 8803 and 8818: not signed off, not built). Everything listed answers today.
@@ -54,9 +57,13 @@ export default function AudienceEnd() {
       <div className="cols">
         <div>
           <h4>RAAYDR</h4>
-          <Link href="/#how3">How it works</Link>
+          <Link href="/#how3" data-to="how3">
+            How it works
+          </Link>
           <Link href="/about">About</Link>
-          <Link href="/tools/streaming-royalty-calculator">Calculator</Link>
+          <Link href="/#money" data-to="money">
+            Calculator
+          </Link>
           <Link href="/pulse">Posts</Link>
         </div>
         <div>
@@ -69,8 +76,12 @@ export default function AudienceEnd() {
         </div>
         <div>
           <h4>Get RAAYDR</h4>
-          <a href="#join">Sign up now</a>
-          <Link href="/#appb">Get the app</Link>
+          <a href="#join" data-to="join">
+            Sign up now
+          </a>
+          <Link href="/#appb" data-to="appb">
+            Get the app
+          </Link>
           <a href={platformLoginUrl}>Log in</a>
         </div>
         <div>
