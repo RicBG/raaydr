@@ -33,3 +33,7 @@ The prototype builds all five pages from one set of tables (`VW`, `PW`, `PA`, `a
 
 - `npm run test`: 22 files, 278 tests pass. `npx tsc --noEmit` is clean. `npm run build` lists all five routes and the redirect.
 - Captured at 1440 and 390 against a production build (`next build && next start`), and the Day One block compared with the prototype at the same scroll offset. The black band above the Day One light as the block scrolls away is the prototype's own behaviour.
+
+## The calculator card is `main #ex`, not `#ex` (row 8827)
+
+The prototype writes the v0.21 calculator rules as `main #ex ...` so they beat its own plain `#ex ...` base rules that sit later in the stylesheet. The first port renamed both to `.sv2a #ex ...`, which are the same weight, so the later base won and the card came out cream on bone. The v0.21 block now reads `.sv2a main #ex ...` (the audience pages do render inside `<main>`), which restores the prototype's weight without moving any rule. The count up was already ported and is unchanged. Listeners has no calculator in the prototype (`ex` is null for it), so four of the five pages carry the card.

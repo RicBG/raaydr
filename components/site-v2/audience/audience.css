@@ -118,21 +118,22 @@
 @media(prefers-reduced-motion:reduce){.sv2a #ph .pt .stamp{animation:none;transform:rotate(-12deg)}}
 .sv2a #ph .pt .stamp span{opacity:.75}
 .sv2a #ph .ps .song img.cv{object-fit:cover;background:none}
-.sv2a #ex{background:var(--c);color:#15151a;position:relative}
-.sv2a #ex::before{content:"";position:absolute;inset:0;background:url(/site-v2/img/grain.webp);background-size:180px;opacity:.35;mix-blend-mode:overlay;pointer-events:none}
-.sv2a #ex .g{position:relative}
-.sv2a #ex h2{font-size:clamp(52px,7.4vw,140px);line-height:.92;letter-spacing:-.04em}
-.sv2a #ex p{font-size:clamp(18px,1.5vw,22px);font-weight:500;max-width:24em}
-.sv2a #ex .sp{background:#15151a;color:#f5f2ec;border-radius:28px;padding:44px 38px 34px;transform:rotate(-1.6deg);box-shadow:0 40px 100px rgba(0,0,0,.35);max-width:680px}
-.sv2a #ex .sp::before{background:#f5f2ec;opacity:.9}
-.sv2a #ex .r{border-bottom:2px dashed rgba(245,242,236,.16)}
-.sv2a #ex .r span{opacity:.75}
-.sv2a #ex .r b{font-size:clamp(40px,4.6vw,78px)}
-.sv2a #ex .r.tot{border:0;padding-top:22px}
-.sv2a #ex .r.tot span{opacity:1;font-weight:600}
-.sv2a #ex .r.tot b{font-size:clamp(64px,7.6vw,140px);background:linear-gradient(180deg,#fff,var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sv2a #ex .note{color:rgba(245,242,236,.6);margin-top:16px}
-@media(max-width:760px){.sv2a #ex .sp{padding:34px 22px 24px}.sv2a #ex .r b{font-size:38px}.sv2a #ex .r.tot b{font-size:60px}}
+/* The prototype writes these as `main #ex` so they beat its own plain `#ex` base rules further down (specificity, not order). `.sv2a #ex` is the same weight as the base rules here, so the later base won and the card came out cream. `main` puts the weight back (row 8827). */
+.sv2a main #ex{background:var(--c);color:#15151a;position:relative}
+.sv2a main #ex::before{content:"";position:absolute;inset:0;background:url(/site-v2/img/grain.webp);background-size:180px;opacity:.35;mix-blend-mode:overlay;pointer-events:none}
+.sv2a main #ex .g{position:relative}
+.sv2a main #ex h2{font-size:clamp(52px,7.4vw,140px);line-height:.92;letter-spacing:-.04em}
+.sv2a main #ex p{font-size:clamp(18px,1.5vw,22px);font-weight:500;max-width:24em}
+.sv2a main #ex .sp{background:#15151a;color:#f5f2ec;border-radius:28px;padding:44px 38px 34px;transform:rotate(-1.6deg);box-shadow:0 40px 100px rgba(0,0,0,.35);max-width:680px}
+.sv2a main #ex .sp::before{background:#f5f2ec;opacity:.9}
+.sv2a main #ex .r{border-bottom:2px dashed rgba(245,242,236,.16)}
+.sv2a main #ex .r span{opacity:.75}
+.sv2a main #ex .r b{font-size:clamp(40px,4.6vw,78px)}
+.sv2a main #ex .r.tot{border:0;padding-top:22px}
+.sv2a main #ex .r.tot span{opacity:1;font-weight:600}
+.sv2a main #ex .r.tot b{font-size:clamp(64px,7.6vw,140px);background:linear-gradient(180deg,#fff,var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sv2a main #ex .note{color:rgba(245,242,236,.6);margin-top:16px}
+@media(max-width:760px){.sv2a main #ex .sp{padding:34px 22px 24px}.sv2a main #ex .r b{font-size:38px}.sv2a main #ex .r.tot b{font-size:60px}}
 .sv2a #ph{overflow:hidden;min-height:var(--H);color:var(--ink);display:flex;align-items:flex-end;z-index:5}
 .sv2a #ph::after{content:"";position:absolute;inset:0;background:url(/site-v2/img/grain.webp);background-size:180px;opacity:.5;mix-blend-mode:overlay;pointer-events:none}
 .sv2a #ph .mq{position:absolute;left:0;top:11%;font:600 25vw/.84 Clash;letter-spacing:-.055em;white-space:nowrap;color:rgba(255,255,255,.34)}
