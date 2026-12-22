@@ -172,13 +172,14 @@ main #who .ct h3{font-size:clamp(34px,3.6vw,66px)}
 @media(max-width:760px){#who .mq{font-size:37vw;top:11%}#who .mq+.mq{top:calc(11% + 31vw)}#who .sl{height:66%;bottom:14%}#who .ct{width:auto;right:20px;left:20px;bottom:88px;padding:26px 20px 10px}#who .ct p{margin:10px 0 2px;font-size:17px}}
 
 /* the Who it's for menu: five colour cards that rise in one after another */
-.dd{position:relative;display:flex}
+/* NOT position:relative, which the prototype uses. There the panel is centred on its link, and the link sits at x 500 because "Inside RAAYDR" is before it. That page is not on the site yet, so here the link sits at x 361 and a centred panel ran 17px off the left edge at 1440. The panel hangs from the nav's own padding instead, 62px down, which is exactly the bottom of the 44px link in the 80px bar, so the pointer never crosses a gap on its way down. */
+.dd{display:flex}
 .dd>div{position:absolute;left:-18px;top:100%;background:var(--bone);color:var(--ink);border-radius:18px;padding:10px 8px;display:flex;flex-direction:column;min-width:250px;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:20% 0;transition:opacity .16s,transform .3s cubic-bezier(.32,.72,0,1),visibility 0s .2s;box-shadow:0 24px 70px rgba(0,0,0,.4)}
 .dd:hover>div,.dd:focus-within>div{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 .dd>div a{padding:0 14px;border-radius:12px}
 .dd>div a:hover{background:rgba(124,77,255,.14)}
-.dd>.mxw{left:50%;transform:translate(-50%,-8px) scale(.98);transform-origin:50% 0;background:#121216;color:var(--bone);border-radius:26px;padding:12px;box-shadow:0 30px 90px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08)}
-.dd:hover>.mxw,.dd:focus-within>.mxw{transform:translate(-50%,0)}
+.dd>.mxw{left:40px;top:62px;transform:translateY(-8px) scale(.98);transform-origin:80px 0;background:#121216;color:var(--bone);border-radius:26px;padding:12px;box-shadow:0 30px 90px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08)}
+.dd:hover>.mxw,.dd:focus-within>.mxw{transform:none}
 .dd>.mxw{display:grid;grid-template-columns:repeat(5,150px);gap:8px;min-width:0}
 .dd>.mxw a{position:relative;height:200px;padding:16px 14px!important;border-radius:18px!important;background:var(--c)!important;color:var(--ink);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;line-height:1.2;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
 .dd>.mxw a b{font:600 19px/1.02 Clash;letter-spacing:-.03em;position:relative;z-index:1}
