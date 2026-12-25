@@ -24,9 +24,11 @@
 .sv2a #pw p+p{margin-top:16px}
 .sv2a #pw .sbtn{margin-top:34px}
 .sv2a #pw .vw{justify-self:center;height:min(84vh,880px);aspect-ratio:9/16;max-width:100%}
-/* THE KEYED FILMS (row 8862): the four `-key` films have a pure white (255) background and a solid black silhouette, so `multiply` makes the white vanish into whatever colour sits behind and keeps the black black. Unlike alpha WebM it works on iPhone Safari. The blend sits on `.vw`, not the video, because `.vw` is positioned with a z-index and so is its own stacking context: a blend on the video would only meet `.vw`'s own empty backdrop and the white would stay. */
-.sv2a #pw .vw{mix-blend-mode:multiply}
-.sv2a #pw video{width:100%;height:100%;object-fit:cover;display:block;-webkit-mask:radial-gradient(70% 62% at 50% 46%,#000 62%,transparent 100%);mask:radial-gradient(70% 62% at 50% 46%,#000 62%,transparent 100%)}
+/* THE TRANSPARENT FILMS (row 9074, replacing the row 8862 multiply films): `AlphaFilm` draws a stacked-alpha MP4 through WebGL, so the silhouette keeps its colour, hair and rim light and sits on any background. No blend mode is used here. The bottom 10% fades out by mask because the film frame ends at the shoulders and a hard straight cut there is the edge Ric rejected on the home panels (row 8862); delete the mask to show the frame edge as it is. The poster, the canvas and the VP9 fallback share one box and the canvas or the fallback fades over the poster on the first frame. The source `<video>` is kept 1px and invisible rather than `display:none`, because iPhone Safari will not decode frames for a video it does not lay out. */
+.sv2a #pw .af{position:relative;width:100%;height:100%;-webkit-mask-image:linear-gradient(#000 90%,transparent);mask-image:linear-gradient(#000 90%,transparent)}
+.sv2a #pw .af-poster,.sv2a #pw .af-cv,.sv2a #pw .af-webm{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.sv2a #pw .af-cv,.sv2a #pw .af-webm{opacity:0}
+.sv2a #pw .af-src{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
 @media(max-width:760px){.sv2a #pw{grid-template-columns:1fr;gap:10px;padding:90px 20px 70px}.sv2a #pw .vw{height:62vh;order:-1}.sv2a #pw .rl{margin-bottom:22px}}
 .sv2a .mqb>div{font-size:clamp(30px,4.4vw,76px)}
 .sv2a #ph .mq{z-index:0;will-change:transform;pointer-events:none}

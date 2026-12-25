@@ -4,6 +4,7 @@
 - **Decided by:** `claude-deuce` under board row 8862 (Riz, from Ric's 21:41 review on his iPhone)
 - **Related:** board rows 8859, 8828, 8838, branch `deuce/site-v2`, draft pull request 126, `2026-12-22-site-v2-step-4-the-lower-home-page-the-black-join-block-and-every-link-real.md`
 - **Status:** DECIDED. Riz's signed in check is still owed.
+  Parts 1 to 3 are superseded by step 6 (`2026-12-25-site-v2-step-6-...`, board row 9074): the 40% mark, the faded silhouettes and the keyed multiply films are replaced.
 
 ## The decision
 

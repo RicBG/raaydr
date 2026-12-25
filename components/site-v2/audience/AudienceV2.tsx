@@ -8,6 +8,7 @@ import SiteNav from "../SiteNav";
 import { ARTIST_HERO, type Audience } from "./audienceData";
 import { createDayOneDots } from "./dayOneDots";
 import AudienceEnd from "./AudienceEnd";
+import AlphaFilm from "./AlphaFilm";
 import { gbp } from "@/lib/siteAudienceFigures";
 import "../site-v2.css";
 import "./audience.css";
@@ -305,18 +306,7 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
       exObserver.observe(card);
     }
 
-    /* ---- the film plays only while it is on screen ---- */
-    const videos = all("#pw video") as unknown as HTMLVideoElement[];
-    const videoObserver = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((en) => {
-          const v = en.target as HTMLVideoElement;
-          if (en.isIntersecting && !calm) v.play().catch(() => {});
-          else v.pause();
-        }),
-      { threshold: 0.2 },
-    );
-    videos.forEach((v) => videoObserver.observe(v));
+    /* the film plays only while it is on screen: `AlphaFilm` owns that now (row 9074) */
 
     /* ---- the Day One dots ---- */
     const dayOne = dotsRef.current ? createDayOneDots(dotsRef.current) : null;
@@ -404,7 +394,6 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
       clearTimeout(countTimer);
       cancelAnimationFrame(countFrame);
       exObserver?.disconnect();
-      videoObserver.disconnect();
       cancelAnimationFrame(raf);
       dayOne?.destroy();
     };
@@ -453,15 +442,7 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
             </a>
           </div>
           <div className="vw">
-            <video
-              muted
-              loop
-              playsInline
-              preload="none"
-              poster={`/site-v2/img/p_${filmName}-key.webp`}
-              src={`/site-v2/film/${filmName}-key.mp4`}
-              aria-hidden="true"
-            />
+            <AlphaFilm name={filmName} />
           </div>
         </section>
 
