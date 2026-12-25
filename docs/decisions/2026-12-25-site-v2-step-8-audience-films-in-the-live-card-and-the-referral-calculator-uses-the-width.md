@@ -25,3 +25,13 @@ The v2 films were cut out and set loose on the page. Ric prefers the live look, 
 - Dead files: every candidate was checked by import (`@/components/...` and relative), by dynamic import and by test file reads. Two tests read dead files by path and were changed with them: `lib/help.test.ts` now reads `SiteFooter.tsx` for the `/help` link, and `lib/dayOneTerms.test.ts` no longer lists `FirstWave.tsx` or reads `WhereYourMoneyGoes.tsx`. Its "shares add to 100" check stays. The wording checks on those two files were checks on code nothing renders. `.resultsSingle` in `Calculator.module.css` is now unused too and was left for a later pass.
 - `./scripts/verify.sh`: ALL CHECKS PASSED, including lint (0 errors, warnings as before), tests and the production build.
 - Captured at 390 and 1440: all four audience pages (producers and songwriters share a film), the referral calculator and its table. The card measured 350 x 437.5 at 390 and 627 x 783 at 1440.
+
+## Follow-up, row 9104 (Riz check of 9100)
+
+Three changes to the audience card, all in `components/site-v2/audience/audience.css`.
+
+1. **The hard step was the page bleed, not the card.** `.bleed` clips its blurred blobs at its own bottom edge (34vh on a phone), so the audience colour stopped on a straight line across the page and across the card margins. It now fades out by mask (`mask-image`, solid to 40%, transparent at 100%).
+2. **The wash is softer and one recipe for all four colours.** A bone ground (5% of the audience colour over `#f4f1ea`), a radial glow behind the head (50% at the centre, eased to nothing at the edge with seven stops so there is no ring), and a light tint at the top. Live is a pale card with a soft ring of colour behind the head; this matches that feel. Written with `color-mix(... transparent)` so the colour still comes from `var(--c)`.
+3. **Desktop: the card and the headline start on one line.** The About row aligns to the top instead of centring, and the section's top padding is `clamp(110px, 9vw, 150px)`, so at 1440 the card and the colour bar both start at 130px, 70px clear of the 60px nav.
+
+Not changed: the crop, radius and head size, which Riz passed.
