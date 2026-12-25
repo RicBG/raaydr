@@ -69,15 +69,6 @@
 @media(max-width:760px){.sv2a #ph .pa{right:20px;left:20px;width:auto;top:96px;transform:none}.sv2a #ph .pl .bars{height:120px}.sv2a #ph .pa2 .num{font-size:64px;margin:8px 0 14px}.sv2a #ph .pa2 .dots{gap:4px}.sv2a #ph .pt .stack{height:220px}.sv2a #ph .pt .stamp{width:110px}.sv2a #ph .ps{padding:20px}.sv2a #ph .pa .pnt{display:none}}
 .sv2a #pw{position:relative}
 .sv2a #pw>.tx,.sv2a #pw>.vw{position:relative;z-index:1}
-.sv2a #pw .bleed{position:absolute;left:0;right:0;top:0;height:52vh;pointer-events:none;z-index:0;overflow:hidden;-webkit-mask-image:linear-gradient(#000 0,#000 40%,transparent 100%);mask-image:linear-gradient(#000 0,#000 40%,transparent 100%);background:linear-gradient(var(--c),color-mix(in srgb,var(--c) 30%,#edebe4) 34%,rgba(237,235,228,0))}
-.sv2a #pw .bleed i{position:absolute;top:-24vh;width:46vw;height:46vh;border-radius:50%;filter:blur(70px);background:var(--c);opacity:.85;animation:blf 16s ease-in-out infinite alternate}
-.sv2a #pw .bleed i:nth-child(1){left:-10vw}
-.sv2a #pw .bleed i:nth-child(2){left:28vw;background:color-mix(in srgb,var(--c) 55%,#fff);animation-duration:19s;animation-delay:-5s}
-.sv2a #pw .bleed i:nth-child(3){left:62vw;animation-duration:22s;animation-delay:-9s}
-.sv2a #pw .bleed i:nth-child(4){left:40vw;top:-8vh;width:30vw;height:30vh;background:color-mix(in srgb,var(--c) 40%,#7c4dff);opacity:.35;animation-duration:25s}
-@keyframes blf{0%{transform:translate(0,0) scale(1)}50%{transform:translate(6vw,6vh) scale(1.15)}100%{transform:translate(-5vw,2vh) scale(.92)}}
-@media(prefers-reduced-motion:reduce){.sv2a #pw .bleed i,.sv2a #appb .ph2 .wv{animation:none}}
-@media(max-width:760px){.sv2a #pw .bleed{height:34vh}}
 .sv2a #ph .pt .sc img.cv{object-fit:cover;background:none;box-shadow:0 4px 12px rgba(0,0,0,.18)}
 .sv2a #ph .pl2 .pass{background:#15151a;color:#f5f2ec;border-radius:30px;padding:24px 24px 22px;box-shadow:0 40px 90px rgba(0,0,0,.25);transform:rotate(-2deg)}
 .sv2a #ph .pl2 .hd{display:flex;align-items:center;gap:14px}
@@ -203,6 +194,35 @@
 .sv2a #end .w{display:block;width:100%;margin:30px 0 22px}
 @media(max-width:760px){.sv2a #end .fq{grid-template-columns:1fr;gap:24px}}
 /* ---- end of the prototype's rules ---- */
+
+/*
+ * ROW 9107 (Ric, 25 Dec 21:56, on the phone): "on mobile the dimensions are huge". The live site sets its
+ * text, image and video a touch smaller and he reads that as more premium, so the audience pages take the
+ * LIVE numbers, measured off origin/main (`AudiencePage.module.css`, `.display-section`) at 390 and 1440:
+ *   headline   clamp(2.25rem, 5.2vw, 4.25rem), line height .98, tracking -.02em   (36 / 68px)
+ *   body       clamp(1.05rem, 1.7vw, 1.25rem), line height 1.6, measure 52ch        (16.8 / 20px)
+ *   card       4 / 5, 24px radius, never wider than 460px                            (350 / 443px)
+ *   section    clamp(40px, 6vw, 80px) above and below, content held to 1180px        (40 / 80px)
+ *   gaps       clamp(32px, 5vw, 80px) between the copy and the card, 24px inside the copy
+ * The table of live, before and after is in the pull request and the decision record.
+ * These sit after the prototype's rules and carry the same specificity, so they win by order.
+ *
+ * The section the card sits on is plain bone (`--bone`, the site's off white): no colour gradient behind it
+ * (this reverses the earlier ruling that the audience sections carry the colour gradation). The colour lives
+ * in the card and in the small accents. The hero's own colour stops at the hero's bottom edge.
+ */
+.sv2a #ph h1{font-size:clamp(2.25rem,5.2vw,4.25rem);line-height:.98;letter-spacing:-.02em}
+.sv2a #ph .tx p{font-size:clamp(1.05rem,1.7vw,1.25rem);line-height:1.6;max-width:52ch}
+.sv2a #ph .tx{padding-left:max(var(--pad),calc((100vw - 1180px)/2))}
+.sv2a #pw{min-height:0;background:var(--bone);grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(32px,5vw,80px);padding-block:clamp(40px,6vw,80px);padding-inline:max(var(--pad),calc((100% - 1180px)/2))}
+.sv2a #pw .rl{width:48px;height:4px;border-radius:4px;margin-bottom:24px}
+.sv2a #pw h2{font-size:clamp(2.25rem,5.2vw,4.25rem);line-height:.98;letter-spacing:-.02em;max-width:16ch}
+.sv2a #pw p{font-size:clamp(1.05rem,1.7vw,1.25rem);line-height:1.6;max-width:52ch;margin-top:24px}
+.sv2a #pw p+p{margin-top:16px}
+.sv2a #pw .sbtn{margin-top:24px}
+.sv2a #pw .vw{justify-self:center;max-width:460px}
+@media(max-width:760px){.sv2a #pw{grid-template-columns:minmax(0,1fr);gap:32px}.sv2a #pw .rl{margin-bottom:20px}}
+
 
 /* two prototype base rules this page needs that `site-v2.css` does not carry at this step */
 .sv2a .solid{z-index:5}

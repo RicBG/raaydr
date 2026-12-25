@@ -19,7 +19,7 @@ import "./audience.css";
  * The prototype is one document that swaps its sections per audience (`setView`, `aud(...)`). Here each
  * audience is a real route (`/for-listeners`, `/artists`, `/tastemakers`, `/producers`, `/songwriters`)
  * and the same sections are components in the prototype's order: the colour hero with its moving piece,
- * the off white About section with the film and the colour bleed, What changes, the calculator feature,
+ * the bone About section with the film card (no colour bleed behind it, row 9107), What changes, the calculator feature,
  * a marquee, the Day One / Sign up block, and the FAQ with the footer. The listener page adds "Your
  * taste has power here" and drops the calculator and the marquee (row 8737).
  *
@@ -426,12 +426,6 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
         </section>
 
         <section id="pw" className="solid lt" aria-label="What it is for you">
-          <div className="bleed" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-            <i />
-          </div>
           <div className="tx">
             <i className="rl" />
             <h2>{audience.about.heading}</h2>
