@@ -34,6 +34,6 @@ describe("the help page", () => {
 
   it("is in the sitemap and the footer", () => {
     expect(fs.readFileSync(path.join(process.cwd(), "app", "sitemap.ts"), "utf8")).toContain('"/help"');
-    expect(fs.readFileSync(path.join(process.cwd(), "components", "Footer.tsx"), "utf8")).toContain('"/help"');
+    expect(fs.readFileSync(path.join(process.cwd(), "components", "site-v2", "SiteFooter.tsx"), "utf8")).toContain('"/help"');
   });
 });

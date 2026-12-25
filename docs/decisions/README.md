@@ -89,6 +89,7 @@ repository's own records; `raaydr-platform`'s table is the one in its own copy o
 | 2026-12-04 | [raaydr-com-verifies-itself-and-ci-runs-the-script](2026-12-04-raaydr-com-verifies-itself-and-ci-runs-the-script.md) | This repository had no GitHub Actions workflows at all, so its lint, 258 tests and build never ran on a pull request. `scripts/verify.sh` plus a workflow that runs that same script. |
 | 2026-12-10 | [terms-and-privacy-carry-no-site-navigation](2026-12-10-terms-and-privacy-carry-no-site-navigation.md) | `/terms` and `/privacy` drop the site header and footer, so the app's in-app browser is never two taps from prices or a sign in. Row 7729. |
 | 2026-12-25 | [site-v2-step-7-every-live-page-carried-into-the-new-look-and-a-contact-page](2026-12-25-site-v2-step-7-every-live-page-carried-into-the-new-look-and-a-contact-page.md) | The Pulse, About, Help, legal pages and tools carry the v2 look under one shared navigation and footer; /contact is new. |
+| 2026-12-25 | [site-v2-step-8-audience-films-in-the-live-card-and-the-referral-calculator-uses-the-width](2026-12-25-site-v2-step-8-audience-films-in-the-live-card-and-the-referral-calculator-uses-the-width.md) | The audience films go back into the live rounded card with a colour wash; the referral calculator uses the width; the dead old Nav, Footer and sections files are deleted. |
 
 > **THIS TABLE IS 20 RECORDS BEHIND, counted 4 December 2026.** `docs/decisions/` holds 31
 > records and this table lists 11. The row above was added by hand on the way past; the

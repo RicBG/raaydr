@@ -63,10 +63,10 @@
 }
 
 /* The at-a-glance table on /tools/referral-calculator (work_items 401). A table of figures that
-   reads on a phone: three columns of short text, so it never needs to scroll. */
+   reads on a phone: three columns of short text, so it never needs to scroll. It takes the full page width
+   at desktop (row 9100; it was capped at 44rem and stopped at about 700px). */
 .table {
   width: 100%;
-  max-width: 44rem;
   border-collapse: collapse;
   font-variant-numeric: tabular-nums;
 }

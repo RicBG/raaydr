@@ -20,7 +20,6 @@ const stripComments = (src: string) =>
 const PUBLISHED = [
   "app/for-listeners/page.tsx",
   "components/AboutContent.tsx",
-  "components/sections/FirstWave.tsx",
   "components/sections/Calculator.tsx",
   "lib/faqData.ts",
   "lib/waitlistOffers.ts",
@@ -73,23 +72,6 @@ describe("Day One terms", () => {
 });
 
 describe("the listener maths", () => {
-  const SOURCE = stripComments(read("components/sections/WhereYourMoneyGoes.tsx"));
-
-  it("takes costs off first and splits what is left, in two steps", () => {
-    expect(SOURCE).toContain("Step 1");
-    expect(SOURCE).toContain("Step 2");
-    expect(SOURCE.indexOf("Step 1")).toBeLessThan(SOURCE.indexOf("Step 2"));
-    expect(SOURCE).toContain("What is left splits");
-  });
-
-  it("reads every figure from the rates file and types none", () => {
-    expect(SOURCE).toContain("SPLIT.artists");
-    expect(SOURCE).toContain("SPLIT.tastemakers");
-    expect(SOURCE).toContain("SPLIT.raaydr");
-    expect(SOURCE).not.toMatch(/\b(55|35)\s?%/);
-    expect(SOURCE).not.toMatch(/up to 10%/);
-  });
-
   it("splits what is left into shares that add to exactly 100", () => {
     expect(SPLIT.artists + SPLIT.tastemakers + SPLIT.raaydr).toBe(100);
   });

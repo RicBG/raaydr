@@ -107,7 +107,7 @@ export default function ReferralCalculator({
         </div>
       </div>
 
-      <div className={styles.results}>
+      <div className={`${styles.results} ${styles.resultsWide}`}>
         <div className={`${styles.panel} ${styles.raaydr}`}>
           <p className={styles.panelName}>
             Referral money

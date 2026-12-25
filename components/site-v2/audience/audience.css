@@ -23,13 +23,16 @@
 .sv2a #pw p{font-size:clamp(19px,1.6vw,26px);line-height:1.42;font-weight:500;max-width:24em;margin-top:24px;color:#3a3833}
 .sv2a #pw p+p{margin-top:16px}
 .sv2a #pw .sbtn{margin-top:34px}
-.sv2a #pw .vw{justify-self:center;height:min(84vh,880px);aspect-ratio:9/16;max-width:100%}
+.sv2a #pw .vw{position:relative;justify-self:stretch;align-self:center;width:100%;aspect-ratio:4/5;max-height:min(92vh,1000px);min-height:min(60vh,520px);border-radius:24px;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 20%,#fff) 0%,color-mix(in srgb,var(--c) 58%,#fff) 34%,color-mix(in srgb,var(--c) 76%,#fff) 70%,color-mix(in srgb,var(--c) 66%,#fff) 100%)}
+/* THE LIVE CARD, BACK (row 9100, Ric 19:07: "I liked the way we did the videos before"): the film sits in a rounded card with a vertical wash of the audience's own colour, pale at the top and strongest behind the head, the site grain over the wash, and the figure cropped chest up so the shoulders bleed off the bottom edge. The colour is CSS and not video, which is what the transparent film is for. 24px radius and 4 / 5 are the live HaloVideo card's own (origin/main AudiencePage.module.css `.figureVideo`). */
+.sv2a #pw .vw::after{content:"";position:absolute;inset:0;z-index:2;background:url(/site-v2/img/grain.webp);background-size:180px;opacity:.5;mix-blend-mode:overlay;pointer-events:none}
 /* THE TRANSPARENT FILMS (row 9074, replacing the row 8862 multiply films): `AlphaFilm` draws a stacked-alpha MP4 through WebGL, so the silhouette keeps its colour, hair and rim light and sits on any background. No blend mode is used here. The bottom 10% fades out by mask because the film frame ends at the shoulders and a hard straight cut there is the edge Ric rejected on the home panels (row 8862); delete the mask to show the frame edge as it is. The poster, the canvas and the VP9 fallback share one box and the canvas or the fallback fades over the poster on the first frame. The source `<video>` is kept 1px and invisible rather than `display:none`, because iPhone Safari will not decode frames for a video it does not lay out. */
-.sv2a #pw .af{position:relative;width:100%;height:100%;-webkit-mask-image:linear-gradient(#000 90%,transparent);mask-image:linear-gradient(#000 90%,transparent)}
-.sv2a #pw .af-poster,.sv2a #pw .af-cv,.sv2a #pw .af-webm{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.sv2a #pw .af{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+/* CROP: the picture is 9 / 16 and the card is 4 / 5, so the picture is drawn 15% wider than the card and lifted 6%, which puts the top of the head about a third of the way down and lets the neck and shoulders run off the bottom edge. Measured on all four posters: the head starts at 25 to 27% of the picture's height. */
+.sv2a #pw .af-poster,.sv2a #pw .af-cv,.sv2a #pw .af-webm{position:absolute;left:-7.5%;top:-6%;width:115%;height:auto;aspect-ratio:432/768;object-fit:fill;pointer-events:none}
 .sv2a #pw .af-cv,.sv2a #pw .af-webm{opacity:0}
 .sv2a #pw .af-src{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
-@media(max-width:760px){.sv2a #pw{grid-template-columns:1fr;gap:10px;padding:90px 20px 70px}.sv2a #pw .vw{height:62vh;order:-1}.sv2a #pw .rl{margin-bottom:22px}}
+@media(max-width:760px){.sv2a #pw{grid-template-columns:1fr;gap:10px;padding:90px 20px 70px}.sv2a #pw .vw{order:-1;min-height:0;max-height:none}.sv2a #pw .rl{margin-bottom:22px}}
 .sv2a .mqb>div{font-size:clamp(30px,4.4vw,76px)}
 .sv2a #ph .mq{z-index:0;will-change:transform;pointer-events:none}
 .sv2a #ph .pa{position:absolute;z-index:1;right:var(--pad);top:50%;transform:translateY(-50%);width:min(40vw,580px);color:#15151a}
