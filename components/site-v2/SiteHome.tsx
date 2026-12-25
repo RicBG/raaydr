@@ -145,18 +145,41 @@ export default function SiteHome() {
     /* where the hero's wordmark sits, where the nav's does, and tell the opening where to land */
     const lgoPos = () => {
       lgo.style.transform = "";
+      lgo.style.removeProperty("--lw");
       const ftTop = H - parseFloat(getComputedStyle(ft).bottom) - ft.offsetHeight;
       const nb = ph ? 72 : 84;
-      const gapMid = (nb + ftTop) / 2 - lgo.offsetHeight / 2;
       /*
-       * PHONE ONLY (Ric, 22 December, row 8862): the middle of the gap between the nav and the headline
-       * read as too high, right under the nav bar. So on a phone the mark sits at 40% of the screen,
-       * held 72px clear of the headline so a short screen never lets it touch, and never above the
-       * middle of the gap. The flight to the nav logo reads LG from this, so it follows.
+       * `.lgo` is a zero height box: it carries both `top` and the older `bottom` rule, so its height
+       * is whatever is left between them, which is nothing, and the mark and wordmark are centred on
+       * its top edge by `align-items:center`. So `top` here is the visible CENTRE LINE of the mark,
+       * and its half height is the taller of the two images over two.
        */
-      const half = lgoWord.offsetHeight / 2;
-      const phoneMid = Math.max(gapMid, Math.min(H * 0.4, ftTop - 72 - half));
-      lgo.style.top = Math.max(nb + 12, ph ? phoneMid : gapMid) + "px";
+      const markEl = lgo.querySelector<HTMLElement>(".m");
+      const halfOf = () => Math.max(lgoWord.offsetHeight, markEl?.offsetHeight ?? 0) / 2;
+      const gapMid = (nb + ftTop) / 2;
+      let top = Math.max(nb + 12, gapMid);
+      if (ph) {
+        /*
+         * PHONE ONLY (Ric, 25 December, row 9074, after his own line on a screenshot): the mark and
+         * wordmark are centred at 36% of the VISIBLE viewport. `H` is `innerHeight`, which on iPhone
+         * Safari is the visible height with the toolbars showing, not the layout viewport. The mark
+         * keeps 64px clear of the headline; where 36% would put it closer than that, the mark is
+         * scaled down (never moved up) until it fits, down to 55% of its size. On a very short
+         * screen (390x664 with Safari's bars) 36% plus 64px of clearance does not exist at any
+         * size, so the 36% line holds and the clearance shrinks to what is left, never below 40px,
+         * and only past that does the mark move up.
+         */
+        const centre = H * 0.36;
+        const avail = ftTop - 64 - centre;
+        let half = halfOf();
+        if (half > 0 && half > avail) {
+          const base = parseFloat(getComputedStyle(lgo).getPropertyValue("--lw")) || 200;
+          lgo.style.setProperty("--lw", base * Math.max(0.55, Math.max(avail, 0) / half) + "px");
+          half = halfOf();
+        }
+        top = Math.max(nb + 12, Math.min(centre, ftTop - 40 - half));
+      }
+      lgo.style.top = top + "px";
       const r = lgo.getBoundingClientRect();
       const w = lgoWord.getBoundingClientRect();
       const k = navLogo.getBoundingClientRect();
