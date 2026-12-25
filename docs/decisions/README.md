@@ -88,6 +88,7 @@ repository's own records; `raaydr-platform`'s table is the one in its own copy o
 | 2026-10-01 | [the-opening-plays-on-the-first-load-of-a-session](2026-10-01-the-opening-plays-on-the-first-load-of-a-session.md) | The first-load curtain plays the Opening on the first load of a session, 3.5 second hold, about 4.5 seconds in all whatever the page is doing, `?opening=1` replays it; every later load keeps the short curtain. |
 | 2026-12-04 | [raaydr-com-verifies-itself-and-ci-runs-the-script](2026-12-04-raaydr-com-verifies-itself-and-ci-runs-the-script.md) | This repository had no GitHub Actions workflows at all, so its lint, 258 tests and build never ran on a pull request. `scripts/verify.sh` plus a workflow that runs that same script. |
 | 2026-12-10 | [terms-and-privacy-carry-no-site-navigation](2026-12-10-terms-and-privacy-carry-no-site-navigation.md) | `/terms` and `/privacy` drop the site header and footer, so the app's in-app browser is never two taps from prices or a sign in. Row 7729. |
+| 2026-12-25 | [site-v2-step-7-every-live-page-carried-into-the-new-look-and-a-contact-page](2026-12-25-site-v2-step-7-every-live-page-carried-into-the-new-look-and-a-contact-page.md) | The Pulse, About, Help, legal pages and tools carry the v2 look under one shared navigation and footer; /contact is new. |
 
 > **THIS TABLE IS 20 RECORDS BEHIND, counted 4 December 2026.** `docs/decisions/` holds 31
 > records and this table lists 11. The row above was added by hand on the way past; the
@@ -101,4 +102,3 @@ repository's own records; `raaydr-platform`'s table is the one in its own copy o
 > from each record's own `About:` line and regenerates it on `main` so branches never touch it.
 > Porting it here is a real job with an owner, not a line to add while passing. Raised on the
 > board.
-| 2026-12-25 | [site-v2-step-7-every-live-page-carried-into-the-new-look-and-a-contact-page](2026-12-25-site-v2-step-7-every-live-page-carried-into-the-new-look-and-a-contact-page.md) | The Pulse, About, Help, legal pages and tools carry the v2 look under one shared navigation and footer; /contact is new. |
