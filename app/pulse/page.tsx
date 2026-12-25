@@ -44,7 +44,7 @@ export default function PulseIndex() {
   };
 
   return (
-    <main className={styles.page}>
+    <main className={`v2p ${styles.page}`}>
       <JsonLd data={blogSchema} />
 
       <header className={`container ${styles.header}`}>

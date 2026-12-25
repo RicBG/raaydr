@@ -15,5 +15,5 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function Page() {
-  return <LegalDocument doc={readHelp()} current="/help" audience="listeners" eyebrow="Help" showLegalLinks={false} />;
+  return <LegalDocument doc={readHelp()} current="/help" eyebrow="Help" showLegalLinks={false} />;
 }

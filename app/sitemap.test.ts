@@ -17,6 +17,7 @@ describe("sitemap", () => {
   it("lists the calculator page and every post", () => {
     const urls = sitemap().map((e) => e.url);
     expect(urls).toContain("https://raaydr.com/tools/streaming-royalty-calculator");
+    expect(urls).toContain("https://raaydr.com/contact");
     expect(urls).toContain("https://raaydr.com/pulse/split-sheet-template");
     expect(urls).toContain("https://raaydr.com/pulse/prs-vs-ppl-uk-royalties");
   });

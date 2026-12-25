@@ -212,7 +212,7 @@
  * home branch, row 8820), so this does it from the page. Raised on row 8820 as a question for Riz: the
  * clean fix is one line in `Nav.tsx` and one in the layout's footer gate.
  */
-body:has(.sv2a) :is(header,footer):not(.sv2a *){display:none!important}
+body:has(.sv2a:not(.sv2p)) :is(header,footer):not(.sv2a *){display:none!important}
 
 /* the Join block: the site's own form (listeners, artists) or the application link (the other three) */
 .sv2a #join .jf,.sv2a #join .ja{width:min(560px,100%);display:flex;flex-direction:column;align-items:center;text-align:left}

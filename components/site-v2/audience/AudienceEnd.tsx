@@ -1,10 +1,6 @@
-import Link from "next/link";
-import CookieSettingsLink from "@/components/CookieSettingsLink";
 import JsonLd from "@/components/JsonLd";
-import { LEGAL_LINKS, REGISTRATION } from "@/lib/legalChrome";
-import { platformLoginUrl } from "@/lib/siteConfig";
-import { socialAccounts } from "@/lib/socials";
 import { AUDIENCE_FAQ } from "./audienceData";
+import { FooterColumns } from "../SiteFooter";
 
 /*
  * THE END OF EVERY AUDIENCE PAGE: the quick questions and the footer (prototype v0.21 `#end`, row 8820).
@@ -31,14 +27,6 @@ const faqSchema = {
   })),
 };
 
-const WHO = [
-  { href: "/for-listeners", label: "I’m a listener" },
-  { href: "/artists", label: "I’m an artist" },
-  { href: "/producers", label: "I’m a producer" },
-  { href: "/songwriters", label: "I’m a songwriter" },
-  { href: "/tastemakers", label: "I’m a tastemaker" },
-] as const;
-
 export default function AudienceEnd() {
   return (
     <section id="end" className="solid" aria-label="Questions and links">
@@ -54,68 +42,7 @@ export default function AudienceEnd() {
           ))}
         </div>
       </div>
-      <div className="cols">
-        <div>
-          <h4>RAAYDR</h4>
-          <Link href="/#how3" data-to="how3">
-            How it works
-          </Link>
-          <Link href="/about">About</Link>
-          <Link href="/#money" data-to="money">
-            Calculator
-          </Link>
-          <Link href="/pulse">Posts</Link>
-        </div>
-        <div>
-          <h4>Who it’s for</h4>
-          {WHO.map((w) => (
-            <Link key={w.href} href={w.href}>
-              {w.label}
-            </Link>
-          ))}
-        </div>
-        <div>
-          <h4>Get RAAYDR</h4>
-          <a href="#join" data-to="join">
-            Sign up now
-          </a>
-          <Link href="/#appb" data-to="appb">
-            Get the app
-          </Link>
-          <a href={platformLoginUrl}>Log in</a>
-        </div>
-        <div>
-          <h4>Company</h4>
-          <Link href="/help">Help</Link>
-          <a href="mailto:help@raaydr.com">help@raaydr.com</a>
-        </div>
-        <div>
-          <h4>Follow RAAYDR</h4>
-          <div className="fs">
-            {socialAccounts.map(({ label, href, Icon }) => (
-              <a key={label} href={href} aria-label={`RAAYDR on ${label}`} target="_blank" rel="noopener noreferrer">
-                <Icon aria-hidden="true" width={20} height={20} />
-              </a>
-            ))}
-          </div>
-          {socialAccounts.map(({ label, href }) => (
-            <a key={label} href={href} target="_blank" rel="noopener noreferrer">
-              {label}
-            </a>
-          ))}
-        </div>
-      </div>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="w" src="/site-v2/img/word.svg" alt="RAAYDR" />
-      <div className="legal">
-        {LEGAL_LINKS.map((l) => (
-          <Link key={l.href} href={l.href}>
-            {l.label}
-          </Link>
-        ))}
-        <CookieSettingsLink />
-        <span>© 2026 RAAYDR. {REGISTRATION}</span>
-      </div>
+      <FooterColumns />
     </section>
   );
 }

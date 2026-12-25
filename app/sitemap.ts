@@ -17,6 +17,7 @@ const STATIC_ROUTES = [
   "/website-terms",
   "/cookies",
   "/help",
+  "/contact",
   "/pulse",
   "/tools/streaming-royalty-calculator",
   "/tools/referral-calculator",

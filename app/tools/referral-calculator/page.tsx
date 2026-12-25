@@ -47,7 +47,7 @@ const FAQ: FaqItem[] = [
 
 export default function ReferralCalculatorPage() {
   return (
-    <main className={styles.page}>
+    <main className={`v2p ${styles.page}`}>
       <header className={`container ${styles.header}`}>
         <p className="eyebrow">Free tool</p>
         <h1 className={`display-section ${styles.title}`}>Referral calculator</h1>

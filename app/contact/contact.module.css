@@ -1,0 +1,135 @@
+/* /contact. A heading and a short line, then a grid of cards that fills the width: `auto-fill` with a floor, so a
+   phone gets one column, a tablet two and a laptop three, with no breakpoint naming any of them. The email card
+   takes two tracks where there are three or more, because it is the thing the page is for. */
+
+.header {
+  padding: clamp(40px, 7vw, 96px) var(--gutter) clamp(24px, 3vw, 40px);
+  display: grid;
+  gap: 14px;
+}
+
+.title {
+  margin-top: 4px;
+}
+
+.lead {
+  font-size: clamp(1.15rem, 1.8vw, 1.6rem);
+  line-height: 1.4;
+  max-width: 30ch;
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: clamp(14px, 1.8vw, 24px);
+  padding-bottom: clamp(72px, 10vw, 140px);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: clamp(24px, 2.6vw, 40px);
+  background: var(--stone);
+  border-radius: 28px;
+}
+
+@media (min-width: 900px) {
+  .main {
+    grid-column: span 2;
+    background: var(--ink);
+    color: var(--canvas);
+  }
+}
+
+@media (min-width: 900px) {
+  .wide {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 899px) {
+  .main {
+    background: var(--ink);
+    color: var(--canvas);
+  }
+}
+
+.cardHeading {
+  font-size: clamp(1.4rem, 2vw, 2rem);
+}
+
+.email {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.9rem, 4.6vw, 4.2rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  transition: text-decoration-color 0.25s ease;
+}
+
+.email:hover {
+  text-decoration-color: currentColor;
+}
+
+.main :focus-visible {
+  outline-color: var(--canvas);
+}
+
+.text {
+  max-width: 46ch;
+  line-height: 1.5;
+  color: color-mix(in srgb, currentColor 78%, transparent);
+}
+
+.main .text {
+  margin-bottom: 4px;
+}
+
+.socials {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.social {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 20px 0 16px;
+  border-radius: 60px;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  font-weight: 500;
+  transition: background-color 0.25s ease, transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.social:hover {
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+}
+
+.social:active {
+  transform: scale(0.95);
+}
+
+.socialIcon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social,
+  .email {
+    transition: none;
+  }
+}

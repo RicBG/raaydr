@@ -53,7 +53,7 @@ export default function AboutContent() {
   }, []);
 
   return (
-    <main className={styles.page}>
+    <main className={`v2p ${styles.page}`}>
       <section className={styles.content}>
         <div className="container">
           <p className="eyebrow">About</p>

@@ -1,0 +1,61 @@
+/*
+ * THE INNER PAGES IN THE NEW LOOK (site v2, row 9077).
+ *
+ * The Pulse, About, Help, Contact, the four legal pages and the two tools keep their words, their structure,
+ * their URLs and their metadata. What changes is the look, so they read as the same site as the home page
+ * and the audience pages: the new navigation and footer (`PageChrome`), the new type (Clash, tight, large),
+ * the new button, the v2 gutters, and the page ground, which is the bone the pale sections of the audience
+ * pages use (`--canvas`, #f5f2ec, the same value).
+ *
+ * TWO SCOPES, KEPT APART ON PURPOSE.
+ *  - `.sv2p` is the wrapper `PageChrome` puts round the navigation and the footer. It borrows `.sv2` for the nav's
+ *    and footer's own rules and has to undo the one thing `.sv2` does that a footer must not: it paints a fixed
+ *    black layer behind the page (`.sv2::before`, z-index -2), which would have turned every inner page black.
+ *  - `main.v2p` is the page itself. It is NOT inside `.sv2`, so none of the scene's resets (`img{display:inline;
+ *    max-width:none}`, `a{color:inherit}`) reach the old components the pages are built from (the calculators, the
+ *    FAQ accordion, the post body). Everything below is scoped to it, so nothing here can touch the home page.
+ */
+
+/* the chrome wrappers */
+.sv2.sv2p::before{display:none}
+.sv2.sv2p{overflow:visible}
+
+/* the footer stands alone on these pages: no questions above it, so the columns start at the top of the block */
+.sv2p #end .cols{margin-top:0}
+
+/* the page */
+main.v2p{
+  --gutter:clamp(20px,3.4vw,56px);
+  --content-width:1560px;
+  padding-top:80px;
+  min-height:100svh;
+}
+@media(max-width:700px){main.v2p{padding-top:72px}}
+
+.v2p h1,.v2p h2,.v2p h3{letter-spacing:-.04em;line-height:1.02;word-spacing:.07em;text-wrap:balance}
+.v2p h1{line-height:.96}
+.v2p .display-section{font-size:clamp(46px,7.4vw,124px);line-height:.94}
+.v2p .eyebrow{font-size:12px;letter-spacing:.16em}
+
+/* the button is the home page's `.sbtn`: violet pill, 54px, springs back on press */
+.v2p .btn{
+  background:#7c4dff;color:#fff;min-height:54px;padding:0 28px;font-size:17px;border-radius:60px;
+  transition:transform .42s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease;
+}
+.v2p .btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px rgba(124,77,255,.7)}
+.v2p .btn:active{transform:scale(.95);box-shadow:none}
+.v2p .btn:disabled,.v2p .btn[aria-disabled="true"]{opacity:.6;cursor:default;transform:none;box-shadow:none}
+
+/* focus on the pale ground: the home page's cyan ring is 1.8:1 on bone, so here it is the deep violet (7.5:1) */
+.v2p :focus-visible{outline:3px solid var(--brand-deep);outline-offset:4px;border-radius:8px}
+
+/* a pill that is not the main action, for pairs of buttons */
+.v2p .ghost{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:54px;padding:0 28px;border-radius:60px;
+  font-weight:500;font-size:17px;line-height:1;color:var(--ink);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 38%,transparent);
+  transition:transform .42s cubic-bezier(.34,1.56,.64,1),background-color .25s ease,box-shadow .25s ease;
+}
+.v2p .ghost:hover{background:color-mix(in srgb,var(--ink) 7%,transparent);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.v2p .ghost:active{transform:scale(.95)}
+
+@media (prefers-reduced-motion:reduce){.v2p .btn,.v2p .ghost{transition:none}}

@@ -4,8 +4,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import LenisProvider from "@/components/LenisProvider";
 import RouteTransition from "@/components/RouteTransition";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
+import { PageFooter, PageHeader } from "@/components/site-v2/PageChrome";
 import AudienceGate from "@/components/AudienceGate";
 import ChromeGate from "@/components/ChromeGate";
 import { LegalFooter, LegalHeader } from "@/components/LegalChrome";
@@ -107,13 +106,18 @@ export default function RootLayout({
         <JsonLd data={websiteSchema} />
         <div className="grain-overlay" aria-hidden="true" />
         <LenisProvider>
-          <ChromeGate legal={<LegalHeader />}>
-            <Nav />
-          </ChromeGate>
+          {/* The new navigation and footer (site v2, row 9077). The home page and the five audience pages
+              draw their own, so the gate stands these down on them; the two legal only pages keep the
+              link free chrome that row 7729 gave them. */}
+          <AudienceGate>
+            <ChromeGate legal={<LegalHeader />}>
+              <PageHeader />
+            </ChromeGate>
+          </AudienceGate>
           <RouteTransition>{children}</RouteTransition>
           <AudienceGate>
             <ChromeGate legal={<LegalFooter />}>
-              <Footer />
+              <PageFooter />
             </ChromeGate>
           </AudienceGate>
         </LenisProvider>

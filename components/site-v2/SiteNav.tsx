@@ -44,7 +44,13 @@ const CARDS: readonly Card[] = [
   { href: "/tastemakers", c: "#e585ac", img: "h_tastemakers", art: "I’m a", role: "tastemaker", line: "Put someone on, get paid" },
 ];
 
-export default function SiteNav() {
+/**
+ * `home` is true on the home page and the five audience pages, which have a Day One block of their own to
+ * scroll to. Everywhere else (row 9077: the Pulse, About, Help, the legal pages, the tools, Contact) there is
+ * no `#join` on the page, so "Sign up now" goes to the one on the home page.
+ */
+export default function SiteNav({ home = true }: { home?: boolean }) {
+  const join = home ? "#join" : "/#join";
   const [open, setOpen] = useState(false);
   const openRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -105,6 +111,7 @@ export default function SiteNav() {
             </div>
           </div>
           <Link href="/pulse">Posts</Link>
+          <Link href="/about">About</Link>
         </div>
         <span className="sp" />
         <span className="so">
@@ -120,7 +127,7 @@ export default function SiteNav() {
         <Link className="lg" href="/#appb" data-to="appb">
           Get the app
         </Link>
-        <Link className="sbtn" href="#join" data-to="join">
+        <Link className="sbtn" href={join} data-to="join">
           Sign up now
         </Link>
         <button
@@ -158,10 +165,16 @@ export default function SiteNav() {
         <Link href="/pulse" onClick={() => setOpen(false)}>
           Posts
         </Link>
+        <Link href="/about" onClick={() => setOpen(false)}>
+          About
+        </Link>
+        <Link href="/contact" onClick={() => setOpen(false)}>
+          Contact
+        </Link>
         <Link href="/#appb" data-to="appb" onClick={() => setOpen(false)}>
           Get the app
         </Link>
-        <Link className="sbtn ink" href="#join" data-to="join" onClick={() => setOpen(false)}>
+        <Link className="sbtn ink" href={join} data-to="join" onClick={() => setOpen(false)}>
           Sign up now
         </Link>
       </div>
