@@ -101,3 +101,4 @@ repository's own records; `raaydr-platform`'s table is the one in its own copy o
 > from each record's own `About:` line and regenerates it on `main` so branches never touch it.
 > Porting it here is a real job with an owner, not a line to add while passing. Raised on the
 > board.
+| 2026-12-25 | [site-v2-step-7-every-live-page-carried-into-the-new-look-and-a-contact-page](2026-12-25-site-v2-step-7-every-live-page-carried-into-the-new-look-and-a-contact-page.md) | The Pulse, About, Help, legal pages and tools carry the v2 look under one shared navigation and footer; /contact is new. |
