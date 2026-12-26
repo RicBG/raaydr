@@ -1,10 +1,10 @@
-# The privacy policy says RAAYDR is for people aged 13 and over
+# The privacy policy and the terms say RAAYDR is for people aged 13 and over
 
 - **Date:** 26 December 2026
 - **Decided by:** Ric, 26 December 2026 at 11:45: "could we change raaydr to 13+", carried by `claude-chat` on board row 9224. The 13 and over rule itself is Rulebook G5-49 (9 October 2026).
-- **Related:** board rows 9224, 9218, 9196; Rulebook G5-49; `docs/decisions/2026-10-30-a-teenager-gets-teenage-defaults.md` in `raaydr-platform`
+- **Related:** board rows 9224, 9299, 9218, 9196; Rulebook G5-49; `docs/decisions/2026-10-30-a-teenager-gets-teenage-defaults.md` in `raaydr-platform`
 - **Status:** DECIDED
-- **About:** the Age paragraph of `content/legal/privacy.md` now says 13 and over, with 18 or over for artists, producers, songwriters and tastemakers, and names the two teen defaults that exist in production.
+- **About:** the Age paragraph (and, from row 9299, section 2 of `content/legal/terms.md`) of `content/legal/privacy.md` now says 13 and over, with 18 or over for artists, producers, songwriters and tastemakers, and names the two teen defaults that exist in production.
 
 ## The decision
 
@@ -18,7 +18,7 @@ The privacy policy is the page the Google Play listing points at. It said 18 and
 
 - **List all three teen defaults from the Rulebook line.** Rejected: "no marketing unless ticked" is not enforced anywhere yet. `may_receive_marketing()` exists in migration `20261030060000` but nothing outside that migration calls it (searched migrations, `apps`, `packages`, `scripts` on `raaydr-platform` main), and the teen decision record lists wiring it into the Day One send path as not done. A policy sentence promising it would be a claim nobody enforces.
 - **Leave the "Last updated" date alone.** Rejected: a changed policy under an old date misleads. Easy to revert if Ric prefers to keep the approved date.
-- **Edit terms.md too.** Rejected: not in the brief. Listed below instead.
+- **Edit terms.md too.** Rejected at first (not in the brief), then done on row 9299: see the addendum below.
 
 ## Evidence
 
@@ -29,5 +29,9 @@ The privacy policy is the page the Google Play listing points at. It said 18 and
 
 ## What this does not decide
 
-- `content/legal/terms.md` still says, in section 2, "You must be 18 or over to hold an account." and, in the not allowed list, "sexual content involving anyone under 18" (the second is fine and unrelated). The first now contradicts the privacy policy. Not changed here.
+- The "sexual content involving anyone under 18" line in the terms not allowed list is about content, not who may join, and is unchanged.
 - Whether the marketing default should be added to the policy once it is wired.
+
+## Addendum, row 9299 (Ric yes, 26 December 2026 at 16:20): the terms page
+
+Google Play now declares RAAYDR as 13 and over, and `terms.md` section 2 said "You must be 18 or over to hold an account", which a reviewer could reject the app on. That bullet now carries the same sentence as the privacy Age paragraph, word for word, so the two pages cannot disagree. It names no money for under 18s, because the app has none. The terms "Last updated" line moves from 29 October 2026 to 26 December 2026. **The version number stays 1.3**: whether a changed age rule needs 1.4, and whether anyone must accept again, is not this change's to decide. `lib/legal.test.ts` pins the sentence on both pages. Only one age line in `terms.md` was changed; the only other mention of 18 is the content rule above.

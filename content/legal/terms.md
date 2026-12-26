@@ -1,6 +1,6 @@
 # Terms of service
 
-*Version 1.3. Last updated 29 October 2026.*
+*Version 1.3. Last updated 26 December 2026.*
 
 ## 1. Who we are and how these terms work
 
@@ -12,7 +12,7 @@ We have written them in plain English on purpose. If anything is unclear, ask us
 
 ## 2. Accounts, roles and access
 
-- You must be 18 or over to hold an account.
+- RAAYDR is for people aged 13 and over. Artists, producers, songwriters and tastemakers must be 18 or over. If you are 13 to 17 and you listen, your profile stays out of public listings, and tracks marked explicit are shown but will not play.
 - Joining RAAYDR is by invite or access code while we grow. One account can hold more than one role: listener, artist, producer or songwriter, tastemaker.
 - Keep your login safe. You are responsible for what happens on your account.
 - **Nothing on RAAYDR plays without a listener subscription**, because every play is paid for by a subscriber. Artists can always play their own uploads. Tastemakers get catalogue access as part of the role (section 8).
