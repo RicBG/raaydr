@@ -97,7 +97,7 @@ export default function Calculator({ variant = "home" }: { variant?: "home" | "a
           <div className="cm">
             <div className="r ra">
               <span className="nm">
-                <img src="/site-v2/img/mark.svg" alt="" />
+                <img loading="lazy" decoding="async" src="/site-v2/img/mark.svg" alt="" />
                 On RAAYDR
               </span>
               <output id="mo" htmlFor="f1">

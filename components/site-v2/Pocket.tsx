@@ -62,11 +62,11 @@ function Discover({ slot }: { slot: string }) {
             </svg>
           </i>
         </div>
-        <img className="bn" src="/site-v2/img/d_banner.webp" alt="" />
+        <img loading="lazy" decoding="async" className="bn" src="/site-v2/img/d_banner.webp" alt="" />
         <p className="wi">Ways in</p>
         <div className="w3">
           <div className="k3 ku">
-            <img src="/site-v2/img/d_up.webp" alt="" />
+            <img loading="lazy" decoding="async" src="/site-v2/img/d_up.webp" alt="" />
             <em>Upcoming</em>
             <b>
               Out Friday<small>3 days to go</small>
@@ -83,11 +83,11 @@ function Discover({ slot }: { slot: string }) {
             </b>
           </div>
           <div className="k3 km">
-            <img src="/site-v2/img/d_moods2.webp" alt="" />
+            <img loading="lazy" decoding="async" src="/site-v2/img/d_moods2.webp" alt="" />
             <b>Moods</b>
           </div>
         </div>
-        <img className="rr" src="/site-v2/img/d_radar2.webp" alt="" />
+        <img loading="lazy" decoding="async" className="rr" src="/site-v2/img/d_radar2.webp" alt="" />
         <nav className="tbr" aria-hidden="true">
           <span className="on">Discover</span>
           <span>Search</span>
@@ -118,7 +118,7 @@ function Player({
   const area = `${SAMPLE_WAVE_PATH} L${x1},${bottom} L${x0},${bottom} Z`;
   return (
     <div className={`pp pl ${slot}`}>
-      <img src="/site-v2/img/player3.webp" alt="" />
+      <img loading="lazy" decoding="async" src="/site-v2/img/player3.webp" alt="" />
       <svg className="aw" viewBox="0 0 900 1841" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <linearGradient id="awu" x1="0" y1={top} x2="0" y2={bottom} gradientUnits="userSpaceOnUse">
@@ -224,7 +224,7 @@ export default function Pocket() {
   const slot = (k: number) => `s${(k - now + 4) % 4}`;
   const screenshot = (k: number, src: string) => (
     <div className={`pp ${slot(k)}`}>
-      <img src={src} alt="" />
+      <img loading="lazy" decoding="async" src={src} alt="" />
     </div>
   );
 

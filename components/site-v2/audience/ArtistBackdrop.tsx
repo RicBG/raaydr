@@ -21,15 +21,37 @@ import { calm } from "./motion";
  */
 const PageSpectraNoise = dynamic(() => import("@/components/PageSpectraNoise"), { ssr: false });
 
-/** Fixed behind the pale sections: live's amber wave on cream, with the grain the shader carries. */
+/**
+ * Fixed behind the pale sections: live's amber wave on cream, with the grain the shader carries.
+ *
+ * ONE CANVAS AT A TIME (row 9285 note D, Ric: "make sure we're not killing speed"). The hero's film is a WebGL canvas and the
+ * RAAYDR+ block's dots are another. Both sit on opaque sections, so while either is on screen this background is behind
+ * something solid: it is held (the last frame stays on the canvas, nothing is rebuilt) and runs again when they have gone.
+ * The film and the dots stop themselves off screen already, so at most one of the three is drawing at any moment.
+ */
 export function ArtistNoise() {
   const [on, setOn] = useState(false);
+  const [held, setHeld] = useState(false);
   useEffect(() => setOn(!calm()), []);
+  useEffect(() => {
+    if (!on || typeof IntersectionObserver === "undefined") return;
+    const solid = ["#pw", "#plus"].map((q) => document.querySelector(q)).filter((el): el is Element => !!el);
+    const seen = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) seen.add(e.target);
+        else seen.delete(e.target);
+      }
+      setHeld(seen.size > 0);
+    });
+    solid.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [on]);
   return (
     <div className="nb" aria-hidden="true">
       {on && (
         <LazyMount eager persistent style={{ position: "absolute", inset: 0 }}>
-          <PageSpectraNoise audience="artists" />
+          <PageSpectraNoise audience="artists" paused={held} />
         </LazyMount>
       )}
     </div>

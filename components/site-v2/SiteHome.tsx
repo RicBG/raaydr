@@ -7,6 +7,7 @@ import { PRICING } from "@/lib/raaydrRates";
 import AudienceEnd from "./audience/AudienceEnd";
 import { faqData } from "@/lib/faqData";
 import { createDayOneDots } from "./audience/dayOneDots";
+import { usePauseOffscreen } from "./audience/motion";
 import Calculator from "./Calculator";
 import { createEngine, type LightState, type SceneFrame } from "./engine";
 import { c01, io, mix, P } from "./math";
@@ -80,6 +81,7 @@ type Box = { x: number; y: number; w: number };
 
 export default function SiteHome() {
   const rootRef = useRef<HTMLDivElement>(null);
+  usePauseOffscreen(rootRef);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [opening, setOpening] = useState(true);
   const [tally] = useState(createTally);

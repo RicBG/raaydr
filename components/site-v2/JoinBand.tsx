@@ -16,7 +16,7 @@ export default function JoinBand() {
       </div>
       <div className="tx">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="m" src="/site-v2/img/mark.svg" alt="" />
+        <img loading="lazy" decoding="async" className="m" src="/site-v2/img/mark.svg" alt="" />
         <h2>
           Your ears.
           <br />

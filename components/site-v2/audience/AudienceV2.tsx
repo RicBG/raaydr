@@ -11,6 +11,7 @@ import { ARTIST_HERO, AUDIENCE_FAQ_KEY, type Audience } from "./audienceData";
 import { faqData } from "@/lib/faqData";
 import { createDayOneDots } from "./dayOneDots";
 import AudienceEnd from "./AudienceEnd";
+import { usePauseOffscreen } from "./motion";
 import TapeRows from "../shared/TapeRows";
 import AlphaFilm from "./AlphaFilm";
 import Calculator from "../Calculator";
@@ -229,6 +230,7 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const dotsRef = useRef<HTMLCanvasElement>(null);
   const plusDotsRef = useRef<HTMLCanvasElement>(null);
+  usePauseOffscreen(rootRef);
   const { colour } = audience;
 
   /* The artist number starts at nothing and counts up. It is server rendered at its final value, so a

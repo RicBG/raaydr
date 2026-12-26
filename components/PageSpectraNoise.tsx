@@ -157,6 +157,11 @@ export interface PageSpectraNoiseProps {
   warpAmount?: number;
   speed?: number;
   resolutionScale?: number;
+  /**
+   * Hold the loop and leave the last frame on the canvas (row 9285 note D: at most one WebGL surface running at a time).
+   * The page that mounts this passes true while another canvas is on screen. Changing it never rebuilds the context.
+   */
+  paused?: boolean;
   style?: CSSProperties;
 }
 
@@ -172,9 +177,12 @@ export default function PageSpectraNoise({
   // lever that keeps motion fluid without slowing it. The wave is a soft,
   // out-of-focus ambient, so sub-native resolution is visually indistinct.
   resolutionScale = 0.75,
+  paused = false,
   style
 }: PageSpectraNoiseProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const pausedRef = useRef(paused);
+  const syncRef = useRef<() => void>(() => {});
   const [webglSupported, setWebglSupported] = useState(true);
   const colors = AUDIENCE_COLORS[audience];
 
@@ -316,7 +324,20 @@ export default function PageSpectraNoise({
       running = false;
       cancelAnimationFrame(animationFrame);
     };
-    const releaseGate = createRenderGate(canvas, startRaf, stopRaf);
+    /* the gate says whether the canvas is on screen in a visible tab; `paused` says whether the page wants it held anyway */
+    let gateOn = false;
+    syncRef.current = () => (gateOn && !pausedRef.current ? startRaf() : stopRaf());
+    const releaseGate = createRenderGate(
+      canvas,
+      () => {
+        gateOn = true;
+        syncRef.current();
+      },
+      () => {
+        gateOn = false;
+        syncRef.current();
+      }
+    );
 
     return () => {
       releaseGate();
@@ -328,6 +349,11 @@ export default function PageSpectraNoise({
       gl!.getExtension('WEBGL_lose_context')?.loseContext();
     };
   }, [audience, colorIntensity, noiseIntensity, scanlineIntensity, scanlineFrequency, warpAmount, speed, resolutionScale, colors.primary, colors.secondary, colors.accent]);
+
+  useEffect(() => {
+    pausedRef.current = paused;
+    syncRef.current();
+  }, [paused]);
 
   if (!webglSupported) {
     return (

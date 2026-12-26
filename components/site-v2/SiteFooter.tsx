@@ -88,7 +88,7 @@ export function FooterColumns({ home = true }: { home?: boolean }) {
         </div>
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="w" src="/site-v2/img/word.svg" alt="RAAYDR" />
+      <img loading="lazy" decoding="async" className="w" src="/site-v2/img/word.svg" alt="RAAYDR" />
       <div className="legal">
         {LEGAL_LINKS.map((l) => (
           <Link key={l.href} href={l.href}>

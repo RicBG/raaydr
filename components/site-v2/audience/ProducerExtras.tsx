@@ -207,10 +207,10 @@ export function OwedNotice() {
           <ol aria-live="polite" aria-relevant="additions">
             {list.map(({ n, track }, i) => (
               <li key={n} className={`nt${i === 0 ? " top" : ""}${fresh && i === 0 ? " fresh" : ""}`} style={style({ "--i": i })}>
-                <img src={`/covers/${track.file}`} alt="" width={52} height={52} />
+                <img loading="lazy" decoding="async" src={`/covers/${track.file}`} alt="" width={52} height={52} />
                 <span className="nx">
                   <small>
-                    <img src="/site-v2/img/mark.svg" alt="" width={14} height={14} />
+                    <img loading="lazy" decoding="async" src="/site-v2/img/mark.svg" alt="" width={14} height={14} />
                     RAAYDR <em>{i === 0 ? "now" : "earlier"}</em>
                   </small>
                   <span className="nm">
@@ -287,7 +287,7 @@ export function CataloguePlus({ role, dotsRef }: { role: Role; dotsRef?: RefObje
             {CATALOGUE.map((c, i) => (
               <li key={c.file} style={style({ "--i": i })}>
                 <button type="button" aria-pressed={pick === i} onClick={() => setPick(i)}>
-                  <img className="cv" src={`/covers/${c.file}`} alt="" width={48} height={48} />
+                  <img loading="lazy" decoding="async" className="cv" src={`/covers/${c.file}`} alt="" width={48} height={48} />
                   <span className="cn">
                     {c.title}
                     <small>{c.artist}</small>

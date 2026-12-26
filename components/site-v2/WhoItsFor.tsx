@@ -33,7 +33,7 @@ export default function WhoItsFor() {
               ))}
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="sl" src={`/site-v2/img/${p.sil}.webp`} alt="" />
+            <img loading="lazy" decoding="async" className="sl" src={`/site-v2/img/${p.sil}.webp`} alt="" />
             <div className="ct">
               <h3>{p.label}</h3>
               <p>{p.copy}</p>
