@@ -46,6 +46,13 @@ describe("each page's own FAQ set (row 9194)", () => {
     });
   }
 
+  it("names no rival service on the artist or listener pages, in the page or in its JSON-LD (row 9275)", () => {
+    for (const key of ["artists", "listeners"] as const) {
+      const { html } = render(key);
+      expect(html.toLowerCase()).not.toContain("spotify");
+    }
+  });
+
   it("opens the first question only", () => {
     const { html } = render("home");
     expect((html.match(/<details open/g) ?? []).length).toBe(1);

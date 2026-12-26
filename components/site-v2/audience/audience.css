@@ -620,7 +620,7 @@ body:has(.sv2a:not(.sv2p)) :is(header,footer):not(.sv2a *){display:none!importan
  *  3. the type moment is a pinboard: masking tape chores that get struck out, the hand-written lines, a tape band for the payoff;
  *  4. Bring your fans: the monthly figure is solid type, the section gets live's grain and the attention wave;
  *  5. the pledges are one signed page, not four boxes;  6. one fan, one month, shares only;
- *  7. RAAYDR+ is black with the moving dots;  8. the closing field is live's `LiquidGradient`.
+ *  7. RAAYDR+ is black with the moving dots;  8. the closing field is a CSS mesh of the brand colours (row 9275).
  */
 .sv2art .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sv2a.sv2art .nb{position:fixed;inset:0;z-index:1;pointer-events:none;background:var(--bone)}
@@ -717,11 +717,17 @@ body:has(.sv2a:not(.sv2p)) :is(header,footer):not(.sv2a *){display:none!importan
 .sv2a.sv2u.sv2art #plus .soon{display:block;margin-top:30px;padding:0;border-radius:0;background:none;box-shadow:none;max-width:46ch;font:12px/1.7 SpaceM,monospace;letter-spacing:.05em;color:rgba(245,242,236,.78)}
 .sv2a.sv2u.sv2art #plus .pv{max-width:640px;box-shadow:0 0 0 1px rgba(245,242,236,.16),0 0 140px color-mix(in srgb,var(--c) 34%,transparent),0 40px 90px rgba(0,0,0,.65)}
 
-/* 8. the closing call to action: live's `LiquidGradient`, with its own default colours and cream base, untouched (the static wash under it is the same four colours on the same cream, for the moment before it loads and for reduced motion). The type is ink because the field is a light one. */
-.sv2a.sv2art #join{background:var(--bone);color:var(--ink)}
-.sv2art #join .jg{position:absolute;inset:0;z-index:-2;overflow:hidden}
-.sv2art #join .jg0{position:absolute;inset:0;background:radial-gradient(60% 55% at 18% 24%,#DB5AD6aa,transparent 70%),radial-gradient(55% 50% at 82% 30%,#B98BF0aa,transparent 70%),radial-gradient(60% 55% at 70% 84%,#F0A63Caa,transparent 70%),radial-gradient(50% 45% at 22% 80%,#EC7FB5aa,transparent 70%),#F5F2EC}
+/* 8. the closing call to action (row 9275): a slow CSS mesh of the site's own colours. No grey or neutral in the field: the base is the RAAYDR violet (`--brand`), and every blob is a saturated brand or audience colour (orchid, amber, cyan) fading to transparent. `LiquidGradient` is NOT used: its shader cancelled to grey on a real GPU. The type is ink; the form card keeps its own dark panel. */
+.sv2a.sv2art #join{background:#9b6bff;color:var(--ink)}
+.sv2art #join .jg{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#9b6bff}
+.sv2art #join .jg i{position:absolute;display:block;width:78%;height:92%;border-radius:50%;will-change:transform}
+.sv2art #join .jg1{left:-14%;top:-18%;background:radial-gradient(closest-side,#e585ac 0%,rgba(229,133,172,.85) 38%,rgba(229,133,172,0) 100%);animation:jgA 26s ease-in-out infinite alternate}
+.sv2art #join .jg2{right:-18%;top:-8%;background:radial-gradient(closest-side,#3fc8d6 0%,rgba(63,200,214,.8) 36%,rgba(63,200,214,0) 100%);animation:jgB 31s ease-in-out infinite alternate}
+.sv2art #join .jg3{left:18%;bottom:-34%;width:92%;background:radial-gradient(closest-side,#eba83a 0%,rgba(235,168,58,.85) 40%,rgba(235,168,58,0) 100%);animation:jgC 29s ease-in-out infinite alternate}
+@keyframes jgA{to{transform:translate3d(18%,14%,0) scale(1.12)}}
+@keyframes jgB{to{transform:translate3d(-16%,18%,0) scale(1.08)}}
+@keyframes jgC{to{transform:translate3d(-14%,-16%,0) scale(1.1)}}
 .sv2a.sv2art #join .pr,.sv2a.sv2art #join .jn{text-shadow:none;color:var(--ink)}
 .sv2a.sv2art #join h2{color:var(--ink)}
 .sv2a.sv2art #join .jf{background:rgba(10,8,16,.78);color:var(--bone)}
-@media(prefers-reduced-motion:reduce){.sv2art .wv i,.sv2art .aw i,.sv2art #beat .bw .bt{animation:none}}
+@media(prefers-reduced-motion:reduce){.sv2art .wv i,.sv2art .aw i,.sv2art #beat .bw .bt,.sv2art #join .jg i{animation:none}}

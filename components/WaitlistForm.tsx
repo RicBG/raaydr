@@ -708,7 +708,7 @@ export default function WaitlistForm({
               maxLength={500}
               inputMode="url"
               autoComplete="off"
-              placeholder="Spotify, SoundCloud, YouTube, anywhere we can hear you"
+              placeholder="SoundCloud, YouTube, Bandcamp, anywhere we can hear you"
               value={musicLink}
               onChange={(e) => setMusicLink(e.target.value)}
               className={styles.email}

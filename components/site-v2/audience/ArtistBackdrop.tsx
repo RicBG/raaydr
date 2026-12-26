@@ -13,13 +13,13 @@ import { calm } from "./motion";
  *   `.noiseBg`: fixed, behind everything, transparent outside the wave). It is the soft, grainy, amber wave on live's cream.
  *   The pale sections here are transparent over it, which is how live's page reads, and the platform's grainy surfaces are
  *   the same family (`grain-tile.webp` under a multiply, `globals.css` `body::after`).
- * - `LiquidGradient` is live's own closing gradient field (`components/LiquidGradient.tsx`), colours untouched.
+ * - The closing field is NOT `LiquidGradient`. Row 9275 (Riz, on a real GPU): its shader cancels to a flat grey with purple at the
+ *   edges, and nothing on live uses it. It is a slow CSS mesh of the site's own colours instead (see `JoinGradient`).
  *
- * Both are WebGL and load only in the browser, through the same `LazyMount` live uses, so the server markup is the static
+ * The grain is WebGL and loads only in the browser, through the same `LazyMount` live uses, so the server markup is the static
  * stand-in (a flat wash) and a visitor with reduced motion, or without WebGL, keeps that stand-in.
  */
 const PageSpectraNoise = dynamic(() => import("@/components/PageSpectraNoise"), { ssr: false });
-const LiquidGradient = dynamic(() => import("@/components/LiquidGradient"), { ssr: false });
 
 /** Fixed behind the pale sections: live's amber wave on cream, with the grain the shader carries. */
 export function ArtistNoise() {
@@ -36,18 +36,18 @@ export function ArtistNoise() {
   );
 }
 
-/** The closing field: live's `LiquidGradient`, with a static wash of the same colours under it until it is ready, or for good under reduced motion. */
+/**
+ * The closing field (row 9275): a slow mesh of the site's own colours, from `globals.css` and `site-v2.css` (the RAAYDR violet,
+ * and the audience colours: amber, orchid, cyan). Every layer is a fully opaque, saturated colour that fades to
+ * transparent over a violet base, so no grey or neutral is ever in the field. It is plain CSS, so it looks the same on every GPU, and under
+ * reduced motion it simply holds still.
+ */
 export function JoinGradient() {
-  const [on, setOn] = useState(false);
-  useEffect(() => setOn(!calm()), []);
   return (
     <div className="jg" aria-hidden="true">
-      <div className="jg0" />
-      {on && (
-        <LazyMount persistent style={{ position: "absolute", inset: 0 }}>
-          <LiquidGradient />
-        </LazyMount>
-      )}
+      <i className="jg1" />
+      <i className="jg2" />
+      <i className="jg3" />
     </div>
   );
 }

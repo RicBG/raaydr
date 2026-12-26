@@ -99,9 +99,9 @@ export const faqData: Record<FaqPageKey, FaqItem[]> = {
         "55% of every subscription, after tax, publishing royalties and card fees. Your share of that comes from how much of each fan's listening time you hold, so a fan who plays you constantly is worth more to you than one who plays you occasionally. Use the calculator to see what your own audience would look like.",
     },
     {
-      question: "How is this different from Spotify?",
+      question: "How is this different from other streaming apps?",
       answer:
-        `On Spotify your earnings come from a global pool, so your fans' money gets averaged out across everyone. On RAAYDR your fans' money goes to you, in proportion to how much of their listening you hold. ${CANONICAL.claim} That is ${CANONICAL.denominator}`,
+        `Elsewhere your earnings come from a global pool, so your fans' money gets averaged out across everyone. On RAAYDR your fans' money goes to you, in proportion to how much of their listening you hold. ${CANONICAL.claim} That is ${CANONICAL.denominator}`,
     },
     {
       question: 'What counts as "attention share"?',
