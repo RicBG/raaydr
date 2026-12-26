@@ -13,7 +13,6 @@ import JsonLd from "@/components/JsonLd";
 import JoinedModal from "@/components/JoinedModal";
 import AttributionCapture from "@/components/AttributionCapture";
 import ConsentBanner from "@/components/ConsentBanner";
-import SiteOpening from "@/components/site-v2/SiteOpening";
 import { JOINED_PREPAINT_SCRIPT } from "@/lib/joined";
 import { MOTION_PREPAINT_SCRIPT } from "@/lib/boot";
 import { CONSENT_PREPAINT_SCRIPT, META_PIXEL_SCRIPT } from "@/lib/consent";
@@ -113,8 +112,6 @@ export default function RootLayout({
             </ChromeGate>
           </AudienceGate>
         </LenisProvider>
-        {/* The locked opening over an inner page, first load of a session only (row 9331). Mounts after first paint. */}
-        <SiteOpening />
         <WaitlistCtaTracker />
         <AttributionCapture />
         {/* Mounted once here rather than on each role page, so the role pages

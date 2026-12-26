@@ -14,7 +14,11 @@ import { TRACKING_PATHS } from "./trackingPaths";
  *
  * WHAT IS LEFT is the motion stamp below, which is not about the curtain at all, and the rule for when the
  * locked opening (`public/site-v2/opening.html`, `docs/design/opening/locked.md` in raaydr-platform, v1.0,
- * 17 December 2026) plays over a page that is not the home page. See `shouldPlayOpening`.
+ * 17 December 2026) plays on the home page, once per session. See `shouldPlayHomeOpening`.
+ *
+ * IT PLAYS ON THE HOME PAGE ONLY (row 9338, Riz). It played over About, The Pulse and the rest for one commit, and
+ * on a Pulse post that cost 16 Lighthouse points and 5 s of blocking time, on the pages search and AI tools send
+ * people to. `SiteOpening` is deleted.
  */
 
 /**
@@ -53,11 +57,10 @@ export const OPENING_SRC = "/site-v2/opening.html";
 /** A page that has not finished its opening this long after it started gives up on it. The opening runs about 5 seconds. */
 export const OPENING_FAILSAFE_MS = 9000;
 
-/** The home page and the short paths that render it (lib/trackingPaths.ts). `SiteHome` plays its own opening, every load. */
+/** The home page and the short paths that render it (lib/trackingPaths.ts). The opening belongs to these and to no other page. */
 export const HOME_PATHS: readonly string[] = ["/", ...Object.keys(TRACKING_PATHS), ...AUDIENCE_PATHS];
 
 export type OpeningInput = {
-  pathname: string;
   search: string;
   hash: string;
   reducedMotion: boolean;
@@ -66,21 +69,21 @@ export type OpeningInput = {
 };
 
 /**
- * Does the locked opening play over this page? Only on the FIRST page of a session that is not the home page
- * or an audience page (those draw their own), or on any page with `?opening=1`. Never under reduced motion, never
- * for a link to a part of a page (`#hash`), and never where storage is blocked: an opening on every page would
- * be worse than none. The flag is set now, at the start, so a refresh at one second does not play it again.
+ * Does the locked opening play on the home page now? Only on the FIRST visit of a session, or with `?opening=1`.
+ * Never under reduced motion and never for a link to a part of a page (`#hash`). The opening plays on the home page
+ * and nowhere else (row 9338): inner pages, Pulse posts above all, simply load. The flag is set now, at the start,
+ * so a refresh at one second does not play it again. Where storage is blocked there is no way to know it has
+ * played, so the home page plays it, as it did before a session flag existed.
  */
-export function shouldPlayOpening({ pathname, search, hash, reducedMotion, storage }: OpeningInput): boolean {
+export function shouldPlayHomeOpening({ search, hash, reducedMotion, storage }: OpeningInput): boolean {
   if (reducedMotion || hash !== "") return false;
-  if (HOME_PATHS.includes(pathname)) return false;
   const replay = new RegExp(`[?&]${OPENING_REPLAY_PARAM}=1(&|$)`).test(search);
   try {
-    if (!storage) return false;
+    if (!storage) return true;
     if (!replay && storage.getItem(OPENING_STORAGE_KEY)) return false;
     storage.setItem(OPENING_STORAGE_KEY, "1");
   } catch {
-    return false;
+    return true;
   }
   return true;
 }

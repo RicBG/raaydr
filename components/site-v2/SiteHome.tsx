@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { IDLE_AFTER_MS, createTally, mmss } from "@/lib/attentionTally";
+import { shouldPlayHomeOpening } from "@/lib/boot";
 import { PRICING } from "@/lib/raaydrRates";
 import AudienceEnd from "./audience/AudienceEnd";
 import { faqData } from "@/lib/faqData";
@@ -133,7 +134,17 @@ export default function SiteHome() {
     const hash = location.hash.slice(1);
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     /* reduced motion skips the opening entirely and shows the hero (row 9322) */
-    const skip = q.has("skip") || q.has("still") || hash !== "" || calm;
+    /* it plays on the first visit of a session only (row 9338); `?opening=1` replays it */
+    let store: Storage | null = null;
+    try {
+      store = window.sessionStorage;
+    } catch {
+      store = null;
+    }
+    const skip =
+      q.has("skip") ||
+      q.has("still") ||
+      !shouldPlayHomeOpening({ search: location.search, hash, reducedMotion: calm, storage: store });
     let W = innerWidth;
     let H = innerHeight;
     let ph = W <= 760;
