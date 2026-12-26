@@ -83,7 +83,9 @@ export default function SiteHome() {
   const rootRef = useRef<HTMLDivElement>(null);
   usePauseOffscreen(rootRef);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [opening, setOpening] = useState(true);
+  /* the opening's iframe: not there until the hero has painted ("wait"), over it while it plays ("play"), gone ("done") */
+  const [opening, setOpening] = useState<"wait" | "play" | "done">("wait");
+  const lgoPosRef = useRef<() => void>(() => {});
   const [tally] = useState(createTally);
   const cpRef = useRef<HTMLDivElement>(null);
   const ctRef = useRef<HTMLElement>(null);
@@ -129,8 +131,9 @@ export default function SiteHome() {
     const q = new URLSearchParams(location.search);
     /* a link straight to a part of the page (`/#join`, `/#appb`, from another page) skips the opening, as it does in the prototype */
     const hash = location.hash.slice(1);
-    const skip = q.has("skip") || q.has("still") || hash !== "";
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    /* reduced motion skips the opening entirely and shows the hero (row 9322) */
+    const skip = q.has("skip") || q.has("still") || hash !== "" || calm;
     let W = innerWidth;
     let H = innerHeight;
     let ph = W <= 760;
@@ -197,6 +200,7 @@ export default function SiteHome() {
         location.origin,
       );
     };
+    lgoPosRef.current = lgoPos;
 
     /* offsetTop ignores transforms, which the Who we are card carries while it rises */
     const measure = () => {
@@ -439,7 +443,7 @@ export default function SiteHome() {
       open = true;
       engine.opened();
       root.classList.add("on");
-      setOpening(false);
+      setOpening("done");
       document.body.style.overflow = "";
     };
     const onMessage = (e: MessageEvent) => {
@@ -453,12 +457,36 @@ export default function SiteHome() {
     history.scrollRestoration = "manual";
     layout();
     let timer = 0;
+    let idle = 0;
+    let raf = 0;
     if (skip) {
       go();
     } else {
       scrollTo(0, 0);
       document.body.style.overflow = "hidden";
-      timer = window.setTimeout(go, 9000);
+      /*
+       * THE HERO PAINTS FIRST, THE OPENING PLAYS OVER IT (row 9322). The headline is in the HTML and
+       * visible from the first paint (`#hello .in` is no longer hidden until the colour blooms), and the
+       * iframe is not mounted until the browser has painted it and has a quiet moment, so the opening
+       * never decides when the page counts as loaded. The 9 second fail-safe starts when the opening
+       * does, so a later start cannot cut it short; the opening itself is the same file at the same speed.
+       */
+      const start = () => {
+        if (open) return;
+        /* somebody already scrolled or followed a link in the moment before it began: no opening over a page they are using */
+        if (scrollY > 0) {
+          go();
+          return;
+        }
+        setOpening("play");
+        timer = window.setTimeout(go, 9000);
+      };
+      raf = requestAnimationFrame(() => {
+        raf = requestAnimationFrame(() => {
+          if (typeof window.requestIdleCallback === "function") idle = window.requestIdleCallback(start, { timeout: 800 });
+          else idle = window.setTimeout(start, 300);
+        });
+      });
     }
 
     let hashDone = false;
@@ -469,8 +497,6 @@ export default function SiteHome() {
       layout();
     };
     addEventListener("resize", onResize);
-    const onFrameLoad = () => lgoPos();
-    frameEl()?.addEventListener("load", onFrameLoad);
     void document.fonts.ready.then(() => {
       layout();
       if (hash && !hashDone) {
@@ -482,12 +508,14 @@ export default function SiteHome() {
 
     return () => {
       clearTimeout(timer);
+      cancelAnimationFrame(raf);
+      if (typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(idle);
+      clearTimeout(idle);
       removeEventListener("message", onMessage);
       removeEventListener("resize", onResize);
       removeEventListener("load", measure);
       root.removeEventListener("click", onClick, true);
       for (const ev of ACTIVE) removeEventListener(ev, onActive);
-      frameEl()?.removeEventListener("load", onFrameLoad);
       document.body.style.overflow = "";
       history.scrollRestoration = prevRestoration;
       engine.destroy();
@@ -579,7 +607,9 @@ export default function SiteHome() {
         <JoinBand />
         <AudienceEnd faq={faqData.home} />
       </main>
-      {opening && <iframe id="op" src="/site-v2/opening.html" title="RAAYDR opening" />}
+      {opening === "play" && (
+        <iframe id="op" src="/site-v2/opening.html" title="RAAYDR opening" onLoad={() => lgoPosRef.current()} />
+      )}
     </div>
   );
 }
