@@ -17,6 +17,14 @@
 import { DAY_ONE_TERMS } from "./dayOneTerms";
 import { CANONICAL, FOUNDING_COHORTS, PRICING, SPLIT } from "./raaydrRates";
 
+/**
+ * Row 9275: the artist and listener pages never name a rival service. `CANONICAL.claim` is pinned word for word by
+ * `calculator.test.ts` and mirrors the platform's rates, so it is not edited; the one place it says "from Spotify" is
+ * reworded here, so the figures and their denominator still come from the one source. If the claim's wording ever
+ * changes and this no longer matches, `audienceFaq.test.tsx` fails on the word.
+ */
+const withoutRival = (text: string) => text.replace("from Spotify", "elsewhere");
+
 export type FaqItem = {
   question: string;
   answer: string;
@@ -101,7 +109,7 @@ export const faqData: Record<FaqPageKey, FaqItem[]> = {
     {
       question: "How is this different from other streaming apps?",
       answer:
-        `Elsewhere your earnings come from a global pool, so your fans' money gets averaged out across everyone. On RAAYDR your fans' money goes to you, in proportion to how much of their listening you hold. ${CANONICAL.claim} That is ${CANONICAL.denominator}`,
+        `Elsewhere your earnings come from a global pool, so your fans' money gets averaged out across everyone. On RAAYDR your fans' money goes to you, in proportion to how much of their listening you hold. ${withoutRival(CANONICAL.claim)} That is ${CANONICAL.denominator}`,
     },
     {
       question: 'What counts as "attention share"?',
