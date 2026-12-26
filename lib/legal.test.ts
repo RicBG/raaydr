@@ -28,6 +28,28 @@ describe("legal pages", () => {
     expect(text("privacy")).toContain('"show my name"');
   });
 
+  it("says RAAYDR is for people aged 13 and over, with 18 for artists, producers, songwriters and tastemakers", () => {
+    /* Ric, 26 December 2026, board row 9224, on Rulebook G5-49. The policy said 18 and over. */
+    const privacy = text("privacy");
+    expect(privacy).toContain("RAAYDR is for people aged 13 and over.");
+    expect(privacy).toContain("Artists, producers, songwriters and tastemakers must be 18 or over.");
+    expect(privacy).not.toContain("aged 18 and over");
+    /* Only the two teen defaults that are enforced. No marketing promise: nothing calls it yet. */
+    expect(privacy).not.toMatch(/13 to 17[^.]*marketing/i);
+  });
+
+  it("terms say 13 and over in the same words as the privacy policy, never 18 for everyone", () => {
+    /* Ric, 26 December 2026 16:20, board row 9299: Google Play declares 13 and over, so section 2 must not say 18. */
+    const terms = text("terms");
+    const age =
+      "RAAYDR is for people aged 13 and over. Artists, producers, songwriters and tastemakers must be 18 or over. If you are 13 to 17 and you listen, your profile stays out of public listings, and tracks marked explicit are shown but will not play.";
+    expect(terms).toContain(age);
+    expect(text("privacy")).toContain(age);
+    expect(terms).not.toContain("You must be 18 or over to hold an account");
+    /* Nothing new about money for under 18s: the sentence names no payment, price or payout. */
+    expect(age).not.toMatch(/pay|price|subscri|earn|£/i);
+  });
+
   it("carries the 29 October Day One rule and never the wording it replaced", () => {
     const terms = text("terms");
     expect(readLegal("terms").blocks.length).toBeGreaterThan(0);
