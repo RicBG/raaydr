@@ -28,6 +28,18 @@ describe("the help page", () => {
     expect(raw).not.toMatch(/instant|guarantee|within 24 hours|delete your account (here|from settings)/i);
   });
 
+  it("has a Delete your account section Google Play can link to, saying what is kept", () => {
+    const doc = readHelp();
+    expect(doc.sections.map((s) => s.id)).toContain("delete-your-account");
+    const start = raw.indexOf("## Delete your account");
+    const end = raw.indexOf("\n## ", start + 1);
+    const section = raw.slice(start, end);
+    expect(section).toContain("help@raaydr.com");
+    expect(section).toContain("30 days");
+    expect(section).toContain("six years");
+    expect(section).toContain("](/privacy)");
+  });
+
   it("uses no dashes as punctuation", () => {
     expect(raw).not.toMatch(/[–—]/);
   });
