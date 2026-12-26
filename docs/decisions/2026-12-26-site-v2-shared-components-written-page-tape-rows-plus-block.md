@@ -45,3 +45,17 @@ Every form keeps the visitor's UTMs (`AttributionCapture` stores them, `Waitlist
 The words on every page are unchanged. The only text added is the sign-up block's own: "Come in. Be a Day One." and "Tell us who you are. We will tell you the moment your place opens." (the second echoes the home FAQ's "we'll tell you the moment yours opens"). About's old "Claim your spot" link to `/#join` is replaced by the form.
 
 `/producers-songwriters` already answers with a permanent redirect to `/producers`, keeping the query string (decided on rows 8803 and 8820, left as is).
+
+## Nothing lost at the switch (row 9257 point 3): the evidence
+
+Method: a production build of `origin/main` (`ef14c86`, what live serves) and a production build of this branch, both served locally, and every URL in the union of the two sitemaps (32 URLs) fetched from both. For each: status, redirect target, `<title>`, meta description, canonical, every `og:` and `twitter:` meta tag, and every JSON-LD block, compared field by field.
+
+**Redirect map.** One live URL moves: `/producers-songwriters` to `/producers`, permanent, query kept (it was already so on this branch). Every other URL in today's sitemap answers 200 at the same address. `/producers`, `/songwriters` and `/contact` are new (404 on live). `app/liveUrls.test.ts` pins this: a frozen copy of today's live sitemap, each entry resolving to a page or to the redirect, the new sitemap listing nothing without a page, and the seven social routes (`/dm /em /fb /ig /li /th /tt`) still re-exporting the home page with their tracking metadata (unchanged from main).
+
+**Result: 24 of 32 URLs are identical in every compared field.** The other eight:
+- `/contact`, `/producers`, `/songwriters`: new pages, 404 on live.
+- `/producers-songwriters`: 200 on live, now the redirect above. Live's title was "Royalty Splits for Producers and Songwriters | RAAYDR" and its description "The split is built in, not begged for..."; `/producers` and `/songwriters` carry their own (the pages are different). Raised to Riz: say if `/producers` should inherit the old title and description.
+- `/artists`, `/for-listeners`, `/tastemakers`: **the meta, og and twitter descriptions had been rewritten on this branch; they are restored to live's sentences** (pinned by `audienceMeta.test.ts`). Titles, canonicals and og:image were already identical.
+- JSON-LD: identical except where words were deliberately changed: the `/artists` and `/for-listeners` FAQ questions (rows 9267 and 9275, no rival named), and one answer in the home page's FAQ ("What's the Day One offer?") which now reads the tastemaker cohort as 100 instead of a typed 25 (row 9267).
+
+`sitemap.xml`: lists the three new pages and drops `/producers-songwriters` (a redirect should not be listed). `robots.txt`: identical to main. `public/llms.txt`: identical to main except the producers line now lists `/producers` and `/songwriters`. **Found, not changed: `llms.txt` says up to 15% for tastemakers and "RAAYDR keeps 30%" while `lib/raaydrRates.ts` says 10% and 35%.** It is the same on main. A published figure, so raised rather than edited.

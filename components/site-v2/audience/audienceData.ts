@@ -14,7 +14,7 @@ import {
   gbp,
   referralMonthly,
 } from "@/lib/siteAudienceFigures";
-import { REFERRAL_REWARD } from "@/lib/raaydrRates";
+import { REFERRAL_REWARD, SPLIT } from "@/lib/raaydrRates";
 
 /*
  * THE FIVE AUDIENCE PAGES, AS DATA. Ported from prototype v0.21 (`site-prototype/main.js`, the `VW`
@@ -65,6 +65,7 @@ export type Audience = {
   marquee: boolean;
   /** "Your taste has power here": the listener page only. */
   power: boolean;
+  /** The page's meta description, og:description and twitter:description. For listeners, artists and tastemakers it is LIVE's own sentence, kept word for word (row 9257: keep the meta description of every live page). */
   description: string;
 };
 
@@ -107,7 +108,7 @@ export const AUDIENCES: Record<AudienceKey, Audience> = {
     marquee: false,
     power: true,
     description:
-      "Your favourite artist should know your name. On RAAYDR your subscription follows your ears, and the more you play an artist, the more of them you get.",
+      "Every month you pay for music. On RAAYDR, your money follows what you actually play, not what an algorithm pushed at you.",
   },
 
   artists: {
@@ -169,7 +170,7 @@ export const AUDIENCES: Record<AudienceKey, Audience> = {
     marquee: true,
     power: false,
     description:
-      "RAAYDR pays you by the attention your fans give you, down to the second. Your masters stay yours, uploading is free and your music never trains AI.",
+      "On RAAYDR your income comes from your fans' subscriptions, not a global pool. Automatic splits for everyone who made the record.",
   },
 
   producers: {
@@ -311,7 +312,7 @@ export const AUDIENCES: Record<AudienceKey, Audience> = {
     marquee: true,
     power: false,
     description:
-      "You’ve been doing this for free for years. On RAAYDR, when people listen to your picks, you earn from it. Pick a Must hear, cosign artists, build playlists.",
+      `Up to ${SPLIT.tastemakers}% of every subscription is ring fenced for the people who find music first. Be early and right, and the fund pays you for it.`,
   },
 };
 
