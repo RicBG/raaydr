@@ -327,7 +327,7 @@ body:has(.sv2a:not(.sv2p)) :is(header,footer):not(.sv2a *){display:none!importan
 .sv2a.sv2u #money input[type=range]:active{cursor:grabbing}
 .sv2a.sv2u #money .lv{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .sv2a.sv2u #money .lv button{min-height:48px;padding:0 20px;border-radius:40px;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(21,21,26,.55);font-weight:500;font-size:16px;cursor:pointer;transition:background .25s,color .25s,transform .3s cubic-bezier(.34,1.56,.64,1)}
-.sv2a.sv2u #money .lv button:hover{background:rgba(21,21,26,.1)}
+.sv2a.sv2u #money .lv button:not([aria-checked=true]):hover{background:rgba(21,21,26,.1)}
 .sv2a.sv2u #money .lv button:active{transform:scale(.96)}
 .sv2a.sv2u #money .lv button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .sv2a.sv2u #money .lv [aria-checked=true]{background:var(--ink);color:var(--bone);box-shadow:none}
