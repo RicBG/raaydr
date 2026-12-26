@@ -16,6 +16,7 @@ import Calculator from "../Calculator";
 import ListenerReceipt from "./ListenerReceipt";
 import { NoBuyLine, SeatGrid, TastemakerPoints } from "./TastemakerExtras";
 import { ContentCreatorBeat, PledgeCards, PlusPreview, ReferralCard, StreamsProof } from "./ArtistExtras";
+import { CataloguePlus, CutCard, OwedNotice } from "./ProducerExtras";
 import { gbp } from "@/lib/siteAudienceFigures";
 import "../site-v2.css";
 import "./audience.css";
@@ -247,7 +248,7 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const q = (sel: string) => root.querySelector<HTMLElement>(sel);
     const all = (sel: string) => [...root.querySelectorAll<HTMLElement>(sel)];
-    const sectionIds = ["ph", "pw", "money", "fx", "maths", "tp", "nobuy", "beat", "ex", "seats", "pledges", "proof", "plus", "mq3", "join", "power", "end"];
+    const sectionIds = ["ph", "pw", "money", "fx", "owed", "maths", "tp", "nobuy", "beat", "ex", "seats", "pledges", "proof", "plus", "mq3", "join", "power", "end"];
     const sections = Object.fromEntries(sectionIds.map((id) => [id, q(`#${id}`)])) as Record<
       string,
       HTMLElement | null
@@ -335,7 +336,7 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
 
       /* the nav goes light over the pale sections and gets a bar over the dark ones */
       let lite = false;
-      for (const id of ["ph", "ex", "pw", "money", "beat", "proof", "maths", "nobuy"]) {
+      for (const id of ["ph", "ex", "pw", "money", "beat", "proof", "maths", "nobuy", "owed"]) {
         const w = where(id, sy);
         if (w && top > w.t && top < w.t + w.h) lite = true;
       }
@@ -509,6 +510,9 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
             slider (the worked example's card), the four pledges, the streams proof, RAAYDR+ */}
         {audience.key === "artists" && <ContentCreatorBeat />}
 
+        {/* ROW 9237: live's "We tell you when you're owed something", producer and songwriter pages only */}
+        {(audience.key === "producers" || audience.key === "songwriters") && <OwedNotice />}
+
         {example && (
           <section id="ex" className="solid lt" aria-label="Worked example">
             <div className="g">
@@ -518,6 +522,8 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
               </div>
               {audience.key === "artists" ? (
                 <ReferralCard />
+              ) : audience.key === "producers" || audience.key === "songwriters" ? (
+                <CutCard role={audience.key === "producers" ? "Producer" : "Songwriter"} />
               ) : (
                 <div className="sp">
                   {example.rows.map((r, i, rows) => (
@@ -543,6 +549,10 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
             <StreamsProof />
             <PlusPreview />
           </>
+        )}
+
+        {(audience.key === "producers" || audience.key === "songwriters") && (
+          <CataloguePlus role={audience.key === "producers" ? "Producer" : "Songwriter"} />
         )}
 
         {audience.marquee && <Marquee />}

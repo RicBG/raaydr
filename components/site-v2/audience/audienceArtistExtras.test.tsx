@@ -79,7 +79,9 @@ describe("the artist page carries live's content (row 9237)", () => {
   it("is on no other audience page", () => {
     for (const key of ["listeners", "tastemakers", "producers", "songwriters"] as const) {
       const other = renderToStaticMarkup(<AudienceV2 audience={AUDIENCES[key]} />);
-      for (const id of ["beat", "pledges", "proof", "plus"]) expect(other).not.toContain(`id="${id}"`);
+      /* `plus` is the producers' and songwriters' RAAYDR+ too (their own card, row 9237), so it is only checked off the other two */
+      const ids = key === "producers" || key === "songwriters" ? ["beat", "pledges", "proof"] : ["beat", "pledges", "proof", "plus"];
+      for (const id of ids) expect(other).not.toContain(`id="${id}"`);
     }
   });
 });
