@@ -27,12 +27,16 @@ describe("TapeRows: every audience page's details list", () => {
 });
 
 describe("WrittenPage: the promises and the tastemaker points", () => {
-  it("/artists signs its four pledges", () => {
+  it("/artists puts its four pledges on a tape inlay, Side A, not a signed page (row 9285 note C)", () => {
     const html = render("artists");
     const sec = html.slice(html.indexOf('id="pledges"'), html.indexOf('id="proof"'));
-    expect(sec).toContain("wp");
-    expect((sec.match(/class="pc"/g) ?? []).length).toBe(4);
-    expect(sec).toContain("signed,");
+    expect(sec).toContain("solid ti");
+    expect(sec).toContain('class="jc"');
+    expect((sec.match(/<li /g) ?? []).length).toBe(4);
+    for (const n of ["A1", "A2", "A3", "A4"]) expect(sec).toContain(n);
+    expect(sec).toContain("Side A");
+    expect(sec).not.toContain("signed,");
+    expect(sec).not.toContain("wp");
   });
 
   it("/tastemakers draws its three points on the same page, unsigned, and keeps the id", () => {

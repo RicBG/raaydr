@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import AudienceV2 from "./AudienceV2";
@@ -47,6 +49,7 @@ describe("the artist page carries live's content (row 9237)", () => {
   it("shows all four pledges, word for word, under the id the home page links to", () => {
     const sec = html.slice(html.indexOf(`id="${PLEDGE_ANCHOR}"`), html.indexOf('id="proof"'));
     expect(sec).toContain("We put it in writing. So we can’t take it back.");
+    expect(sec).toContain("Side A");
     for (const p of PLEDGES) {
       expect(sec).toContain(p.title.replace(/'/g, "&#x27;"));
     }
@@ -55,13 +58,17 @@ describe("the artist page carries live's content (row 9237)", () => {
     );
   });
 
-  it("proves streams do not pay with one fan and one month, shares only, and no money figure (row 9250 point 6)", () => {
+  it("says streams are not what pays by reading, not operating: a play counter, the whole month yours, no calculator, no pound figure (row 9285 note B)", () => {
     const sec = html.slice(html.indexOf('id="proof"'), html.indexOf('id="plus"'));
     expect(sec).toContain("Streams are not what pays.");
-    expect(sec).toContain("It is arithmetic.");
-    expect(sec).toContain("One fan, one month");
-    expect(sec).toContain("Plays you 1,000 times");
-    expect(sec).toContain("12%");
+    expect(text).toContain("all of the artist money from their subscription goes to you");
+    expect(sec.toLowerCase()).not.toContain("lion");
+    expect(sec).toContain("It is attention, not streams.");
+    expect(sec).toContain("10,000");
+    expect(sec).toContain('data-testid="proof-plays"');
+    expect(sec).toContain("One listener, one month");
+    expect(sec).toContain("All yours");
+    for (const control of ["<button", "<input", 'role="radio"', 'type="range"', "<select"]) expect(sec).not.toContain(control);
     expect(sec).not.toContain("£");
     expect(sec).not.toContain(`${PER_FAN.artist.standard.toFixed(2)}`);
   });
@@ -75,12 +82,24 @@ describe("the artist page carries live's content (row 9237)", () => {
     expect(sec).toContain("example numbers");
   });
 
-  it("is the pinboard, the signed page and the black RAAYDR+ moment, with the brand pieces in place (row 9250)", () => {
-    expect(html).toContain('class="tp"');
-    expect(html).toContain('class="bw"');
-    expect(html).toContain('class="pg');
+  it("is the old type moment on the new background, the tape inlay and the black RAAYDR+ moment (rows 9250 and 9285)", () => {
+    /* note A: the pinboard (`tp`, the tape strips, the hand-written band) is gone and the layout of 272f78c is back */
+    expect(html).not.toContain('class="tp"');
+    expect(html).not.toContain('class="bg2"');
+    expect(html).toContain('class="bl"');
+    expect(html).toContain('class="bw" data-k');
+    /* note C: the promises are an inlay, not a signed page */
+    expect(html).toContain('class="jc"');
+    expect(html).not.toContain('class="pg');
+    expect(html).not.toContain("signed,");
     expect(html).toContain('id="dp2"');
     expect(html).toContain("sv2art");
+  });
+
+  it("holds the new background: the beat is transparent over the grain, as the other pale sections are (row 9285 note A)", () => {
+    const css = readFileSync(join(__dirname, "audience.css"), "utf8");
+    expect(css).toMatch(/\.sv2a\.sv2u\.sv2art #beat[^{]*\{background:transparent\}/);
+    expect(css).not.toContain(".sv2art #beat .tp");
   });
 
   it("names no rival service in anything this row added (the FAQ below is row 9194's, live's own words)", () => {

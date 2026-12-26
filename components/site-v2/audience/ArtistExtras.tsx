@@ -16,7 +16,7 @@ import {
 } from "@/lib/referralCalculator";
 import { PLEDGES, PLEDGE_ANCHOR } from "@/lib/pledges";
 import { calm, useOnce } from "./motion";
-import WrittenPage from "../shared/WrittenPage";
+import TapeInlay from "../shared/TapeInlay";
 import PlusBlock from "../shared/PlusBlock";
 import { FOUNDING_COHORTS, PER_FAN, PRICING, SITE_ATTENTION_REGULARLY, floorToPence } from "@/lib/raaydrRates";
 
@@ -84,57 +84,27 @@ export function ContentCreatorBeat() {
   return (
     <section id="beat" ref={secRef} className="solid lt" aria-labelledby="beat-h">
       <div className="bp">
-        <p className="bk" aria-hidden="true">
-          <span className="wv">
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
-          </span>
-          <em>//</em> Your time
+        <h2 id="beat-h">You didn’t sign up to be a content creator.</h2>
+        <p className="bl">
+          {CREATOR_LINES.map((t, i) => (
+            <span key={t}>
+              {i > 0 && " "}
+              <span className="ln" data-k data-at={0.08 + i * 0.13} data-span={0.12}>
+                {t}
+              </span>
+            </span>
+          ))}
+          {CREATOR_AFTER.map((t, i) => (
+            <span key={t}>
+              {" "}
+              <span className="ln ex2" data-k data-at={0.62 + i * 0.1} data-span={0.1}>
+                {t}
+              </span>
+            </span>
+          ))}
         </p>
-        <div className="bg2">
-          <div className="bl2">
-            <h2 id="beat-h">
-              You didn’t sign up to be a{" "}
-              <span className="cc" data-k data-at={0.02} data-span={0.14}>
-                content creator.
-                <svg viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true">
-                  <path d="M3 17 C 70 6, 150 24, 230 13 S 360 8, 397 15" pathLength="1" />
-                </svg>
-              </span>
-            </h2>
-            <p className="hw">
-              {CREATOR_AFTER.map((t, i) => (
-                <span key={t}>
-                  {i > 0 && " "}
-                  <span className="ln ex2" data-k data-at={0.62 + i * 0.1} data-span={0.1}>
-                    {t}
-                  </span>
-                </span>
-              ))}
-            </p>
-          </div>
-          <ul className="tp" aria-label="What you are told to do">
-            {CREATOR_LINES.map((t, i) => (
-              <li key={t} style={style({ "--r": `${[-2.6, 1.8, -1.2, 2.6][i]}deg`, "--x": `${[0, 22, 6, 28][i]}px` })}>
-                <span className="ln" data-k data-at={0.08 + i * 0.13} data-span={0.12}>
-                  {t}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
         <p className="bw" data-k data-at={0.86} data-span={0.1}>
-          <span className="sr">RAAYDR pays for the music. Not the marketing.</span>
-          <span className="bt" aria-hidden="true">
-            {Array.from({ length: 4 }, (_, i) => (
-              <span key={i}>
-                RAAYDR pays for the music. <em>//</em> Not the marketing. <em>//</em>{" "}
-              </span>
-            ))}
-          </span>
+          RAAYDR pays for the music. Not the marketing.
         </p>
       </div>
     </section>
@@ -228,19 +198,18 @@ export function ReferralCard() {
 export const PLEDGE_HEADING_ARTISTS = "We put it in writing. So we can’t take it back.";
 
 /**
- * The four pledges as one signed page (the shared `WrittenPage`, which /tastemakers uses too). Not four matching boxes
- * (row 9250, point 5, Ric: "the four boxes feel very AI"). The id the home page deep links to (`#pledges`) is kept, and so are the words.
+ * The four pledges as the track list on a RAAYDR tape inlay, Side A (row 9285 note C; the signed page of row 9250 point 5 read as AI
+ * design too). The shared `TapeInlay`. The id the home page deep links to (`#pledges`) is kept, and so are the words.
  */
 export function PledgeCards() {
   return (
-    <WrittenPage
+    <TapeInlay
       id={PLEDGE_ANCHOR}
       headingId="pledges-h"
       heading={PLEDGE_HEADING_ARTISTS}
       kicker="The RAAYDR promises, in writing"
-      items={PLEDGES.map((p) => ({ title: p.title, body: p.body, accent: p.accent }))}
-      stamp="In writing"
-      signedBy="RAAYDR"
+      side="Side A"
+      tracks={PLEDGES.map((p) => ({ title: p.title, body: p.body, accent: p.accent }))}
     />
   );
 }
@@ -250,71 +219,89 @@ export function PledgeCards() {
 /* ------------------------------------------------------------------------------------------------------------- */
 
 /**
- * ONE FAN, ONE MONTH (row 9250, point 6). No money figures at all: a fan's month is a bar shared between the artists they
- * play, sliced by TIME LISTENED. Pressing play on you a thousand times inside the same time does not move your slice;
- * being most of their listening does. The shares are an example and the card says so.
+ * NO FAKE PLAYS (row 9285 note B, Ric 26 December 15:29: "a calculator feels wrong"). Nothing here is operated: it is read.
+ * A play counter runs from 1 to 10,000 while that listener's month stays entirely the artist's, because what the artist is paid
+ * is the listener's attention and not their streams. No money figure anywhere. The claim, from Riz's check, is worded "all of the
+ * artist money from their subscription goes to you", never "the lion's share": the artist money is only part of what a listener
+ * pays (the `/for-listeners` receipt), and this is that part.
+ *
+ * The server renders the finished state (10,000 and the full bar). Script runs the count once, when the card scrolls into view,
+ * writes straight to the element and stops at 10,000. Reduced motion keeps the finished state. There is no loop.
  */
-const FAN_STATES = [
-  { key: "once", label: "Plays you once", plays: 1, shares: [12, 34, 28, 18, 8], note: "One play. You are 12% of what they listened to this month." },
-  { key: "many", label: "Plays you 1,000 times", plays: 1000, shares: [12, 34, 28, 18, 8], note: "A thousand plays inside the same listening time. You are still 12%. The slice did not move." },
-  { key: "most", label: "Plays you most of the month", plays: 60, shares: [46, 22, 16, 11, 5], note: "Fewer plays, more of their time. You are 46%. That is the slice that grew." },
-] as const;
+const PLAYS_MAX = 10000;
+const COUNT_MS = 4200;
 
-const FAN_NAMES = ["You", "Artist B", "Artist C", "Artist D", "Everyone else"] as const;
+function PlayCounter() {
+  const box = useRef<HTMLDivElement>(null);
+  const out = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = box.current;
+    const o = out.current;
+    if (!el || !o || calm() || typeof IntersectionObserver === "undefined") return;
+    let raf = 0;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e?.isIntersecting) return;
+        io.disconnect();
+        const t0 = performance.now();
+        const tick = (now: number) => {
+          const k = Math.min(1, (now - t0) / COUNT_MS);
+          /* slow start so "1" is read, then the count runs away to the end */
+          const eased = k * k * (3 - 2 * k);
+          o.textContent = Math.round(1 + (PLAYS_MAX - 1) * eased).toLocaleString("en-GB");
+          if (k < 1) raf = requestAnimationFrame(tick);
+        };
+        o.textContent = "1";
+        raf = requestAnimationFrame(tick);
+      },
+      { threshold: 0.45 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  return (
+    <div className="pf" ref={box}>
+      <p className="pft">
+        <em>//</em> One listener, one month
+      </p>
+      <div className="pfr">
+        <span>Plays of your song</span>
+        <b data-testid="proof-plays" ref={out}>
+          {PLAYS_MAX.toLocaleString("en-GB")}
+        </b>
+      </div>
+      <div className="pfm">
+        <span>Their month</span>
+        <div className="pfb" role="img" aria-label="Their whole month is yours, however many times they play you">
+          <u>
+            <b>All yours</b>
+          </u>
+        </div>
+      </div>
+      <p className="pfn">They played you and nothing else. One play or ten thousand, the month stays entirely yours.</p>
+      <p className="pfx">An example, to show the idea.</p>
+    </div>
+  );
+}
 
 export function StreamsProof() {
-  const [pick, setPick] = useState<(typeof FAN_STATES)[number]["key"]>("once");
-  const st = FAN_STATES.find((p) => p.key === pick)!;
-  const ref = useOnce<HTMLDivElement>(0.3);
   return (
     <section id="proof" className="solid lt" aria-labelledby="proof-h">
       <div className="g">
         <div>
           <h2 id="proof-h">Streams are not what pays.</h2>
           <p>
-            Take one fan and one month. Their listening time is shared between the artists they play. Press play on a
-            song a thousand times inside the same time and your slice does not grow. Being most of their listening does.
-            There is no number of plays that turns a fake account into a profit. That is not a policy we enforce. It is
-            arithmetic.
+            There are no fake plays here. Say a listener plays you once and nothing else all month. Or plays you 10,000 times
+            and nothing else. It is the same: all of the artist money from their subscription goes to you. It is attention,
+            not streams.
           </p>
         </div>
-        <div className="pf" ref={ref}>
-          <p className="pft">
-            <em>//</em> One fan, one month
-          </p>
-          <div className="pfk" role="radiogroup" aria-label="How this fan listens">
-            {FAN_STATES.map((p) => (
-              <button key={p.key} type="button" role="radio" aria-checked={pick === p.key} onClick={() => setPick(p.key)}>
-                {p.label}
-              </button>
-            ))}
-          </div>
-          <div className="pfr">
-            <span>Plays of your song</span>
-            <b data-testid="proof-plays">{st.plays.toLocaleString("en-GB")}</b>
-          </div>
-          <div className="pfm">
-            <span>Their month, by time listened</span>
-            <div className="pfb" role="img" aria-label={`Their month split by time: ${FAN_NAMES.map((n, i) => `${n} ${st.shares[i]}%`).join(", ")}`}>
-              {st.shares.map((w, i) => (
-                <u key={FAN_NAMES[i]} className={i === 0 ? "me" : undefined} style={style({ "--w": w })}>
-                  <b>{w}%</b>
-                </u>
-              ))}
-            </div>
-            <ul className="pfl" aria-hidden="true">
-              {FAN_NAMES.map((n, i) => (
-                <li key={n} className={i === 0 ? "me" : undefined}>
-                  {n}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <p className="pfn" aria-live="polite">
-            {st.note}
-          </p>
-          <p className="pfx">Example shares, to show the idea.</p>
-        </div>
+        <PlayCounter />
       </div>
     </section>
   );
