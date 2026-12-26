@@ -26,6 +26,19 @@ Live has 12 sections and v2 had 7. Added, in page order after the earnings calcu
 - The RAAYDR+ preview's cities and fan counts are examples, and the card says so ("Preview, example numbers"). The money on each row is computed from the rates file; no person, name or real audience is shown, per the standing rule that no surface implies an audience that does not exist.
 - The Details list also gained "Traceable, monthly" (live point 03), which the audit marked as partly kept; it is one more row of live's own words.
 
+## /for-listeners (second push, row 9237)
+
+Live has 8 sections and v2 had 6. The one missing was "Do the maths: where your £9.99 goes". Added as `#maths` (`ListenerReceipt`), after What changes and before the join block:
+
+- A receipt that fills in line by line as it comes into view: your subscription, then **step 1** "Tax, publishing royalties and card fees come off first" and what is left to share, then **step 2** "What is left splits three ways" as a bar of three slices. Each slice can be tapped for its own line.
+- The £6.99 (first 100) and £9.99 (standard) tiers toggle, using `PRICING_TIERS` and `TIER_LABEL` from `lib/calculator.ts`, so the heading and every figure move with the choice.
+- **Figures, none typed:** the price from `PRICING`, what is left to share from `DISTRIBUTABLE` (the waterfall's own output), the costs as the difference, the artists' and tastemakers' pounds from `PER_FAN`, the shares from `SPLIT`. Live's words are kept: both step labels, the three names, "up to 10%", the footnote and "Every month you will see exactly which artists and tastemakers your money went to. By name."
+- **RAAYDR's slice shows its share only (35%), never a pound figure.** The artists' and tastemakers' pennies are floored in their favour, so a third pound figure would not add up to what is left, and a receipt that does not add up is worse than one that shows a share.
+- Live shows percentages only in this section. The pounds are new, asked for on row 9237. If Riz would rather the receipt showed percentages only, the three pound lines are one prop each.
+- The other two live sections (01 to 03, What loyalty gets you) were already remixed into What changes and the hero card, as the audit said; unchanged.
+
+Evidence: `audience/audienceListenerExtras.test.tsx` (5 tests) pins the order, the standard price in the heading, live's labels, that costs plus what is left equals the price, the artists' £ figure from `PER_FAN`, no rival name and that the receipt is on no other page. Chromium at 1440 and 390: no overflow, no page errors, the receipt in the captures.
+
 ## Evidence (artists)
 
 - `audience/audienceArtistExtras.test.tsx` (8 tests) pins live's lines, the three new Details terms, the referral slider and its three currencies, all four pledges under `#pledges`, the proof's figure from the rates file, the RAAYDR+ price and cohort, no rival name in anything this row added, and that none of it is on the other four pages. `audienceCalculator.test.tsx` now pins the new section order.
