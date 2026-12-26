@@ -342,6 +342,10 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
       }
       /* and over any section, while one of the page's own pills is passing under the nav (row 9127) */
       if (!bar && pillUnderNav()) bar = true;
+      /* and as soon as the page has scrolled at all (row 9232): copy and headings used to run visibly behind the logo and the links.
+         Live gives its header a canvas tint, a blur and a hairline the moment you scroll, so a bare nav over text was never the look.
+         The bar takes the pale tint where `lite` is on, so over the pale hero it reads as a frosted strip, not a dark band. */
+      if (!bar && sy > 24) bar = true;
       root.classList.toggle("lite", lite);
       root.classList.toggle("bar", bar);
 

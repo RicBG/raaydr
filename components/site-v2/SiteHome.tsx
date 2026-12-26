@@ -386,7 +386,7 @@ export default function SiteHome() {
         (["how3", "mq2", "money", "appb", "end"] as const).some((id) => {
           const s = secs[id];
           return !!s && sy + 10 > s.t && sy + 42 < s.t + s.h;
-        }) || pillUnderNav(),
+        }) || pillUnderNav() || (!!bl && sy + 10 > bl.t),
       );
       /* Day One: the dots draw, and the light comes up behind them */
       const jn = secs.join;
