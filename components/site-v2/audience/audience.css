@@ -182,7 +182,9 @@
 .sv2a #jm{min-height:1.6em;margin-top:14px;font-size:15px}
 @media(max-width:560px){.sv2a #jf{flex-direction:column}.sv2a #jf input{flex:none}}
 .sv2a #end{background:#000;z-index:5;padding:clamp(80px,9vw,140px) var(--pad) 40px}
-.sv2a #end .fq{display:grid;grid-template-columns:1fr 1.5fr;gap:5vw}
+.sv2a #end .fq{display:grid;grid-template-columns:1fr 1.5fr;gap:5vw;align-items:start}
+/* Row 9194: the home page now carries twelve questions, so the heading stays beside them as they scroll. */
+.sv2a #end .fq h2{position:sticky;top:110px}
 .sv2a #end h2{font-size:clamp(40px,4.8vw,82px)}
 .sv2a #end details{border-bottom:1px solid rgba(255,255,255,.24)}
 .sv2a #end summary{list-style:none;cursor:pointer;min-height:76px;display:flex;justify-content:space-between;align-items:center;gap:20px;font:500 clamp(20px,1.7vw,28px)/1.15 Clash;letter-spacing:-.015em}
@@ -193,7 +195,7 @@
 .sv2a #end .fo{display:flex;flex-wrap:wrap;gap:6px 30px;margin-top:100px;font-size:16px}
 .sv2a #end .fo a{min-height:44px;display:flex;align-items:center}
 .sv2a #end .w{display:block;width:100%;margin:30px 0 22px}
-@media(max-width:760px){.sv2a #end .fq{grid-template-columns:1fr;gap:24px}}
+@media(max-width:760px){.sv2a #end .fq{grid-template-columns:1fr;gap:24px}.sv2a #end .fq h2{position:static}}
 /* ---- end of the prototype's rules ---- */
 
 /*

@@ -1,4 +1,5 @@
 import { applyUrl } from "@/lib/siteConfig";
+import type { FaqPageKey } from "@/lib/faqData";
 import {
   ARTIST_HERO_FANS,
   ARTIST_HERO_MONTHLY,
@@ -320,22 +321,16 @@ function splitExample(): Example {
 
 export const ARTIST_HERO = { fans: ARTIST_HERO_FANS, monthly: ARTIST_HERO_MONTHLY } as const;
 
-/* The Day One / sign up FAQ, as on the prototype's `#end`. */
-export const AUDIENCE_FAQ: { q: string; a: string }[] = [
-  {
-    q: "What is RAAYDR?",
-    a: "A music streaming platform where the artist part of your subscription goes to the artists you play, split by how long you listen.",
-  },
-  {
-    q: "Can I try it free?",
-    a: "Yes. Sign up free and play the songs artists have set free, in full. Everything else needs a subscription.",
-  },
-  {
-    q: "What do Day Ones get?",
-    a: "The Day One price for as long as you stay subscribed, a numbered Day One tape, and your place in the first 100.",
-  },
-  {
-    q: "I make music. How do I get on?",
-    a: "Apply as an artist, producer or songwriter. Uploading is free, your masters stay yours, and your music is never used to train AI.",
-  },
-];
+/*
+ * WHICH FAQ SET EACH AUDIENCE PAGE SHOWS (row 9194, Ric 26 Dec 10:45). The words live in `lib/faqData.ts`,
+ * the same file the live site reads, and nothing is retyped here. Producers and songwriters both show
+ * `producersSongwriters` word for word until Riz rules otherwise. The four generic questions this file
+ * held before (`AUDIENCE_FAQ`) are recorded in the decision record for row 9194, not carried.
+ */
+export const AUDIENCE_FAQ_KEY: Record<AudienceKey, FaqPageKey> = {
+  listeners: "listeners",
+  artists: "artists",
+  producers: "producersSongwriters",
+  songwriters: "producersSongwriters",
+  tastemakers: "tastemakers",
+};

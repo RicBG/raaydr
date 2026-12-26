@@ -7,7 +7,8 @@ import ApplyLink from "@/components/ApplyLink";
 import WaitlistForm from "@/components/WaitlistForm";
 import SiteNav, { type NavCta } from "../SiteNav";
 import { pillsUnderNav } from "../pillsUnderNav";
-import { ARTIST_HERO, type Audience } from "./audienceData";
+import { ARTIST_HERO, AUDIENCE_FAQ_KEY, type Audience } from "./audienceData";
+import { faqData } from "@/lib/faqData";
 import { createDayOneDots } from "./dayOneDots";
 import AudienceEnd from "./AudienceEnd";
 import AlphaFilm from "./AlphaFilm";
@@ -567,7 +568,7 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
           </section>
         )}
 
-        <AudienceEnd />
+        <AudienceEnd faq={faqData[AUDIENCE_FAQ_KEY[audience.key]]} />
       </main>
     </div>
   );

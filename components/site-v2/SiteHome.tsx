@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { IDLE_AFTER_MS, createTally, mmss } from "@/lib/attentionTally";
 import { PRICING } from "@/lib/raaydrRates";
 import AudienceEnd from "./audience/AudienceEnd";
+import { faqData } from "@/lib/faqData";
 import { createDayOneDots } from "./audience/dayOneDots";
 import Calculator from "./Calculator";
 import { createEngine, type LightState, type SceneFrame } from "./engine";
@@ -574,7 +575,7 @@ export default function SiteHome() {
         <Receipt tally={tally} />
         <HomeJoin />
         <JoinBand />
-        <AudienceEnd />
+        <AudienceEnd faq={faqData.home} />
       </main>
       {opening && <iframe id="op" src="/site-v2/opening.html" title="RAAYDR opening" />}
     </div>

@@ -1,5 +1,5 @@
 import JsonLd from "@/components/JsonLd";
-import { AUDIENCE_FAQ } from "./audienceData";
+import type { FaqItem } from "@/lib/faqData";
 import { FooterColumns } from "../SiteFooter";
 
 /*
@@ -17,27 +17,34 @@ import { FooterColumns } from "../SiteFooter";
  * "Member of Music Technology UK" line is NOT carried: nothing here sources it. Raised on row 8820.
  */
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: AUDIENCE_FAQ.map(({ q, a }) => ({
-    "@type": "Question",
-    name: q,
-    acceptedAnswer: { "@type": "Answer", text: a },
-  })),
-};
+/*
+ * THE QUESTIONS ARE THE PAGE'S OWN (row 9194). Each page passes its set from `lib/faqData.ts`, the file the
+ * live site renders, and the FAQPage JSON-LD is built from that same array, so what is on the screen and
+ * what search engines read cannot drift. Nothing is typed here.
+ */
+function faqSchema(faq: FaqItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
+  };
+}
 
-export default function AudienceEnd() {
+export default function AudienceEnd({ faq }: { faq: FaqItem[] }) {
   return (
     <section id="end" className="solid" aria-label="Questions and links">
-      <JsonLd data={faqSchema} />
+      <JsonLd data={faqSchema(faq)} />
       <div className="fq">
         <h2>Quick questions.</h2>
         <div>
-          {AUDIENCE_FAQ.map(({ q, a }, i) => (
-            <details key={q} open={i === 0}>
-              <summary>{q}</summary>
-              <p>{a}</p>
+          {faq.map(({ question, answer }, i) => (
+            <details key={question} open={i === 0}>
+              <summary>{question}</summary>
+              <p>{answer}</p>
             </details>
           ))}
         </div>
