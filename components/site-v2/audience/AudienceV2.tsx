@@ -408,7 +408,7 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
   const filmName = audience.film;
 
   return (
-    <div className="sv2 sv2a on" ref={rootRef} style={style({ "--c": colour })}>
+    <div className="sv2 sv2a sv2u on" ref={rootRef} style={style({ "--c": colour })}>
       <div id="gn" aria-hidden="true" />
       <SiteNav />
       <main>

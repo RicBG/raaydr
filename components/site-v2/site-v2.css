@@ -80,6 +80,8 @@ section{position:relative}
 #mx{position:absolute;right:20px;top:12px;width:48px;height:48px;border-radius:50%;background:rgba(0,0,0,.25)}
 @media(max-width:1080px){#nav .ls,#nav .lg{display:none}#mb{display:flex}}
 @media(max-width:700px){#nav{height:72px;padding:0 16px 0 20px;gap:10px}#nav .wm{width:104px;height:19px}}
+/* ROW 9127 (Riz, Q1): the logo and the right hand links sit on the same 1180px content width as the page copy, as on live, on every page that uses `SiteNav`. 40px is the old fixed gutter and still the floor; it only grows once the viewport is wider than 1260px. Phone is untouched (the 700px rule above). */
+@media(min-width:701px){#nav{padding-inline:max(40px,calc((100% - 1180px)/2))}}
 #menu p{font-size:15px;opacity:.75;margin:16px 0 2px}
 #menu a:not(.sbtn){font-size:clamp(25px,7vw,44px)!important}
 @media(max-width:1180px){#nav .ls>a[data-to],#nav .lg+.lg{display:none}}

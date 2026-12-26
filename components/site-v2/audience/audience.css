@@ -251,3 +251,39 @@ body:has(.sv2a:not(.sv2p)) :is(header,footer):not(.sv2a *){display:none!importan
 .sv2a #end .cols>div{display:flex;flex-direction:column;align-items:flex-start}
 .sv2a #end .cols .fs{flex-direction:row}
 .sv2a #end .cols .fs a{align-items:center}
+
+/*
+ * ROW 9127 (Riz, Q2, answering "should the live numbers carry to the rest of the page"): yes. Ric's note was that
+ * everything sits a touch smaller on live and he reads that as premium, so Details, the worked example, the power
+ * section and Join take the same scale as the hero and the About card, measured off origin/main
+ * (`AudiencePage.module.css` and `.display-section` in `globals.css`):
+ *   section heading   clamp(2.25rem, 5.2vw, 4.25rem), line height .98, tracking -.02em   (36 / 68px)
+ *   lead / body       clamp(1.05rem, 1.7vw, 1.25rem), line height 1.6, measure 52ch        (16.8 / 20px)
+ *   detail title      clamp(1.3rem, 2.2vw, 1.8rem)                                         (`.pointTitle`)
+ *   detail body       16px                                                                  (`.pointBody`)
+ *   section padding   clamp(40px, 6vw, 80px) above and below, content held to 1180px
+ * They are scoped to `.sv2u`, the class only the five audience pages carry, because the home page also wears
+ * `.sv2a` and shares `#join` and `#power`-style rules that nobody asked to change. The worked example's big
+ * figures have no live twin (live has no worked example card), so they are scaled by the same ratio as the
+ * headline, about three quarters, and their numbers are in the pull request.
+ */
+.sv2a.sv2u{--sec-y:clamp(40px,6vw,80px);--sec-x:max(var(--pad),calc((100% - 1180px)/2))}
+.sv2a.sv2u #fx,.sv2a.sv2u #ex,.sv2a.sv2u #power{padding-block:var(--sec-y);padding-inline:var(--sec-x)}
+.sv2a.sv2u #fx h2,.sv2a.sv2u #power h2,.sv2a.sv2u main #ex h2,.sv2a.sv2u #join h2{font-size:clamp(2.25rem,5.2vw,4.25rem);line-height:.98;letter-spacing:-.02em}
+.sv2a.sv2u #join h2.lg{font-size:clamp(2rem,4.4vw,3.5rem)}
+.sv2a.sv2u #fx h2{max-width:16ch;margin-bottom:clamp(32px,4vw,56px)}
+.sv2a.sv2u #fx dl>div{padding:22px 0}
+.sv2a.sv2u #fx dt{font-size:clamp(1.3rem,2.2vw,1.8rem);line-height:1.1}
+.sv2a.sv2u #fx dd{font-size:16px;line-height:1.55;max-width:44ch}
+.sv2a.sv2u #power p,.sv2a.sv2u main #ex p,.sv2a.sv2u #join .pr{font-size:clamp(1.05rem,1.7vw,1.25rem);line-height:1.6;max-width:52ch}
+.sv2a.sv2u #power .g,.sv2a.sv2u #ex .g{gap:clamp(32px,5vw,80px)}
+.sv2a.sv2u #power .sbtn{margin-top:24px}
+.sv2a.sv2u #power .ch{gap:12px}
+.sv2a.sv2u #power .ch li{padding:12px 16px 12px 12px;gap:14px}
+.sv2a.sv2u #power .ch img{width:clamp(52px,4.6vw,72px);height:clamp(52px,4.6vw,72px)}
+.sv2a.sv2u #power .ch b{font-size:clamp(1.1rem,1.5vw,1.4rem)}
+.sv2a.sv2u #power .ch span{font-size:14px}
+.sv2a.sv2u main #ex .sp{max-width:560px;padding:36px 30px 28px}
+.sv2a.sv2u main #ex .r b{font-size:clamp(32px,3.6vw,56px)}
+.sv2a.sv2u main #ex .r.tot b{font-size:clamp(48px,5.6vw,88px)}
+@media(max-width:760px){.sv2a.sv2u main #ex .sp{padding:30px 20px 22px}.sv2a.sv2u main #ex .r b{font-size:30px}.sv2a.sv2u main #ex .r.tot b{font-size:48px}}
