@@ -13,6 +13,7 @@ import HomeJoin from "./HomeJoin";
 import HowItWorks from "./HowItWorks";
 import JoinBand from "./JoinBand";
 import Marquee from "./Marquee";
+import { pillsUnderNav } from "./pillsUnderNav";
 import Pocket from "./Pocket";
 import Receipt from "./Receipt";
 import SiteNav from "./SiteNav";
@@ -248,6 +249,7 @@ export default function SiteHome() {
       return !!s && sy > s.t - H && sy < s.t + s.h;
     };
 
+    const pillUnderNav = pillsUnderNav(root);
     const scene = (f: SceneFrame): LightState | null => {
       const { sy, t } = f;
       let g: LightState | null = null;
@@ -380,7 +382,7 @@ export default function SiteHome() {
         (["how3", "mq2", "money", "appb", "end"] as const).some((id) => {
           const s = secs[id];
           return !!s && sy + 10 > s.t && sy + 42 < s.t + s.h;
-        }),
+        }) || pillUnderNav(),
       );
       /* Day One: the dots draw, and the light comes up behind them */
       const jn = secs.join;

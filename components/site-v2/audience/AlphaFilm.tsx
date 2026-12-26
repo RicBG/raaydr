@@ -28,8 +28,11 @@ import { useEffect, useRef } from "react";
  */
 
 const VERT = `attribute vec2 p;varying vec2 v;void main(){v=vec2((p.x+1.)*.5,(1.-p.y)*.5);gl_Position=vec4(p,0.,1.);}`;
-/* v runs 0 to 1 down the picture. The colour is rows 0 to .5 of the video, the matte rows .5 to 1. */
-const FRAG = `precision mediump float;varying vec2 v;uniform sampler2D t;void main(){vec3 c=texture2D(t,vec2(v.x,v.y*.5)).rgb;float a=texture2D(t,vec2(v.x,.5+v.y*.5)).r;gl_FragColor=vec4(c*a,a);}`;
+/* v runs 0 to 1 down the picture. The colour is rows 0 to .5 of the video, the matte rows .5 to 1.
+   ROW 9127: the matte is not quite black where it should be empty (about 6 levels of haze left by the key), and that
+   showed as a faint veil with a straight edge where the canvas ends. Alpha has a floor of .06 and the top is
+   rescaled to keep 1.0 opaque, then the colour is multiplied by the NEW alpha, so it stays premultiplied. */
+const FRAG = `precision mediump float;varying vec2 v;uniform sampler2D t;void main(){vec3 c=texture2D(t,vec2(v.x,v.y*.5)).rgb;float a=texture2D(t,vec2(v.x,.5+v.y*.5)).r;a=clamp((a-.06)/.88,0.,1.);gl_FragColor=vec4(c*a,a);}`;
 
 /** the canvas is the colour half of the video: 432x1536 stacked is a 432x768 picture */
 const PIC_W = 432;

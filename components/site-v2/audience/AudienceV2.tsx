@@ -5,6 +5,7 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, type CSSProperties } from "react";
 import WaitlistForm from "@/components/WaitlistForm";
 import SiteNav from "../SiteNav";
+import { pillsUnderNav } from "../pillsUnderNav";
 import { ARTIST_HERO, type Audience } from "./audienceData";
 import { createDayOneDots } from "./dayOneDots";
 import AudienceEnd from "./AudienceEnd";
@@ -320,6 +321,7 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
     const words = all("#ph .mq");
     const mqStrips = sections.mq3 ? [...sections.mq3.children].map((d) => d.firstElementChild as HTMLElement | null) : [];
 
+    const pillUnderNav = pillsUnderNav(root);
     const scene = (f: Frame) => {
       const { sy, t, n, W } = f;
       H = f.H;
@@ -336,6 +338,8 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
         const w = where(id, sy);
         if (w && sy + 10 > w.t && top < w.t + w.h) bar = true;
       }
+      /* and over any section, while one of the page's own pills is passing under the nav (row 9127) */
+      if (!bar && pillUnderNav()) bar = true;
       root.classList.toggle("lite", lite);
       root.classList.toggle("bar", bar);
 
