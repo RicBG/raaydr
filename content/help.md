@@ -18,6 +18,18 @@ If you joined the waitlist with a different email address, write to help@raaydr.
 
 You can ask to see, correct, delete or move your data at any time. How to ask, and what happens next, is in our [Privacy policy](/privacy).
 
+## Delete your account
+
+You can ask us to delete your RAAYDR account at any time.
+
+In the RAAYDR app, go to your account and choose Delete your account.
+
+Or email **help@raaydr.com** from the email address on your account and ask us to delete it. We will do it for you.
+
+After you ask, we hold your account for 30 days, so you can change your mind. After 30 days it is removed.
+
+Once it is removed, we keep only what the law makes us keep. That is our payment and payout records, for six years, for tax and accounting. We also keep listening records for as long as we need them to calculate and evidence payments. The full detail is in our [Privacy policy](/privacy).
+
 ## Artists, producers and songwriters
 
 Payments to artists, producers and songwriters start when paid listening opens. Nothing has been paid yet, and nothing on RAAYDR is money that is waiting for you. When payments start, every figure will say where it came from.
