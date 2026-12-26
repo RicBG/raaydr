@@ -24,5 +24,5 @@ The site goes live today and the paid ads will point at it. A conversion review 
 
 - **The shared footer link "Get RAAYDR / Sign up now"** is one component for all pages, so it still says "Sign up now" on the four apply pages. It points at the page's own join block, whose button says "Apply now". Raised on the board rather than split.
 - **The listener page's "Your taste has power here" button** still goes to the bottom form (`#join`); it sits below the top form's place on the page.
-- **The artist form's label** reads "Apply to join" only on a build with the platform variables set (`applicationsConfigured()`); the local captures were taken without them and say "Claim your spot". The Vercel preview has them.
+- **The artist form's label** reads "Apply to join" only on a build with the platform variables set (`applicationsConfigured()`); the local captures were taken without them and say "Claim your spot". Whether the Vercel preview has them was not checked from here.
 - **Nothing here changes what the forms ask or where they write.**
