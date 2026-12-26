@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 import {
   FIELD_MAX,
   REFERRAL_CURRENCIES,
@@ -14,7 +14,7 @@ import {
   rewardLabel,
   type ReferralCurrency,
 } from "@/lib/referralCalculator";
-import { PLEDGES, PLEDGE_ANCHOR, PLEDGE_HEADING } from "@/lib/pledges";
+import { PLEDGES, PLEDGE_ANCHOR } from "@/lib/pledges";
 import { calm, useOnce } from "./motion";
 import { FOUNDING_COHORTS, PER_FAN, PRICING, SITE_ATTENTION_REGULARLY, floorToPence } from "@/lib/raaydrRates";
 
@@ -82,27 +82,57 @@ export function ContentCreatorBeat() {
   return (
     <section id="beat" ref={secRef} className="solid lt" aria-labelledby="beat-h">
       <div className="bp">
-        <h2 id="beat-h">You didn’t sign up to be a content creator.</h2>
-        <p className="bl">
-          {CREATOR_LINES.map((t, i) => (
-            <span key={t}>
-              {i > 0 && " "}
-              <span className="ln" data-k data-at={0.08 + i * 0.13} data-span={0.12}>
-                {t}
-              </span>
-            </span>
-          ))}
-          {CREATOR_AFTER.map((t, i) => (
-            <span key={t}>
-              {" "}
-              <span className="ln ex2" data-k data-at={0.62 + i * 0.1} data-span={0.1}>
-                {t}
-              </span>
-            </span>
-          ))}
+        <p className="bk" aria-hidden="true">
+          <span className="wv">
+            <i />
+            <i />
+            <i />
+            <i />
+            <i />
+          </span>
+          <em>//</em> Your time
         </p>
+        <div className="bg2">
+          <div className="bl2">
+            <h2 id="beat-h">
+              You didn’t sign up to be a{" "}
+              <span className="cc" data-k data-at={0.02} data-span={0.14}>
+                content creator.
+                <svg viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M3 17 C 70 6, 150 24, 230 13 S 360 8, 397 15" pathLength="1" />
+                </svg>
+              </span>
+            </h2>
+            <p className="hw">
+              {CREATOR_AFTER.map((t, i) => (
+                <span key={t}>
+                  {i > 0 && " "}
+                  <span className="ln ex2" data-k data-at={0.62 + i * 0.1} data-span={0.1}>
+                    {t}
+                  </span>
+                </span>
+              ))}
+            </p>
+          </div>
+          <ul className="tp" aria-label="What you are told to do">
+            {CREATOR_LINES.map((t, i) => (
+              <li key={t} style={style({ "--r": `${[-2.6, 1.8, -1.2, 2.6][i]}deg`, "--x": `${[0, 22, 6, 28][i]}px` })}>
+                <span className="ln" data-k data-at={0.08 + i * 0.13} data-span={0.12}>
+                  {t}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
         <p className="bw" data-k data-at={0.86} data-span={0.1}>
-          RAAYDR pays for the music. Not the marketing.
+          <span className="sr">RAAYDR pays for the music. Not the marketing.</span>
+          <span className="bt" aria-hidden="true">
+            {Array.from({ length: 4 }, (_, i) => (
+              <span key={i}>
+                RAAYDR pays for the music. <em>//</em> Not the marketing. <em>//</em>{" "}
+              </span>
+            ))}
+          </span>
         </p>
       </div>
     </section>
@@ -192,23 +222,43 @@ export function ReferralCard() {
 /* Some things we'll put in writing                                                                               */
 /* ------------------------------------------------------------------------------------------------------------- */
 
-/** The four pledges, each stamped onto the page in turn. The ids the home page deep links to (`#pledges`) are kept. */
+/** Riz's headline for /artists (row 9250, point 5). The shared `PLEDGE_HEADING` is the home page's and the live page's, and is left as it was. */
+export const PLEDGE_HEADING_ARTISTS = "We put it in writing. So we can’t take it back.";
+
+/**
+ * The four pledges as one signed page: a sheet of paper held up by tape, a stamped clause on each ruled line, a marker
+ * line under each promise in its own colour, and a signature at the foot. Not four matching boxes (row 9250, point 5,
+ * Ric: "the four boxes feel very AI"). The ids the home page deep links to (`#pledges`) are kept, and so are the words.
+ */
 export function PledgeCards() {
-  const ref = useOnce<HTMLDivElement>(0.25);
+  const ref = useOnce<HTMLDivElement>(0.2);
   return (
     <section id={PLEDGE_ANCHOR} className="solid" aria-labelledby="pledges-h">
-      <h2 id="pledges-h">{PLEDGE_HEADING}</h2>
-      <div className="pl" ref={ref}>
-        {PLEDGES.map((p, i) => (
-          <article key={p.title} className="pc" style={style({ "--i": i, "--a": p.accent })}>
-            <span className="st" aria-hidden="true">
-              <b>In writing</b>
-              <i>{String(i + 1).padStart(2, "0")}</i>
-            </span>
-            <h3>{p.title}</h3>
-            <p>{p.body}</p>
-          </article>
-        ))}
+      <h2 id="pledges-h">{PLEDGE_HEADING_ARTISTS}</h2>
+      <div className="pg" ref={ref}>
+        <span className="tpa a" aria-hidden="true" />
+        <span className="tpa b" aria-hidden="true" />
+        <p className="pk" aria-hidden="true">
+          <em>//</em> The RAAYDR promises, in writing
+        </p>
+        <ol>
+          {PLEDGES.map((p, i) => (
+            <li key={p.title} className="pc" style={style({ "--i": i, "--a": p.accent })}>
+              <span className="st" aria-hidden="true">
+                <b>In writing</b>
+                <i>{String(i + 1).padStart(2, "0")}</i>
+              </span>
+              <h3>
+                <mark>{p.title}</mark>
+              </h3>
+              <p>{p.body}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="sig" aria-hidden="true">
+          <span>signed,</span>
+          <b>RAAYDR</b>
+        </p>
       </div>
     </section>
   );
@@ -218,17 +268,22 @@ export function PledgeCards() {
 /* Streams are not what pays                                                                                      */
 /* ------------------------------------------------------------------------------------------------------------- */
 
-const PLAYS = [
-  { key: "once", label: "Plays a song once", plays: 1 },
-  { key: "many", label: "Plays it 1,000 times", plays: 1000 },
+/**
+ * ONE FAN, ONE MONTH (row 9250, point 6). No money figures at all: a fan's month is a bar shared between the artists they
+ * play, sliced by TIME LISTENED. Pressing play on you a thousand times inside the same time does not move your slice;
+ * being most of their listening does. The shares are an example and the card says so.
+ */
+const FAN_STATES = [
+  { key: "once", label: "Plays you once", plays: 1, shares: [12, 34, 28, 18, 8], note: "One play. You are 12% of what they listened to this month." },
+  { key: "many", label: "Plays you 1,000 times", plays: 1000, shares: [12, 34, 28, 18, 8], note: "A thousand plays inside the same listening time. You are still 12%. The slice did not move." },
+  { key: "most", label: "Plays you most of the month", plays: 60, shares: [46, 22, 16, 11, 5], note: "Fewer plays, more of their time. You are 46%. That is the slice that grew." },
 ] as const;
 
-/** A fan who plays nothing but you, in pounds a month, from the rates file. The same number whatever the plays. */
-const FAN_WORTH = `£${PER_FAN.artist.standard.toFixed(2)}`;
+const FAN_NAMES = ["You", "Artist B", "Artist C", "Artist D", "Everyone else"] as const;
 
 export function StreamsProof() {
-  const [pick, setPick] = useState<(typeof PLAYS)[number]["key"]>("once");
-  const plays = PLAYS.find((p) => p.key === pick)!.plays;
+  const [pick, setPick] = useState<(typeof FAN_STATES)[number]["key"]>("once");
+  const st = FAN_STATES.find((p) => p.key === pick)!;
   const ref = useOnce<HTMLDivElement>(0.3);
   return (
     <section id="proof" className="solid lt" aria-labelledby="proof-h">
@@ -236,42 +291,48 @@ export function StreamsProof() {
         <div>
           <h2 id="proof-h">Streams are not what pays.</h2>
           <p>
-            Your share comes from a fan’s attention, and a fan is worth the same whether they play you once or a
-            thousand times. There is no number of plays that turns a fake account into a profit. That is not a policy we
-            enforce. It is arithmetic.
+            Take one fan and one month. Their listening time is shared between the artists they play. Press play on a
+            song a thousand times inside the same time and your slice does not grow. Being most of their listening does.
+            There is no number of plays that turns a fake account into a profit. That is not a policy we enforce. It is
+            arithmetic.
           </p>
         </div>
         <div className="pf" ref={ref}>
-          <div className="pfk" role="radiogroup" aria-label="How often the fan plays you">
-            {PLAYS.map((p) => (
-              <button
-                key={p.key}
-                type="button"
-                role="radio"
-                aria-checked={pick === p.key}
-                onClick={() => setPick(p.key)}
-              >
+          <p className="pft">
+            <em>//</em> One fan, one month
+          </p>
+          <div className="pfk" role="radiogroup" aria-label="How this fan listens">
+            {FAN_STATES.map((p) => (
+              <button key={p.key} type="button" role="radio" aria-checked={pick === p.key} onClick={() => setPick(p.key)}>
                 {p.label}
               </button>
             ))}
           </div>
           <div className="pfr">
-            <span>Plays</span>
-            <b data-testid="proof-plays">{plays.toLocaleString("en-GB")}</b>
-            <i aria-hidden="true">
-              <u style={style({ "--w": `${Math.max(1.5, Math.sqrt(plays / 1000) * 100)}%` })} />
-            </i>
+            <span>Plays of your song</span>
+            <b data-testid="proof-plays">{st.plays.toLocaleString("en-GB")}</b>
           </div>
-          <div className="pfr w">
-            <span>What the fan is worth to you, a month</span>
-            <b data-testid="proof-worth">{FAN_WORTH}</b>
-            <i aria-hidden="true">
-              <u style={style({ "--w": "100%" })} />
-            </i>
+          <div className="pfm">
+            <span>Their month, by time listened</span>
+            <div className="pfb" role="img" aria-label={`Their month split by time: ${FAN_NAMES.map((n, i) => `${n} ${st.shares[i]}%`).join(", ")}`}>
+              {st.shares.map((w, i) => (
+                <u key={FAN_NAMES[i]} className={i === 0 ? "me" : undefined} style={style({ "--w": w })}>
+                  <b>{w}%</b>
+                </u>
+              ))}
+            </div>
+            <ul className="pfl" aria-hidden="true">
+              {FAN_NAMES.map((n, i) => (
+                <li key={n} className={i === 0 ? "me" : undefined}>
+                  {n}
+                </li>
+              ))}
+            </ul>
           </div>
           <p className="pfn" aria-live="polite">
-            {pick === "once" ? "One play, a fan who plays nothing but you." : "A thousand plays, the same fan."} The same number.
+            {st.note}
           </p>
+          <p className="pfx">Example shares, to show the idea.</p>
         </div>
       </div>
     </section>
@@ -294,15 +355,19 @@ const PREVIEW_CITIES = [
 const worth = (fans: number) =>
   `£${Math.floor(floorToPence((fans * PER_FAN.artist.standard * SITE_ATTENTION_REGULARLY) / 100)).toLocaleString("en-GB")}`;
 
-export function PlusPreview() {
+export function PlusPreview({ dotsRef }: { dotsRef?: RefObject<HTMLCanvasElement | null> }) {
   const [pick, setPick] = useState(1);
   const ref = useOnce<HTMLDivElement>(0.25);
   const top = PREVIEW_CITIES[0].fans;
   const sel = PREVIEW_CITIES[pick];
   return (
     <section id="plus" className="solid" aria-labelledby="plus-h">
+      {dotsRef && <canvas id="dp2" ref={dotsRef} aria-hidden="true" />}
       <div className="g">
         <div>
+          <p className="pk" aria-hidden="true">
+            <em>//</em> For artists who want to know their crowd
+          </p>
           <h2 id="plus-h">RAAYDR+</h2>
           <p>
             The first {FOUNDING_COHORTS.artists} artists get it free, forever. Everyone after pays £{PRICING.plus.toFixed(2)} a
@@ -311,10 +376,8 @@ export function PlusPreview() {
             whether to book it.
           </p>
           <p className="soon">
-            <i aria-hidden="true" />
             <span>
-              <b>Coming soon: live studio drop-ins.</b> We’re building a way for your most loyal fans to sit in on sessions
-              as they happen.
+              Coming soon: live studio drop-ins. A way for your most loyal fans to sit in on sessions as they happen.
             </span>
           </p>
         </div>

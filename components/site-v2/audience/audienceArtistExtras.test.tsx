@@ -46,7 +46,7 @@ describe("the artist page carries live's content (row 9237)", () => {
 
   it("shows all four pledges, word for word, under the id the home page links to", () => {
     const sec = html.slice(html.indexOf(`id="${PLEDGE_ANCHOR}"`), html.indexOf('id="proof"'));
-    expect(sec).toContain("put in writing");
+    expect(sec).toContain("We put it in writing. So we can’t take it back.");
     for (const p of PLEDGES) {
       expect(sec).toContain(p.title.replace(/'/g, "&#x27;"));
     }
@@ -55,20 +55,32 @@ describe("the artist page carries live's content (row 9237)", () => {
     );
   });
 
-  it("proves streams do not pay: the same worth, from the rates file, whatever the plays", () => {
+  it("proves streams do not pay with one fan and one month, shares only, and no money figure (row 9250 point 6)", () => {
     const sec = html.slice(html.indexOf('id="proof"'), html.indexOf('id="plus"'));
     expect(sec).toContain("Streams are not what pays.");
     expect(sec).toContain("It is arithmetic.");
-    expect(sec).toContain(`£${PER_FAN.artist.standard.toFixed(2)}`);
-    expect(sec).toContain("Plays it 1,000 times");
+    expect(sec).toContain("One fan, one month");
+    expect(sec).toContain("Plays you 1,000 times");
+    expect(sec).toContain("12%");
+    expect(sec).not.toContain("£");
+    expect(sec).not.toContain(`${PER_FAN.artist.standard.toFixed(2)}`);
   });
 
   it("previews RAAYDR+ with the price from the rates file and the studio drop-ins line", () => {
     const sec = html.slice(html.indexOf('id="plus"'), html.indexOf('id="mq3"'));
     expect(sec).toContain(`£${PRICING.plus.toFixed(2)} a month`);
     expect(sec).toContain("Coming soon: live studio drop-ins.");
+    expect(sec).not.toContain("Coming soon</b>");
     expect(sec).toContain("Your fans by city");
     expect(sec).toContain("example numbers");
+  });
+
+  it("is the pinboard, the signed page and the black RAAYDR+ moment, with the brand pieces in place (row 9250)", () => {
+    expect(html).toContain('class="tp"');
+    expect(html).toContain('class="bw"');
+    expect(html).toContain('class="pg');
+    expect(html).toContain('id="dp2"');
+    expect(html).toContain("sv2art");
   });
 
   it("names no rival service in anything this row added (the FAQ below is row 9194's, live's own words)", () => {

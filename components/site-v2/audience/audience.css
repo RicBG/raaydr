@@ -610,3 +610,118 @@ body:has(.sv2a:not(.sv2p)) :is(header,footer):not(.sv2a *){display:none!importan
 @media(max-width:860px){.sv2a.sv2u #owed .g{grid-template-columns:minmax(0,1fr)}.sv2a.sv2u #owed h2{max-width:none}.sv2a.sv2u #owed .ow{justify-self:stretch;min-height:0}}
 @media(max-width:480px){.sv2a.sv2u #owed .ow{padding:22px 14px 18px}.sv2a.sv2u #owed .nt{grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px}.sv2a.sv2u #owed .nt img{width:44px;height:44px}.sv2a.sv2u #plus .pv.cat li button{grid-template-columns:44px minmax(0,1fr) auto;gap:6px 10px}.sv2a.sv2u #plus .pv.cat .cv{width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){.sv2a.sv2u #owed .nt,.sv2a.sv2u #owed .nt.fresh,.sv2a.sv2u #owed .ow.arm .nt{animation:none;transition:none;opacity:1;transform:none}.sv2a.sv2u #owed .nt:not(.top){opacity:.62}}
+
+/*
+ * ROW 9250 (Ric, 13:53, 26 December): /artists send-back. EVERYTHING BELOW IS UNDER `.sv2art`, which only /artists carries,
+ * so no other audience page can change. What it does, by Ric's point:
+ *  2. the pale sections are TRANSPARENT over live's own `PageSpectraNoise` (the fixed `.nb` layer), and the amber sections
+ *     carry live's own grain tile (`/textures/grain-tile-alpha.png`, the one `.grain-overlay` uses sitewide) instead of the
+ *     prototype's `grain.webp`;
+ *  3. the type moment is a pinboard: masking tape chores that get struck out, the hand-written lines, a tape band for the payoff;
+ *  4. Bring your fans: the monthly figure is solid type, the section gets live's grain and the attention wave;
+ *  5. the pledges are one signed page, not four boxes;  6. one fan, one month, shares only;
+ *  7. RAAYDR+ is black with the moving dots;  8. the closing field is live's `LiquidGradient`.
+ */
+.sv2art .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sv2a.sv2art .nb{position:fixed;inset:0;z-index:1;pointer-events:none;background:var(--bone)}
+.sv2a.sv2art #pw,.sv2a.sv2u.sv2art #beat,.sv2a.sv2u.sv2art #proof{background:transparent}
+.sv2a.sv2art main #ex{overflow:hidden}
+.sv2a.sv2art main #ex::before,.sv2a.sv2u.sv2art #money::before{background:url(/textures/grain-tile-alpha.png);background-size:512px;opacity:.12;mix-blend-mode:normal}
+.sv2a.sv2art main #ex .g{z-index:1}
+
+/* the mono `//` eyebrow, one recipe for the five places it is used */
+.sv2art .bk,.sv2art .pk,.sv2art .pft{display:flex;align-items:center;gap:12px;margin:0 0 clamp(18px,2.4vw,32px);font:13px/1 SpaceM,monospace;letter-spacing:.14em;text-transform:uppercase}
+.sv2art .bk em,.sv2art .pk em,.sv2art .pft em{font-style:normal;color:var(--c)}
+.sv2art .wv{display:inline-flex;align-items:center;gap:3px;height:20px}
+.sv2art .wv i{width:3px;height:40%;border-radius:2px;background:currentColor;animation:bkw 1.1s ease-in-out infinite}
+.sv2art .wv i:nth-child(2){height:80%;animation-delay:.12s}.sv2art .wv i:nth-child(3){height:55%;animation-delay:.24s}.sv2art .wv i:nth-child(4){height:100%;animation-delay:.36s}.sv2art .wv i:nth-child(5){height:35%;animation-delay:.48s}
+@keyframes bkw{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.45)}}
+
+/* 3. the type moment */
+.sv2a.sv2u.sv2art #beat h2{display:block;font:600 clamp(2.4rem,5.6vw,5rem)/1 Clash;letter-spacing:-.045em;text-transform:none;margin:0;max-width:10.5em}
+.sv2a.sv2u.sv2art #beat h2::before{display:none}
+.sv2art #beat .bg2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,80px);align-items:center}
+.sv2art #beat .cc{--k:1;position:relative;display:inline-block;white-space:nowrap}
+.sv2art #beat .cc svg{position:absolute;left:-1%;bottom:-.2em;width:102%;height:.28em;overflow:visible;fill:none;stroke:var(--c);stroke-width:6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.sv2art #beat .cc svg path{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--k));vector-effect:non-scaling-stroke}
+.sv2art #beat .hw{margin:clamp(18px,2.6vw,36px) 0 0;max-width:15em;font:400 clamp(2.1rem,3.7vw,3.3rem)/.95 'Reenie Beanie',cursive;letter-spacing:0;color:var(--ink)}
+.sv2art #beat .hw .ln.ex2{display:inline;opacity:1;background:none}
+.sv2art #beat.live .hw .ln.ex2{opacity:calc(.1 + var(--k)*.9)}
+.sv2art #beat .tp{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(12px,1.6vw,20px)}
+.sv2art #beat .tp li{position:relative;isolation:isolate;align-self:flex-start;transform:translateX(var(--x,0)) rotate(var(--r,0deg));padding:.5em 1.5em .58em;font:600 clamp(1.6rem,3vw,2.6rem)/1 Clash;letter-spacing:-.035em;filter:drop-shadow(0 10px 14px rgba(21,21,26,.16))}
+.sv2art #beat .tp li::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#eadfb9,#e2d4a6);clip-path:polygon(0 0,100% 0,98.6% 14%,100% 28%,98.6% 42%,100% 57%,98.6% 71%,100% 86%,99% 100%,0 100%,1.4% 86%,0 71%,1.4% 57%,0 42%,1.4% 28%,0 14%)}
+.sv2art #beat .tp .ln{--k:1;position:relative;display:inline-block;background:none;opacity:1;color:var(--ink)}
+.sv2art #beat .tp .ln::after{content:"";position:absolute;left:-.12em;right:-.12em;top:52%;height:.12em;border-radius:6px;background:var(--ink);transform-origin:left center;transform:scaleX(var(--k)) rotate(-1.6deg)}
+.sv2art #beat.live .tp .ln{opacity:calc(1 - var(--k)*.4)}
+.sv2a.sv2u.sv2art #beat .bw{--k:1;position:relative;display:block;width:100vw;max-width:none;flex:none;margin:clamp(26px,3.6vw,52px) 0 0 calc(50% - 50vw);padding:.42em 0 .5em;background:var(--ink);color:var(--bone);border-radius:0;transform:rotate(-1.6deg);overflow:hidden;white-space:nowrap;font:600 clamp(1.5rem,3.4vw,2.8rem)/1.15 Clash;letter-spacing:-.03em;box-shadow:0 16px 40px rgba(21,21,26,.25)}
+.sv2art #beat .bw .bt{display:inline-block;animation:bwm 30s linear infinite;will-change:transform}
+.sv2art #beat .bw em{font-style:normal;color:var(--c);padding:0 .3em}
+@keyframes bwm{to{transform:translateX(-25%)}}
+.sv2a.sv2u.sv2art #beat.live .bw{opacity:var(--k);transform:translateY(calc((1 - var(--k))*24px)) rotate(-1.6deg)}
+@media(max-width:860px){.sv2art #beat .bg2{grid-template-columns:minmax(0,1fr);gap:22px}.sv2art #beat .tp li{--x:0px!important}.sv2art #beat .tp{flex-direction:row;flex-wrap:wrap;gap:10px 8px}.sv2art #beat .tp li{font-size:1.35rem}}
+
+/* 4. Bring your fans: solid figure, live's grain, one brand element (the attention wave) */
+.sv2a.sv2u.sv2art #ex .rtot b{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--bone);-webkit-text-fill-color:var(--bone)}
+.sv2a.sv2u.sv2art #ex .rtot b small{-webkit-text-fill-color:rgba(245,242,236,.7)}
+.sv2art .aw{position:absolute;left:0;right:0;bottom:0;height:52%;z-index:0;display:flex;align-items:flex-end;gap:clamp(4px,.8vw,12px);padding-inline:clamp(8px,2vw,28px);pointer-events:none}
+.sv2art .aw i{flex:1;height:var(--h);border-radius:999px 999px 0 0;background:rgba(21,21,26,.1);transform-origin:bottom;animation:awb 3.4s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes awb{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.5)}}
+
+/* 5. the pledges: one signed page */
+.sv2a.sv2u.sv2art #pledges h2{max-width:15ch}
+.sv2art #pledges .pg{position:relative;margin-top:clamp(36px,4.4vw,60px);padding:clamp(40px,4.4vw,64px) clamp(22px,4.4vw,72px) clamp(26px,3vw,40px);background:#f5f2ec;color:var(--ink);border-radius:4px;transform:rotate(-.6deg);box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.sv2art #pledges .pg::after{content:"";position:absolute;inset:0;border-radius:inherit;background:url(/textures/grain-tile-alpha.png);background-size:512px;opacity:.07;pointer-events:none}
+.sv2art #pledges .tpa{position:absolute;top:-16px;width:128px;height:36px;background:rgba(234,223,185,.92);box-shadow:0 4px 10px rgba(0,0,0,.25);z-index:1}
+.sv2art #pledges .tpa.a{left:7%;transform:rotate(-4deg)}.sv2art #pledges .tpa.b{right:7%;transform:rotate(3deg)}
+.sv2art #pledges .pk{color:rgba(21,21,26,.7);margin-bottom:6px}
+.sv2art #pledges ol{list-style:none;margin:0;padding:0;position:relative;z-index:1}
+.sv2a.sv2u.sv2art #pledges .pc{position:relative;display:grid;grid-template-columns:minmax(7.5rem,.42fr) minmax(0,1.1fr) minmax(0,1.5fr);gap:10px clamp(18px,3vw,48px);align-items:start;padding:26px 0;border-radius:0;background:none;border-top:1.5px dashed rgba(21,21,26,.3);transition:none}
+.sv2a.sv2u.sv2art #pledges .pc:hover{transform:none;background:none}
+.sv2a.sv2u.sv2art #pledges .st{position:static;justify-self:start;align-self:start;display:inline-flex;gap:8px;padding:7px 10px;border:2px solid var(--a);border-radius:8px;color:color-mix(in srgb,var(--a) 62%,#15151a);font:11px/1 SpaceM,monospace;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-5deg)}
+.sv2a.sv2u.sv2art #pledges .pc h3{margin:0;font:600 clamp(1.35rem,2.3vw,1.9rem)/1.12 Clash;letter-spacing:-.03em;color:var(--ink)}
+.sv2art #pledges .pc mark{color:inherit;padding:0 .08em;background:linear-gradient(transparent 56%,color-mix(in srgb,var(--a) 70%,transparent) 56% 90%,transparent 90%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sv2a.sv2u.sv2art #pledges .pc p{margin:0;font-size:16.5px;line-height:1.55;color:#3a3833}
+.sv2art #pledges .sig{position:relative;z-index:1;display:flex;align-items:baseline;justify-content:flex-end;gap:14px;margin:14px 0 0;border-top:1.5px dashed rgba(21,21,26,.3);padding-top:18px}
+.sv2art #pledges .sig span{font:400 2rem/1 'Reenie Beanie',cursive;color:rgba(21,21,26,.7)}
+.sv2art #pledges .sig b{font:400 clamp(2.8rem,5vw,4.2rem)/1 'Reenie Beanie',cursive;border-bottom:3px solid var(--ink);padding:0 .3em;transform:rotate(-3deg)}
+.sv2a.sv2u.sv2art #pledges .pg.arm:not(.in) .pc{opacity:0;transform:translateY(14px)}
+.sv2a.sv2u.sv2art #pledges .pg.arm:not(.in) .st{opacity:0;transform:scale(1.9) rotate(-16deg)}
+.sv2a.sv2u.sv2art #pledges .pg.arm.in .pc{animation:pcin .6s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*.22s)}
+.sv2a.sv2u.sv2art #pledges .pg.arm.in .st{animation:ststamp .55s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i)*.22s + .25s)}
+@media(max-width:860px){.sv2a.sv2u.sv2art #pledges .pc{grid-template-columns:minmax(0,1fr);gap:12px}.sv2art #pledges .pg{transform:none}}
+
+/* 6. streams are not what pays: one fan, one month, shares only */
+.sv2art #proof .pft{color:rgba(245,242,236,.75);margin-bottom:18px}
+.sv2art #proof .pfm{margin-top:26px}
+.sv2art #proof .pfm>span{display:block;font:12px/1.3 SpaceM,monospace;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.sv2art #proof .pfb{display:flex;gap:3px;height:68px;margin-top:12px;border-radius:14px;overflow:hidden}
+.sv2art #proof .pfb u{flex:var(--w) 1 0;min-width:0;display:flex;align-items:center;justify-content:center;text-decoration:none;background:rgba(245,242,236,.28);transition:flex-grow .8s cubic-bezier(.32,.72,0,1)}
+.sv2art #proof .pfb u:nth-child(3){background:rgba(245,242,236,.2)}.sv2art #proof .pfb u:nth-child(4){background:rgba(245,242,236,.14)}.sv2art #proof .pfb u:nth-child(5){background:rgba(245,242,236,.08)}
+.sv2art #proof .pfb u.me{background:var(--c);color:var(--ink)}
+.sv2art #proof .pfb b{font:600 clamp(.8rem,1.5vw,1.15rem) Clash;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow:hidden}
+.sv2art #proof .pfl{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;padding:0;font:11px/1 SpaceM,monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.sv2art #proof .pfl li.me{color:var(--c);opacity:1}
+.sv2art #proof .pfr b{margin-bottom:0}
+.sv2art #proof p.pfx{margin-top:14px;font:11px/1.3 SpaceM,monospace;letter-spacing:.1em;text-transform:uppercase;opacity:.5}
+@media(max-width:480px){.sv2art #proof .pfb{height:56px}}
+@media(prefers-reduced-motion:reduce){.sv2art #proof .pfb u{transition:none}}
+
+/* 7. RAAYDR+: black, the moving dots, big */
+.sv2a.sv2u.sv2art #plus{background:#000;overflow:hidden;padding-block:clamp(70px,9vw,140px)}
+.sv2art #dp2{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.55}
+.sv2a.sv2u.sv2art #plus .g{position:relative;z-index:1}
+.sv2art #plus .pk{color:rgba(245,242,236,.7)}
+.sv2a.sv2u.sv2art #plus h2{font-size:clamp(3.2rem,7.2vw,6.2rem);line-height:.86;letter-spacing:-.055em;max-width:none;margin:0}
+.sv2a.sv2u.sv2art #plus .g>div:first-child{text-shadow:0 0 22px #000,0 0 8px #000}
+.sv2art #plus .pk{display:block;line-height:1.5}
+.sv2a.sv2u.sv2art #plus .soon{display:block;margin-top:30px;padding:0;border-radius:0;background:none;box-shadow:none;max-width:46ch;font:12px/1.7 SpaceM,monospace;letter-spacing:.05em;color:rgba(245,242,236,.78)}
+.sv2a.sv2u.sv2art #plus .pv{max-width:640px;box-shadow:0 0 0 1px rgba(245,242,236,.16),0 0 140px color-mix(in srgb,var(--c) 34%,transparent),0 40px 90px rgba(0,0,0,.65)}
+
+/* 8. the closing call to action: live's `LiquidGradient`, with its own default colours and cream base, untouched (the static wash under it is the same four colours on the same cream, for the moment before it loads and for reduced motion). The type is ink because the field is a light one. */
+.sv2a.sv2art #join{background:var(--bone);color:var(--ink)}
+.sv2art #join .jg{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.sv2art #join .jg0{position:absolute;inset:0;background:radial-gradient(60% 55% at 18% 24%,#DB5AD6aa,transparent 70%),radial-gradient(55% 50% at 82% 30%,#B98BF0aa,transparent 70%),radial-gradient(60% 55% at 70% 84%,#F0A63Caa,transparent 70%),radial-gradient(50% 45% at 22% 80%,#EC7FB5aa,transparent 70%),#F5F2EC}
+.sv2a.sv2art #join .pr,.sv2a.sv2art #join .jn{text-shadow:none;color:var(--ink)}
+.sv2a.sv2art #join h2{color:var(--ink)}
+.sv2a.sv2art #join .jf{background:rgba(10,8,16,.78);color:var(--bone)}
+@media(prefers-reduced-motion:reduce){.sv2art .wv i,.sv2art .aw i,.sv2art #beat .bw .bt{animation:none}}

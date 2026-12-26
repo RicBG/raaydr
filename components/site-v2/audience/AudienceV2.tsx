@@ -16,6 +16,7 @@ import Calculator from "../Calculator";
 import ListenerReceipt from "./ListenerReceipt";
 import { NoBuyLine, SeatGrid, TastemakerPoints } from "./TastemakerExtras";
 import { ContentCreatorBeat, PledgeCards, PlusPreview, ReferralCard, StreamsProof } from "./ArtistExtras";
+import { ArtistNoise, AttentionWave, JoinGradient } from "./ArtistBackdrop";
 import { CataloguePlus, CutCard, OwedNotice } from "./ProducerExtras";
 import { gbp } from "@/lib/siteAudienceFigures";
 import "../site-v2.css";
@@ -226,6 +227,7 @@ function Marquee() {
 export default function AudienceV2({ audience }: { audience: Audience }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const dotsRef = useRef<HTMLCanvasElement>(null);
+  const plusDotsRef = useRef<HTMLCanvasElement>(null);
   const { colour } = audience;
 
   /* The artist number starts at nothing and counts up. It is server rendered at its final value, so a
@@ -319,6 +321,9 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
     /* ---- the Day One dots ---- */
     const dayOne = dotsRef.current ? createDayOneDots(dotsRef.current) : null;
     dayOne?.size();
+    /* ROW 9250 point 7: on /artists the black dot field belongs to RAAYDR+, so it has its own canvas */
+    const plusDots = plusDotsRef.current ? createDayOneDots(plusDotsRef.current) : null;
+    plusDots?.size();
 
     const passEls = {
       fill: q("#ph .pl2 .fl"),
@@ -384,6 +389,8 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
          field that used to come up behind the dots is gone from this block on all five pages. */
       const join = where("join", sy);
       if (join && sy > join.t - H && sy < join.t + join.h) dayOne?.draw(calm ? 3 : t);
+      const plus = where("plus", sy);
+      if (plus && sy > plus.t - H && sy < plus.t + plus.h) plusDots?.draw(calm ? 3 : t);
     };
 
     /* The frame loop. The page used to borrow the home page's light engine for this, which also drew the
@@ -400,6 +407,7 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
       H = innerHeight;
       root.style.setProperty("--H", `${H}px`);
       dayOne?.size();
+      plusDots?.size();
     };
     addEventListener("resize", onResize);
     void document.fonts.ready.then(onResize);
@@ -411,6 +419,7 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
       exObserver?.disconnect();
       cancelAnimationFrame(raf);
       dayOne?.destroy();
+      plusDots?.destroy();
     };
   }, []);
 
@@ -426,8 +435,9 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
   const filmName = audience.film;
 
   return (
-    <div className="sv2 sv2a sv2u on" ref={rootRef} style={style({ "--c": colour })}>
+    <div className={`sv2 sv2a sv2u on${audience.key === "artists" ? " sv2art" : ""}`} ref={rootRef} style={style({ "--c": colour })}>
       <div id="gn" aria-hidden="true" />
+      {audience.key === "artists" && <ArtistNoise />}
       <SiteNav cta={navCta} />
       <main>
         <section id="ph" className="solid lt" aria-label="Introduction" style={{ background: colour }}>
@@ -515,6 +525,7 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
 
         {example && (
           <section id="ex" className="solid lt" aria-label="Worked example">
+            {audience.key === "artists" && <AttentionWave />}
             <div className="g">
               <div>
                 <h2>{example.heading}</h2>
@@ -547,7 +558,7 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
           <>
             <PledgeCards />
             <StreamsProof />
-            <PlusPreview />
+            <PlusPreview dotsRef={plusDotsRef} />
           </>
         )}
 
@@ -559,7 +570,7 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
 
         <section id="join" aria-label="Subscribe">
           <div className="pin">
-            <canvas id="dp" ref={dotsRef} aria-hidden="true" />
+            {audience.key === "artists" ? <JoinGradient /> : <canvas id="dp" ref={dotsRef} aria-hidden="true" />}
             <h2 className={audience.join.heading.length > 16 ? "lg" : undefined}>{audience.join.heading}</h2>
             <p className="pr">{audience.join.body}</p>
             {joinAction.kind === "waitlist" ? (
