@@ -1,0 +1,38 @@
+# Site v2: the audience pages carry the content live had, each in an interactive form
+
+**Date:** 26 December 2026. **Board:** row 9237 (Riz, Ric 12:24: "the new audience pages must carry the same level of content as live; we worked hard on it, so reuse or remix as much as we can, and find nice interactive ways to get it all in"). **Branch:** `deuce/site-v2`, PR #126, not merged.
+
+Method (Riz, row 9237): the text of every section on live raaydr.com against a local build of `deuce/site-v2`, 1440. Words already on v2 in another form count as kept. This record grows one page at a time; each page's section is below.
+
+**Rules for all of it:** words reused from live, not rewritten, unless they name a rival service (site v2 rule). Every figure from `lib/raaydrRates.ts`, `lib/referralCalculator.ts` or production, never typed. Real artwork only. Server markup is the finished state, so a visitor without script, or with reduced motion, reads every line and every figure; script only adds the movement.
+
+## /artists (first push, row 9237)
+
+Live has 12 sections and v2 had 7. Added, in page order after the earnings calculator and Details (Ric's 12:20 order, row 9235, is unchanged):
+
+| live section | v2 now |
+| --- | --- |
+| "You didn't sign up to be a content creator." | `#beat`: a pinned type moment. "Post more. Dance more. Do TikTok. Do Instagram." are struck through as you scroll, then "Everything except make music. Because making music stopped paying." and "RAAYDR pays for the music. Not the marketing." lands. Reduced motion and no script: the plain finished page. |
+| 01 No label required, 02 Splits built in, 03 Traceable, monthly | three more Details rows, live's words unchanged |
+| Referral calculator (slider, £/$/€) | the worked example's card on the artist page is now the live slider (`ReferralCard`), reading `lib/referralCalculator.ts`: 0 to 1,000 slider, a number box that does not stop at 1,000, three currencies, the monthly and yearly figure and the rule line. The other four pages keep the static card. |
+| Some things we'll put in writing | `#pledges` (the id the home page deep links to): all four pledges from `lib/pledges.ts` as cards that stamp "In writing" in one by one |
+| Streams are not what pays | `#proof`: a toggle "plays a song once / plays it 1,000 times"; the plays figure changes and the fan's worth stays the same number (`PER_FAN.artist.standard`, a fan who plays nothing but you) |
+| RAAYDR+ | `#plus`: live's paragraph (cohort from `FOUNDING_COHORTS`, price from `PRICING.plus`), the "Coming soon: live studio drop-ins" note with its pulsing dot, and a preview card of fans by city |
+
+**Not done on this page, on purpose:** "Your most loyal fans deserve more than a stream count" (covered by the Front Row lines already on the page, Riz said keep as is), and the earnings calculator ("Do the maths"), which row 9235 shipped. Live's marquee words ("You cannot buy / Attention pays / Streams here") are left out: v2 has its own marquee and Riz did not list them.
+
+**Decisions made without asking (row 9237 says to):**
+- The type moment sits after Details, not before the calculator, because Ric fixed the order up to Details on row 9235.
+- The RAAYDR+ preview's cities and fan counts are examples, and the card says so ("Preview, example numbers"). The money on each row is computed from the rates file; no person, name or real audience is shown, per the standing rule that no surface implies an audience that does not exist.
+- The Details list also gained "Traceable, monthly" (live point 03), which the audit marked as partly kept; it is one more row of live's own words.
+
+## Evidence (artists)
+
+- `audience/audienceArtistExtras.test.tsx` (8 tests) pins live's lines, the three new Details terms, the referral slider and its three currencies, all four pledges under `#pledges`, the proof's figure from the rates file, the RAAYDR+ price and cohort, no rival name in anything this row added, and that none of it is on the other four pages. `audienceCalculator.test.tsx` now pins the new section order.
+- Local production build, Chromium: the proof toggle changes plays 1 to 1,000 and the worth stays £3.56; the referral box at 2,500 with € gives €2,500 a month; no page errors; no horizontal overflow at 1440 or 390.
+- Captures at 1440 and 390 on a `captures/` branch named on the board row.
+- `npm run lint` 0 errors, 8 warnings (the branch's count before this change was the same). `npm run test` all pass. `npm run build` passes.
+
+## Not checked
+
+A real GPU browser and a real phone (headless Chromium only).

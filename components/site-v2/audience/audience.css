@@ -347,3 +347,132 @@ body:has(.sv2a:not(.sv2p)) :is(header,footer):not(.sv2a *){display:none!importan
 .sv2a.sv2u #money .note{font-size:14px;line-height:1.5;opacity:1;color:rgba(21,21,26,.78);max-width:40em;margin-top:18px}
 @media(max-width:860px){.sv2a.sv2u #money .g{grid-template-columns:minmax(0,1fr)}.sv2a.sv2u #money h2{max-width:none}}
 @media(max-width:480px){.sv2a.sv2u #money .cm #mo,.sv2a.sv2u #money .cm #mel{font-size:3.25rem}.sv2a.sv2u #money .lv button{padding:0 16px;font-size:15px}}
+
+
+/*
+ * ROW 9237 (Ric, 12:24, 26 December): what live /artists carries and the first port left out. Five pieces, in page order:
+ * `#beat` (the type moment), the referral slider inside `#ex`, `#pledges`, `#proof` and `#plus`. All at this page's scale
+ * (row 9127: section padding `--sec-y`, content held to 1180px by `--sec-x`, headings clamp(2.25rem,5.2vw,4.25rem)).
+ * Two columns from 861px and one under it, so the wide screen is used and the phone is a single stack by design; the
+ * pledge cards are `auto-fill` with a 240px floor (four across at 1180, two on a tablet, one on a phone), never `auto-fit`.
+ * Every piece is drawn finished in the server markup. Script only arms the movement (`.arm`, `.live`) and reduced motion
+ * never arms it, so a visitor without either reads everything.
+ */
+
+/* ---- the type moment: pinned while the lines are struck through ---- */
+.sv2a.sv2u #beat{position:relative;z-index:5;background:var(--bone);color:var(--ink);padding-block:var(--sec-y);padding-inline:var(--sec-x)}
+.sv2a.sv2u #beat .bp{max-width:1180px;margin-inline:auto}
+.sv2a.sv2u #beat.live{height:calc(var(--H,100vh)*2.6);padding-block:0}
+.sv2a.sv2u #beat.live .bp{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center}
+.sv2a.sv2u #beat h2{font:600 clamp(1.1rem,1.8vw,1.5rem)/1.2 SpaceM,monospace;letter-spacing:.04em;text-transform:none;margin:0 0 clamp(20px,3vw,40px);display:flex;align-items:center;gap:14px}
+.sv2a.sv2u #beat h2::before{content:"";width:48px;height:4px;border-radius:4px;background:var(--c);flex:none}
+.sv2a.sv2u #beat .bl{font:600 clamp(2.25rem,6.4vw,5.5rem)/1.04 Clash;letter-spacing:-.04em;margin:0;max-width:16em;text-wrap:balance}
+.sv2a.sv2u #beat .ln{--k:1;display:inline;background:linear-gradient(var(--ink),var(--ink)) 0 58%/calc(var(--k)*100%) .09em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;opacity:calc(1 - var(--k)*.55)}
+.sv2a.sv2u #beat .ln.ex2{background:none;opacity:1}
+.sv2a.sv2u #beat.live .ln.ex2{opacity:calc(.12 + var(--k)*.88)}
+.sv2a.sv2u #beat .bw{--k:1;margin:clamp(20px,3vw,40px) 0 0;font:600 clamp(1.5rem,3.4vw,2.75rem)/1.1 Clash;letter-spacing:-.03em;display:inline-block;background:var(--c);padding:.18em .5em .22em;border-radius:14px;align-self:flex-start;max-width:100%}
+.sv2a.sv2u #beat.live .bw{opacity:var(--k);transform:translateY(calc((1 - var(--k))*24px))}
+@media(max-width:760px){.sv2a.sv2u #beat.live{height:calc(var(--H,100vh)*2.2)}}
+
+/* ---- Bring your fans: the referral slider card, inside #ex ---- */
+.sv2a.sv2u main #ex .rc{transform:rotate(-1.2deg);max-width:600px}
+.sv2a.sv2u #ex .rc .rh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-weight:600;font-size:clamp(1rem,1.4vw,1.15rem)}
+.sv2a.sv2u #ex .rc output{font:600 clamp(1.8rem,3vw,2.5rem)/1 Clash;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sv2a.sv2u #ex .rc input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;background:none;margin:6px 0 0;cursor:grab;touch-action:pan-y}
+.sv2a.sv2u #ex .rc input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--c) var(--fill,0%),rgba(245,242,236,.2) var(--fill,0%))}
+.sv2a.sv2u #ex .rc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:var(--bone);border:3px solid var(--c);margin-top:-14px;box-shadow:0 4px 16px rgba(0,0,0,.4);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.sv2a.sv2u #ex .rc input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:rgba(245,242,236,.2)}
+.sv2a.sv2u #ex .rc input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:var(--c)}
+.sv2a.sv2u #ex .rc input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--bone);border:3px solid var(--c)}
+.sv2a.sv2u #ex .rc input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.08)}
+.sv2a.sv2u #ex .rc input[type=range]:active{cursor:grabbing}
+.sv2a.sv2u #ex .rc input[type=range]:focus-visible,.sv2a.sv2u #ex .rc input[type=number]:focus-visible,.sv2a.sv2u #ex .rcur button:focus-visible{outline:3px solid var(--c);outline-offset:4px;border-radius:8px}
+.sv2a.sv2u #ex .rc .rn{display:flex;align-items:center;gap:14px;margin-top:6px;font-size:15px;opacity:.85}
+.sv2a.sv2u #ex .rc input[type=number]{width:9em;min-height:48px;border-radius:14px;border:0;background:rgba(245,242,236,.1);color:inherit;padding:0 16px;font:500 17px General,Arial,sans-serif;box-shadow:inset 0 0 0 1.5px rgba(245,242,236,.25)}
+.sv2a.sv2u #ex .rc input[type=number]:hover{box-shadow:inset 0 0 0 1.5px rgba(245,242,236,.5)}
+.sv2a.sv2u main #ex .rc .rt{font-size:14px;line-height:1.5;margin-top:12px;max-width:none;color:rgba(245,242,236,.65)}
+.sv2a.sv2u #ex .rcur{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.sv2a.sv2u #ex .rcur button{min-height:48px;padding:0 18px;border-radius:40px;background:transparent;color:var(--bone);box-shadow:inset 0 0 0 1.5px rgba(245,242,236,.45);font:500 16px General,Arial,sans-serif;cursor:pointer;transition:background .25s,color .25s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.sv2a.sv2u #ex .rcur button:not([aria-checked=true]):hover{background:rgba(245,242,236,.12)}
+.sv2a.sv2u #ex .rcur button:active{transform:scale(.96)}
+.sv2a.sv2u #ex .rcur [aria-checked=true]{background:var(--c);color:var(--ink);box-shadow:none}
+.sv2a.sv2u #ex .rtot{margin-top:24px;padding-top:20px;border-top:2px dashed rgba(245,242,236,.2);display:flex;flex-direction:column;gap:6px}
+.sv2a.sv2u #ex .rtot span{font-size:15px;opacity:.75}
+.sv2a.sv2u #ex .rtot b{font:600 clamp(3rem,5.6vw,5.5rem)/.95 Clash;letter-spacing:-.05em;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff,var(--c));-webkit-background-clip:text;background-clip:text;color:transparent;overflow-wrap:anywhere}
+.sv2a.sv2u #ex .rtot b small{font:500 clamp(1rem,1.6vw,1.4rem) General,Arial,sans-serif;letter-spacing:0;margin-left:.3em;color:rgba(245,242,236,.7);-webkit-text-fill-color:rgba(245,242,236,.7)}
+.sv2a.sv2u #ex .rtot em{font:600 clamp(1.1rem,1.8vw,1.5rem) Clash;font-style:normal;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:rgba(245,242,236,.85)}
+.sv2a.sv2u main #ex .rc .note{margin-top:16px;font-size:14px;line-height:1.5;max-width:none}
+@media(max-width:760px){.sv2a.sv2u main #ex .rc{transform:none}}
+
+/* ---- Some things we'll put in writing: four pledges that stamp in one by one ---- */
+.sv2a.sv2u #pledges{position:relative;z-index:5;background:#0b0a10;padding-block:var(--sec-y);padding-inline:var(--sec-x)}
+.sv2a.sv2u #pledges h2{font-size:clamp(2.25rem,5.2vw,4.25rem);line-height:.98;letter-spacing:-.02em;max-width:16ch;margin-bottom:clamp(32px,4vw,56px)}
+.sv2a.sv2u #pledges .pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:clamp(14px,1.6vw,22px)}
+.sv2a.sv2u #pledges .pc{position:relative;padding:62px 24px 28px;border-radius:22px;background:rgba(245,242,236,.05);box-shadow:inset 0 0 0 1px rgba(245,242,236,.1),inset 0 3px 0 var(--a);transition:transform .35s cubic-bezier(.34,1.4,.64,1),background .3s}
+.sv2a.sv2u #pledges .pc:hover{transform:translateY(-4px);background:rgba(245,242,236,.08)}
+.sv2a.sv2u #pledges .pc h3{font:600 clamp(1.3rem,2.2vw,1.8rem)/1.1 Clash;letter-spacing:-.03em;margin:0 0 14px}
+.sv2a.sv2u #pledges .pc p{margin:0;font-size:16px;line-height:1.55;color:#dcd8e2}
+.sv2a.sv2u #pledges .st{position:absolute;top:14px;left:20px;display:inline-flex;align-items:center;gap:8px;padding:5px 10px 5px 12px;border:2px solid var(--a);border-radius:8px;color:var(--a);font:11px/1 SpaceM,monospace;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-4deg);transform-origin:0 50%}
+.sv2a.sv2u #pledges .st b{font:inherit}
+.sv2a.sv2u #pledges .st i{font-style:normal;opacity:.7}
+.sv2a.sv2u #pledges .pl.arm:not(.in) .pc{opacity:0;transform:translateY(18px)}
+.sv2a.sv2u #pledges .pl.arm:not(.in) .st{opacity:0;transform:scale(1.9) rotate(-16deg)}
+.sv2a.sv2u #pledges .pl.arm.in .pc{animation:pcin .6s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*.3s)}
+.sv2a.sv2u #pledges .pl.arm.in .st{animation:ststamp .55s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i)*.3s + .3s)}
+@keyframes pcin{from{opacity:0;transform:translateY(18px)}}
+@keyframes ststamp{from{opacity:0;transform:scale(1.9) rotate(-16deg)}}
+
+/* ---- Streams are not what pays: the same fan, plays once or a thousand times ---- */
+.sv2a.sv2u #proof,.sv2a.sv2u #plus{position:relative;z-index:5;padding-block:var(--sec-y);padding-inline:var(--sec-x)}
+.sv2a.sv2u #proof{background:var(--bone);color:var(--ink)}
+.sv2a.sv2u #proof .g,.sv2a.sv2u #plus .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,80px);align-items:center}
+.sv2a.sv2u #proof h2,.sv2a.sv2u #plus h2{font-size:clamp(2.25rem,5.2vw,4.25rem);line-height:.98;letter-spacing:-.02em;max-width:12ch}
+.sv2a.sv2u #proof p,.sv2a.sv2u #plus p{font-size:clamp(1.05rem,1.7vw,1.25rem);line-height:1.6;max-width:52ch;margin-top:22px;font-weight:500}
+.sv2a.sv2u #proof .pf{background:var(--ink);color:var(--bone);border-radius:28px;padding:30px 28px 26px;box-shadow:0 30px 70px rgba(21,21,26,.25);max-width:600px}
+.sv2a.sv2u #proof .pfk{display:flex;gap:8px;flex-wrap:wrap}
+.sv2a.sv2u #proof .pfk button{min-height:48px;padding:0 18px;border-radius:40px;background:transparent;color:var(--bone);box-shadow:inset 0 0 0 1.5px rgba(245,242,236,.45);font:500 16px General,Arial,sans-serif;cursor:pointer;transition:background .25s,color .25s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.sv2a.sv2u #proof .pfk button:not([aria-checked=true]):hover{background:rgba(245,242,236,.12)}
+.sv2a.sv2u #proof .pfk button:active{transform:scale(.96)}
+.sv2a.sv2u #proof .pfk button:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.sv2a.sv2u #proof .pfk [aria-checked=true]{background:var(--c);color:var(--ink);box-shadow:none}
+.sv2a.sv2u #proof .pfr{margin-top:26px}
+.sv2a.sv2u #proof .pfr span{display:block;font:12px/1.3 SpaceM,monospace;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.sv2a.sv2u #proof .pfr b{display:block;font:600 clamp(2.75rem,5vw,4.5rem)/.95 Clash;letter-spacing:-.05em;font-variant-numeric:tabular-nums;margin:8px 0 12px}
+.sv2a.sv2u #proof .pfr.w b{color:var(--c)}
+.sv2a.sv2u #proof .pfr i{display:block;height:12px;border-radius:12px;background:rgba(245,242,236,.12);overflow:hidden}
+.sv2a.sv2u #proof .pfr u{display:block;height:100%;width:var(--w);border-radius:12px;background:rgba(245,242,236,.5);text-decoration:none;transition:width .7s cubic-bezier(.32,.72,0,1)}
+.sv2a.sv2u #proof .pfr.w u{background:var(--c)}
+.sv2a.sv2u #proof p.pfn{margin-top:22px;font-size:15px;line-height:1.5;font-weight:500;color:rgba(245,242,236,.8)}
+
+/* ---- RAAYDR+: the fans by city preview, with the RAAYDR+ line beside it ---- */
+.sv2a.sv2u #plus{background:var(--ink);color:var(--bone)}
+.sv2a.sv2u #plus p{color:#dcd8e2}
+.sv2a.sv2u #plus .soon{display:flex;gap:14px;align-items:flex-start;font-size:16px;line-height:1.55;font-weight:400;padding:18px 20px;border-radius:18px;background:rgba(235,168,58,.1);box-shadow:inset 0 0 0 1px rgba(235,168,58,.35);max-width:44ch}
+.sv2a.sv2u #plus .soon i{flex:none;width:12px;height:12px;margin-top:.45em;border-radius:50%;background:var(--c);animation:plp 1.8s ease-in-out infinite}
+.sv2a.sv2u #plus .soon b{color:var(--bone);font-weight:600}
+@keyframes plp{0%,100%{box-shadow:0 0 0 0 rgba(235,168,58,.6)}60%{box-shadow:0 0 0 12px rgba(235,168,58,0)}}
+.sv2a.sv2u #plus .pv{background:var(--bone);color:var(--ink);border-radius:28px;padding:26px 22px 22px;box-shadow:0 30px 80px rgba(0,0,0,.4);max-width:600px;justify-self:end;width:100%}
+.sv2a.sv2u #plus .pvh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:0 4px 14px}
+.sv2a.sv2u #plus .pvh b{font:600 clamp(1.2rem,1.8vw,1.5rem) Clash;letter-spacing:-.02em}
+.sv2a.sv2u #plus .pvh span{font:11px/1 SpaceM,monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+.sv2a.sv2u #plus .pv ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.sv2a.sv2u #plus .pv li button{display:grid;grid-template-columns:minmax(0,6.5em) minmax(0,1fr) auto;grid-template-areas:"cn cb cf" "cn cb cw";align-items:center;gap:2px 14px;width:100%;min-height:56px;padding:10px 14px;border:0;border-radius:16px;background:transparent;color:inherit;text-align:left;cursor:pointer;font:inherit;box-shadow:inset 0 0 0 1px rgba(21,21,26,.12);transition:background .25s,box-shadow .25s,transform .3s cubic-bezier(.34,1.4,.64,1)}
+.sv2a.sv2u #plus .pv li button:hover{background:rgba(21,21,26,.05)}
+.sv2a.sv2u #plus .pv li button:active{transform:scale(.99)}
+.sv2a.sv2u #plus .pv li button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.sv2a.sv2u #plus .pv li button[aria-pressed=true]{background:var(--c);box-shadow:none}
+.sv2a.sv2u #plus .cn{grid-area:cn;font-weight:600}
+.sv2a.sv2u #plus .cb{grid-area:cb;display:block;height:10px;border-radius:10px;background:rgba(21,21,26,.12);overflow:hidden}
+.sv2a.sv2u #plus .cb u{display:block;height:100%;width:var(--w);border-radius:10px;background:var(--ink);text-decoration:none}
+.sv2a.sv2u #plus .cf{grid-area:cf;justify-self:end;font-size:14px;font-variant-numeric:tabular-nums}
+.sv2a.sv2u #plus .cw{grid-area:cw;justify-self:end;font-size:13px;opacity:.7;font-variant-numeric:tabular-nums}
+.sv2a.sv2u #plus .pvm{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding:14px 16px;border-radius:16px;background:var(--ink);color:var(--bone);font-weight:500}
+.sv2a.sv2u #plus .pvm em{font:11px/1 SpaceM,monospace;letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:var(--c)}
+.sv2a.sv2u #plus .pv.arm:not(.in) li{opacity:0;transform:translateX(24px)}
+.sv2a.sv2u #plus .pv.arm.in li{animation:pvin .55s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*.09s)}
+.sv2a.sv2u #plus .pv.arm.in .cb u{animation:pvbar .9s cubic-bezier(.32,.72,0,1) both;animation-delay:calc(var(--i)*.09s + .2s)}
+@keyframes pvin{from{opacity:0;transform:translateX(24px)}}
+@keyframes pvbar{from{width:0}}
+@media(max-width:860px){.sv2a.sv2u #proof .g,.sv2a.sv2u #plus .g{grid-template-columns:minmax(0,1fr)}.sv2a.sv2u #proof h2,.sv2a.sv2u #plus h2{max-width:none}.sv2a.sv2u #plus .pv{justify-self:stretch}}
+@media(max-width:480px){.sv2a.sv2u #plus .pv li button{grid-template-columns:minmax(0,5.2em) minmax(0,1fr) auto;gap:2px 10px;padding:10px 12px}.sv2a.sv2u #proof .pf{padding:24px 18px 20px}}
+@media(prefers-reduced-motion:reduce){.sv2a.sv2u #plus .soon i{animation:none}.sv2a.sv2u #proof .pfr u{transition:none}}

@@ -13,6 +13,7 @@ import { createDayOneDots } from "./dayOneDots";
 import AudienceEnd from "./AudienceEnd";
 import AlphaFilm from "./AlphaFilm";
 import Calculator from "../Calculator";
+import { ContentCreatorBeat, PledgeCards, PlusPreview, ReferralCard, StreamsProof } from "./ArtistExtras";
 import { gbp } from "@/lib/siteAudienceFigures";
 import "../site-v2.css";
 import "./audience.css";
@@ -244,7 +245,7 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const q = (sel: string) => root.querySelector<HTMLElement>(sel);
     const all = (sel: string) => [...root.querySelectorAll<HTMLElement>(sel)];
-    const sectionIds = ["ph", "pw", "money", "fx", "ex", "mq3", "join", "power", "end"];
+    const sectionIds = ["ph", "pw", "money", "fx", "beat", "ex", "pledges", "proof", "plus", "mq3", "join", "power", "end"];
     const sections = Object.fromEntries(sectionIds.map((id) => [id, q(`#${id}`)])) as Record<
       string,
       HTMLElement | null
@@ -332,7 +333,7 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
 
       /* the nav goes light over the pale sections and gets a bar over the dark ones */
       let lite = false;
-      for (const id of ["ph", "ex", "pw", "money"]) {
+      for (const id of ["ph", "ex", "pw", "money", "beat", "proof"]) {
         const w = where(id, sy);
         if (w && top > w.t && top < w.t + w.h) lite = true;
       }
@@ -491,6 +492,10 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
           </dl>
         </section>
 
+        {/* ROW 9237: what live /artists carries that the first port left out, in this order: the type moment, the referral
+            slider (the worked example's card), the four pledges, the streams proof, RAAYDR+ */}
+        {audience.key === "artists" && <ContentCreatorBeat />}
+
         {example && (
           <section id="ex" className="solid lt" aria-label="Worked example">
             <div className="g">
@@ -498,19 +503,31 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
                 <h2>{example.heading}</h2>
                 <p>{example.body}</p>
               </div>
-              <div className="sp">
-                {example.rows.map((r, i, rows) => (
-                  <div key={r.label} className={`r${i === rows.length - 1 ? " tot" : ""}`}>
-                    <span>{r.label}</span>
-                    <b data-v={r.value} data-count={r.count ? "1" : undefined}>
-                      {r.value}
-                    </b>
-                  </div>
-                ))}
-                <p className="note">{example.note}</p>
-              </div>
+              {audience.key === "artists" ? (
+                <ReferralCard />
+              ) : (
+                <div className="sp">
+                  {example.rows.map((r, i, rows) => (
+                    <div key={r.label} className={`r${i === rows.length - 1 ? " tot" : ""}`}>
+                      <span>{r.label}</span>
+                      <b data-v={r.value} data-count={r.count ? "1" : undefined}>
+                        {r.value}
+                      </b>
+                    </div>
+                  ))}
+                  <p className="note">{example.note}</p>
+                </div>
+              )}
             </div>
           </section>
+        )}
+
+        {audience.key === "artists" && (
+          <>
+            <PledgeCards />
+            <StreamsProof />
+            <PlusPreview />
+          </>
         )}
 
         {audience.marquee && <Marquee />}

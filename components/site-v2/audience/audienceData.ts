@@ -133,6 +133,15 @@ export const AUDIENCES: Record<AudienceKey, Audience> = {
         ["See who’s listening", "By name if they opt in, plus when and where. Know your crowd before you book the room."],
         ["See what lands", "The attention wave shows the second people lock in to your song."],
         ["Give back", "Open your Front Row to the fans who show up. You choose what they get."],
+        [
+          "No label required",
+          "Upload directly. No gatekeeper to pass, no distributor taking a cut of a cut. Your masters, your publishing, all of it stays yours.",
+        ],
+        [
+          "Splits built in",
+          "Producers, songwriters and features are credited and paid automatically, the moment your work plays. Credit everyone when you upload the track. Splits are coming soon. Every month, your share and theirs move at the same time, automatically. No invoices, no chasing.",
+        ],
+        ["Traceable, monthly", "See exactly which fans’ money reached you. Every month. Line by line."],
         ["Keep your masters", "Your music stays yours. Uploading is free and stays free."],
         ["Never trains AI", "Your music is never used to train AI."],
         ["Paid every month", "Straight to your bank once you reach £25."],

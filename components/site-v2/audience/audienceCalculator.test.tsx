@@ -14,8 +14,8 @@ const order = (key: AudienceKey) => {
 };
 
 describe("the artist page's section order (row 9235)", () => {
-  it("runs hero, About with the form, calculator, details, worked example, marquee, join", () => {
-    expect(order("artists")).toEqual(["ph", "pw", "money", "fx", "ex", "mq3", "join", "end"]);
+  it("runs hero, About with the form, calculator, details, then the live content (row 9237), marquee, join", () => {
+    expect(order("artists")).toEqual(["ph", "pw", "money", "fx", "beat", "ex", "pledges", "proof", "plus", "mq3", "join", "end"]);
   });
 
   it("puts the calculator after the top form and before 'Meet the people who keep you on repeat'", () => {
