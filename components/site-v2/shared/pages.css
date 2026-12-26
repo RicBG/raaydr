@@ -40,3 +40,16 @@
 .pr2 li.lead .pr2i{max-width:640px}
 @media(max-width:860px){.pr2 a{grid-template-columns:minmax(0,1fr);gap:14px}.pr2i{justify-self:start;max-width:420px;order:-1}.pr2m{padding-top:0}}
 @media(prefers-reduced-motion:reduce){.pr2b b,.pr2i{transition:none}}
+
+/* THE REFERRAL CARD ON ITS OWN PAGE (row 9257 point 1). The artists page's rules for this card are written as `.sv2a main #ex`
+   (the scene wrapper contains <main>); here the wrapper sits INSIDE <main>, so the same dark card is restated against `.rb`. */
+.sv2a.sv2u.rb{position:relative;background:none}
+.sv2a.sv2u.rb #ex{background:var(--c);color:#15151a;position:relative;padding-block:var(--sec-y);padding-inline:var(--sec-x)}
+.sv2a.sv2u.rb #ex::before{content:"";position:absolute;inset:0;background:url(/site-v2/img/grain.webp);background-size:180px;opacity:.35;mix-blend-mode:overlay;pointer-events:none}
+.sv2a.sv2u.rb #ex .g{position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
+.sv2a.sv2u.rb #ex .sp{background:#15151a;color:#f5f2ec;border-radius:28px;padding:44px 38px 34px;box-shadow:0 40px 100px rgba(0,0,0,.35);position:relative;width:100%;max-width:720px}
+.sv2a.sv2u.rb #ex .sp::before{content:"";position:absolute;left:50%;top:-16px;width:110px;height:34px;margin-left:-55px;background:#f5f2ec;opacity:.9;transform:rotate(-2deg)}
+.sv2a.sv2u.rb #ex .rc{transform:rotate(-1.2deg)}
+.sv2a.sv2u.rb #ex .rc .rt{font-size:14px;line-height:1.5;margin-top:12px;max-width:none;color:rgba(245,242,236,.65)}
+.sv2a.sv2u.rb #ex .rc .note{margin-top:16px;font-size:14px;line-height:1.5;max-width:none;color:rgba(245,242,236,.6)}
+@media(max-width:760px){.sv2a.sv2u.rb #ex .rc{transform:none;padding:34px 22px 24px}}

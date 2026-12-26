@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import ReferralCalculator from "@/components/sections/ReferralCalculator";
+import ReferralBlock from "@/components/site-v2/shared/ReferralBlock";
 import FaqAccordion from "@/components/FaqAccordion";
 import type { FaqItem } from "@/lib/faqData";
 import { pageMetadata } from "@/lib/seo";
@@ -61,11 +61,7 @@ export default function ReferralCalculatorPage() {
         </p>
       </header>
 
-      <section className={styles.calc} id="calculator">
-        <div className="container">
-          <ReferralCalculator />
-        </div>
-      </section>
+      <ReferralBlock />
 
       <PageJoin source="site-v2-tools-referral-calculator" role="Artist" />
 

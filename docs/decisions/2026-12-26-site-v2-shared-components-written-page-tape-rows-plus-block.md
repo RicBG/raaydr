@@ -59,3 +59,15 @@ Method: a production build of `origin/main` (`ef14c86`, what live serves) and a 
 - JSON-LD: identical except where words were deliberately changed: the `/artists` and `/for-listeners` FAQ questions (rows 9267 and 9275, no rival named), and one answer in the home page's FAQ ("What's the Day One offer?") which now reads the tastemaker cohort as 100 instead of a typed 25 (row 9267).
 
 `sitemap.xml`: lists the three new pages and drops `/producers-songwriters` (a redirect should not be listed). `robots.txt`: identical to main. `public/llms.txt`: identical to main except the producers line now lists `/producers` and `/songwriters`. **Found, not changed: `llms.txt` says up to 15% for tastemakers and "RAAYDR keeps 30%" while `lib/raaydrRates.ts` says 10% and 35%.** It is the same on main. A published figure, so raised rather than edited.
+
+## The referral calculator is one component (row 9257 point 1)
+
+`/tools/referral-calculator` drew `components/sections/ReferralCalculator.tsx`, an older second copy of the slider.
+It now draws `ReferralCard` (`components/site-v2/audience/ArtistExtras.tsx`), the component `/artists` draws, through
+`components/site-v2/shared/ReferralBlock.tsx`, which only supplies the scope the card's CSS is written against
+(`.sv2 .sv2a .sv2u`, section `#ex`) and keeps the page's `#calculator` anchor. The old component was deleted because
+nothing else used it. The card's dark panel rules are written as `.sv2a main #ex`, which cannot match when the wrapper
+sits inside `<main>`, so `shared/pages.css` restates them against `.rb`. Figures are unchanged and come from
+`lib/referralCalculator.ts`, which reads `lib/raaydrRates.ts`. Default is 200 listeners, as on `/artists` (it was 25).
+The streaming royalty calculator keeps its own calculator, because it compares against Spotify plays and the v2
+earnings `Calculator` does not carry that: raised with Riz rather than swapped.

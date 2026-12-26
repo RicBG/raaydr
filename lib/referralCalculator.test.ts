@@ -104,7 +104,7 @@ describe("the footnote says only what is true for the reader", () => {
        with a static "Bring your fans" card whose figures are read from the same REFERRAL_REWARD. The
        slider stays on its own page, which is linked from the sitemap. */
     const read = (p: string) => fs.readFileSync(path.join(process.cwd(), p), "utf8");
-    expect(read("app/tools/referral-calculator/page.tsx")).toContain("<ReferralCalculator />");
+    expect(read("app/tools/referral-calculator/page.tsx")).toContain("<ReferralBlock />");
     expect(read("app/artists/page.tsx")).toContain("AUDIENCES.artists");
     expect(read("app/tastemakers/page.tsx")).toContain("AUDIENCES.tastemakers");
     const data = read("components/site-v2/audience/audienceData.ts");
