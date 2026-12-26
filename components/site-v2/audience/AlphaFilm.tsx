@@ -34,7 +34,7 @@ const VERT = `attribute vec2 p;varying vec2 v;void main(){v=vec2((p.x+1.)*.5,(1.
    rescaled to keep 1.0 opaque, then the colour is multiplied by the NEW alpha, so it stays premultiplied. */
 const FRAG = `precision mediump float;varying vec2 v;uniform sampler2D t;void main(){vec3 c=texture2D(t,vec2(v.x,v.y*.5)).rgb;float a=texture2D(t,vec2(v.x,.5+v.y*.5)).r;a=clamp((a-.06)/.88,0.,1.);gl_FragColor=vec4(c*a,a);}`;
 
-/** the canvas is the colour half of the video: 432x1536 stacked is a 432x768 picture */
+/** the canvas is the colour half of the video: 432x1536 stacked is a 432x768 picture. These are only its first size, before the first layout; `fit` replaces them with the CSS box times the pixel ratio */
 const PIC_W = 432;
 const PIC_H = 768;
 
@@ -122,11 +122,33 @@ export default function AlphaFilm({ name }: { name: string }) {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.uniform1i(gl.getUniformLocation(prog, "t"), 0);
-    gl.viewport(0, 0, PIC_W, PIC_H);
     gl.clearColor(0, 0, 0, 0);
+
+    /*
+     * ROW 9147 (Ric's iPhone, devicePixelRatio 3): the drawing buffer is sized to the canvas's own CSS box times
+     * the device pixel ratio, and `gl.viewport` follows the BUFFER after every resize and on every frame, so the
+     * picture is always drawn into exactly the box the poster fills. Before this the buffer was a fixed 432x768
+     * and the viewport was set once to those numbers, which is right only while the two agree; a phone that
+     * rounds the CSS box, rotates or changes zoom left them out of step. The canvas box and the poster box are
+     * the same CSS rule (`.af-poster, .af-cv`), so the crop cannot differ between them.
+     */
+    const fit = () => {
+      const r = cv.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      const w = Math.max(2, Math.min(1600, Math.round(r.width * dpr)));
+      const h = Math.max(2, Math.min(2848, Math.round(r.height * dpr)));
+      if (cv.width !== w || cv.height !== h) {
+        cv.width = w;
+        cv.height = h;
+        drawn = false;
+      }
+      gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
+    };
+    fit();
 
     const draw = () => {
       if (stopped || vid.readyState < 2) return;
+      gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
       gl.clear(gl.COLOR_BUFFER_BIT);
       try {
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, vid);
@@ -140,6 +162,12 @@ export default function AlphaFilm({ name }: { name: string }) {
         posterEl.style.opacity = "0";
       }
     };
+
+    const ro = new ResizeObserver(() => {
+      fit();
+      draw();
+    });
+    ro.observe(cv);
 
     const loop = () => {
       draw();
@@ -173,6 +201,7 @@ export default function AlphaFilm({ name }: { name: string }) {
     return () => {
       stopped = true;
       io.disconnect();
+      ro.disconnect();
       cancelLoop();
       vid.pause();
       gl.getExtension("WEBGL_lose_context")?.loseContext();
