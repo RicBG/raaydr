@@ -56,6 +56,8 @@ export type Audience = {
   film: "listeners" | "artists" | "producers" | "tastemakers";
   fx: { heading: string; items: [string, string][] };
   example?: Example;
+  /** `button` is the page's call to action everywhere on it: hero, About, the nav pill and the Join block. "Apply now" where the
+   *  audience applies (artists, producers, songwriters, tastemakers), "Sign up now" where it joins (listeners). Row 9190. */
   join: { heading: string; body: string; button: string };
   joinAction: JoinKind;
   /** Marquee between What changes and the join block. Not on the listener page. */
@@ -151,7 +153,7 @@ export const AUDIENCES: Record<AudienceKey, Audience> = {
     join: {
       heading: "You’re in good company.",
       body: "The first 100 artists get a numbered Day One tape and RAAYDR+ free forever. Tell us who you are and send your music.",
-      button: "Sign up now",
+      button: "Apply now",
     },
     joinAction: { kind: "waitlist", role: "Artist", source: "site-v2-artists" },
     marquee: true,
@@ -189,7 +191,7 @@ export const AUDIENCES: Record<AudienceKey, Audience> = {
     join: {
       heading: "Got released work? Come in.",
       body: "This one is for people with songs already out and credited. Send us examples and we’ll come back to you.",
-      button: "Sign up now",
+      button: "Apply now",
     },
     joinAction: {
       kind: "apply",
@@ -231,7 +233,7 @@ export const AUDIENCES: Record<AudienceKey, Audience> = {
     join: {
       heading: "Got released work? Come in.",
       body: "This one is for people with songs already out and credited. Send us examples and we’ll come back to you.",
-      button: "Sign up now",
+      button: "Apply now",
     },
     joinAction: {
       kind: "apply",
@@ -289,7 +291,7 @@ export const AUDIENCES: Record<AudienceKey, Audience> = {
     join: {
       heading: "Show us your track record.",
       body: "Radio show, playlist, blog, the group chat everyone asks for music. Send us the links and we’ll come back to you.",
-      button: "Sign up now",
+      button: "Apply now",
     },
     joinAction: {
       kind: "apply",

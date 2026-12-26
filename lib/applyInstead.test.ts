@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { applicationUrlFor, applyNoteFor, applyRefusalFor } from "./applyInstead";
 import { applyUrl } from "./siteConfig";
+import { withVisitorUtms } from "./visitorApplyUrl";
 import { WAITLIST_ROLE_SLUGS } from "./waitlistRoles";
 
 describe("which roles apply instead of joining a list", () => {
@@ -84,5 +85,88 @@ describe("the producers and songwriters page applies instead of collecting a lis
     const page = readFileSync(join(import.meta.dirname, "../app/producers-songwriters/page.tsx"), "utf8");
     expect(page).toContain("permanentRedirect");
     expect(page).toContain("/producers");
+  });
+});
+
+describe("the apply links carry the visitor's own UTMs (row 9190)", () => {
+  const ad = "?utm_source=Meta&utm_medium=paid_social&utm_campaign=test&utm_content=reel1";
+
+  it("replaces the site's tags with the ones the visitor arrived with, all of them", () => {
+    const href = new URL(withVisitorUtms(applyUrl.tastemaker, ad, {}));
+    expect(href.origin + href.pathname).toBe("https://app.raaydr.com/apply/tastemaker");
+    expect(href.searchParams.get("utm_source")).toBe("meta");
+    expect(href.searchParams.get("utm_medium")).toBe("paid_social");
+    expect(href.searchParams.get("utm_campaign")).toBe("test");
+    expect(href.searchParams.get("utm_content")).toBe("reel1");
+    /* the site's own campaign is dropped, not mixed in with a different source */
+    expect(withVisitorUtms(applyUrl.tastemaker, ad, {})).not.toContain("raaydr_site");
+    expect(withVisitorUtms(applyUrl.tastemaker, ad, {})).not.toContain("campaign=tastemakers");
+  });
+
+  it("uses the attribution stored on the landing page when this page has none in its address", () => {
+    const href = new URL(withVisitorUtms(applyUrl.producer, "", { utm_source: "instagram", utm_campaign: "dec" }));
+    expect(href.searchParams.get("utm_source")).toBe("instagram");
+    expect(href.searchParams.get("utm_campaign")).toBe("dec");
+    expect(href.searchParams.has("utm_medium")).toBe(false);
+  });
+
+  it("prefers this page's address over what was stored", () => {
+    const href = new URL(withVisitorUtms(applyUrl.producer, "?utm_source=tiktok", { utm_source: "instagram" }));
+    expect(href.searchParams.get("utm_source")).toBe("tiktok");
+  });
+
+  it("falls back to the site's own tags only when the visitor arrived with none", () => {
+    expect(withVisitorUtms(applyUrl.tastemaker, "", {})).toBe(applyUrl.tastemaker);
+    expect(withVisitorUtms(applyUrl.producer, "?foo=bar", { referrer: "https://x.test/", landing_path: "/" })).toBe(
+      applyUrl.producer,
+    );
+  });
+
+  it("strips anything that is not a plain tag before it goes on the link", () => {
+    const href = withVisitorUtms(applyUrl.producer, "?utm_source=meta%26next%3Dhttps%3A%2F%2Fevil.test", {});
+    expect(new URL(href).searchParams.get("next")).toBeNull();
+    expect(new URL(href).searchParams.get("utm_source")).toBe("metanexthttpsevil.test");
+  });
+
+  it("is what every apply button on the site goes through", () => {
+    const root = join(import.meta.dirname, "..");
+    const read = (f: string) => readFileSync(join(root, f), "utf8");
+    expect(read("components/site-v2/audience/AudienceV2.tsx")).not.toMatch(/href=\{joinAction\.href\}/);
+    expect(read("components/site-v2/audience/AudienceV2.tsx")).toContain("<ApplyLink");
+    expect(read("components/WaitlistForm.tsx")).toContain("visitorApplyUrl(applyAt)");
+    expect(read("components/WaitlistForm.tsx")).toContain("useVisitorApplyHref(applyBase)");
+  });
+});
+
+describe("the call to action says what the visitor is doing (row 9190)", () => {
+  const data = readFileSync(join(import.meta.dirname, "../components/site-v2/audience/audienceData.ts"), "utf8");
+  const block = (key: string) => {
+    const start = data.indexOf(`  ${key}: {`);
+    return data.slice(start, data.indexOf("\n  },\n", start));
+  };
+
+  it("is Apply now for artists, producers, songwriters and tastemakers", () => {
+    for (const key of ["artists", "producers", "songwriters", "tastemakers"]) {
+      expect(block(key), key).toContain('button: "Apply now"');
+      expect(block(key), key).not.toContain('button: "Sign up now"');
+    }
+  });
+
+  it("stays Sign up now for listeners", () => {
+    expect(block("listeners")).toContain('button: "Sign up now"');
+  });
+
+  it("opens the home page form on no role, so the visitor picks", () => {
+    const home = readFileSync(join(import.meta.dirname, "../components/site-v2/HomeJoin.tsx"), "utf8");
+    expect(home).not.toMatch(/defaultRole=/);
+  });
+
+  it("puts a second form high on the listener and artist pages with its own source, and keeps the bottom one", () => {
+    const page = readFileSync(join(import.meta.dirname, "../components/site-v2/audience/AudienceV2.tsx"), "utf8");
+    expect(page).toContain('id="join-top"');
+    expect(page).toContain("source={`${joinAction.source}-top`}");
+    expect(page).toContain("source={joinAction.source}");
+    expect(data).toContain('source: "site-v2-listeners"');
+    expect(data).toContain('source: "site-v2-artists"');
   });
 });

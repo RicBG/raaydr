@@ -11,6 +11,10 @@ import { DAY_ONE_LISTENER_LINE } from "@/lib/siteAudienceFigures";
  * keeps the source `homepage-bottom`, which is what the old home page's closing form recorded, so signups
  * from this block continue the same series in the email tool rather than starting a new one.
  *
+ * NO ROLE IS PRESET (row 9190, Ric 26 December). It used to open on Listener, so an artist who reached the home
+ * page was spoken to as a listener. The visitor picks, and the form says so ("Pick the role that fits you") if they try to
+ * send without.
+ *
  * THE LIGHT STAYS HERE. Ric's 19:45 change on row 8838 took the coloured light out of the Join block on the
  * five AUDIENCE pages. He named those pages, so the home page keeps the prototype's glow behind the dots.
  * Raised on the board as a question for Riz.
@@ -23,7 +27,7 @@ export default function HomeJoin() {
         <h2>Be a Day One.</h2>
         <p className="pr">{DAY_ONE_LISTENER_LINE}</p>
         <div className="jf">
-          <WaitlistForm variant="closing" defaultRole="Listener" source="homepage-bottom" theme="dark" />
+          <WaitlistForm variant="closing" source="homepage-bottom" theme="dark" />
         </div>
       </div>
     </section>

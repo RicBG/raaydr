@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import ApplyLink from "@/components/ApplyLink";
 import { platformLoginUrl } from "@/lib/siteConfig";
 import { socialAccounts } from "@/lib/socials";
 
@@ -49,8 +50,16 @@ const CARDS: readonly Card[] = [
  * scroll to. Everywhere else (row 9077: the Pulse, About, Help, the legal pages, the tools, Contact) there is
  * no `#join` on the page, so "Sign up now" goes to the one on the home page.
  */
-export default function SiteNav({ home = true }: { home?: boolean }) {
-  const join = home ? "#join" : "/#join";
+/**
+ * `cta` is the audience pages' own pill (row 9190): the words ("Apply now" where the audience applies) and where it goes.
+ * `applyBase` makes it a link to the platform application that carries the visitor's own UTMs; otherwise `href` is an
+ * anchor on the page.
+ */
+export type NavCta = { label: string; href?: string; applyBase?: string };
+
+export default function SiteNav({ home = true, cta }: { home?: boolean; cta?: NavCta }) {
+  const join = cta?.href ?? (home ? "#join" : "/#join");
+  const label = cta?.label ?? "Sign up now";
   const [open, setOpen] = useState(false);
   const openRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -127,9 +136,15 @@ export default function SiteNav({ home = true }: { home?: boolean }) {
         <Link className="lg" href="/#appb" data-to="appb">
           Get the app
         </Link>
-        <Link className="sbtn" href={join} data-to="join">
-          Sign up now
-        </Link>
+        {cta?.applyBase ? (
+          <ApplyLink className="sbtn" base={cta.applyBase}>
+            {label}
+          </ApplyLink>
+        ) : (
+          <Link className="sbtn" href={join} data-to="join">
+            {label}
+          </Link>
+        )}
         <button
           id="mb"
           ref={openRef}
@@ -174,9 +189,15 @@ export default function SiteNav({ home = true }: { home?: boolean }) {
         <Link href="/#appb" data-to="appb" onClick={() => setOpen(false)}>
           Get the app
         </Link>
-        <Link className="sbtn ink" href={join} data-to="join" onClick={() => setOpen(false)}>
-          Sign up now
-        </Link>
+        {cta?.applyBase ? (
+          <ApplyLink className="sbtn ink" base={cta.applyBase} onClick={() => setOpen(false)}>
+            {label}
+          </ApplyLink>
+        ) : (
+          <Link className="sbtn ink" href={join} data-to="join" onClick={() => setOpen(false)}>
+            {label}
+          </Link>
+        )}
       </div>
     </>
   );

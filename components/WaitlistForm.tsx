@@ -3,6 +3,8 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { ctaCopy } from "@/lib/siteConfig";
 import { applicationUrlFor, applyNoteFor } from "@/lib/applyInstead";
+import { useVisitorApplyHref } from "@/components/ApplyLink";
+import { visitorApplyUrl } from "@/lib/visitorApplyUrl";
 import { ROLE_LABEL_TO_SLUG, WAITLIST_ROLE_LABELS } from "@/lib/waitlistRoles";
 import {
   ARTIST_NAME_MAX_LENGTH,
@@ -122,7 +124,9 @@ export default function WaitlistForm({
    * replaced by one link to the platform application, and `onSubmit` sends them there too, so Enter on the keyboard cannot write a row.
    * The words are a proposal for Riz.
    */
-  const applyElsewhere = role !== null ? applicationUrlFor(ROLE_LABEL_TO_SLUG[role]) : null;
+  const applyBase = role !== null ? applicationUrlFor(ROLE_LABEL_TO_SLUG[role]) : null;
+  /* the visitor's own UTMs ride on the apply link when they arrived with any (row 9190) */
+  const applyElsewhere = useVisitorApplyHref(applyBase);
 
   /*
    * APPLYING, NOT JOINING A WAITLIST.
@@ -201,7 +205,7 @@ export default function WaitlistForm({
     /* BEFORE ANYTHING IS POSTED OR VALIDATED: a tastemaker or a producer applies, they do not join a list (board rows 6063, 8086). */
     const applyAt = applicationUrlFor(slug);
     if (applyAt) {
-      window.location.assign(applyAt);
+      window.location.assign(visitorApplyUrl(applyAt));
       return;
     }
 

@@ -3,8 +3,9 @@
 /* eslint-disable @next/next/no-img-element -- the prototype's own art, sized by its CSS; next/image would re-encode signed off webp */
 
 import { Fragment, useEffect, useLayoutEffect, useRef, type CSSProperties } from "react";
+import ApplyLink from "@/components/ApplyLink";
 import WaitlistForm from "@/components/WaitlistForm";
-import SiteNav from "../SiteNav";
+import SiteNav, { type NavCta } from "../SiteNav";
 import { pillsUnderNav } from "../pillsUnderNav";
 import { ARTIST_HERO, type Audience } from "./audienceData";
 import { createDayOneDots } from "./dayOneDots";
@@ -404,13 +405,20 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
   }, []);
 
   const joinAction = audience.joinAction;
+  /* ROW 9190. The page's call to action, in the page's own words: "Apply now" where the audience applies, "Sign up now"
+     where it joins. Where it applies by the platform's form (producers, songwriters, tastemakers) the buttons go STRAIGHT
+     there, carrying the visitor's own UTMs; where it joins by this site's form (listeners, artists) they go to the form
+     placed high on the page, `#join-top`, rather than past it to the one at the bottom. */
+  const cta = audience.join.button;
+  const applyBase = joinAction.kind === "apply" ? joinAction.href : null;
+  const navCta: NavCta = applyBase ? { label: cta, applyBase } : { label: cta, href: "#join-top" };
   const example = audience.example;
   const filmName = audience.film;
 
   return (
     <div className="sv2 sv2a sv2u on" ref={rootRef} style={style({ "--c": colour })}>
       <div id="gn" aria-hidden="true" />
-      <SiteNav />
+      <SiteNav cta={navCta} />
       <main>
         <section id="ph" className="solid lt" aria-label="Introduction" style={{ background: colour }}>
           <div className="mq" aria-hidden="true">
@@ -423,9 +431,15 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
           <div className="tx">
             <h1>{audience.h1}</h1>
             <p>{audience.intro}</p>
-            <a className="sbtn ink" href="#join">
-              Sign up now
-            </a>
+            {applyBase ? (
+              <ApplyLink className="sbtn ink" base={applyBase}>
+                {cta}
+              </ApplyLink>
+            ) : (
+              <a className="sbtn ink" href="#join-top">
+                {cta}
+              </a>
+            )}
           </div>
         </section>
 
@@ -435,9 +449,21 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
             <h2>{audience.about.heading}</h2>
             <p>{audience.about.first}</p>
             <p>{audience.about.second}</p>
-            <a className="sbtn ink" href="#join">
-              Sign up now
-            </a>
+            {joinAction.kind === "waitlist" ? (
+              /* THE SAME FORM AS THE ONE AT THE BOTTOM, high on the page (row 9190), with its own source so the
+                 email tool can tell which of the two converts. The bottom one is untouched. */
+              <div className="jf jt" id="join-top">
+                <WaitlistForm
+                  variant="closing"
+                  defaultRole={joinAction.role}
+                  source={`${joinAction.source}-top`}
+                />
+              </div>
+            ) : (
+              <ApplyLink className="sbtn ink" base={joinAction.href}>
+                {cta}
+              </ApplyLink>
+            )}
           </div>
           <div className="vw">
             <AlphaFilm name={filmName} />
@@ -491,9 +517,9 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
               </div>
             ) : (
               <div className="ja">
-                <a className="sbtn" href={joinAction.href}>
-                  {audience.join.button}
-                </a>
+                <ApplyLink className="sbtn" base={joinAction.href}>
+                  {cta}
+                </ApplyLink>
                 <p className="jn">{joinAction.note}</p>
               </div>
             )}

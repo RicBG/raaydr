@@ -247,6 +247,14 @@ body:has(.sv2a:not(.sv2p)) :is(header,footer):not(.sv2a *){display:none!importan
 .sv2a #join .jf .btn{background:var(--vio);color:#fff;min-height:54px;padding:0 28px;border-radius:60px;font-size:17px;font-weight:500}
 .sv2a #join .jf .btn:disabled{opacity:.6;cursor:default}
 .sv2a #join .jn{font-size:15px;max-width:30em;text-shadow:0 1px 20px rgba(0,0,0,.6)}
+/* THE SAME FORM, HIGH ON THE PAGE (row 9190): in the About section's text column on a light card, listeners and artists.
+   It is the site's own form in its light theme, so only the page's button, its spacing and the About paragraph rules it would
+   otherwise inherit (`#pw p`, 19 to 26px) are set here. */
+.sv2a #pw .jt{margin-top:34px;width:min(560px,100%);scroll-margin-top:110px;background:#fff;border-radius:24px;padding:22px 22px 18px;box-shadow:0 18px 50px rgba(21,21,26,.10)}
+.sv2a #pw .jt p{font-size:15px;line-height:1.45;font-weight:500;max-width:none;margin-top:10px;color:inherit}
+.sv2a #pw .jt .btn{background:var(--vio);color:#fff;min-height:54px;padding:0 28px;border-radius:60px;font-size:17px;font-weight:500}
+.sv2a #pw .jt .btn:disabled{opacity:.6;cursor:default}
+@media(max-width:760px){.sv2a #pw .jt{margin-top:24px;padding:18px 16px 14px;border-radius:20px}}
 .sv2a #end .legal button{font:inherit;color:inherit;min-height:44px;opacity:1;cursor:pointer}
 .sv2a #end .legal span{flex-basis:100%}
 .sv2a #end .cols>div{display:flex;flex-direction:column;align-items:flex-start}
