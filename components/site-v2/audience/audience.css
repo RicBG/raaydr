@@ -298,3 +298,52 @@ body:has(.sv2a:not(.sv2p)) :is(header,footer):not(.sv2a *){display:none!importan
 .sv2a.sv2u main #ex .r b{font-size:clamp(32px,3.6vw,56px)}
 .sv2a.sv2u main #ex .r.tot b{font-size:clamp(48px,5.6vw,88px)}
 @media(max-width:760px){.sv2a.sv2u main #ex .sp{padding:30px 20px 22px}.sv2a.sv2u main #ex .r b{font-size:30px}.sv2a.sv2u main #ex .r.tot b{font-size:48px}}
+
+
+/*
+ * ROW 9235 (Ric, 12:20, 26 December): the earnings calculator on /artists, after the top form and before "Meet the people who
+ * keep you on repeat". It is the home page's `Calculator` (`variant="artist"`), so the figures, the slider and the three levels
+ * are the same code and read the same rates file. The home page's styles for it live in `home-lower.css`, which is nested under
+ * `.sv2` and carries page wide rules (`.note`, `input[type=range]`), so they are not imported here; this is the same calculator
+ * at this page's scale (section heading and body from row 9127, section padding and 1180px hold) in the page's own colour:
+ * the artist amber (`--c`) as the ground, ink for the type, the bars and the thumb. What was left out: the home page's outlined
+ * "Attention pays" words (`.bk`) and its darkening wash (`.dk`), which only the home scroll loop moves.
+ * Two columns from 861px, one under it, never a narrow column on a wide screen: the figures take the wider column.
+ */
+.sv2a.sv2u #money{position:relative;z-index:5;overflow:hidden;background:var(--c);color:var(--ink);padding-block:var(--sec-y);padding-inline:var(--sec-x)}
+.sv2a.sv2u #money::before{content:"";position:absolute;inset:0;background:url(/site-v2/img/grain.webp);background-size:180px;opacity:.35;mix-blend-mode:overlay;pointer-events:none}
+.sv2a.sv2u #money .g{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(32px,5vw,80px);align-items:center}
+.sv2a.sv2u #money h2{font-size:clamp(2.25rem,5.2vw,4.25rem);line-height:.98;letter-spacing:-.02em;max-width:12ch}
+.sv2a.sv2u #money p{font-size:clamp(1.05rem,1.7vw,1.25rem);line-height:1.6;max-width:52ch;font-weight:500}
+.sv2a.sv2u #money .g>div:first-child>p:first-of-type{margin-top:20px!important}
+.sv2a.sv2u #money label{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:30px;font-weight:600}
+.sv2a.sv2u #money label b{font:600 clamp(1.6rem,2.4vw,2rem)/1 Clash;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sv2a.sv2u #money input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;background:none;margin:0;cursor:grab;touch-action:pan-y}
+.sv2a.sv2u #money input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:var(--tr,rgba(21,21,26,.2))}
+.sv2a.sv2u #money input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:var(--ink);border:3px solid var(--bone);margin-top:-14px;box-shadow:0 4px 16px rgba(21,21,26,.35)}
+.sv2a.sv2u #money input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:var(--tr,rgba(21,21,26,.2))}
+.sv2a.sv2u #money input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--ink);border:3px solid var(--bone)}
+.sv2a.sv2u #money input[type=range]:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:8px}
+.sv2a.sv2u #money input[type=range]:active{cursor:grabbing}
+.sv2a.sv2u #money .lv{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sv2a.sv2u #money .lv button{min-height:48px;padding:0 20px;border-radius:40px;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(21,21,26,.55);font-weight:500;font-size:16px;cursor:pointer;transition:background .25s,color .25s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.sv2a.sv2u #money .lv button:hover{background:rgba(21,21,26,.1)}
+.sv2a.sv2u #money .lv button:active{transform:scale(.96)}
+.sv2a.sv2u #money .lv button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.sv2a.sv2u #money .lv [aria-checked=true]{background:var(--ink);color:var(--bone);box-shadow:none}
+.sv2a.sv2u #money .cmh{font-size:clamp(1.1rem,1.6vw,1.375rem);font-weight:600;margin-bottom:8px}
+.sv2a.sv2u #money .cm .r{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:4px 20px;padding:14px 0}
+.sv2a.sv2u #money .cm .nm{display:flex;align-items:center;gap:10px;font-size:clamp(1rem,1.4vw,1.2rem);font-weight:600;padding-bottom:12px}
+.sv2a.sv2u #money .cm .nm img{height:22px}
+.sv2a.sv2u #money .cm .nm img{filter:brightness(0)}
+.sv2a.sv2u #money .cm #mo,.sv2a.sv2u #money .cm #mel{display:block;font:600 clamp(3.25rem,6.2vw,6rem)/.9 Clash;letter-spacing:-.065em;margin:0;font-variant-numeric:tabular-nums}
+.sv2a.sv2u #money .cm #mel{color:rgba(21,21,26,.5)}
+.sv2a.sv2u #money .cm .br{grid-column:1/-1;display:block;height:12px;border-radius:12px;background:rgba(21,21,26,.14);overflow:hidden}
+.sv2a.sv2u #money .cm .br b{display:block;height:100%;border-radius:12px;background:var(--ink);transition:width .7s cubic-bezier(.32,.72,0,1)}
+.sv2a.sv2u #money .cm .el .br b{background:rgba(21,21,26,.4)}
+.sv2a.sv2u #money .cmx{margin-top:20px;font-size:clamp(1.05rem,1.5vw,1.3rem);line-height:1.45;max-width:30em}
+.sv2a.sv2u #money .mxn{font-weight:700}
+.sv2a.sv2u #money .bts{justify-content:flex-start;margin-top:24px}
+.sv2a.sv2u #money .note{font-size:14px;line-height:1.5;opacity:1;color:rgba(21,21,26,.78);max-width:40em;margin-top:18px}
+@media(max-width:860px){.sv2a.sv2u #money .g{grid-template-columns:minmax(0,1fr)}.sv2a.sv2u #money h2{max-width:none}}
+@media(max-width:480px){.sv2a.sv2u #money .cm #mo,.sv2a.sv2u #money .cm #mel{font-size:3.25rem}.sv2a.sv2u #money .lv button{padding:0 16px;font-size:15px}}

@@ -22,23 +22,35 @@ import {
  * `lib/siteHomeFigures.ts`, which reads the rates file: nothing is typed here. The two big words behind it
  * (`.bk`) and the darkening wash (`.dk`) are moved by `SiteHome`'s scroll loop, not by React.
  *
+ * `variant="artist"` is the same calculator on `/artists` (row 9235, Ric 12:20: after the top form, before "Meet the
+ * people who keep you on repeat"). The home page's two scroll driven pieces are left out because only `SiteHome`'s
+ * loop moves them: the big outlined words (`.bk`) and the darkening wash (`.dk`, which darkens the home page's
+ * "What artists earn" section as you reach it). The button goes to the page's own form (`#join-top`) rather than the
+ * home page's, and the "For artists" link is dropped because the visitor is already there. Figures, slider and levels
+ * are the same code, so the two pages cannot disagree.
+ *
  * It is server rendered at the prototype's example (2,000 fans, "Regularly", £2,136) so a visitor without
  * script still reads a true sentence, and the controls are native: a range input and a radio group.
  */
-export default function Calculator() {
+export default function Calculator({ variant = "home" }: { variant?: "home" | "artist" }) {
+  const artist = variant === "artist";
   const [fans, setFans] = useState<number>(CALC_FANS.start);
   const [share, setShare] = useState<number>(CALC_START_SHARE);
   const f = calcFigures(fans, share);
   const fill = ((fans - CALC_FANS.min) / (CALC_FANS.max - CALC_FANS.min)) * 100;
 
   return (
-    <section id="money" className="solid" data-k="The maths" aria-label="What attention pays">
-      <i className="dk" aria-hidden="true" />
-      <div className="bk" aria-hidden="true">
-        {Array.from({ length: 8 }, (_, i) => (
-          <div key={i}>Attention pays Attention pays</div>
-        ))}
-      </div>
+    <section id="money" className={artist ? "solid ac" : "solid"} data-k="The maths" aria-label="What attention pays">
+      {!artist && (
+        <>
+          <i className="dk" aria-hidden="true" />
+          <div className="bk" aria-hidden="true">
+            {Array.from({ length: 8 }, (_, i) => (
+              <div key={i}>Attention pays Attention pays</div>
+            ))}
+          </div>
+        </>
+      )}
       <div className="g">
         <div>
           <h2>Attention pays. Here’s how much.</h2>
@@ -59,7 +71,9 @@ export default function Calculator() {
             onChange={(e) => setFans(Number(e.target.value))}
             style={
               {
-                "--tr": `linear-gradient(90deg,#fff ${fill}%,rgba(20,0,70,.45) ${fill}%)`,
+                "--tr": artist
+                  ? `linear-gradient(90deg,#15151a ${fill}%,rgba(21,21,26,.2) ${fill}%)`
+                  : `linear-gradient(90deg,#fff ${fill}%,rgba(20,0,70,.45) ${fill}%)`,
               } as CSSProperties
             }
           />
@@ -110,12 +124,20 @@ export default function Calculator() {
             a month.
           </p>
           <div className="bts" style={{ justifyContent: "flex-start", marginTop: 26 }}>
-            <Link className="sbtn bone" href="/#join" data-to="join">
-              Sign up now
-            </Link>
-            <Link className="lk" href="/artists">
-              For artists
-            </Link>
+            {artist ? (
+              <a className="sbtn ink" href="#join-top">
+                Sign up now
+              </a>
+            ) : (
+              <>
+                <Link className="sbtn bone" href="/#join" data-to="join">
+                  Sign up now
+                </Link>
+                <Link className="lk" href="/artists">
+                  For artists
+                </Link>
+              </>
+            )}
           </div>
           <p className="note" style={{ opacity: 0.9, maxWidth: "36em" }}>
             An estimate on the {CALC_NOTE_PLAN_PRICE} plan. The Elsewhere figure is modelled, not measured: it assumes

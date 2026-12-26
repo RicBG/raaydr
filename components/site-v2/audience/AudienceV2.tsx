@@ -12,6 +12,7 @@ import { faqData } from "@/lib/faqData";
 import { createDayOneDots } from "./dayOneDots";
 import AudienceEnd from "./AudienceEnd";
 import AlphaFilm from "./AlphaFilm";
+import Calculator from "../Calculator";
 import { gbp } from "@/lib/siteAudienceFigures";
 import "../site-v2.css";
 import "./audience.css";
@@ -243,7 +244,7 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const q = (sel: string) => root.querySelector<HTMLElement>(sel);
     const all = (sel: string) => [...root.querySelectorAll<HTMLElement>(sel)];
-    const sectionIds = ["ph", "pw", "fx", "ex", "mq3", "join", "power", "end"];
+    const sectionIds = ["ph", "pw", "money", "fx", "ex", "mq3", "join", "power", "end"];
     const sections = Object.fromEntries(sectionIds.map((id) => [id, q(`#${id}`)])) as Record<
       string,
       HTMLElement | null
@@ -331,7 +332,7 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
 
       /* the nav goes light over the pale sections and gets a bar over the dark ones */
       let lite = false;
-      for (const id of ["ph", "ex", "pw"]) {
+      for (const id of ["ph", "ex", "pw", "money"]) {
         const w = where(id, sy);
         if (w && top > w.t && top < w.t + w.h) lite = true;
       }
@@ -474,6 +475,9 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
             <AlphaFilm name={filmName} />
           </div>
         </section>
+
+        {/* ROW 9235: the earnings calculator sits between the top form and the details, on the artist page only */}
+        {audience.key === "artists" && <Calculator variant="artist" />}
 
         <section id="fx" className="solid" aria-label="Details">
           <h2>{audience.fx.heading}</h2>
