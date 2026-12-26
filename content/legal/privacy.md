@@ -1,6 +1,6 @@
 # Privacy policy
 
-*Last updated 3 October 2026.*
+*Last updated 26 December 2026.*
 
 **Who's responsible.** RAAYDR LIMITED (company 17418893, 66 Paul Street, London EC2A 4NA) decides how your personal data is used. Contact us about it at hello@raaydr.com.
 
@@ -26,6 +26,6 @@
 
 **Your rights.** You can ask to see, correct, delete or move your data, object to how we use it, or withdraw consent. Email hello@raaydr.com and we'll reply within a month. If you're unhappy with how we've handled it, you can complain to the Information Commissioner's Office at ico.org.uk.
 
-**Age.** RAAYDR is for people aged 18 and over.
+**Age.** RAAYDR is for people aged 13 and over. Artists, producers, songwriters and tastemakers must be 18 or over. If you are 13 to 17 and you listen, your profile stays out of public listings, and tracks marked explicit are shown but will not play.
 
 **Changes.** We'll tell you about important changes before they apply.
