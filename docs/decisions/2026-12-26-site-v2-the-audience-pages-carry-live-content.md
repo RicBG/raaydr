@@ -39,6 +39,20 @@ Live has 8 sections and v2 had 6. The one missing was "Do the maths: where your 
 
 Evidence: `audience/audienceListenerExtras.test.tsx` (5 tests) pins the order, the standard price in the heading, live's labels, that costs plus what is left equals the price, the artists' £ figure from `PER_FAN`, no rival name and that the receipt is on no other page. Chromium at 1440 and 390: no overflow, no page errors, the receipt in the captures.
 
+## /tastemakers (third push, row 9237)
+
+Live has 8 sections and v2 had 7. Added, in this order after "Three things you do" and before the worked example:
+
+- **`#tp`, a short row under Three things you do:** live's three numbered points, "A ringfenced fund.", "Reputation that compounds." and "Real influence.", in live's words, under live's line "Not follower counts. Not industry connections. Ears." Three columns from 761px, one under it.
+- **`#nobuy`:** "No one can buy their way onto your list." as one bold line whose words come in one at a time, then live's body ("Every pick public, every track record visible. Your name means something here.") and its bold note.
+- **`#seats` (after the worked example):** "100 Day One tastemaker places." with a grid of a hundred seats that fill as the section scrolls into view, a live count under them, and live's lines "Every seat we add divides the same fund, so we are not adding many." and "Nothing comes back to us." Ten seats across at every width, so a hundred is always a square you can count.
+
+**The seat count is a cap, read from production, and the number is not the site's `FOUNDING_COHORTS.tastemakers`.** Production's `founding_cohorts` row for `tastemaker` read `cap = 100` on 26 December (and `claimed` is not shown: a static page cannot know it, and a counter of how many have joined would imply an audience). The platform's `packages/rates` says 100 as well. The site's own `lib/raaydrRates.ts` still says `FOUNDING_COHORTS.tastemakers: 25`, which is the old RAAYDR+ cohort Ric removed from this page on row 5347, and `lib/waitlistOffers.ts` still reads it for the Tastemaker line ("The first 25 tastemakers get RAAYDR+ free forever"). Neither was touched here; it is raised on the board. The page's number is `TASTEMAKER_DAY_ONE_PLACES` in `lib/siteAudienceFigures.ts` with its source written beside it.
+
+**Not added:** live's "And what a referral is worth." (a referral calculator under the tastemaker calculator). It was not in the row 9237 table, and its footnote makes a claim about tastemaker referral links that depends on work_items 403. Raised, not built.
+
+Evidence: `audience/audienceTastemakerExtras.test.tsx` (5 tests): the section order, live's three points and their line, the bold line and its body, exactly one seat per place and the count from the figures file, no rival name and none of it on the other pages. Chromium at 1440 and 390: no overflow, no page errors; the count reaches 100 of 100 once the whole section is on screen.
+
 ## Evidence (artists)
 
 - `audience/audienceArtistExtras.test.tsx` (8 tests) pins live's lines, the three new Details terms, the referral slider and its three currencies, all four pledges under `#pledges`, the proof's figure from the rates file, the RAAYDR+ price and cohort, no rival name in anything this row added, and that none of it is on the other four pages. `audienceCalculator.test.tsx` now pins the new section order.

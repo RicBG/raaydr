@@ -15,6 +15,7 @@ import {
   type ReferralCurrency,
 } from "@/lib/referralCalculator";
 import { PLEDGES, PLEDGE_ANCHOR, PLEDGE_HEADING } from "@/lib/pledges";
+import { calm, useOnce } from "./motion";
 import { FOUNDING_COHORTS, PER_FAN, PRICING, SITE_ATTENTION_REGULARLY, floorToPence } from "@/lib/raaydrRates";
 
 /*
@@ -30,33 +31,6 @@ import { FOUNDING_COHORTS, PER_FAN, PRICING, SITE_ATTENTION_REGULARLY, floorToPe
  */
 
 const style = (vars: Record<string, string | number>) => vars as CSSProperties;
-
-const calm = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-/** Adds `in` to the element once it is on screen, one time. Without script or with reduced motion it is already `in`. */
-function useOnce<T extends HTMLElement>(threshold = 0.3) {
-  const ref = useRef<T>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (calm() || typeof IntersectionObserver === "undefined") {
-      el.classList.add("in");
-      return;
-    }
-    el.classList.add("arm");
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((e) => e.isIntersecting)) return;
-        el.classList.add("in");
-        io.disconnect();
-      },
-      { threshold },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [threshold]);
-  return ref;
-}
 
 /* ------------------------------------------------------------------------------------------------------------- */
 /* "You didn't sign up to be a content creator."                                                                  */

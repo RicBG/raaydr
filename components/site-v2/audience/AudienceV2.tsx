@@ -14,6 +14,7 @@ import AudienceEnd from "./AudienceEnd";
 import AlphaFilm from "./AlphaFilm";
 import Calculator from "../Calculator";
 import ListenerReceipt from "./ListenerReceipt";
+import { NoBuyLine, SeatGrid, TastemakerPoints } from "./TastemakerExtras";
 import { ContentCreatorBeat, PledgeCards, PlusPreview, ReferralCard, StreamsProof } from "./ArtistExtras";
 import { gbp } from "@/lib/siteAudienceFigures";
 import "../site-v2.css";
@@ -246,7 +247,7 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const q = (sel: string) => root.querySelector<HTMLElement>(sel);
     const all = (sel: string) => [...root.querySelectorAll<HTMLElement>(sel)];
-    const sectionIds = ["ph", "pw", "money", "fx", "maths", "beat", "ex", "pledges", "proof", "plus", "mq3", "join", "power", "end"];
+    const sectionIds = ["ph", "pw", "money", "fx", "maths", "tp", "nobuy", "beat", "ex", "seats", "pledges", "proof", "plus", "mq3", "join", "power", "end"];
     const sections = Object.fromEntries(sectionIds.map((id) => [id, q(`#${id}`)])) as Record<
       string,
       HTMLElement | null
@@ -334,7 +335,7 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
 
       /* the nav goes light over the pale sections and gets a bar over the dark ones */
       let lite = false;
-      for (const id of ["ph", "ex", "pw", "money", "beat", "proof", "maths"]) {
+      for (const id of ["ph", "ex", "pw", "money", "beat", "proof", "maths", "nobuy"]) {
         const w = where(id, sy);
         if (w && top > w.t && top < w.t + w.h) lite = true;
       }
@@ -493,6 +494,14 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
           </dl>
         </section>
 
+        {/* ROW 9237: live's three numbered points and "No one can buy their way onto your list", tastemaker page only */}
+        {audience.key === "tastemakers" && (
+          <>
+            <TastemakerPoints />
+            <NoBuyLine />
+          </>
+        )}
+
         {/* ROW 9237: live's "Do the maths: where your £9.99 goes", on the listener page only */}
         {audience.key === "listeners" && <ListenerReceipt />}
 
@@ -525,6 +534,8 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
             </div>
           </section>
         )}
+
+        {audience.key === "tastemakers" && <SeatGrid />}
 
         {audience.key === "artists" && (
           <>

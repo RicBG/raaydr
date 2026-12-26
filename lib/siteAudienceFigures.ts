@@ -73,3 +73,15 @@ export const PRICE_STANDARD = price(PRICING.standard);
  * good" (the lapse ruling, rows 8737 and 8789).
  */
 export const DAY_ONE_LISTENER_LINE = `${PRICE_DAY_ONE} a month for the first ${PRICING.dayOneCap} listeners, held for as long as you stay subscribed, with your own numbered tape. After that it’s ${PRICE_STANDARD}.`;
+
+/* ---------- Tastemakers: the Day One places ---------- */
+
+/**
+ * "100 Day One tastemaker places." Ric ruled 100 on 30 October (board row 5347). This is the cap the platform rations
+ * with, not a rate: production's `founding_cohorts` row for `tastemaker` read `cap = 100` on 26 December 2026 (row 9237),
+ * and the platform's `packages/rates` `FOUNDING_COHORTS.tastemaker` says 100 too (the parity check there fails if the two
+ * disagree). The site's own `FOUNDING_COHORTS.tastemakers` in `raaydrRates.ts` still says 25 and is the old RAAYDR+ cohort,
+ * which Ric removed from the page on row 5347; it is not what this number is, so this page does not read it. Raised on
+ * the board with row 9237.
+ */
+export const TASTEMAKER_DAY_ONE_PLACES = 100;
