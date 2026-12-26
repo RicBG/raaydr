@@ -251,7 +251,8 @@ body:has(.sv2a:not(.sv2p)) :is(header,footer):not(.sv2a *){display:none!importan
 .sv2a #join .jf .btn{background:var(--vio);color:#fff;min-height:54px;padding:0 28px;border-radius:60px;font-size:17px;font-weight:500}
 .sv2a #join .jf .btn:disabled{opacity:.6;cursor:default}
 .sv2a #join .jn{font-size:15px;line-height:1.5;max-width:30em;text-shadow:none;color:#f5f2ec;background:rgba(10,8,16,.92);border-radius:16px;padding:12px 18px}
-/* Row 9267 point 4: small text over the moving dots could not be read at 1440, so the note sits in a solid box. */
+/* Row 9267 point 4: small text over the moving dots could not be read at 1440, so the note and the line above the button sit in a solid box (the artists page is on a light field and keeps its own). */
+.sv2a:not(.sv2art) #join .pr{text-shadow:none;background:rgba(10,8,16,.92);border-radius:18px;padding:14px 22px}
 /* THE SAME FORM, HIGH ON THE PAGE (row 9190): in the About section's text column on a light card, listeners and artists.
    It is the site's own form in its light theme, so only the page's button, its spacing and the About paragraph rules it would
    otherwise inherit (`#pw p`, 19 to 26px) are set here. */
