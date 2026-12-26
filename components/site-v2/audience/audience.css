@@ -169,9 +169,11 @@
 .sv2a #ex .r b{flex:none;font:600 clamp(40px,5.2vw,88px)/.95 Clash;letter-spacing:-.05em}
 .sv2a #ex .r span{max-width:13em;line-height:1.3}
 @media(max-width:860px){.sv2a #ex .g{grid-template-columns:1fr;gap:54px}.sv2a #ex .sp{padding:40px 22px 26px}.sv2a #ex .r b{font-size:40px}}
-.sv2a #join{height:calc(var(--H)*1.9);z-index:4;background:#000}
+.sv2a #join{height:auto;z-index:4;background:#000}
 .sv2a #dp{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
 .sv2a #join .pin{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0 20px 8vh}
+/* Row 9267 point 5: the block was 1.9 screens tall with the dots pinned, so about a screen of scrolling changed nothing. It is one screen at most, the height of its content, and the dots are drawn while it is on screen as before. */
+.sv2a #join .pin{position:relative;height:auto;min-height:var(--H);overflow:hidden}
 .sv2a #join h2{font-size:clamp(50px,8.6vw,158px)}
 .sv2a #join h2.lg{font-size:clamp(42px,6vw,104px)}
 .sv2a #join .pr{font-size:clamp(18px,1.5vw,24px);max-width:29em;margin:18px 0 24px;font-weight:500;text-shadow:0 1px 20px rgba(0,0,0,.6)}
@@ -248,7 +250,8 @@ body:has(.sv2a:not(.sv2p)) :is(header,footer):not(.sv2a *){display:none!importan
 /* the site's form button is the global `.btn`, whose colour variables are not set on this page; it takes the page's own button */
 .sv2a #join .jf .btn{background:var(--vio);color:#fff;min-height:54px;padding:0 28px;border-radius:60px;font-size:17px;font-weight:500}
 .sv2a #join .jf .btn:disabled{opacity:.6;cursor:default}
-.sv2a #join .jn{font-size:15px;max-width:30em;text-shadow:0 1px 20px rgba(0,0,0,.6)}
+.sv2a #join .jn{font-size:15px;line-height:1.5;max-width:30em;text-shadow:none;color:#f5f2ec;background:rgba(10,8,16,.92);border-radius:16px;padding:12px 18px}
+/* Row 9267 point 4: small text over the moving dots could not be read at 1440, so the note sits in a solid box. */
 /* THE SAME FORM, HIGH ON THE PAGE (row 9190): in the About section's text column on a light card, listeners and artists.
    It is the site's own form in its light theme, so only the page's button, its spacing and the About paragraph rules it would
    otherwise inherit (`#pw p`, 19 to 26px) are set here. */
@@ -559,13 +562,9 @@ body:has(.sv2a:not(.sv2p)) :is(header,footer):not(.sv2a *){display:none!importan
 .sv2a.sv2u #seats p.b{font:600 clamp(1.6rem,3vw,2.4rem)/1.1 Clash;letter-spacing:-.03em;color:var(--c);margin-top:28px}
 .sv2a.sv2u #seats .sg{max-width:560px;width:100%;justify-self:end}
 .sv2a.sv2u #seats .st{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(6px,1.1vw,14px)}
-.sv2a.sv2u #seats .st i{aspect-ratio:1;border-radius:50%;background:rgba(245,242,236,.12);transition:background .3s,transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
-.sv2a.sv2u #seats .st i.on{background:var(--c);box-shadow:0 0 14px color-mix(in srgb,var(--c) 45%,transparent)}
-.sv2a.sv2u #seats.live .st i:not(.on){transform:scale(.78)}
-.sv2a.sv2u #seats .sc{margin:22px 0 0;font:500 15px SpaceM,monospace;letter-spacing:.1em;text-transform:uppercase;color:rgba(245,242,236,.7)}
-.sv2a.sv2u #seats .sc b{font:600 clamp(2.5rem,5vw,4rem)/1 Clash;letter-spacing:-.04em;color:var(--bone);font-variant-numeric:tabular-nums;margin-right:.15em}
+.sv2a.sv2u #seats .st i{aspect-ratio:1;border-radius:50%;background:transparent;border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 0 12px color-mix(in srgb,var(--c) 22%,transparent)}
 @media(max-width:860px){.sv2a.sv2u #seats .g{grid-template-columns:minmax(0,1fr)}.sv2a.sv2u #seats h2{max-width:none}.sv2a.sv2u #seats .sg{justify-self:stretch;max-width:none}}
-@media(prefers-reduced-motion:reduce){.sv2a.sv2u #seats .st i,.sv2a.sv2u #nobuy h2 span{transition:none}}
+@media(prefers-reduced-motion:reduce){.sv2a.sv2u #nobuy h2 span{transition:none}}
 
 /* ---- /producers and /songwriters (row 9237): Your cut as a calculator, the notification, the RAAYDR+ catalogue ---- */
 .sv2a.sv2u #ex .cut .ct{font:11px/1 SpaceM,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--c);margin:0 0 16px}

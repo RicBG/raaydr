@@ -40,10 +40,13 @@ describe("the tastemaker page carries live's content (row 9237)", () => {
     expect(t).toContain("Time to do it somewhere that pays.");
   });
 
-  it("draws one seat per place, the count read from the figures file, with 'nothing comes back to us'", () => {
+  it("draws one open seat per place and no count, the places read from the figures file, with 'nothing comes back to us'", () => {
     const sec = html.slice(html.indexOf('id="seats"'), html.indexOf('id="mq3"'));
     expect(TASTEMAKER_DAY_ONE_PLACES).toBe(100);
-    expect(sec.match(/<i class="on"><\/i>/g)).toHaveLength(TASTEMAKER_DAY_ONE_PLACES);
+    expect(sec.match(/<i><\/i>/g)).toHaveLength(TASTEMAKER_DAY_ONE_PLACES);
+    expect(sec).not.toContain("data-seat-count");
+    expect(sec).not.toContain('class="on"');
+    expect(text(sec)).not.toMatch(/\bof\s+100\b/i);
     expect(text(sec)).toContain(`${TASTEMAKER_DAY_ONE_PLACES} Day One tastemaker places.`);
     expect(text(sec)).toContain("Nothing comes back to us.");
     expect(text(sec)).toContain("It never comes back to us.");

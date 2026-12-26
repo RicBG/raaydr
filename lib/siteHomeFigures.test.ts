@@ -6,9 +6,11 @@ import {
   CALC_NOTE_PLAN_PRICE,
   CALC_START_SHARE,
   calcFigures,
+  cutFigures,
   playsPerFanAt,
   pounds,
 } from "./siteHomeFigures";
+import { ATTENTION_DEFAULT, PER_FAN, artistEarnings, floorToPence, producerEarnings } from "./raaydrRates";
 
 /*
  * Codey reproduced these on board row 8812: £2,136 for 2,000 fans at 30%, £96 elsewhere, 22 times, 712,000
@@ -53,5 +55,24 @@ describe("the home page calculator", () => {
   it("reads its two quoted prices from the rates file", () => {
     expect(CALC_NOTE_PLAN_PRICE).toBe("£9.99");
     expect(CALC_NOTE_PER_STREAM).toBe("£0.003");
+  });
+});
+
+describe("cutFigures, the producer and songwriter card (row 9267 point 6)", () => {
+  it("reads every input from the rates file: 1,000 fans at the default attention and a 25% split is £712 a song and £178 a month", () => {
+    const c = cutFigures(1000, 25);
+    expect(c.song).toBe(floorToPence(artistEarnings(1000, ATTENTION_DEFAULT)));
+    expect(c.monthly).toBe(floorToPence(producerEarnings(1000, ATTENTION_DEFAULT, 100, 25)));
+    expect(c.song).toBe(floorToPence(1000 * PER_FAN.artist.standard * (ATTENTION_DEFAULT / 100)));
+    expect(c.song).toBe(712);
+    expect(c.monthly).toBe(178);
+    expect(c.yearly).toBe(2136);
+  });
+
+  it("floors to the penny and never rounds up", () => {
+    const c = cutFigures(333, 33);
+    const exactSong = 333 * PER_FAN.artist.standard * (ATTENTION_DEFAULT / 100);
+    expect(c.song).toBeLessThanOrEqual(exactSong + 1e-9);
+    expect(c.monthly).toBeLessThanOrEqual(exactSong * 0.33 + 1e-9);
   });
 });

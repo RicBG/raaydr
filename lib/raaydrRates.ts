@@ -529,7 +529,7 @@ export const MODELLED_SHARE_NOTE = {
 export const FOUNDING_COHORTS = {
   artists: 100,
   producersAndSongwriters: 100,
-  tastemakers: 25,
+  tastemakers: 100,
 } as const;
 
 export const PAYOUT = {

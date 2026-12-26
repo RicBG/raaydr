@@ -4,7 +4,8 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
 import { formatGbp as gbp, sliderToFans } from "@/lib/calculator";
-import { ATTENTION_DEFAULT, FOUNDING_COHORTS, MODELLED_SHARE_NOTE, PER_FAN, PRICING } from "@/lib/raaydrRates";
+import { ATTENTION_DEFAULT, FOUNDING_COHORTS, MODELLED_SHARE_NOTE, PRICING } from "@/lib/raaydrRates";
+import { cutFigures } from "@/lib/siteHomeFigures";
 import { SPLIT_EXAMPLE } from "@/lib/siteAudienceFigures";
 import { calm, useOnce } from "./motion";
 
@@ -75,9 +76,8 @@ export function CutCard({ role: startRole }: { role: Role }) {
 
   const fans = sliderToFans(pos);
   const v = useMemo(() => {
-    const songM = fans * (ATTENTION_DEFAULT / 100) * PER_FAN.artist.standard;
-    const shareM = songM * (split / 100);
-    return { songM, shareM, shareY: shareM * 12 };
+    const c = cutFigures(fans, split);
+    return { songM: c.song, shareM: c.monthly, shareY: c.yearly };
   }, [fans, split]);
 
   const songM = useTweened(v.songM);

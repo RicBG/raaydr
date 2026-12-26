@@ -5,7 +5,9 @@ import {
   SITE_ATTENTION_REGULARLY,
   SPOTIFY,
   SPOTIFY_PLAYS_PER_FAN,
+  ATTENTION_DEFAULT,
   artistEarnings,
+  producerEarnings,
   floorToPence,
   spotifyEquivalentStreams,
   spotifyFanEarnings,
@@ -84,3 +86,26 @@ export const pounds = (n: number): string => `£${n.toLocaleString("en-GB")}`;
 /** "£9.99" and "£0.003": the two prices the calculator's note quotes, read from the rates file. */
 export const CALC_NOTE_PLAN_PRICE = `£${PRICING.standard.toFixed(2)}`;
 export const CALC_NOTE_PER_STREAM = `£${SPOTIFY.perStream.toFixed(3)}`;
+
+/*
+ * THE PRODUCER AND SONGWRITER "YOUR CUT" CARD (row 9267 point 6). Riz asked for every input to be shown coming from the
+ * rates file with the formula, and no typed figure. The chain, end to end:
+ *
+ *   per fan, standard tier  PER_FAN.artist.standard  (lib/raaydrRates.ts, which mirrors packages/rates in raaydr-platform)
+ *   attention share         ATTENTION_DEFAULT        (20, the share CANONICAL's "a fifth" is stated at)
+ *   fans, and your split    the two sliders (controls, not rates)
+ *
+ *   song earns per month    = fans x PER_FAN.artist.standard x ATTENTION_DEFAULT / 100        (`artistEarnings`)
+ *   your cut per month      = song earns x your split / 100                                    (`producerEarnings`, catalogue share 100)
+ *   your cut per year       = your cut per month x 12
+ *
+ * Every money figure is floored to the penny with `floorToPence`, never rounded to nearest, the same rule `calcFigures`
+ * follows for what RAAYDR pays. At 1,000 fans and a 25% split: 1,000 x 3.56 x 0.20 = 712.00 a song, 712 x 0.25 = 178.00 a month.
+ */
+export type CutFigures = { song: number; monthly: number; yearly: number };
+
+export function cutFigures(fans: number, splitPct: number): CutFigures {
+  const song = floorToPence(artistEarnings(fans, ATTENTION_DEFAULT));
+  const monthly = floorToPence(producerEarnings(fans, ATTENTION_DEFAULT, 100, splitPct));
+  return { song, monthly, yearly: floorToPence(monthly * 12) };
+}

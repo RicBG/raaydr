@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import { TASTEMAKER_DAY_ONE_PLACES } from "@/lib/siteAudienceFigures";
-import { calm, useOnce } from "./motion";
+import { useOnce } from "./motion";
 
 /*
  * WHAT LIVE /tastemakers HAS AND THE FIRST SITE V2 PORT LEFT OUT (row 9237, Ric 12:24, 26 December). The words are live's own
@@ -61,47 +61,16 @@ export function NoBuyLine() {
 }
 
 /**
- * "100 Day One tastemaker places." A hundred seats that fill, one by one, as the section scrolls into view; the count under
- * them writes to one element per change, not to React state. Without script, or with reduced motion, all of them are filled.
+ * "100 Day One tastemaker places." A hundred seats, all open, and no count (Riz, row 9267 point 2): the seats used to fill
+ * as the section scrolled into view and a counter ran up to "100 OF 100", which reads as every place taken. Nobody has
+ * taken one, and no surface implies an audience that does not exist, so the seats are drawn as the places they are and
+ * nothing moves or counts. The number is the cap, read from production (`TASTEMAKER_DAY_ONE_PLACES`).
  */
 export function SeatGrid() {
-  const secRef = useRef<HTMLElement>(null);
   const total = TASTEMAKER_DAY_ONE_PLACES;
 
-  useEffect(() => {
-    const sec = secRef.current;
-    if (!sec || calm()) return;
-    const seats = [...sec.querySelectorAll<HTMLElement>(".st i")];
-    const out = sec.querySelector<HTMLElement>("[data-seat-count]");
-    sec.classList.add("live");
-    let shown = -1;
-    let raf = 0;
-    const draw = () => {
-      raf = 0;
-      const r = sec.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (innerHeight * 0.9 - r.top) / (r.height * 0.6 + innerHeight * 0.1)));
-      const n = Math.round(p * total);
-      if (n === shown) return;
-      seats.forEach((s, i) => s.classList.toggle("on", i < n));
-      if (out) out.textContent = String(n);
-      shown = n;
-    };
-    const ask = () => {
-      if (!raf) raf = requestAnimationFrame(draw);
-    };
-    draw();
-    addEventListener("scroll", ask, { passive: true });
-    addEventListener("resize", ask);
-    return () => {
-      removeEventListener("scroll", ask);
-      removeEventListener("resize", ask);
-      if (raf) cancelAnimationFrame(raf);
-      sec.classList.remove("live");
-    };
-  }, [total]);
-
   return (
-    <section id="seats" ref={secRef} className="solid" aria-labelledby="seats-h">
+    <section id="seats" className="solid" aria-labelledby="seats-h">
       <div className="g">
         <div>
           <h2 id="seats-h">{total} Day One tastemaker places.</h2>
@@ -112,12 +81,9 @@ export function SeatGrid() {
         <div className="sg">
           <div className="st" role="img" aria-label={`${total} seats`}>
             {Array.from({ length: total }, (_, i) => (
-              <i key={i} className="on" />
+              <i key={i} />
             ))}
           </div>
-          <p className="sc" aria-hidden="true">
-            <b data-seat-count>{total}</b> of {total}
-          </p>
         </div>
       </div>
     </section>
