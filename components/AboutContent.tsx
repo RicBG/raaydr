@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import HeroCallout from "@/components/HeroCallout";
 import FaqAccordion from "@/components/FaqAccordion";
 import { InstagramIcon, TikTokIcon } from "@/components/SocialIcons";
@@ -11,6 +10,7 @@ import { SPLIT } from "@/lib/raaydrRates";
 import { siteConfig } from "@/lib/siteConfig";
 import { useMaskedReveal } from "@/lib/useMaskedReveal";
 import { useReveal } from "@/lib/useReveal";
+import PageJoin from "@/components/site-v2/shared/PageJoin";
 import styles from "@/app/about/about.module.css";
 
 /**
@@ -53,10 +53,13 @@ export default function AboutContent() {
   }, []);
 
   return (
-    <main className={styles.page}>
+    <main className={`v2p ${styles.page}`}>
       <section className={styles.content}>
-        <div className="container">
-          <p className="eyebrow">About</p>
+        <div className="container" style={{ position: "relative" }}>
+          <span className="ph2t" aria-hidden="true" />
+          <p className="ph2e">
+            <em aria-hidden="true">//</em> About
+          </p>
           <h1 ref={titleRef} className={`display-section ${styles.title}`}>
             Built for the culture. Owned by the community.
           </h1>
@@ -113,11 +116,10 @@ export default function AboutContent() {
             </p>
           </div>
 
-          <Link href="/#join" className="btn">
-            Claim your spot
-          </Link>
         </div>
       </section>
+
+      <PageJoin source="site-v2-about" />
 
       <section className={styles.follow}>
         <div className="container">

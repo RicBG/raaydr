@@ -1,0 +1,719 @@
+/*
+ * THE FIVE AUDIENCE PAGES (site v2, prototype v0.21, board row 8820).
+ *
+ * Every rule between the two markers below is the prototype's own, taken from `site-prototype/index.html`
+ * IN ITS OWN ORDER (the prototype leans on the cascade: `#ph .pt .stamp` is declared three times and the
+ * later two win), and only renamed: `main #x` and `#x` became `.sv2a #x`, the prototype's `.btn` is
+ * `.sbtn` (see `site-v2.css`), and image paths point at `/site-v2/img`. Re-ordering "tidily" moves things.
+ *
+ * `.sv2a` sits on the same element as `.sv2`, so the colour variables, the type and the nav from
+ * `site-v2.css` apply here too, and nothing in this file can touch another page.
+ */
+
+/* ---- the prototype's own audience rules, renamed, in order ---- */
+.sv2a .mqb{background:#0b0a10;padding:clamp(60px,7vw,120px) 0;overflow:hidden;position:relative;z-index:5}
+.sv2a .mqb>div{background:var(--bg);color:var(--fg);white-space:nowrap;font:600 clamp(40px,6.4vw,118px)/1.3 Clash;letter-spacing:-.04em;transform:rotate(-2.4deg);margin:0 -4vw}
+.sv2a .mqb>div+div{transform:rotate(2deg) translateY(-14%);box-shadow:0 10px 50px rgba(0,0,0,.5)}
+.sv2a .mqb span{display:inline-block;will-change:transform}
+.sv2a .mqb em{font-style:normal;color:var(--em);padding:0 .38em}
+.sv2a #ph .mq{will-change:transform}
+.sv2a #pw{z-index:5;background:#edebe4;color:#15151a;min-height:var(--H);display:grid;grid-template-columns:1.05fr 1fr;align-items:start;gap:4vw;padding:clamp(110px,9vw,150px) var(--pad) clamp(90px,9vw,140px);overflow:hidden}
+.sv2a #pw .rl{display:block;width:72px;height:6px;border-radius:6px;background:var(--c);margin-bottom:34px}
+.sv2a #pw h2{font-size:clamp(48px,6.4vw,118px);max-width:8.5em}
+.sv2a #pw p{font-size:clamp(19px,1.6vw,26px);line-height:1.42;font-weight:500;max-width:24em;margin-top:24px;color:#3a3833}
+.sv2a #pw p+p{margin-top:16px}
+.sv2a #pw .sbtn{margin-top:34px}
+.sv2a #pw .vw{position:relative;justify-self:stretch;align-self:start;width:100%;aspect-ratio:4/5;max-height:min(92vh,1000px);min-height:min(60vh,520px);border-radius:24px;overflow:hidden;isolation:isolate;clip-path:inset(0 round 24px);background:radial-gradient(ellipse 62% 44% at 54% 36%,color-mix(in srgb,var(--c) 50%,transparent) 0%,color-mix(in srgb,var(--c) 45%,transparent) 14%,color-mix(in srgb,var(--c) 34%,transparent) 30%,color-mix(in srgb,var(--c) 21%,transparent) 48%,color-mix(in srgb,var(--c) 10%,transparent) 66%,color-mix(in srgb,var(--c) 3%,transparent) 84%,transparent 100%),linear-gradient(180deg,color-mix(in srgb,var(--c) 16%,transparent) 0%,color-mix(in srgb,var(--c) 7%,transparent) 28%,transparent 55%),color-mix(in srgb,var(--c) 5%,#f4f1ea)}
+/* ROW 9104: the wash is one smooth recipe for all four colours. A bone ground, the audience colour as a radial glow behind the head (50% at the centre, eased to nothing by the edges, no hard stop) and a light tint at the top. The hard step Riz saw was the page bleed behind the card: `.bleed` clips its blurred blobs at its own bottom edge, so the pink stopped on a straight line across the page and across the card margin. It now fades out by mask. On desktop the About row aligns to the top so the card and the headline start on one line, clear of the nav. */
+/* THE LIVE CARD, BACK (row 9100, Ric 19:07: "I liked the way we did the videos before"): the film sits in a rounded card with a vertical wash of the audience's own colour with a soft glow of it behind the head (pale at the top, strongest behind the head, as the live tastemakers card is), the site grain over the wash, and the figure cropped chest up so the shoulders bleed off the bottom edge. The colour is CSS and not video, which is what the transparent film is for. 24px radius and 4 / 5 are the live HaloVideo card's own (origin/main AudiencePage.module.css `.figureVideo`). */
+.sv2a #pw .vw::after{content:"";position:absolute;inset:0;z-index:2;background:url(/site-v2/img/grain.webp);background-size:180px;opacity:.5;mix-blend-mode:overlay;pointer-events:none}
+/* THE TRANSPARENT FILMS (row 9074, replacing the row 8862 multiply films): `AlphaFilm` draws a stacked-alpha MP4 through WebGL, so the silhouette keeps its colour, hair and rim light and sits on any background. No blend mode is used here. The bottom 10% fades out by mask because the film frame ends at the shoulders and a hard straight cut there is the edge Ric rejected on the home panels (row 8862); delete the mask to show the frame edge as it is. The poster, the canvas and the VP9 fallback share one box and the canvas or the fallback fades over the poster on the first frame. The source `<video>` is kept 1px and invisible rather than `display:none`, because iPhone Safari will not decode frames for a video it does not lay out. */
+.sv2a #pw .af{position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:hidden;border-radius:inherit;clip-path:inset(0 round 24px)}
+/* CROP (row 9250 point 1, Ric 13:53 "the film card is too zoomed in"): the same framing as live's `.figureVideo` / `.media` in `HaloVideo.module.css`, which is `object-fit: cover` of the 9 / 16 picture in the 4 / 5 card. Cover means the picture is exactly as wide as the card, so the whole head, hair and the back of the shoulders show, and the 9 / 16 picture is trimmed top and bottom equally: its height is 1.778 card widths and the card is 1.25, so (1.778 - 1.25) / 2 = 0.264 card widths come off each end, which is 21.11% of the card's height. This was drawn 10% wider and 8% left of that (row 9100), which clipped the hair on the left and the top of the head. */
+.sv2a #pw .af-poster,.sv2a #pw .af-cv,.sv2a #pw .af-webm{position:absolute;left:0;top:-21.11%;width:100%;height:auto;aspect-ratio:432/768;object-fit:fill;pointer-events:none}
+.sv2a #pw .af-cv,.sv2a #pw .af-webm{opacity:0}
+/* ROW 9147: the source video keeps its real proportions (the stacked frame is 432x1536, so 216x768 here) instead of a 1px box, so a phone that uploads the frame at the element's size cannot be handed a crop of it. It is invisible and takes no clicks. */
+.sv2a #pw .af-src{position:absolute;left:0;top:0;width:216px;height:768px;opacity:0;pointer-events:none;z-index:-1}
+@media(max-width:760px){.sv2a #pw{grid-template-columns:1fr;gap:10px;padding:90px 20px 70px}.sv2a #pw .vw{order:-1;min-height:0;max-height:none}.sv2a #pw .rl{margin-bottom:22px}}
+.sv2a .mqb>div{font-size:clamp(30px,4.4vw,76px)}
+.sv2a #ph .mq{z-index:0;will-change:transform;pointer-events:none}
+.sv2a #ph .pa{position:absolute;z-index:1;right:var(--pad);top:50%;transform:translateY(-50%);width:min(40vw,580px);color:#15151a}
+.sv2a #ph .pa2 .k{font:13px/1 SpaceM,monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.sv2a #ph .pa2 .num{display:block;font:600 clamp(72px,9vw,160px)/.9 Clash;letter-spacing:-.06em;margin:14px 0 24px;font-variant-numeric:tabular-nums}
+.sv2a #ph .pa2 .dots{display:grid;grid-template-columns:repeat(20,1fr);gap:6px;max-width:440px}
+.sv2a #ph .pa2 .dots i{aspect-ratio:1;border-radius:50%;background:rgba(21,21,26,.16);transition:background .3s,transform .3s}
+.sv2a #ph .pa2 .dots i.on{background:#15151a}
+.sv2a #ph .pa .pnt{font-size:14px;margin-top:18px;opacity:.75;max-width:30em}
+.sv2a #ph .ps{background:#15151a;color:#f5f2ec;border-radius:30px;padding:28px;transform:rotate(2deg);box-shadow:0 40px 90px rgba(0,0,0,.25)}
+.sv2a #ph .ps .song,.sv2a #ph .pt .sc{display:flex;gap:14px;align-items:center;margin-bottom:24px}
+.sv2a #ph .ps .cv,.sv2a #ph .pt .cv{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#7c4dff,#3fc8d6);flex:none}
+.sv2a #ph .ps .song b,.sv2a #ph .pt .sc b{display:block;font:600 20px/1.1 Clash;letter-spacing:-.02em}
+.sv2a #ph .ps .song span,.sv2a #ph .pt .sc span{font-size:13px;opacity:.6}
+.sv2a #ph .ps .row{margin:14px 0}
+.sv2a #ph .ps .row span{display:block;font-size:15px;margin-bottom:8px;opacity:.75}
+.sv2a #ph .ps .row.me span{opacity:1;font-weight:600}
+.sv2a #ph .ps .row i{display:block;height:14px;border-radius:14px;background:rgba(255,255,255,.1);overflow:hidden}
+.sv2a #ph .ps .row b{display:block;height:100%;border-radius:14px;background:rgba(255,255,255,.4);transform-origin:0 50%;animation:psw 4.2s cubic-bezier(.32,.72,0,1) infinite;animation-delay:calc(var(--i) * .25s)}
+.sv2a #ph .ps .row.me b{background:var(--c)}
+@keyframes psw{0%{transform:scaleX(0)}35%,100%{transform:scaleX(1)}}
+.sv2a #ph .ps .paid{display:inline-block;margin-top:14px;border:2px solid var(--c);color:var(--c);border-radius:40px;padding:8px 16px;font-weight:600;font-size:14px;animation:psp 4.2s ease infinite}
+@keyframes psp{0%,40%{opacity:0;transform:scale(1.3)}48%,100%{opacity:1;transform:none}}
+.sv2a #ph .pt .stack{position:relative;height:min(28vw,360px)}
+.sv2a #ph .pt .sc{position:absolute;left:0;right:12%;top:calc(var(--i) * 26%);background:#f5f2ec;border-radius:22px;padding:18px;margin:0;box-shadow:0 24px 60px rgba(0,0,0,.18);transform:rotate(calc((var(--i) - 1) * 2.5deg));z-index:calc(3 - var(--i))}
+.sv2a #ph .pt .sc:not(:first-child){opacity:.75}
+.sv2a #ph .pt .stamp{position:absolute;z-index:5;right:0;top:-8%;width:clamp(120px,11vw,170px);aspect-ratio:1;border-radius:50%;background:#15151a;color:#f5f2ec;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3);animation:pts 4s cubic-bezier(.34,1.56,.64,1) infinite}
+.sv2a #ph .pt .stamp img{width:24px}
+.sv2a #ph .pt .stamp b{font:600 clamp(18px,1.6vw,24px)/1 Clash;letter-spacing:-.02em}
+.sv2a #ph .pt .stamp span{font:11px/1 SpaceM,monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+@keyframes pts{0%,15%{opacity:0;transform:scale(2.2) rotate(-30deg)}25%,85%{opacity:1;transform:scale(1) rotate(-12deg)}100%{opacity:0;transform:scale(1) rotate(-12deg)}}
+@media(prefers-reduced-motion:reduce){.sv2a #ph .pa *{animation:none!important}}
+@media(max-width:760px){.sv2a #ph .pa{right:20px;left:20px;width:auto;top:96px;transform:none}.sv2a #ph .pl .bars{height:120px}.sv2a #ph .pa2 .num{font-size:64px;margin:8px 0 14px}.sv2a #ph .pa2 .dots{gap:4px}.sv2a #ph .pt .stack{height:220px}.sv2a #ph .pt .stamp{width:110px}.sv2a #ph .ps{padding:20px}.sv2a #ph .pa .pnt{display:none}}
+.sv2a #pw{position:relative}
+.sv2a #pw>.tx,.sv2a #pw>.vw{position:relative;z-index:1}
+.sv2a #ph .pt .sc img.cv{object-fit:cover;background:none;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.sv2a #ph .pl2 .pass{background:#15151a;color:#f5f2ec;border-radius:30px;padding:24px 24px 22px;box-shadow:0 40px 90px rgba(0,0,0,.25);transform:rotate(-2deg)}
+.sv2a #ph .pl2 .hd{display:flex;align-items:center;gap:14px}
+.sv2a #ph .pl2 .hd img{width:58px;height:58px;border-radius:14px;object-fit:cover}
+.sv2a #ph .pl2 .hd span{display:block;font:12px/1 SpaceM,monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin-bottom:6px}
+.sv2a #ph .pl2 .hd b{font:600 24px/1 Clash;letter-spacing:-.02em}
+.sv2a #ph .pl2 .meter{position:relative;height:10px;border-radius:10px;background:rgba(245,242,236,.1);margin:22px 0 10px;overflow:hidden}
+.sv2a #ph .pl2 .fl{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:10px;background:linear-gradient(90deg,#7c4dff,#3fc8d6);box-shadow:0 0 18px rgba(63,200,214,.5)}
+.sv2a #ph .pl2 .bnd{display:grid;grid-template-columns:repeat(4,1fr);font:11px/1.2 SpaceM,monospace;letter-spacing:.06em;text-transform:uppercase;color:rgba(245,242,236,.4)}
+.sv2a #ph .pl2 .bnd span{transition:color .4s}
+.sv2a #ph .pl2 .bnd span.on{color:#3bce7b}
+.sv2a #ph .pl2 .bnd span:last-child{text-align:right}
+.sv2a #ph .pl2 .perks{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sv2a #ph .pl2 .perks li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;background:rgba(245,242,236,.05);box-shadow:inset 0 0 0 1px rgba(245,242,236,.08);font-size:14px;font-weight:500;color:rgba(245,242,236,.4);transition:background .5s,color .5s,box-shadow .5s,transform .5s cubic-bezier(.34,1.4,.64,1)}
+.sv2a #ph .pl2 .perks li:last-child{grid-column:1/-1}
+.sv2a #ph .pl2 .perks svg{width:18px;height:18px;flex:none}
+.sv2a #ph .pl2 .perks .sh{transition:transform .45s cubic-bezier(.34,1.4,.64,1);transform-origin:16px 11px}
+.sv2a #ph .pl2 .perks li.on{color:#f5f2ec;background:rgba(59,206,123,.14);box-shadow:inset 0 0 0 1px rgba(59,206,123,.45);transform:translateY(-1px)}
+.sv2a #ph .pl2 .perks li.on svg{color:#3bce7b}
+.sv2a #ph .pl2 .perks li.on .sh{transform:translateY(-3px) rotate(-28deg)}
+.sv2a #ph .pl2 .perks li:last-child.on{background:linear-gradient(90deg,rgba(124,77,255,.35),rgba(63,200,214,.3));box-shadow:inset 0 0 0 1px rgba(63,200,214,.6)}
+@media(max-width:760px){.sv2a #ph .pl2 .perks li{padding:8px 10px;font-size:12.5px}.sv2a #ph .pl2 .perks{gap:6px;margin-top:12px}.sv2a #ph .pl2 .hd img{width:44px;height:44px}.sv2a #ph .pl2 .hd b{font-size:19px}}
+.sv2a #ph .pl2 .bnd{position:relative;z-index:1}
+@media(max-width:760px){.sv2a #ph .pl2 .perks li:nth-child(5),.sv2a #ph .pl2 .perks li:nth-child(6){display:none}.sv2a #ph .pl2 .pass{padding:18px}.sv2a #ph .pl2 .meter{margin:14px 0 8px}.sv2a #ph .pt .stack{height:250px}.sv2a #ph .pt .sc{top:calc(var(--i) * 33%);padding:12px}}
+.sv2a #power{z-index:5;background:#0b0a10;color:#f5f2ec;padding:clamp(100px,11vw,170px) var(--pad);overflow:hidden;position:relative}
+.sv2a #power::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 85% 30%,rgba(59,206,123,.22),transparent 70%),radial-gradient(50% 60% at 10% 90%,rgba(124,77,255,.18),transparent 70%);pointer-events:none}
+.sv2a #power .g{position:relative;display:grid;grid-template-columns:1.1fr 1fr;gap:6vw;align-items:center}
+.sv2a #power h2{font-size:clamp(48px,6.4vw,118px);line-height:.95}
+.sv2a #power p{margin-top:24px;font-size:clamp(17px,1.4vw,21px);max-width:28em;opacity:.85}
+.sv2a #power .sbtn{margin-top:34px}
+.sv2a #power .ch{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.sv2a #power .ch li{display:flex;align-items:center;gap:18px;padding:16px 20px 16px 16px;border-radius:22px;background:rgba(245,242,236,.05);box-shadow:inset 0 0 0 1px rgba(245,242,236,.09);animation:tup 6s cubic-bezier(.34,1.4,.64,1) infinite;animation-delay:calc(var(--i) * 1.2s)}
+.sv2a #power .ch img{width:clamp(64px,6vw,92px);height:clamp(64px,6vw,92px);border-radius:14px;object-fit:cover;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.sv2a #power .ch b{display:block;font:600 clamp(20px,1.8vw,28px)/1.1 Clash;letter-spacing:-.02em}
+.sv2a #power .ch span{font-size:15px;opacity:.65}
+.sv2a #power .ch i{margin-left:auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(59,206,123,.16);color:#3bce7b}
+.sv2a #power .ch i svg{width:22px;height:22px}
+@keyframes tup{0%,70%,100%{transform:none;box-shadow:inset 0 0 0 1px rgba(245,242,236,.09)}12%{transform:translateY(-8px);box-shadow:inset 0 0 0 1px rgba(59,206,123,.6),0 20px 50px rgba(59,206,123,.18)}}
+@media(max-width:860px){.sv2a #power .g{grid-template-columns:1fr;gap:48px}}
+@media(prefers-reduced-motion:reduce){.sv2a #power .ch li{animation:none}}
+.sv2a #ph .pt .stamp{width:clamp(120px,10vw,150px);background:linear-gradient(140deg,#E585AC 0%,#F5C2D6 55%,#FFF1F6 100%);color:#15151a;box-shadow:0 0 0 6px #15151a,0 24px 60px rgba(21,21,26,.45);top:-14%;right:-4%}
+.sv2a #ph .pt .stamp img{filter:brightness(0)}
+.sv2a #ph .pt .stamp{animation:ptin .9s cubic-bezier(.34,1.56,.64,1) .8s both;top:-22%;right:2%}
+@keyframes ptin{0%{opacity:0;transform:scale(2.2) rotate(-30deg)}100%{opacity:1;transform:scale(1) rotate(-12deg)}}
+@media(max-width:760px){.sv2a #ph .pt .stamp{width:96px;top:-6%;right:-2%}}
+@media(prefers-reduced-motion:reduce){.sv2a #ph .pt .stamp{animation:none;transform:rotate(-12deg)}}
+.sv2a #ph .pt .stamp span{opacity:.75}
+.sv2a #ph .ps .song img.cv{object-fit:cover;background:none}
+/* The prototype writes these as `main #ex` so they beat its own plain `#ex` base rules further down (specificity, not order). `.sv2a #ex` is the same weight as the base rules here, so the later base won and the card came out cream. `main` puts the weight back (row 8827). */
+.sv2a main #ex{background:var(--c);color:#15151a;position:relative}
+.sv2a main #ex::before{content:"";position:absolute;inset:0;background:url(/site-v2/img/grain.webp);background-size:180px;opacity:.35;mix-blend-mode:overlay;pointer-events:none}
+.sv2a main #ex .g{position:relative}
+.sv2a main #ex h2{font-size:clamp(52px,7.4vw,140px);line-height:.92;letter-spacing:-.04em}
+.sv2a main #ex p{font-size:clamp(18px,1.5vw,22px);font-weight:500;max-width:24em}
+.sv2a main #ex .sp{background:#15151a;color:#f5f2ec;border-radius:28px;padding:44px 38px 34px;transform:rotate(-1.6deg);box-shadow:0 40px 100px rgba(0,0,0,.35);max-width:680px}
+.sv2a main #ex .sp::before{background:#f5f2ec;opacity:.9}
+.sv2a main #ex .r{border-bottom:2px dashed rgba(245,242,236,.16)}
+.sv2a main #ex .r span{opacity:.75}
+.sv2a main #ex .r b{font-size:clamp(40px,4.6vw,78px)}
+.sv2a main #ex .r.tot{border:0;padding-top:22px}
+.sv2a main #ex .r.tot span{opacity:1;font-weight:600}
+.sv2a main #ex .r.tot b{font-size:clamp(64px,7.6vw,140px);background:linear-gradient(180deg,#fff,var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sv2a main #ex .note{color:rgba(245,242,236,.6);margin-top:16px}
+@media(max-width:760px){.sv2a main #ex .sp{padding:34px 22px 24px}.sv2a main #ex .r b{font-size:38px}.sv2a main #ex .r.tot b{font-size:60px}}
+.sv2a #ph{overflow:hidden;min-height:var(--H);color:var(--ink);display:flex;align-items:flex-end;z-index:5}
+.sv2a #ph::after{content:"";position:absolute;inset:0;background:url(/site-v2/img/grain.webp);background-size:180px;opacity:.5;mix-blend-mode:overlay;pointer-events:none}
+.sv2a #ph .mq{position:absolute;left:0;top:11%;font:600 25vw/.84 Clash;letter-spacing:-.055em;white-space:nowrap;color:rgba(255,255,255,.34)}
+.sv2a #ph .mq+.mq{top:calc(11% + 21vw)}
+.sv2a #ph .sl{position:absolute;right:3vw;bottom:0;height:min(88%,66vw);animation:up 1.1s cubic-bezier(.16,1,.3,1) both}
+@keyframes up{from{transform:translateY(60%)}}
+.sv2a #ph .tx{position:relative;z-index:2;padding:0 var(--pad) 96px;width:min(58vw,960px)}
+.sv2a #ph h1{font-size:clamp(46px,6.6vw,120px)}
+.sv2a #ph p{font-size:clamp(18px,1.55vw,26px);line-height:1.35;font-weight:500;margin:22px 0 26px;max-width:25em}
+@media(max-width:760px){.sv2a #ph .tx{width:auto;padding-bottom:88px}.sv2a #ph .sl{height:56%;right:-8vw;bottom:37%}.sv2a #ph .mq{font-size:38vw;top:10%}.sv2a #ph .mq+.mq{top:calc(10% + 32vw)}.sv2a #ph .tx{background:linear-gradient(transparent,var(--c) 70px);padding-top:80px;width:100%}}
+.sv2a #end .cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:30px;margin-top:100px}
+.sv2a #end .cols h4{margin:0 0 10px;font:500 15px General;opacity:.6}
+.sv2a #end .cols a{display:flex;align-items:center;min-height:40px;font-size:16px}
+.sv2a #end .fs{display:flex;gap:8px;margin:2px 0 6px}
+.sv2a #end .fs a{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);justify-content:center}
+.sv2a #end .legal{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:14px;opacity:.72;margin-top:8px}
+@media(max-width:860px){.sv2a #end .cols{grid-template-columns:1fr 1fr}}
+.sv2a #fx{background:#0b0a10;z-index:5;padding:clamp(90px,10vw,160px) var(--pad)}
+.sv2a #fx h2{font-size:clamp(44px,6.2vw,112px);max-width:10em;margin-bottom:clamp(34px,4vw,64px)}
+.sv2a #ex{z-index:5;background:#e9e4d9;color:var(--ink);padding:clamp(90px,10vw,160px) var(--pad);overflow:hidden}
+.sv2a #ex .g{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.sv2a #ex h2{font-size:clamp(44px,6.2vw,112px)}
+.sv2a #ex p{margin-top:22px;max-width:27em}
+.sv2a #ex .sp{background:#fffdf6;padding:44px 34px 34px;transform:rotate(1.6deg);box-shadow:0 30px 70px rgba(40,30,10,.2);position:relative;max-width:640px}
+.sv2a #ex .sp::before{content:"";position:absolute;left:50%;top:-16px;width:110px;height:34px;margin-left:-55px;background:var(--c);opacity:.85;transform:rotate(-2deg)}
+.sv2a #ex .r{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:14px 0;border-bottom:2px dashed rgba(21,21,26,.2)}
+.sv2a #ex .r:last-of-type{border:0}
+.sv2a #ex .r b{flex:none;font:600 clamp(40px,5.2vw,88px)/.95 Clash;letter-spacing:-.05em}
+.sv2a #ex .r span{max-width:13em;line-height:1.3}
+@media(max-width:860px){.sv2a #ex .g{grid-template-columns:1fr;gap:54px}.sv2a #ex .sp{padding:40px 22px 26px}.sv2a #ex .r b{font-size:40px}}
+.sv2a #join{height:auto;z-index:4;background:#000}
+.sv2a #dp{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.sv2a #join .pin{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0 20px 8vh}
+/* Row 9267 point 5: the block was 1.9 screens tall with the dots pinned, so about a screen of scrolling changed nothing. It is one screen at most, the height of its content, and the dots are drawn while it is on screen as before. */
+.sv2a #join .pin{position:relative;height:auto;min-height:var(--H);overflow:hidden}
+.sv2a #join h2{font-size:clamp(50px,8.6vw,158px)}
+.sv2a #join h2.lg{font-size:clamp(42px,6vw,104px)}
+.sv2a #join .pr{font-size:clamp(18px,1.5vw,24px);max-width:29em;margin:18px 0 24px;font-weight:500;text-shadow:0 1px 20px rgba(0,0,0,.6)}
+.sv2a #jf{display:flex;gap:10px;width:min(560px,100%)}
+.sv2a #jf input{flex:1;height:60px;border-radius:60px;border:0;background:#fff;color:var(--ink);padding:0 26px;font-size:17px}
+.sv2a #jf input::placeholder{color:#666170}
+.sv2a #jf .sbtn{min-height:60px;background:var(--ink)}
+.sv2a #jm{min-height:1.6em;margin-top:14px;font-size:15px}
+@media(max-width:560px){.sv2a #jf{flex-direction:column}.sv2a #jf input{flex:none}}
+.sv2a #end{background:#000;z-index:5;padding:clamp(80px,9vw,140px) var(--pad) 40px}
+.sv2a #end .fq{display:grid;grid-template-columns:1fr 1.5fr;gap:5vw;align-items:start}
+/* Row 9194: the home page now carries twelve questions, so the heading stays beside them as they scroll. */
+.sv2a #end .fq h2{position:sticky;top:110px}
+.sv2a #end h2{font-size:clamp(40px,4.8vw,82px)}
+.sv2a #end details{border-bottom:1px solid rgba(255,255,255,.24)}
+.sv2a #end summary{list-style:none;cursor:pointer;min-height:76px;display:flex;justify-content:space-between;align-items:center;gap:20px;font:500 clamp(20px,1.7vw,28px)/1.15 Clash;letter-spacing:-.015em}
+.sv2a #end summary::-webkit-details-marker{display:none}
+.sv2a #end summary::after{content:"+";font:400 34px General;color:#a98bff;transition:transform .3s}
+.sv2a #end details[open] summary::after{transform:rotate(45deg)}
+.sv2a #end details p{padding:0 40px 26px 0;max-width:40em;color:#d3cfda}
+.sv2a #end .fo{display:flex;flex-wrap:wrap;gap:6px 30px;margin-top:100px;font-size:16px}
+.sv2a #end .fo a{min-height:44px;display:flex;align-items:center}
+.sv2a #end .w{display:block;width:100%;margin:30px 0 22px}
+@media(max-width:760px){.sv2a #end .fq{grid-template-columns:1fr;gap:24px}.sv2a #end .fq h2{position:static}}
+/* ---- end of the prototype's rules ---- */
+
+/*
+ * ROW 9107 (Ric, 25 Dec 21:56, on the phone): "on mobile the dimensions are huge". The live site sets its
+ * text, image and video a touch smaller and he reads that as more premium, so the audience pages take the
+ * LIVE numbers, measured off origin/main (`AudiencePage.module.css`, `.display-section`) at 390 and 1440:
+ *   headline   clamp(2.25rem, 5.2vw, 4.25rem), line height .98, tracking -.02em   (36 / 68px)
+ *   body       clamp(1.05rem, 1.7vw, 1.25rem), line height 1.6, measure 52ch        (16.8 / 20px)
+ *   card       4 / 5, 24px radius, never wider than 460px                            (350 / 443px)
+ *   section    clamp(40px, 6vw, 80px) above and below, content held to 1180px        (40 / 80px)
+ *   gaps       clamp(32px, 5vw, 80px) between the copy and the card, 24px inside the copy
+ * The table of live, before and after is in the pull request and the decision record.
+ * These sit after the prototype's rules and carry the same specificity, so they win by order.
+ *
+ * The section the card sits on is plain bone (`--bone`, the site's off white): no colour gradient behind it
+ * (this reverses the earlier ruling that the audience sections carry the colour gradation). The colour lives
+ * in the card and in the small accents. The hero's own colour stops at the hero's bottom edge.
+ */
+.sv2a #ph h1{font-size:clamp(2.25rem,5.2vw,4.25rem);line-height:.98;letter-spacing:-.02em}
+.sv2a #ph .tx p{font-size:clamp(1.05rem,1.7vw,1.25rem);line-height:1.6;max-width:52ch}
+.sv2a #ph .tx{padding-left:max(var(--pad),calc((100vw - 1180px)/2))}
+.sv2a #pw{min-height:0;background:var(--bone);grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(32px,5vw,80px);padding-block:clamp(40px,6vw,80px);padding-inline:max(var(--pad),calc((100% - 1180px)/2))}
+.sv2a #pw .rl{width:48px;height:4px;border-radius:4px;margin-bottom:24px}
+.sv2a #pw h2{font-size:clamp(2.25rem,5.2vw,4.25rem);line-height:.98;letter-spacing:-.02em;max-width:16ch}
+.sv2a #pw p{font-size:clamp(1.05rem,1.7vw,1.25rem);line-height:1.6;max-width:52ch;margin-top:24px}
+.sv2a #pw p+p{margin-top:16px}
+.sv2a #pw .sbtn{margin-top:24px}
+.sv2a #pw .vw{justify-self:center;max-width:460px}
+@media(max-width:760px){.sv2a #pw{grid-template-columns:minmax(0,1fr);gap:32px}.sv2a #pw .rl{margin-bottom:20px}}
+
+
+/* two prototype base rules this page needs that `site-v2.css` does not carry at this step */
+.sv2a .solid{z-index:5}
+.sv2a .lk{display:inline-flex;align-items:center;min-height:44px;font-weight:500;background:linear-gradient(currentColor,currentColor) 0 78%/100% 2px no-repeat;transition:background-size .4s}
+.sv2a #end a{color:inherit}
+
+/*
+ * THE SITE'S OWN HEADER AND FOOTER STAND DOWN HERE. These pages carry the prototype's nav and the end
+ * block (FAQ, links, the registered company line), so the layout's `Nav` and `Footer` would be a second
+ * set. `Nav` already returns null on `/` for the same reason; it is not edited here (it belongs to the
+ * home branch, row 8820), so this does it from the page. Raised on row 8820 as a question for Riz: the
+ * clean fix is one line in `Nav.tsx` and one in the layout's footer gate.
+ */
+body:has(.sv2a:not(.sv2p)) :is(header,footer):not(.sv2a *){display:none!important}
+
+/* the Join block: the site's own form (listeners, artists) or the application link (the other three) */
+.sv2a #join .jf,.sv2a #join .ja{width:min(560px,100%);display:flex;flex-direction:column;align-items:center;text-align:left}
+.sv2a #join .jf{text-align:left;background:rgba(10,8,16,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:28px;padding:22px 22px 18px}
+.sv2a #join .ja{gap:14px;text-align:center}
+/* the site's form button is the global `.btn`, whose colour variables are not set on this page; it takes the page's own button */
+.sv2a #join .jf .btn{background:var(--vio);color:#fff;min-height:54px;padding:0 28px;border-radius:60px;font-size:17px;font-weight:500}
+.sv2a #join .jf .btn:disabled{opacity:.6;cursor:default}
+.sv2a #join .jn{font-size:15px;line-height:1.5;max-width:30em;text-shadow:none;color:#f5f2ec;background:rgba(10,8,16,.92);border-radius:16px;padding:12px 18px}
+/* Row 9267 point 4: small text over the moving dots could not be read at 1440, so the note and the line above the button sit in a solid box (the artists page is on a light field and keeps its own). */
+.sv2a:not(.sv2art) #join .pr{text-shadow:none;background:rgba(10,8,16,.92);border-radius:18px;padding:14px 22px}
+/* THE SAME FORM, HIGH ON THE PAGE (row 9190): in the About section's text column on a light card, listeners and artists.
+   It is the site's own form in its light theme, so only the page's button, its spacing and the About paragraph rules it would
+   otherwise inherit (`#pw p`, 19 to 26px) are set here. */
+.sv2a #pw .jt{margin-top:34px;width:min(560px,100%);scroll-margin-top:110px;background:#fff;border-radius:24px;padding:22px 22px 18px;box-shadow:0 18px 50px rgba(21,21,26,.10)}
+.sv2a #pw .jt p{font-size:15px;line-height:1.45;font-weight:500;max-width:none;margin-top:10px;color:inherit}
+.sv2a #pw .jt .btn{background:var(--vio);color:#fff;min-height:54px;padding:0 28px;border-radius:60px;font-size:17px;font-weight:500}
+.sv2a #pw .jt .btn:disabled{opacity:.6;cursor:default}
+@media(max-width:760px){.sv2a #pw .jt{margin-top:24px;padding:18px 16px 14px;border-radius:20px}}
+.sv2a #end .legal button{font:inherit;color:inherit;min-height:44px;opacity:1;cursor:pointer}
+.sv2a #end .legal span{flex-basis:100%}
+.sv2a #end .cols>div{display:flex;flex-direction:column;align-items:flex-start}
+.sv2a #end .cols .fs{flex-direction:row}
+.sv2a #end .cols .fs a{align-items:center}
+
+/*
+ * ROW 9127 (Riz, Q2, answering "should the live numbers carry to the rest of the page"): yes. Ric's note was that
+ * everything sits a touch smaller on live and he reads that as premium, so Details, the worked example, the power
+ * section and Join take the same scale as the hero and the About card, measured off origin/main
+ * (`AudiencePage.module.css` and `.display-section` in `globals.css`):
+ *   section heading   clamp(2.25rem, 5.2vw, 4.25rem), line height .98, tracking -.02em   (36 / 68px)
+ *   lead / body       clamp(1.05rem, 1.7vw, 1.25rem), line height 1.6, measure 52ch        (16.8 / 20px)
+ *   detail title      clamp(1.3rem, 2.2vw, 1.8rem)                                         (`.pointTitle`)
+ *   detail body       16px                                                                  (`.pointBody`)
+ *   section padding   clamp(40px, 6vw, 80px) above and below, content held to 1180px
+ * They are scoped to `.sv2u`, the class only the five audience pages carry, because the home page also wears
+ * `.sv2a` and shares `#join` and `#power`-style rules that nobody asked to change. The worked example's big
+ * figures have no live twin (live has no worked example card), so they are scaled by the same ratio as the
+ * headline, about three quarters, and their numbers are in the pull request.
+ */
+.sv2a.sv2u{--sec-y:clamp(40px,6vw,80px);--sec-x:max(var(--pad),calc((100% - 1180px)/2))}
+.sv2a.sv2u #fx,.sv2a.sv2u #ex,.sv2a.sv2u #power{padding-block:var(--sec-y);padding-inline:var(--sec-x)}
+.sv2a.sv2u #fx h2,.sv2a.sv2u #power h2,.sv2a.sv2u main #ex h2,.sv2a.sv2u #join h2{font-size:clamp(2.25rem,5.2vw,4.25rem);line-height:.98;letter-spacing:-.02em}
+.sv2a.sv2u #join h2.lg{font-size:clamp(2rem,4.4vw,3.5rem)}
+.sv2a.sv2u #fx h2{max-width:16ch;margin-bottom:clamp(32px,4vw,56px)}
+.sv2a.sv2u #power p,.sv2a.sv2u main #ex p,.sv2a.sv2u #join .pr{font-size:clamp(1.05rem,1.7vw,1.25rem);line-height:1.6;max-width:52ch}
+.sv2a.sv2u #power .g,.sv2a.sv2u #ex .g{gap:clamp(32px,5vw,80px)}
+.sv2a.sv2u #power .sbtn{margin-top:24px}
+.sv2a.sv2u #power .ch{gap:12px}
+.sv2a.sv2u #power .ch li{padding:12px 16px 12px 12px;gap:14px}
+.sv2a.sv2u #power .ch img{width:clamp(52px,4.6vw,72px);height:clamp(52px,4.6vw,72px)}
+.sv2a.sv2u #power .ch b{font-size:clamp(1.1rem,1.5vw,1.4rem)}
+.sv2a.sv2u #power .ch span{font-size:14px}
+.sv2a.sv2u main #ex .sp{max-width:560px;padding:36px 30px 28px}
+.sv2a.sv2u main #ex .r b{font-size:clamp(32px,3.6vw,56px)}
+.sv2a.sv2u main #ex .r.tot b{font-size:clamp(48px,5.6vw,88px)}
+@media(max-width:760px){.sv2a.sv2u main #ex .sp{padding:30px 20px 22px}.sv2a.sv2u main #ex .r b{font-size:30px}.sv2a.sv2u main #ex .r.tot b{font-size:48px}}
+
+
+/*
+ * ROW 9235 (Ric, 12:20, 26 December): the earnings calculator on /artists, after the top form and before "Meet the people who
+ * keep you on repeat". It is the home page's `Calculator` (`variant="artist"`), so the figures, the slider and the three levels
+ * are the same code and read the same rates file. The home page's styles for it live in `home-lower.css`, which is nested under
+ * `.sv2` and carries page wide rules (`.note`, `input[type=range]`), so they are not imported here; this is the same calculator
+ * at this page's scale (section heading and body from row 9127, section padding and 1180px hold) in the page's own colour:
+ * the artist amber (`--c`) as the ground, ink for the type, the bars and the thumb. What was left out: the home page's outlined
+ * "Attention pays" words (`.bk`) and its darkening wash (`.dk`), which only the home scroll loop moves.
+ * Two columns from 861px, one under it, never a narrow column on a wide screen: the figures take the wider column.
+ */
+.sv2a.sv2u #money{position:relative;z-index:5;overflow:hidden;background:var(--c);color:var(--ink);padding-block:var(--sec-y);padding-inline:var(--sec-x)}
+.sv2a.sv2u #money::before{content:"";position:absolute;inset:0;background:url(/site-v2/img/grain.webp);background-size:180px;opacity:.35;mix-blend-mode:overlay;pointer-events:none}
+.sv2a.sv2u #money .g{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(32px,5vw,80px);align-items:center}
+.sv2a.sv2u #money h2{font-size:clamp(2.25rem,5.2vw,4.25rem);line-height:.98;letter-spacing:-.02em;max-width:12ch}
+.sv2a.sv2u #money p{font-size:clamp(1.05rem,1.7vw,1.25rem);line-height:1.6;max-width:52ch;font-weight:500}
+.sv2a.sv2u #money .g>div:first-child>p:first-of-type{margin-top:20px!important}
+.sv2a.sv2u #money label{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:30px;font-weight:600}
+.sv2a.sv2u #money label b{font:600 clamp(1.6rem,2.4vw,2rem)/1 Clash;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sv2a.sv2u #money input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;background:none;margin:0;cursor:grab;touch-action:pan-y}
+.sv2a.sv2u #money input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:var(--tr,rgba(21,21,26,.2))}
+.sv2a.sv2u #money input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:var(--ink);border:3px solid var(--bone);margin-top:-14px;box-shadow:0 4px 16px rgba(21,21,26,.35)}
+.sv2a.sv2u #money input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:var(--tr,rgba(21,21,26,.2))}
+.sv2a.sv2u #money input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--ink);border:3px solid var(--bone)}
+.sv2a.sv2u #money input[type=range]:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:8px}
+.sv2a.sv2u #money input[type=range]:active{cursor:grabbing}
+.sv2a.sv2u #money .lv{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sv2a.sv2u #money .lv button{min-height:48px;padding:0 20px;border-radius:40px;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(21,21,26,.55);font-weight:500;font-size:16px;cursor:pointer;transition:background .25s,color .25s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.sv2a.sv2u #money .lv button:not([aria-checked=true]):hover{background:rgba(21,21,26,.1)}
+.sv2a.sv2u #money .lv button:active{transform:scale(.96)}
+.sv2a.sv2u #money .lv button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.sv2a.sv2u #money .lv [aria-checked=true]{background:var(--ink);color:var(--bone);box-shadow:none}
+.sv2a.sv2u #money .cmh{font-size:clamp(1.1rem,1.6vw,1.375rem);font-weight:600;margin-bottom:8px}
+.sv2a.sv2u #money .cm .r{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:4px 20px;padding:14px 0}
+.sv2a.sv2u #money .cm .nm{display:flex;align-items:center;gap:10px;font-size:clamp(1rem,1.4vw,1.2rem);font-weight:600;padding-bottom:12px}
+.sv2a.sv2u #money .cm .nm img{height:22px}
+.sv2a.sv2u #money .cm .nm img{filter:brightness(0)}
+.sv2a.sv2u #money .cm #mo,.sv2a.sv2u #money .cm #mel{display:block;font:600 clamp(3.25rem,6.2vw,6rem)/.9 Clash;letter-spacing:-.065em;margin:0;font-variant-numeric:tabular-nums}
+.sv2a.sv2u #money .cm #mel{color:rgba(21,21,26,.5)}
+.sv2a.sv2u #money .cm .br{grid-column:1/-1;display:block;height:12px;border-radius:12px;background:rgba(21,21,26,.14);overflow:hidden}
+.sv2a.sv2u #money .cm .br b{display:block;height:100%;border-radius:12px;background:var(--ink);transition:width .7s cubic-bezier(.32,.72,0,1)}
+.sv2a.sv2u #money .cm .el .br b{background:rgba(21,21,26,.4)}
+.sv2a.sv2u #money .cmx{margin-top:20px;font-size:clamp(1.05rem,1.5vw,1.3rem);line-height:1.45;max-width:30em}
+.sv2a.sv2u #money .mxn{font-weight:700}
+.sv2a.sv2u #money .bts{justify-content:flex-start;margin-top:24px}
+.sv2a.sv2u #money .note{font-size:14px;line-height:1.5;opacity:1;color:rgba(21,21,26,.78);max-width:40em;margin-top:18px}
+@media(max-width:860px){.sv2a.sv2u #money .g{grid-template-columns:minmax(0,1fr)}.sv2a.sv2u #money h2{max-width:none}}
+@media(max-width:480px){.sv2a.sv2u #money .cm #mo,.sv2a.sv2u #money .cm #mel{font-size:3.25rem}.sv2a.sv2u #money .lv button{padding:0 16px;font-size:15px}}
+
+
+/*
+ * ROW 9237 (Ric, 12:24, 26 December): what live /artists carries and the first port left out. Five pieces, in page order:
+ * `#beat` (the type moment), the referral slider inside `#ex`, `#pledges`, `#proof` and `#plus`. All at this page's scale
+ * (row 9127: section padding `--sec-y`, content held to 1180px by `--sec-x`, headings clamp(2.25rem,5.2vw,4.25rem)).
+ * Two columns from 861px and one under it, so the wide screen is used and the phone is a single stack by design; the
+ * pledge cards are `auto-fill` with a 240px floor (four across at 1180, two on a tablet, one on a phone), never `auto-fit`.
+ * Every piece is drawn finished in the server markup. Script only arms the movement (`.arm`, `.live`) and reduced motion
+ * never arms it, so a visitor without either reads everything.
+ */
+
+/* ---- the type moment: pinned while the lines are struck through ---- */
+.sv2a.sv2u #beat{position:relative;z-index:5;background:var(--bone);color:var(--ink);padding-block:var(--sec-y);padding-inline:var(--sec-x)}
+.sv2a.sv2u #beat .bp{max-width:1180px;margin-inline:auto}
+.sv2a.sv2u #beat.live{height:calc(var(--H,100vh)*2.6);padding-block:0}
+.sv2a.sv2u #beat.live .bp{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center}
+.sv2a.sv2u #beat h2{font:600 clamp(1.1rem,1.8vw,1.5rem)/1.2 SpaceM,monospace;letter-spacing:.04em;text-transform:none;margin:0 0 clamp(20px,3vw,40px);display:flex;align-items:center;gap:14px}
+.sv2a.sv2u #beat h2::before{content:"";width:48px;height:4px;border-radius:4px;background:var(--c);flex:none}
+.sv2a.sv2u #beat .bl{font:600 clamp(2.25rem,6.4vw,5.5rem)/1.04 Clash;letter-spacing:-.04em;margin:0;max-width:16em;text-wrap:balance}
+.sv2a.sv2u #beat .ln{--k:1;display:inline;background:linear-gradient(var(--ink),var(--ink)) 0 58%/calc(var(--k)*100%) .09em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;opacity:calc(1 - var(--k)*.55)}
+.sv2a.sv2u #beat .ln.ex2{background:none;opacity:1}
+.sv2a.sv2u #beat.live .ln.ex2{opacity:calc(.12 + var(--k)*.88)}
+.sv2a.sv2u #beat .bw{--k:1;margin:clamp(20px,3vw,40px) 0 0;font:600 clamp(1.5rem,3.4vw,2.75rem)/1.1 Clash;letter-spacing:-.03em;display:inline-block;background:var(--c);padding:.18em .5em .22em;border-radius:14px;align-self:flex-start;max-width:100%}
+.sv2a.sv2u #beat.live .bw{opacity:var(--k);transform:translateY(calc((1 - var(--k))*24px))}
+@media(max-width:760px){.sv2a.sv2u #beat.live{height:calc(var(--H,100vh)*2.2)}}
+
+/* ---- Bring your fans: the referral slider card, inside #ex ---- */
+.sv2a.sv2u main #ex .rc{transform:rotate(-1.2deg);max-width:600px}
+.sv2a.sv2u #ex .rc .rh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-weight:600;font-size:clamp(1rem,1.4vw,1.15rem)}
+.sv2a.sv2u #ex .rc output{font:600 clamp(1.8rem,3vw,2.5rem)/1 Clash;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sv2a.sv2u #ex .rc input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;background:none;margin:6px 0 0;cursor:grab;touch-action:pan-y}
+.sv2a.sv2u #ex .rc input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--c) var(--fill,0%),rgba(245,242,236,.2) var(--fill,0%))}
+.sv2a.sv2u #ex .rc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:var(--bone);border:3px solid var(--c);margin-top:-14px;box-shadow:0 4px 16px rgba(0,0,0,.4);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.sv2a.sv2u #ex .rc input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:rgba(245,242,236,.2)}
+.sv2a.sv2u #ex .rc input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:var(--c)}
+.sv2a.sv2u #ex .rc input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--bone);border:3px solid var(--c)}
+.sv2a.sv2u #ex .rc input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.08)}
+.sv2a.sv2u #ex .rc input[type=range]:active{cursor:grabbing}
+.sv2a.sv2u #ex .rc input[type=range]:focus-visible,.sv2a.sv2u #ex .rc input[type=number]:focus-visible,.sv2a.sv2u #ex .rcur button:focus-visible{outline:3px solid var(--c);outline-offset:4px;border-radius:8px}
+.sv2a.sv2u #ex .rc .rn{display:flex;align-items:center;gap:14px;margin-top:6px;font-size:15px;opacity:.85}
+.sv2a.sv2u #ex .rc input[type=number]{width:9em;min-height:48px;border-radius:14px;border:0;background:rgba(245,242,236,.1);color:inherit;padding:0 16px;font:500 17px General,Arial,sans-serif;box-shadow:inset 0 0 0 1.5px rgba(245,242,236,.25)}
+.sv2a.sv2u #ex .rc input[type=number]:hover{box-shadow:inset 0 0 0 1.5px rgba(245,242,236,.5)}
+.sv2a.sv2u main #ex .rc .rt{font-size:14px;line-height:1.5;margin-top:12px;max-width:none;color:rgba(245,242,236,.65)}
+.sv2a.sv2u #ex .rcur{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.sv2a.sv2u #ex .rcur button{min-height:48px;padding:0 18px;border-radius:40px;background:transparent;color:var(--bone);box-shadow:inset 0 0 0 1.5px rgba(245,242,236,.45);font:500 16px General,Arial,sans-serif;cursor:pointer;transition:background .25s,color .25s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.sv2a.sv2u #ex .rcur button:not([aria-checked=true]):hover{background:rgba(245,242,236,.12)}
+.sv2a.sv2u #ex .rcur button:active{transform:scale(.96)}
+.sv2a.sv2u #ex .rcur [aria-checked=true]{background:var(--c);color:var(--ink);box-shadow:none}
+.sv2a.sv2u #ex .rtot{margin-top:24px;padding-top:20px;border-top:2px dashed rgba(245,242,236,.2);display:flex;flex-direction:column;gap:6px}
+.sv2a.sv2u #ex .rtot span{font-size:15px;opacity:.75}
+.sv2a.sv2u #ex .rtot b{font:600 clamp(3rem,5.6vw,5.5rem)/.95 Clash;letter-spacing:-.05em;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff,var(--c));-webkit-background-clip:text;background-clip:text;color:transparent;overflow-wrap:anywhere}
+.sv2a.sv2u #ex .rtot b small{font:500 clamp(1rem,1.6vw,1.4rem) General,Arial,sans-serif;letter-spacing:0;margin-left:.3em;color:rgba(245,242,236,.7);-webkit-text-fill-color:rgba(245,242,236,.7)}
+.sv2a.sv2u #ex .rtot em{font:600 clamp(1.1rem,1.8vw,1.5rem) Clash;font-style:normal;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:rgba(245,242,236,.85)}
+.sv2a.sv2u main #ex .rc .note{margin-top:16px;font-size:14px;line-height:1.5;max-width:none}
+@media(max-width:760px){.sv2a.sv2u main #ex .rc{transform:none}}
+
+/* ---- TAPE ROWS (shared: every audience page's "what you get / what you do / what changes" list; rows 9250 and 9267 point 3) ----
+   A strip of masking tape stuck down on the left, the explanation beside it. The tape is the same torn-edged strip as the
+   pinboard on /artists. The colour is the page's own (`--c`), used for the numbering and the marker line under each strip. */
+.sv2a .tr{background:#0b0a10;z-index:5;padding:clamp(90px,10vw,160px) var(--pad)}
+.sv2a.sv2u .tr{padding-block:var(--sec-y);padding-inline:var(--sec-x)}
+.sv2a .tr h2{font-size:clamp(44px,6.2vw,112px);max-width:10em;margin-bottom:clamp(34px,4vw,64px)}
+.sv2a.sv2u .tr h2{font-size:clamp(2.25rem,5.2vw,4.25rem);line-height:.98;letter-spacing:-.02em;max-width:16ch;margin-bottom:clamp(32px,4vw,56px)}
+.sv2a .tr dl{margin:0;display:grid;gap:clamp(18px,2.4vw,30px)}
+.sv2a .tr dl>div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr);gap:12px clamp(24px,5vw,80px);align-items:center}
+.sv2a .tr dt{position:relative;isolation:isolate;justify-self:start;max-width:100%;transform:rotate(var(--r,0deg));padding:.62em 1.5em .7em;font:600 clamp(1.35rem,2.4vw,2.1rem)/1.05 Clash;letter-spacing:-.035em;color:var(--ink);filter:drop-shadow(0 10px 16px rgba(0,0,0,.45))}
+.sv2a .tr dt::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#eadfb9,#e2d4a6);clip-path:polygon(0 0,100% 0,98.6% 14%,100% 28%,98.6% 42%,100% 57%,98.6% 71%,100% 86%,99% 100%,0 100%,1.4% 86%,0 71%,1.4% 57%,0 42%,1.4% 28%,0 14%)}
+.sv2a .tr dt i{display:block;margin-bottom:.35em;font:11px/1 SpaceM,monospace;font-style:normal;letter-spacing:.16em;color:color-mix(in srgb,var(--c) 55%,#15151a)}
+.sv2a .tr dt span{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--c) 62%,transparent) 62% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sv2a .tr dd{margin:0;font-size:clamp(17px,1.4vw,22px);line-height:1.5;max-width:34em;color:#dcd8e2}
+.sv2a.sv2u .tr dd{font-size:16.5px;line-height:1.55;max-width:44ch}
+.sv2a .tr dl.arm:not(.in)>div{opacity:0;transform:translateX(-26px)}
+.sv2a .tr dl.arm.in>div{animation:trin .6s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*.12s)}
+@keyframes trin{from{opacity:0;transform:translateX(-26px)}}
+@media(max-width:760px){.sv2a .tr dl>div{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.sv2a .tr dl>div{animation:none!important;opacity:1!important;transform:none!important}}
+
+/* ---- THE WRITTEN PAGE (shared: /artists pledges, /tastemakers points). Replaces the rows of identical rounded cards (rows 9250 point 5, 9267 point 3) ---- */
+.sv2a.sv2u .wp{position:relative;z-index:5;background:#0b0a10;padding-block:var(--sec-y);padding-inline:var(--sec-x)}
+.sv2a.sv2u .wp h2{font-size:clamp(2.25rem,5.2vw,4.25rem);line-height:.98;letter-spacing:-.02em;max-width:15ch;margin-bottom:clamp(32px,4vw,56px)}
+@keyframes pcin{from{opacity:0;transform:translateY(18px)}}
+@keyframes ststamp{from{opacity:0;transform:scale(1.9) rotate(-16deg)}}
+
+/* ---- Streams are not what pays: the same fan, plays once or a thousand times ---- */
+.sv2a.sv2u #proof,.sv2a.sv2u #plus{position:relative;z-index:5;padding-block:var(--sec-y);padding-inline:var(--sec-x)}
+.sv2a.sv2u #proof{background:var(--bone);color:var(--ink)}
+.sv2a.sv2u #proof .g,.sv2a.sv2u #plus .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,80px);align-items:center}
+.sv2a.sv2u #proof h2,.sv2a.sv2u #plus h2{font-size:clamp(2.25rem,5.2vw,4.25rem);line-height:.98;letter-spacing:-.02em;max-width:12ch}
+.sv2a.sv2u #proof p,.sv2a.sv2u #plus p{font-size:clamp(1.05rem,1.7vw,1.25rem);line-height:1.6;max-width:52ch;margin-top:22px;font-weight:500}
+.sv2a.sv2u #proof .pf{background:var(--ink);color:var(--bone);border-radius:28px;padding:30px 28px 26px;box-shadow:0 30px 70px rgba(21,21,26,.25);max-width:600px}
+.sv2a.sv2u #proof .pfk{display:flex;gap:8px;flex-wrap:wrap}
+.sv2a.sv2u #proof .pfk button{min-height:48px;padding:0 18px;border-radius:40px;background:transparent;color:var(--bone);box-shadow:inset 0 0 0 1.5px rgba(245,242,236,.45);font:500 16px General,Arial,sans-serif;cursor:pointer;transition:background .25s,color .25s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.sv2a.sv2u #proof .pfk button:not([aria-checked=true]):hover{background:rgba(245,242,236,.12)}
+.sv2a.sv2u #proof .pfk button:active{transform:scale(.96)}
+.sv2a.sv2u #proof .pfk button:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.sv2a.sv2u #proof .pfk [aria-checked=true]{background:var(--c);color:var(--ink);box-shadow:none}
+.sv2a.sv2u #proof .pfr{margin-top:26px}
+.sv2a.sv2u #proof .pfr span{display:block;font:12px/1.3 SpaceM,monospace;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.sv2a.sv2u #proof .pfr b{display:block;font:600 clamp(2.75rem,5vw,4.5rem)/.95 Clash;letter-spacing:-.05em;font-variant-numeric:tabular-nums;margin:8px 0 12px}
+.sv2a.sv2u #proof .pfr.w b{color:var(--c)}
+.sv2a.sv2u #proof .pfr i{display:block;height:12px;border-radius:12px;background:rgba(245,242,236,.12);overflow:hidden}
+.sv2a.sv2u #proof .pfr u{display:block;height:100%;width:var(--w);border-radius:12px;background:rgba(245,242,236,.5);text-decoration:none;transition:width .7s cubic-bezier(.32,.72,0,1)}
+.sv2a.sv2u #proof .pfr.w u{background:var(--c)}
+.sv2a.sv2u #proof p.pfn{margin-top:22px;font-size:15px;line-height:1.5;font-weight:500;color:rgba(245,242,236,.8)}
+
+/* ---- RAAYDR+: the fans by city preview, with the RAAYDR+ line beside it ---- */
+.sv2a.sv2u #plus{background:var(--ink);color:var(--bone)}
+.sv2a.sv2u #plus p{color:#dcd8e2}
+@keyframes plp{0%,100%{box-shadow:0 0 0 0 rgba(235,168,58,.6)}60%{box-shadow:0 0 0 12px rgba(235,168,58,0)}}
+.sv2a.sv2u #plus .pv{background:var(--bone);color:var(--ink);border-radius:28px;padding:26px 22px 22px;box-shadow:0 30px 80px rgba(0,0,0,.4);max-width:600px;justify-self:end;width:100%}
+.sv2a.sv2u #plus .pvh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:0 4px 14px}
+.sv2a.sv2u #plus .pvh b{font:600 clamp(1.2rem,1.8vw,1.5rem) Clash;letter-spacing:-.02em}
+.sv2a.sv2u #plus .pvh span{font:11px/1 SpaceM,monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+.sv2a.sv2u #plus .pv ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.sv2a.sv2u #plus .pv li button{display:grid;grid-template-columns:minmax(0,6.5em) minmax(0,1fr) auto;grid-template-areas:"cn cb cf" "cn cb cw";align-items:center;gap:2px 14px;width:100%;min-height:56px;padding:10px 14px;border:0;border-radius:16px;background:transparent;color:inherit;text-align:left;cursor:pointer;font:inherit;box-shadow:inset 0 0 0 1px rgba(21,21,26,.12);transition:background .25s,box-shadow .25s,transform .3s cubic-bezier(.34,1.4,.64,1)}
+.sv2a.sv2u #plus .pv li button:hover{background:rgba(21,21,26,.05)}
+.sv2a.sv2u #plus .pv li button:active{transform:scale(.99)}
+.sv2a.sv2u #plus .pv li button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.sv2a.sv2u #plus .pv li button[aria-pressed=true]{background:var(--c);box-shadow:none}
+.sv2a.sv2u #plus .cn{grid-area:cn;font-weight:600}
+.sv2a.sv2u #plus .cb{grid-area:cb;display:block;height:10px;border-radius:10px;background:rgba(21,21,26,.12);overflow:hidden}
+.sv2a.sv2u #plus .cb u{display:block;height:100%;width:var(--w);border-radius:10px;background:var(--ink);text-decoration:none}
+.sv2a.sv2u #plus .cf{grid-area:cf;justify-self:end;font-size:14px;font-variant-numeric:tabular-nums}
+.sv2a.sv2u #plus .cw{grid-area:cw;justify-self:end;font-size:13px;opacity:.7;font-variant-numeric:tabular-nums}
+.sv2a.sv2u #plus .pvm{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding:14px 16px;border-radius:16px;background:var(--ink);color:var(--bone);font-weight:500}
+.sv2a.sv2u #plus .pvm em{font:11px/1 SpaceM,monospace;letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:var(--c)}
+.sv2a.sv2u #plus .pv.arm:not(.in) li{opacity:0;transform:translateX(24px)}
+.sv2a.sv2u #plus .pv.arm.in li{animation:pvin .55s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*.09s)}
+.sv2a.sv2u #plus .pv.arm.in .cb u{animation:pvbar .9s cubic-bezier(.32,.72,0,1) both;animation-delay:calc(var(--i)*.09s + .2s)}
+@keyframes pvin{from{opacity:0;transform:translateX(24px)}}
+@keyframes pvbar{from{width:0}}
+@media(max-width:860px){.sv2a.sv2u #proof .g,.sv2a.sv2u #plus .g{grid-template-columns:minmax(0,1fr)}.sv2a.sv2u #proof h2,.sv2a.sv2u #plus h2{max-width:none}.sv2a.sv2u #plus .pv{justify-self:stretch}}
+@media(max-width:480px){.sv2a.sv2u #plus .pv li button{grid-template-columns:minmax(0,5.2em) minmax(0,1fr) auto;gap:2px 10px;padding:10px 12px}.sv2a.sv2u #proof .pf{padding:24px 18px 20px}}
+@media(prefers-reduced-motion:reduce){.sv2a.sv2u #proof .pfr u{transition:none}}
+
+/*
+ * ROW 9237, /for-listeners: "Do the maths: where your £9.99 goes" (`#maths`, `ListenerReceipt`). Live's two step split drawn as a
+ * receipt that fills in line by line as it comes into view, each of the three slices tappable for its line. Two columns from
+ * 861px (copy and tier toggle left, the receipt right), one under it. The server markup is the finished receipt; `.arm` and
+ * `.in` only add the movement, and reduced motion never arms it. Pale section, so the nav counts it as `lite`.
+ */
+.sv2a.sv2u #maths{position:relative;z-index:5;background:var(--bone);color:var(--ink);padding-block:var(--sec-y);padding-inline:var(--sec-x)}
+.sv2a.sv2u #maths .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,80px);align-items:center}
+.sv2a.sv2u #maths .ey{font:13px/1 SpaceM,monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin:0 0 18px}
+.sv2a.sv2u #maths h2{font-size:clamp(2.25rem,5.2vw,4.25rem);line-height:.98;letter-spacing:-.02em;max-width:12ch}
+.sv2a.sv2u #maths .g>div:first-child>p:not(.ey){font-size:clamp(1.05rem,1.7vw,1.25rem);line-height:1.6;max-width:52ch;margin-top:22px;font-weight:500}
+.sv2a.sv2u #maths .tg{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.sv2a.sv2u #maths .tg button{min-height:48px;padding:0 20px;border-radius:40px;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(21,21,26,.55);font:500 16px General,Arial,sans-serif;cursor:pointer;transition:background .25s,color .25s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.sv2a.sv2u #maths .tg button:not([aria-checked=true]):hover{background:rgba(21,21,26,.08)}
+.sv2a.sv2u #maths .tg button:active{transform:scale(.96)}
+.sv2a.sv2u #maths .tg button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.sv2a.sv2u #maths .tg [aria-checked=true]{background:var(--ink);color:var(--bone);box-shadow:none}
+.sv2a.sv2u #maths .rcp{position:relative;background:#fffdf6;color:var(--ink);padding:36px 28px 44px;max-width:600px;justify-self:end;width:100%;transform:rotate(1.2deg);filter:drop-shadow(0 24px 36px rgba(40,30,10,.2));font-feature-settings:"tnum"}
+.sv2a.sv2u #maths .rcp::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px;background:conic-gradient(from 135deg at 50% 0,#fffdf6 90deg,transparent 0) 0 0/16px 8px repeat-x}
+.sv2a.sv2u #maths .rl1{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:2px dashed rgba(21,21,26,.2);font-size:clamp(.95rem,1.3vw,1.1rem)}
+.sv2a.sv2u #maths .rl1 b{font:600 clamp(1.4rem,2.4vw,2rem)/1 Clash;letter-spacing:-.03em;text-align:right;white-space:nowrap}
+.sv2a.sv2u #maths .rl1 b small{display:block;font:500 12px/1.3 SpaceM,monospace;letter-spacing:.06em;text-transform:uppercase;opacity:.65;margin-top:4px}
+.sv2a.sv2u #maths .rl1.dn b{color:rgba(21,21,26,.6)}
+.sv2a.sv2u #maths .rl1.tt{border-bottom:0}
+.sv2a.sv2u #maths .rl1.tt b{font-size:clamp(2rem,3.6vw,3rem)}
+.sv2a.sv2u #maths .rs{margin:22px 0 10px;font-weight:600;font-size:clamp(.95rem,1.3vw,1.1rem);line-height:1.35}
+.sv2a.sv2u #maths .rs i{font:11px/1 SpaceM,monospace;font-style:normal;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--bone);padding:4px 8px;border-radius:6px;margin-right:8px;vertical-align:1px}
+.sv2a.sv2u #maths .bar{display:flex;gap:4px;height:56px}
+.sv2a.sv2u #maths .bar button{flex:var(--w) 1 0;min-width:44px;position:relative;border:0;border-radius:12px;background:var(--k);color:var(--ink);cursor:pointer;font:600 14px/1 General,Arial,sans-serif;padding:0 6px;overflow:hidden;transform-origin:0 50%;transition:transform .3s cubic-bezier(.34,1.4,.64,1),box-shadow .25s,filter .25s}
+.sv2a.sv2u #maths .bar button span{white-space:nowrap}
+.sv2a.sv2u #maths .bar button:nth-child(2) span{display:none}
+.sv2a.sv2u #maths .bar button:hover{filter:brightness(1.06);transform:translateY(-2px)}
+.sv2a.sv2u #maths .bar button:active{transform:scale(.97)}
+.sv2a.sv2u #maths .bar button[aria-pressed=true]{box-shadow:0 0 0 3px #fffdf6,0 0 0 5px var(--ink)}
+.sv2a.sv2u #maths .bar button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.sv2a.sv2u #maths .lg{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.sv2a.sv2u #maths .lg li{display:grid;grid-template-columns:14px 1fr auto;align-items:center;gap:10px;font-size:15px}
+.sv2a.sv2u #maths .lg i{width:14px;height:14px;border-radius:4px;background:var(--k)}
+.sv2a.sv2u #maths .lg b{font-weight:600}
+.sv2a.sv2u #maths .dt{margin:16px 0 0;padding:14px 16px;border-radius:14px;background:rgba(21,21,26,.06);font-size:15px;line-height:1.5;font-weight:500;min-height:4.4em}
+.sv2a.sv2u #maths .fn{margin:18px 0 0;font-size:13px;line-height:1.5;opacity:.7}
+.sv2a.sv2u #maths .rcp.arm:not(.in)>*{opacity:0;transform:translateY(12px)}
+.sv2a.sv2u #maths .rcp.arm.in>*{animation:rin .55s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,6)*.16s)}
+.sv2a.sv2u #maths .rcp.arm.in .bar button{animation:rbar .8s cubic-bezier(.32,.72,0,1) both;animation-delay:calc(var(--i,5)*.16s + .15s)}
+@keyframes rin{from{opacity:0;transform:translateY(12px)}}
+@keyframes rbar{from{transform:scaleX(0)}}
+@media(max-width:860px){.sv2a.sv2u #maths .g{grid-template-columns:minmax(0,1fr)}.sv2a.sv2u #maths h2{max-width:none}.sv2a.sv2u #maths .rcp{justify-self:stretch;transform:none}}
+@media(max-width:480px){.sv2a.sv2u #maths .rcp{padding:28px 18px 38px}.sv2a.sv2u #maths .bar button{font-size:12px}}
+
+/*
+ * ROW 9237, /tastemakers: live's three numbered points (`#tp`, a short row under "Three things you do"), "No one can buy
+ * their way onto your list" (`#nobuy`) and "100 Day One tastemaker places" (`#seats`, a hundred seats that fill as the
+ * section scrolls into view). The colour is the page's orchid (`--c`). Cards are `auto-fill` with a 240px floor, never
+ * `auto-fit`; the seat grid is ten across at every width so a hundred is always a square you can count. The server markup
+ * is finished (every seat filled, every word shown); `.arm` and `.live` only add the movement.
+ */
+
+.sv2a.sv2u #nobuy{position:relative;z-index:5;background:var(--bone);color:var(--ink);padding-block:var(--sec-y);padding-inline:var(--sec-x)}
+.sv2a.sv2u #nobuy h2{font:600 clamp(2.25rem,6.4vw,5.5rem)/1.02 Clash;letter-spacing:-.04em;max-width:13em;text-wrap:balance;margin:0}
+.sv2a.sv2u #nobuy h2 span{display:inline-block;white-space:pre;transition:opacity .5s ease,transform .6s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i)*.09s)}
+.sv2a.sv2u #nobuy.arm:not(.in) h2 span{opacity:.08;transform:translateY(.25em)}
+.sv2a.sv2u #nobuy p{font-size:clamp(1.05rem,1.7vw,1.25rem);line-height:1.6;max-width:52ch;margin:clamp(20px,2.4vw,32px) 0 0;font-weight:500}
+.sv2a.sv2u #nobuy .nbn{display:inline-block;font:600 clamp(1.2rem,2.4vw,1.9rem)/1.2 Clash;letter-spacing:-.02em;background:var(--c);padding:.3em .6em .35em;border-radius:14px;max-width:100%}
+
+.sv2a.sv2u #seats{position:relative;z-index:5;background:#0b0a10;color:var(--bone);padding-block:var(--sec-y);padding-inline:var(--sec-x)}
+.sv2a.sv2u #seats .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.sv2a.sv2u #seats h2{font-size:clamp(2.25rem,5.2vw,4.25rem);line-height:.98;letter-spacing:-.02em;max-width:11ch}
+.sv2a.sv2u #seats p{font-size:clamp(1.05rem,1.7vw,1.25rem);line-height:1.6;max-width:44ch;margin-top:20px;color:#dcd8e2}
+.sv2a.sv2u #seats p.b{font:600 clamp(1.6rem,3vw,2.4rem)/1.1 Clash;letter-spacing:-.03em;color:var(--c);margin-top:28px}
+.sv2a.sv2u #seats .sg{max-width:560px;width:100%;justify-self:end}
+.sv2a.sv2u #seats .st{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(6px,1.1vw,14px)}
+.sv2a.sv2u #seats .st i{aspect-ratio:1;border-radius:50%;background:transparent;border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 0 12px color-mix(in srgb,var(--c) 22%,transparent)}
+@media(max-width:860px){.sv2a.sv2u #seats .g{grid-template-columns:minmax(0,1fr)}.sv2a.sv2u #seats h2{max-width:none}.sv2a.sv2u #seats .sg{justify-self:stretch;max-width:none}}
+@media(prefers-reduced-motion:reduce){.sv2a.sv2u #nobuy h2 span{transition:none}}
+
+/* ---- /producers and /songwriters (row 9237): Your cut as a calculator, the notification, the RAAYDR+ catalogue ---- */
+.sv2a.sv2u #ex .cut .ct{font:11px/1 SpaceM,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--c);margin:0 0 16px}
+.sv2a.sv2u #ex .cut .rcur{margin:0 0 26px}
+.sv2a.sv2u #ex .cut .rh~.rt~.rh{margin-top:26px}
+.sv2a.sv2u #ex .cut .rtot span i{font-style:normal;opacity:.7;margin-left:.4em}
+.sv2a.sv2u main #ex .cut .rt{margin-bottom:0}
+.sv2a.sv2u #owed{position:relative;z-index:5;padding-block:var(--sec-y);padding-inline:var(--sec-x);background:var(--bone);color:var(--ink)}
+.sv2a.sv2u #owed .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,80px);align-items:center}
+.sv2a.sv2u #owed h2{font-size:clamp(2.25rem,5.2vw,4.25rem);line-height:.98;letter-spacing:-.02em;max-width:12ch}
+.sv2a.sv2u #owed p{font-size:clamp(1.05rem,1.7vw,1.25rem);line-height:1.6;max-width:52ch;margin-top:22px;font-weight:500}
+.sv2a.sv2u #owed .ow{background:var(--ink);color:var(--bone);border-radius:28px;padding:26px 22px 22px;box-shadow:0 30px 70px rgba(21,21,26,.25);max-width:600px;justify-self:end;width:100%;min-height:440px;display:flex;flex-direction:column}
+.sv2a.sv2u #owed .owh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:0 4px 16px}
+.sv2a.sv2u #owed .owh b{font:600 clamp(1.2rem,1.8vw,1.5rem) Clash;letter-spacing:-.02em}
+.sv2a.sv2u #owed .owh span{font:11px/1 SpaceM,monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+.sv2a.sv2u #owed ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;flex:1}
+.sv2a.sv2u #owed .nt{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;padding:14px 16px;border-radius:20px;background:rgba(245,242,236,.1);color:var(--bone);box-shadow:inset 0 0 0 1px rgba(245,242,236,.12);transition:opacity .4s,background .4s}
+.sv2a.sv2u #owed .nt:not(.top){opacity:.62}
+.sv2a.sv2u #owed .nt.top{background:var(--bone);color:var(--ink);box-shadow:0 14px 40px rgba(0,0,0,.35),0 0 0 3px var(--c)}
+.sv2a.sv2u #owed .nt img{display:block;width:52px;height:52px;border-radius:12px;object-fit:cover}
+.sv2a.sv2u #owed .nx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.sv2a.sv2u #owed .nx small{display:flex;align-items:center;gap:7px;font:11px/1.2 SpaceM,monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.sv2a.sv2u #owed .nx small img{width:14px;height:14px;border-radius:0}
+.sv2a.sv2u #owed .nx small em{font-style:normal;margin-left:auto}
+.sv2a.sv2u #owed .nm{font-size:clamp(1rem,1.5vw,1.15rem);line-height:1.35;font-weight:500;overflow-wrap:anywhere}
+.sv2a.sv2u #owed .nm b{font-weight:700}
+.sv2a.sv2u #owed .na{font-size:13px;opacity:.65}
+.sv2a.sv2u #owed .owb{margin-top:18px;align-self:flex-start;min-height:48px;padding:0 20px;border-radius:40px;background:transparent;color:var(--bone);box-shadow:inset 0 0 0 1.5px rgba(245,242,236,.45);font:500 16px General,Arial,sans-serif;cursor:pointer;transition:background .25s,color .25s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.sv2a.sv2u #owed .owb:hover{background:rgba(245,242,236,.12)}
+.sv2a.sv2u #owed .owb:active{transform:scale(.96)}
+.sv2a.sv2u #owed .owb:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.sv2a.sv2u #owed .nt.fresh{animation:ntin .7s cubic-bezier(.16,1,.3,1) both}
+.sv2a.sv2u #owed .ow.arm:not(.in) .nt{opacity:0;transform:translateY(-34px) scale(.97)}
+.sv2a.sv2u #owed .ow.arm.in .nt{animation:ntin .75s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*.35s + .15s)}
+@keyframes ntin{from{opacity:0;transform:translateY(-34px) scale(.97)}}
+.sv2a.sv2u #plus .pv.cat li button{grid-template-columns:48px minmax(0,1fr) auto;grid-template-areas:"cv cn cf" "cv cb cb";gap:6px 14px;min-height:64px}
+.sv2a.sv2u #plus .pv.cat .cv{grid-area:cv;display:block;width:48px;height:48px;border-radius:10px;object-fit:cover;align-self:center}
+.sv2a.sv2u #plus .pv.cat .cn{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}
+.sv2a.sv2u #plus .pv.cat .cn small{font-size:13px;font-weight:400;opacity:.65}
+.sv2a.sv2u #plus .pv.cat .cf{font:600 clamp(1.1rem,1.6vw,1.35rem) Clash;align-self:start}
+.sv2a.sv2u #plus .pv.cat .cb{height:8px;align-self:end}
+@media(max-width:860px){.sv2a.sv2u #owed .g{grid-template-columns:minmax(0,1fr)}.sv2a.sv2u #owed h2{max-width:none}.sv2a.sv2u #owed .ow{justify-self:stretch;min-height:0}}
+@media(max-width:480px){.sv2a.sv2u #owed .ow{padding:22px 14px 18px}.sv2a.sv2u #owed .nt{grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px}.sv2a.sv2u #owed .nt img{width:44px;height:44px}.sv2a.sv2u #plus .pv.cat li button{grid-template-columns:44px minmax(0,1fr) auto;gap:6px 10px}.sv2a.sv2u #plus .pv.cat .cv{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){.sv2a.sv2u #owed .nt,.sv2a.sv2u #owed .nt.fresh,.sv2a.sv2u #owed .ow.arm .nt{animation:none;transition:none;opacity:1;transform:none}.sv2a.sv2u #owed .nt:not(.top){opacity:.62}}
+
+/*
+ * ROW 9250 (Ric, 13:53, 26 December): /artists send-back. EVERYTHING BELOW IS UNDER `.sv2art`, which only /artists carries,
+ * so no other audience page can change. What it does, by Ric's point:
+ *  2. the pale sections are TRANSPARENT over live's own `PageSpectraNoise` (the fixed `.nb` layer), and the amber sections
+ *     carry live's own grain tile (`/textures/grain-tile-alpha.png`, the one `.grain-overlay` uses sitewide) instead of the
+ *     prototype's `grain.webp`;
+ *  3. the type moment is a pinboard: masking tape chores that get struck out, the hand-written lines, a tape band for the payoff;
+ *  4. Bring your fans: the monthly figure is solid type, the section gets live's grain and the attention wave;
+ *  5. the pledges are one signed page, not four boxes;  6. one fan, one month, shares only;
+ *  7. RAAYDR+ is black with the moving dots;  8. the closing field is a CSS mesh of the brand colours (row 9275).
+ */
+.sv2art .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sv2a.sv2art .nb{position:fixed;inset:0;z-index:1;pointer-events:none;background:var(--bone)}
+.sv2a.sv2art #pw,.sv2a.sv2u.sv2art #beat,.sv2a.sv2u.sv2art #proof{background:transparent}
+.sv2a.sv2art main #ex{overflow:hidden}
+.sv2a.sv2art main #ex::before,.sv2a.sv2u.sv2art #money::before{background:url(/textures/grain-tile-alpha.png);background-size:512px;opacity:.12;mix-blend-mode:normal}
+.sv2a.sv2art main #ex .g{z-index:1}
+
+/* the mono `//` eyebrow, one recipe for the five places it is used */
+.sv2art .bk,.sv2art .pk,.sv2art .pft{display:flex;align-items:center;gap:12px;margin:0 0 clamp(18px,2.4vw,32px);font:13px/1 SpaceM,monospace;letter-spacing:.14em;text-transform:uppercase}
+.sv2art .bk em,.sv2art .pk em,.sv2art .pft em{font-style:normal;color:var(--c)}
+.sv2art .wv{display:inline-flex;align-items:center;gap:3px;height:20px}
+.sv2art .wv i{width:3px;height:40%;border-radius:2px;background:currentColor;animation:bkw 1.1s ease-in-out infinite}
+.sv2art .wv i:nth-child(2){height:80%;animation-delay:.12s}.sv2art .wv i:nth-child(3){height:55%;animation-delay:.24s}.sv2art .wv i:nth-child(4){height:100%;animation-delay:.36s}.sv2art .wv i:nth-child(5){height:35%;animation-delay:.48s}
+@keyframes bkw{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.45)}}
+
+/* 3. the type moment */
+.sv2a.sv2u.sv2art #beat h2{display:block;font:600 clamp(2.4rem,5.6vw,5rem)/1 Clash;letter-spacing:-.045em;text-transform:none;margin:0;max-width:10.5em}
+.sv2a.sv2u.sv2art #beat h2::before{display:none}
+.sv2art #beat .bg2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,80px);align-items:center}
+.sv2art #beat .cc{--k:1;position:relative;display:inline-block;white-space:nowrap}
+.sv2art #beat .cc svg{position:absolute;left:-1%;bottom:-.2em;width:102%;height:.28em;overflow:visible;fill:none;stroke:var(--c);stroke-width:6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.sv2art #beat .cc svg path{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--k));vector-effect:non-scaling-stroke}
+.sv2art #beat .hw{margin:clamp(18px,2.6vw,36px) 0 0;max-width:15em;font:400 clamp(2.1rem,3.7vw,3.3rem)/.95 'Reenie Beanie',cursive;letter-spacing:0;color:var(--ink)}
+.sv2art #beat .hw .ln.ex2{display:inline;opacity:1;background:none}
+.sv2art #beat.live .hw .ln.ex2{opacity:calc(.1 + var(--k)*.9)}
+.sv2art #beat .tp{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(12px,1.6vw,20px)}
+.sv2art #beat .tp li{position:relative;isolation:isolate;align-self:flex-start;transform:translateX(var(--x,0)) rotate(var(--r,0deg));padding:.5em 1.5em .58em;font:600 clamp(1.6rem,3vw,2.6rem)/1 Clash;letter-spacing:-.035em;filter:drop-shadow(0 10px 14px rgba(21,21,26,.16))}
+.sv2art #beat .tp li::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#eadfb9,#e2d4a6);clip-path:polygon(0 0,100% 0,98.6% 14%,100% 28%,98.6% 42%,100% 57%,98.6% 71%,100% 86%,99% 100%,0 100%,1.4% 86%,0 71%,1.4% 57%,0 42%,1.4% 28%,0 14%)}
+.sv2art #beat .tp .ln{--k:1;position:relative;display:inline-block;background:none;opacity:1;color:var(--ink)}
+.sv2art #beat .tp .ln::after{content:"";position:absolute;left:-.12em;right:-.12em;top:52%;height:.12em;border-radius:6px;background:var(--ink);transform-origin:left center;transform:scaleX(var(--k)) rotate(-1.6deg)}
+.sv2art #beat.live .tp .ln{opacity:calc(1 - var(--k)*.4)}
+.sv2a.sv2u.sv2art #beat .bw{--k:1;position:relative;display:block;width:100vw;max-width:none;flex:none;margin:clamp(26px,3.6vw,52px) 0 0 calc(50% - 50vw);padding:.42em 0 .5em;background:var(--ink);color:var(--bone);border-radius:0;transform:rotate(-1.6deg);overflow:hidden;white-space:nowrap;font:600 clamp(1.5rem,3.4vw,2.8rem)/1.15 Clash;letter-spacing:-.03em;box-shadow:0 16px 40px rgba(21,21,26,.25)}
+.sv2art #beat .bw .bt{display:inline-block;animation:bwm 30s linear infinite;will-change:transform}
+.sv2art #beat .bw em{font-style:normal;color:var(--c);padding:0 .3em}
+@keyframes bwm{to{transform:translateX(-25%)}}
+.sv2a.sv2u.sv2art #beat.live .bw{opacity:var(--k);transform:translateY(calc((1 - var(--k))*24px)) rotate(-1.6deg)}
+@media(max-width:860px){.sv2art #beat .bg2{grid-template-columns:minmax(0,1fr);gap:22px}.sv2art #beat .tp li{--x:0px!important}.sv2art #beat .tp{flex-direction:row;flex-wrap:wrap;gap:10px 8px}.sv2art #beat .tp li{font-size:1.35rem}}
+
+/* 4. Bring your fans: solid figure, live's grain, one brand element (the attention wave) */
+.sv2a.sv2u.sv2art #ex .rtot b{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--bone);-webkit-text-fill-color:var(--bone)}
+.sv2a.sv2u.sv2art #ex .rtot b small{-webkit-text-fill-color:rgba(245,242,236,.7)}
+.sv2art .aw{position:absolute;left:0;right:0;bottom:0;height:52%;z-index:0;display:flex;align-items:flex-end;gap:clamp(4px,.8vw,12px);padding-inline:clamp(8px,2vw,28px);pointer-events:none}
+.sv2art .aw i{flex:1;height:var(--h);border-radius:999px 999px 0 0;background:rgba(21,21,26,.1);transform-origin:bottom;animation:awb 3.4s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes awb{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.5)}}
+
+/* 5. the pledges: one signed page */
+.sv2a .wp .pg{position:relative;margin-top:clamp(36px,4.4vw,60px);padding:clamp(40px,4.4vw,64px) clamp(22px,4.4vw,72px) clamp(26px,3vw,40px);background:#f5f2ec;color:var(--ink);border-radius:4px;transform:rotate(-.6deg);box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.sv2a .wp .pg::after{content:"";position:absolute;inset:0;border-radius:inherit;background:url(/textures/grain-tile-alpha.png);background-size:512px;opacity:.07;pointer-events:none}
+.sv2a .wp .tpa{position:absolute;top:-16px;width:128px;height:36px;background:rgba(234,223,185,.92);box-shadow:0 4px 10px rgba(0,0,0,.25);z-index:1}
+.sv2a .wp .tpa.a{left:7%;transform:rotate(-4deg)}.sv2a .wp .tpa.b{right:7%;transform:rotate(3deg)}
+.sv2a .wp .pk{color:rgba(21,21,26,.7);margin-bottom:6px}
+.sv2a .wp ol{list-style:none;margin:0;padding:0;position:relative;z-index:1}
+.sv2a.sv2u .wp .pc{position:relative;display:grid;grid-template-columns:minmax(7.5rem,.42fr) minmax(0,1.1fr) minmax(0,1.5fr);gap:10px clamp(18px,3vw,48px);align-items:start;padding:26px 0;border-radius:0;background:none;border-top:1.5px dashed rgba(21,21,26,.3);transition:none}
+.sv2a.sv2u .wp .pc:hover{transform:none;background:none}
+.sv2a.sv2u .wp .st{position:static;justify-self:start;align-self:start;display:inline-flex;gap:8px;padding:7px 10px;border:2px solid var(--a);border-radius:8px;color:color-mix(in srgb,var(--a) 62%,#15151a);font:11px/1 SpaceM,monospace;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-5deg)}
+.sv2a.sv2u .wp .pc h3{margin:0;font:600 clamp(1.35rem,2.3vw,1.9rem)/1.12 Clash;letter-spacing:-.03em;color:var(--ink)}
+.sv2a .wp .pc mark{color:inherit;padding:0 .08em;background:linear-gradient(transparent 56%,color-mix(in srgb,var(--a) 70%,transparent) 56% 90%,transparent 90%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sv2a.sv2u .wp .pc p{margin:0;font-size:16.5px;line-height:1.55;color:#3a3833}
+.sv2a .wp .sig{position:relative;z-index:1;display:flex;align-items:baseline;justify-content:flex-end;gap:14px;margin:14px 0 0;border-top:1.5px dashed rgba(21,21,26,.3);padding-top:18px}
+.sv2a .wp .sig span{font:400 2rem/1 'Reenie Beanie',cursive;color:rgba(21,21,26,.7)}
+.sv2a .wp .sig b{font:400 clamp(2.8rem,5vw,4.2rem)/1 'Reenie Beanie',cursive;border-bottom:3px solid var(--ink);padding:0 .3em;transform:rotate(-3deg)}
+.sv2a.sv2u .wp .pg.arm:not(.in) .pc{opacity:0;transform:translateY(14px)}
+.sv2a.sv2u .wp .pg.arm:not(.in) .st{opacity:0;transform:scale(1.9) rotate(-16deg)}
+.sv2a.sv2u .wp .pg.arm.in .pc{animation:pcin .6s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*.22s)}
+.sv2a.sv2u .wp .pg.arm.in .st{animation:ststamp .55s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i)*.22s + .25s)}
+@media(max-width:860px){.sv2a.sv2u .wp .pc{grid-template-columns:minmax(0,1fr);gap:12px}.sv2a .wp .pg{transform:none}}
+
+/* 6. streams are not what pays: one fan, one month, shares only */
+.sv2art #proof .pft{color:rgba(245,242,236,.75);margin-bottom:18px}
+.sv2art #proof .pfm{margin-top:26px}
+.sv2art #proof .pfm>span{display:block;font:12px/1.3 SpaceM,monospace;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.sv2art #proof .pfb{display:flex;gap:3px;height:68px;margin-top:12px;border-radius:14px;overflow:hidden}
+.sv2art #proof .pfb u{flex:var(--w) 1 0;min-width:0;display:flex;align-items:center;justify-content:center;text-decoration:none;background:rgba(245,242,236,.28);transition:flex-grow .8s cubic-bezier(.32,.72,0,1)}
+.sv2art #proof .pfb u:nth-child(3){background:rgba(245,242,236,.2)}.sv2art #proof .pfb u:nth-child(4){background:rgba(245,242,236,.14)}.sv2art #proof .pfb u:nth-child(5){background:rgba(245,242,236,.08)}
+.sv2art #proof .pfb u.me{background:var(--c);color:var(--ink)}
+.sv2art #proof .pfb b{font:600 clamp(.8rem,1.5vw,1.15rem) Clash;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow:hidden}
+.sv2art #proof .pfl{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;padding:0;font:11px/1 SpaceM,monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.sv2art #proof .pfl li.me{color:var(--c);opacity:1}
+.sv2art #proof .pfr b{margin-bottom:0}
+.sv2art #proof p.pfx{margin-top:14px;font:11px/1.3 SpaceM,monospace;letter-spacing:.1em;text-transform:uppercase;opacity:.5}
+@media(max-width:480px){.sv2art #proof .pfb{height:56px}}
+@media(prefers-reduced-motion:reduce){.sv2art #proof .pfb u{transition:none}}
+
+/* 7. RAAYDR+: black, the moving dots, big */
+.sv2a.sv2u #plus{background:#000;overflow:hidden;padding-block:clamp(70px,9vw,140px)}
+.sv2a #dp2{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.55}
+.sv2a.sv2u #plus .g{position:relative;z-index:1}
+.sv2a #plus .pk{color:rgba(245,242,236,.7)}
+.sv2a.sv2u #plus h2{font-size:clamp(3.2rem,7.2vw,6.2rem);line-height:.86;letter-spacing:-.055em;max-width:none;margin:0}
+.sv2a.sv2u #plus .g>div:first-child{text-shadow:0 0 22px #000,0 0 8px #000}
+.sv2a #plus .pk{display:block;line-height:1.5}
+.sv2a.sv2u #plus .soon{display:block;margin-top:30px;padding:0;border-radius:0;background:none;box-shadow:none;max-width:46ch;font:12px/1.7 SpaceM,monospace;letter-spacing:.05em;color:rgba(245,242,236,.78)}
+.sv2a.sv2u #plus .pv{max-width:640px;box-shadow:0 0 0 1px rgba(245,242,236,.16),0 0 140px color-mix(in srgb,var(--c) 34%,transparent),0 40px 90px rgba(0,0,0,.65)}
+
+/* 8. the closing call to action (row 9275): a slow CSS mesh of the site's own colours. No grey or neutral in the field: the base is the RAAYDR violet (`--brand`), and every blob is a saturated brand or audience colour (orchid, amber, cyan) fading to transparent. `LiquidGradient` is NOT used: its shader cancelled to grey on a real GPU. The type is ink; the form card keeps its own dark panel. */
+.sv2a.sv2art #join{background:#9b6bff;color:var(--ink)}
+.sv2art #join .jg{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#9b6bff}
+.sv2art #join .jg i{position:absolute;display:block;width:78%;height:92%;border-radius:50%;will-change:transform}
+.sv2art #join .jg1{left:-14%;top:-18%;background:radial-gradient(closest-side,#e585ac 0%,rgba(229,133,172,.85) 38%,rgba(229,133,172,0) 100%);animation:jgA 26s ease-in-out infinite alternate}
+.sv2art #join .jg2{right:-18%;top:-8%;background:radial-gradient(closest-side,#3fc8d6 0%,rgba(63,200,214,.8) 36%,rgba(63,200,214,0) 100%);animation:jgB 31s ease-in-out infinite alternate}
+.sv2art #join .jg3{left:18%;bottom:-34%;width:92%;background:radial-gradient(closest-side,#eba83a 0%,rgba(235,168,58,.85) 40%,rgba(235,168,58,0) 100%);animation:jgC 29s ease-in-out infinite alternate}
+@keyframes jgA{to{transform:translate3d(18%,14%,0) scale(1.12)}}
+@keyframes jgB{to{transform:translate3d(-16%,18%,0) scale(1.08)}}
+@keyframes jgC{to{transform:translate3d(-14%,-16%,0) scale(1.1)}}
+.sv2a.sv2art #join .pr,.sv2a.sv2art #join .jn{text-shadow:none;color:var(--ink)}
+.sv2a.sv2art #join h2{color:var(--ink)}
+.sv2a.sv2art #join .jf{background:rgba(10,8,16,.78);color:var(--bone)}
+@media(prefers-reduced-motion:reduce){.sv2art .wv i,.sv2art .aw i,.sv2art #beat .bw .bt,.sv2art #join .jg i{animation:none}}

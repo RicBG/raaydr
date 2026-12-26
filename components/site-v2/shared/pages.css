@@ -1,0 +1,55 @@
+/*
+ * THE INNER PAGES' OWN LOOK (rows 9257 and 9267): the page head, the sign-up block and the post list. Scoped to `main.v2p` or to
+ * the component's own class, so nothing here can reach the home page or the audience pages. Colours are the site's tokens.
+ */
+/* page head */
+.ph2{position:relative;padding:clamp(40px,7vw,96px) var(--gutter) clamp(28px,4vw,52px);display:grid;gap:14px}
+.ph2e{margin:0;font:12px/1.4 SpaceM,'Space Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 70%,transparent)}
+.ph2e em{font-style:normal;color:var(--brand-deep)}
+.ph2h{margin:0;font-size:clamp(46px,7.4vw,124px);line-height:.94}
+.ph2l{margin:6px 0 0;max-width:34ch;font-size:clamp(1.15rem,1.8vw,1.6rem);line-height:1.4;color:color-mix(in srgb,var(--ink) 74%,transparent)}
+.ph2t{position:absolute;right:clamp(12px,6vw,120px);top:clamp(14px,3vw,40px);width:clamp(96px,11vw,168px);height:34px;background:linear-gradient(180deg,#eadfb9,#e2d4a6);transform:rotate(4deg);box-shadow:0 4px 10px rgba(21,21,26,.18);clip-path:polygon(0 0,100% 0,98% 25%,100% 50%,98% 75%,100% 100%,0 100%,2% 75%,0 50%,2% 25%)}
+@media(max-width:700px){.ph2t{display:none}}
+
+/* the way in */
+.pj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(48px,7vw,110px) var(--gutter)}
+.pj h2{margin:10px 0 14px;font-size:clamp(2.25rem,5.2vw,4.25rem);line-height:.98;max-width:12ch}
+.pj .pjt>p:not(.ph2e){margin:0;max-width:34ch;font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.5;color:color-mix(in srgb,var(--ink) 76%,transparent)}
+.pjf{position:relative;padding:clamp(22px,3vw,40px);border-radius:6px;background:#15151a;color:#f5f2ec;box-shadow:0 30px 70px rgba(21,21,26,.28);transform:rotate(-.5deg)}
+.pjf .pjx{position:absolute;top:-14px;width:110px;height:30px;background:rgba(234,223,185,.94);box-shadow:0 3px 8px rgba(0,0,0,.22)}
+.pjf .pjx.a{left:8%;transform:rotate(-4deg)}.pjf .pjx.b{right:8%;transform:rotate(3deg)}
+@media(max-width:860px){.pj{grid-template-columns:minmax(0,1fr)}.pjf{transform:none}}
+
+/* the post list */
+.pr2{list-style:none;margin:0;padding:0 var(--gutter) clamp(72px,10vw,140px);display:grid;gap:0}
+.pr2 li{border-top:1.5px dashed color-mix(in srgb,var(--ink) 28%,transparent)}
+.pr2 li:last-child{border-bottom:1.5px dashed color-mix(in srgb,var(--ink) 28%,transparent)}
+.pr2 a{display:grid;grid-template-columns:minmax(8rem,.2fr) minmax(0,1fr) minmax(0,.55fr);gap:clamp(18px,3vw,56px);align-items:center;padding:clamp(24px,3vw,44px) 0;color:inherit;text-decoration:none}
+.pr2m{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;align-self:start;padding-top:.5em;font:11px/1.4 SpaceM,'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 66%,transparent)}
+.pr2m i{width:4px;height:4px;border-radius:50%;background:var(--accent)}
+.pr2b{display:grid;gap:10px}
+.pr2b b{font:600 clamp(1.5rem,2.8vw,2.6rem)/1.04 Clash,sans-serif;letter-spacing:-.035em;text-wrap:balance;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--accent) 60%,transparent) 62% 92%,transparent 92%) no-repeat 0 0/0 100%;transition:background-size .45s cubic-bezier(.16,1,.3,1)}
+.pr2 a:hover .pr2b b,.pr2 a:focus-visible .pr2b b{background-size:100% 100%}
+.pr2b>span{max-width:56ch;font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.5;color:color-mix(in srgb,var(--ink) 72%,transparent)}
+.pr2b em{font:11px/1 SpaceM,'Space Mono',monospace;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--brand-deep)}
+.pr2i{position:relative;display:block;justify-self:end;width:100%;max-width:520px;transform:rotate(var(--tilt,0deg));filter:drop-shadow(0 14px 22px rgba(21,21,26,.22));transition:transform .45s cubic-bezier(.34,1.4,.64,1)}
+.pr2i::before{content:"";position:absolute;top:-12px;left:50%;width:84px;height:26px;margin-left:-42px;background:rgba(234,223,185,.94);transform:rotate(-3deg);z-index:1;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.pr2i img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:6px solid #f5f2ec}
+.pr2 a:hover .pr2i{transform:rotate(0deg) scale(1.02)}
+.pr2 li.lead .pr2b b{font-size:clamp(1.9rem,4vw,3.8rem)}
+.pr2 li.lead .pr2i{max-width:640px}
+@media(max-width:860px){.pr2 a{grid-template-columns:minmax(0,1fr);gap:14px}.pr2i{justify-self:start;max-width:420px;order:-1}.pr2m{padding-top:0}}
+@media(prefers-reduced-motion:reduce){.pr2b b,.pr2i{transition:none}}
+
+/* THE REFERRAL CARD ON ITS OWN PAGE (row 9257 point 1). The artists page's rules for this card are written as `.sv2a main #ex`
+   (the scene wrapper contains <main>); here the wrapper sits INSIDE <main>, so the same dark card is restated against `.rb`. */
+.sv2a.sv2u.rb{position:relative;background:none}
+.sv2a.sv2u.rb #ex{background:var(--c);color:#15151a;position:relative;padding-block:var(--sec-y);padding-inline:var(--sec-x)}
+.sv2a.sv2u.rb #ex::before{content:"";position:absolute;inset:0;background:url(/site-v2/img/grain.webp);background-size:180px;opacity:.35;mix-blend-mode:overlay;pointer-events:none}
+.sv2a.sv2u.rb #ex .g{position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
+.sv2a.sv2u.rb #ex .sp{background:#15151a;color:#f5f2ec;border-radius:28px;padding:44px 38px 34px;box-shadow:0 40px 100px rgba(0,0,0,.35);position:relative;width:100%;max-width:720px}
+.sv2a.sv2u.rb #ex .sp::before{content:"";position:absolute;left:50%;top:-16px;width:110px;height:34px;margin-left:-55px;background:#f5f2ec;opacity:.9;transform:rotate(-2deg)}
+.sv2a.sv2u.rb #ex .rc{transform:rotate(-1.2deg)}
+.sv2a.sv2u.rb #ex .rc .rt{font-size:14px;line-height:1.5;margin-top:12px;max-width:none;color:rgba(245,242,236,.65)}
+.sv2a.sv2u.rb #ex .rc .note{margin-top:16px;font-size:14px;line-height:1.5;max-width:none;color:rgba(245,242,236,.6)}
+@media(max-width:760px){.sv2a.sv2u.rb #ex .rc{transform:none;padding:34px 22px 24px}}

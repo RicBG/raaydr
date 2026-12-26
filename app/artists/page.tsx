@@ -1,85 +1,20 @@
 import type { Metadata } from "next";
-import AudiencePage from "@/components/AudiencePage";
-import Calculator from "@/components/sections/Calculator";
-import ReferralCalculator from "@/components/sections/ReferralCalculator";
-import Pledges from "@/components/sections/Pledges";
-import { faqData } from "@/lib/faqData";
+import AudienceV2 from "@/components/site-v2/audience/AudienceV2";
+import { AUDIENCES } from "@/components/site-v2/audience/audienceData";
 import { pageMetadata } from "@/lib/seo";
+
+/*
+ * Site v2, prototype v0.21 (board row 8820). Every word and figure on this page is in
+ * `components/site-v2/audience/audienceData.ts`; the page is drawn by `AudienceV2`.
+ */
+const audience = AUDIENCES.artists;
 
 export const metadata: Metadata = pageMetadata({
   title: "Get Paid by Real Fans: Streaming for Artists | RAAYDR",
-  description:
-    "On RAAYDR your income comes from your fans' subscriptions, not a global pool. Automatic splits for everyone who made the record.",
-  path: "/artists",
+  description: audience.description,
+  path: audience.route,
 });
 
-export default function ArtistsPage() {
-  return (
-    <AudiencePage
-      eyebrow="For artists"
-      title="Get paid for the people who actually listen."
-      lead="On RAAYDR your income comes from your fans' subscriptions, not a global pool. 55% of every subscription, after tax, publishing royalties and card fees, goes to artists, split by where each fan's attention actually goes. Automatic splits for everyone who made the record."
-      color="#EBA83A"
-      halo="artists"
-      role="Artist"
-      waitlistSource="artists-page"
-      faqItems={faqData.artists}
-      calculator={
-        <>
-          <Calculator disclaimer />
-          {/* Beside "Do the maths" (work_items 401): what referrals add on top of listening. */}
-          <h2 className="display-section" style={{ marginTop: "clamp(24px, 4vw, 48px)" }}>
-            And what your referrals are worth.
-          </h2>
-          <ReferralCalculator />
-        </>
-      }
-      /* Board row 1075. Its own source, so `waitlist_signups.source` says which of the
-         two positions on this page an applicant actually used. */
-      calculatorCapture={{ source: "artists-page-calc" }}
-      pledges={<Pledges />}
-      beat={{
-        heading: "You didn't sign up to be a content creator.",
-        body: [
-          "Post more. Dance more. Do TikTok. Do Instagram. Everything except make music. Because making music stopped paying.",
-          "RAAYDR pays for the music. Not the marketing.",
-        ],
-      }}
-      points={[
-        {
-          title: "No label required.",
-          body: "Upload directly. No gatekeeper to pass, no distributor taking a cut of a cut. Your masters, your publishing, all of it stays yours.",
-        },
-        {
-          title: "Splits built in.",
-          body: "Producers, songwriters and features are credited and paid automatically, the moment your work plays. Credit everyone when you upload the track. Splits are coming soon. Every month, your share and theirs move at the same time, automatically. No invoices, no chasing.",
-        },
-        {
-          title: "Traceable, monthly.",
-          body: "See exactly which fans' money reached you. Every month. Line by line.",
-        },
-      ]}
-      heroCallout={{
-        heading: "Your most loyal fans deserve more than a stream count.",
-        body: "Early access to new tracks. Discounts on merch. A personal thank you when someone's actually shown up for you. You set what unlocks and at what point. It's not a loyalty scheme bolted on after the fact. It's built into how RAAYDR works.",
-      }}
-      tintMarquee={{
-        top: "You cannot buy",
-        middle: "Attention pays",
-        bottom: "Streams here",
-      }}
-      tintSections={[
-        {
-          body: "Streams are not what pays. Your share comes from a fan's attention, and a fan is worth the same whether they play you once or a thousand times. There is no number of plays that turns a fake account into a profit. That is not a policy we enforce. It is arithmetic.",
-        },
-        {
-          heading: "RAAYDR+",
-          body: "The first 100 artists get it free, forever. Everyone after pays £3.99 a month. See your fans by city, with attention share and what each one is worth. Then message the ones that matter: your top supporters, the people who found you last month, everyone in one town before you decide whether to book it.",
-          dotPulse: true,
-          boldNote:
-            "Coming soon: live studio drop-ins. We're building a way for your most loyal fans to sit in on sessions as they happen.",
-        },
-      ]}
-    />
-  );
+export default function Page() {
+  return <AudienceV2 audience={audience} />;
 }

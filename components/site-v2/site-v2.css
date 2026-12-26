@@ -1,0 +1,210 @@
+/*
+ * THE NEW HOME PAGE, steps 1 to 3: the stage, the nav, the hero, the Who we are card, the marquee, How it works, Who it's for.
+ *
+ * Copied rule for rule from prototype v0.21 (`site-prototype/index.html`), in the prototype's own
+ * order, because the prototype leans on the cascade: `#hello .lgo` is declared three times and the
+ * later two win for different properties. Re-ordering "tidily" moves the logo. Row 8803.
+ *
+ * EVERYTHING IS NESTED UNDER `.sv2`, so nothing here can touch another page. The site's own
+ * stylesheet styles bare `h1`, `a`, `img`, `button` and `.btn`; the prototype styles the same
+ * things differently, so the prototype's `.btn` is `.sbtn` here and every selector sits one level
+ * down. Where the prototype wrote `body.on` or `body.lit` the state classes are on `.sv2` instead,
+ * because the layout owns `<body>`.
+ *
+ * Not in this file yet, and why: the attention clock and the "What artists earn" pill point at the
+ * calculator and the receipt, which are not built, so they come with those (step 4). Step 3 (row
+ * 8828) adds Who it's for, the second marquee and the Who it's for menu; every section below that is
+ * its own step.
+ */
+@font-face{font-family:Clash;src:url(/fonts/ClashDisplay-Semibold.woff2);font-weight:600;font-display:swap}
+@font-face{font-family:Clash;src:url(/fonts/ClashDisplay-Medium.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:General;src:url(/fonts/GeneralSans-Regular.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:General;src:url(/fonts/GeneralSans-Medium.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:'Reenie Beanie';src:url(/site-v2/fonts/ReenieBeanie.woff2);font-display:swap}
+@font-face{font-family:SpaceM;src:url(/fonts/SpaceMono-Regular.woff2);font-display:swap}
+@keyframes sv2-spin{to{transform:rotate(1turn)}}
+
+.sv2{
+--ink:#15151a;--deep:#000;--bone:#f5f2ec;--vio:#7c4dff;--cy:#3fc8d6;--am:#eba83a;--gr:#3bce7b;--or:#e585ac;--H:100vh;--pad:clamp(20px,3.4vw,56px);color-scheme:dark;
+position:relative;color:var(--bone);font:400 clamp(17px,1.25vw,20px)/1.5 General,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;
+
+/* The page is black from the first server-rendered byte, before the canvas exists, so the opening
+   never plays over the site's cream. Behind the light canvas, which is behind everything. */
+&::before{content:"";position:fixed;inset:0;z-index:-2;background:#000;pointer-events:none}
+
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.big{font-family:Clash,Arial,sans-serif;font-weight:600;letter-spacing:-.04em;line-height:.94;word-spacing:.07em;text-wrap:balance}
+h2,.h2{font-size:clamp(46px,7.4vw,128px)}
+h3{font-size:clamp(30px,3.2vw,52px);line-height:1}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--cy);outline-offset:4px;border-radius:8px}
+img{display:inline;max-width:none;height:auto}
+.sbtn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:60px;background:var(--vio);color:#fff;font-weight:500;font-size:17px;transition:transform .42s cubic-bezier(.34,1.56,.64,1)}
+.sbtn:active{transform:scale(.95)}
+.sbtn.ink{background:var(--ink)}
+.sbtn.bone{background:var(--bone);color:var(--ink)}
+
+/* the light, behind everything. z-index -1 rather than 0 so it sits behind the in-flow footer too */
+#li{position:fixed;left:0;top:0;width:100vw;height:var(--H);pointer-events:none;z-index:-1}
+#gn{position:fixed;inset:0;z-index:60;pointer-events:none;background:url(/site-v2/img/grain.webp);background-size:200px;opacity:.16;mix-blend-mode:overlay}
+main{position:relative}
+section{position:relative}
+.pin{position:sticky;top:0;height:var(--H);overflow:hidden}
+
+/* nav */
+#nav{position:fixed;left:0;right:0;top:0;z-index:50;height:80px;display:flex;align-items:center;gap:clamp(14px,1.9vw,30px);padding:0 40px;font-size:16px;font-weight:500;opacity:0;transition:opacity .7s,color .3s}
+&.on #nav{opacity:1}
+/* visibility as well as opacity: a hidden backdrop-filter layer still painted a black strip over the light in screenshots (22 December), and costs a blur every frame while it is invisible */
+#nav::before{content:'';position:absolute;inset:0;z-index:-1;background:rgba(10,8,16,.72);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+&.bar #nav::before{opacity:1;visibility:visible;transition:opacity .3s}
+&.bar.lite #nav::before{background:rgba(233,228,217,.86)}
+#nav .wm{width:118px;height:21px;position:relative;display:block}
+#nav .wm img{position:absolute;inset:0;width:100%;transition:opacity .3s}
+#nav .wm img+img{opacity:0}
+&.lite #nav{color:var(--ink)}
+&.lite #nav .wm img{opacity:0}
+&.lite #nav .wm img+img{opacity:1}
+#nav .ls{display:flex;gap:inherit;margin-left:18px}
+#nav .ls a{min-height:44px;display:flex;align-items:center}
+#nav .sp{flex:1}
+#nav .sbtn{min-height:46px;padding:0 22px;font-size:16px}
+&.lite #nav .sbtn{background:var(--ink)}
+#mb{display:none;width:48px;height:48px;border-radius:50%;background:rgba(20,18,28,.55);color:#fff;align-items:center;justify-content:center}
+#menu{position:fixed;inset:0;z-index:70;background:#5a2fd6 url(/site-v2/img/flood.webp) center/cover;color:#fff;padding:96px 22px 30px;display:flex;flex-direction:column;gap:2px;overflow:auto;clip-path:circle(0 at calc(100% - 44px) 36px);visibility:hidden;transition:clip-path .55s cubic-bezier(.32,.72,0,1),visibility 0s .55s}
+#menu.o{clip-path:circle(150% at calc(100% - 44px) 36px);visibility:visible;transition:clip-path .7s cubic-bezier(.32,.72,0,1)}
+#menu a:not(.sbtn){font:600 clamp(32px,9.4vw,60px)/1.16 Clash;letter-spacing:-.04em}
+#menu .sbtn{margin-top:22px;align-self:flex-start}
+#mx{position:absolute;right:20px;top:12px;width:48px;height:48px;border-radius:50%;background:rgba(0,0,0,.25)}
+@media(max-width:1080px){#nav .ls,#nav .lg{display:none}#mb{display:flex}}
+@media(max-width:700px){#nav{height:72px;padding:0 16px 0 20px;gap:10px}#nav .wm{width:104px;height:19px}}
+/* ROW 9127 (Riz, Q1): the logo and the right hand links sit on the same 1180px content width as the page copy, as on live, on every page that uses `SiteNav`. 40px is the old fixed gutter and still the floor; it only grows once the viewport is wider than 1260px. Phone is untouched (the 700px rule above). */
+@media(min-width:701px){#nav{padding-inline:max(40px,calc((100% - 1180px)/2))}}
+#menu p{font-size:15px;opacity:.75;margin:16px 0 2px}
+#menu a:not(.sbtn){font-size:clamp(25px,7vw,44px)!important}
+@media(max-width:1180px){#nav .ls>a[data-to],#nav .lg+.lg{display:none}}
+.lo{display:flex;align-items:center;gap:9px}
+.lo .mk{width:26px;height:26px}
+#nav .so{display:flex;gap:2px}
+#nav .so a{width:40px;height:44px;display:flex;align-items:center;justify-content:center;opacity:.85}
+#nav .so a:hover{opacity:1}
+#nav .so svg{width:20px;height:20px}
+@media(max-width:1280px){#nav .so{display:none}}
+
+/* the opening, over everything until it hands over */
+#op{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:90;background:none}
+
+/* the hero */
+#hello .lgo{position:absolute;left:0;right:0;bottom:calc(100% + var(--lg,60px));display:flex;justify-content:center;align-items:center;gap:clamp(12px,1.2vw,20px);pointer-events:none}
+#hello .lgo img:first-child{height:clamp(44px,4.6vw,78px);width:auto}
+#hello .lgo img+img{height:clamp(38px,4vw,68px);width:auto}
+#hello .lgo{position:absolute;left:0;right:0;top:120px;margin:0 auto;width:max-content;display:flex;align-items:center;gap:calc(var(--lw) * .0763);transform-origin:0 0;z-index:5;pointer-events:none;opacity:0;--lw:clamp(220px,22vw,340px)}
+&.on #hello .lgo{opacity:1}
+#hello .lgo .m{opacity:0;transition:opacity .8s .1s}
+&.on #hello .lgo .m{opacity:1}
+#hello .lgo .m{width:calc(var(--lw) * .2203);height:calc(var(--lw) * .2203)}
+#hello .lgo .w{width:var(--lw);height:auto}
+&.lgofly .lo{opacity:0}
+main #hello h1{font-size:clamp(58px,10vw,188px)}
+@media(max-width:760px){#hello .lgo{--lw:200px}}
+/* THREE screens, not four: the prototype's `main #hello` rule says four but the page measures 2700px at 900 high, and the Who we are card is pulled up over the last screen. Step 1 kept the four and the scroll ran a screen late (row 8818). */
+#hello{height:calc(var(--H)*3)}
+#hello .ln{position:absolute;left:var(--pad);right:var(--pad);top:50%;transform:translateY(-50%);text-align:center;font:600 clamp(44px,7.4vw,136px)/.95 Clash;letter-spacing:-.05em;text-wrap:balance;opacity:0;z-index:4;text-shadow:0 2px 18px rgba(10,0,40,.55),0 4px 80px rgba(10,0,40,.6)}
+#hello .in{opacity:0;transition:opacity 1.2s}
+&.lit #hello .in{opacity:1}
+#hello .ft{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(var(--H)*.06 + 40px);text-align:center;display:flex;flex-direction:column;align-items:center;z-index:4}
+#hello h1{font-size:clamp(70px,13vw,250px);line-height:.88;text-shadow:0 2px 50px rgba(0,0,0,.6);max-width:12em}
+#hello .ft p{font-size:clamp(18px,1.5vw,24px);line-height:1.35;margin:18px 0 24px;font-weight:500;text-shadow:0 1px 20px rgba(0,0,0,.8)}
+.bts{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+.sbtn.gl{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#hello small{margin-top:16px;font-size:14px;opacity:.8}
+@media(max-width:760px){#hello .ft{bottom:80px}#hello h1{font-size:19vw}#hello .ft p{margin:12px 0 18px;font-size:16.5px}}
+
+/* ---- step 2 (row 8818): the Who we are card, the marquee and How it works. Prototype v0.21 in its own order. ---- */
+.solid{z-index:5}
+.lk{display:inline-flex;align-items:center;min-height:44px;font-weight:500;background:linear-gradient(currentColor,currentColor) 0 78%/100% 2px no-repeat;transition:background-size .4s}
+.lk:hover{background-size:0 2px;background-position:100% 78%}
+main #blurb{margin-top:calc(var(--H)*-1);border-radius:44px 44px 0 0;transform-origin:50% 0;box-shadow:0 -40px 120px rgba(0,0,0,.6);will-change:transform;min-height:calc(var(--H)*.96);display:flex;flex-direction:column;justify-content:center}
+main #blurb .pts{list-style:none;padding:0;margin:clamp(56px,6vw,96px) 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:4vw}
+main #blurb .pts li{font-size:clamp(17px,1.3vw,21px);line-height:1.4;color:#cfcbd6;padding-top:22px;border-top:2px solid var(--c)}
+main #blurb .pts li:nth-child(1){--c:#eba83a}
+main #blurb .pts li:nth-child(2){--c:#3bce7b}
+main #blurb .pts li:nth-child(3){--c:#3fc8d6}
+main #blurb .pts b{display:block;font:600 clamp(26px,2.4vw,42px)/1.04 Clash;color:#fff;letter-spacing:-.035em;margin-bottom:10px}
+main .mqb{background:#0b0a10;padding:clamp(60px,7vw,120px) 0;overflow:hidden;position:relative;z-index:5}
+main .mqb>div{background:var(--bg);color:var(--fg);white-space:nowrap;font:600 clamp(40px,6.4vw,118px)/1.3 Clash;letter-spacing:-.04em;transform:rotate(-2.4deg);margin:0 -4vw}
+main .mqb>div+div{transform:rotate(2deg) translateY(-14%);box-shadow:0 10px 50px rgba(0,0,0,.5)}
+main .mqb span{display:inline-block;will-change:transform}
+.mqb em{font-style:normal;color:var(--em);padding:0 .38em}
+@media(max-width:760px){main #blurb{border-radius:28px 28px 0 0}main #blurb .pts{grid-template-columns:1fr;gap:26px}main .mqb>div{font-size:46px}}
+main h2,main .h2{font-size:clamp(36px,5vw,86px)}
+main #blurb h2{font-size:clamp(32px,3.9vw,66px)}
+main #how3 li b{font-size:clamp(44px,6.8vw,124px)}
+main .mqb>div{font-size:clamp(30px,4.4vw,76px)}
+#blurb{z-index:5;background:#0b0a10;padding:clamp(100px,12vw,190px) var(--pad) clamp(70px,8vw,120px)}
+#blurb .g{display:grid;grid-template-columns:1.3fr 1fr;gap:5vw;align-items:end}
+#blurb h2{font-size:clamp(40px,5.4vw,96px)}
+#blurb p{font-size:clamp(18px,1.5vw,24px);line-height:1.45;color:#dcd8e2;max-width:27em}
+#blurb .bts{justify-content:flex-start;margin-top:26px}
+@media(max-width:860px){#blurb .g{grid-template-columns:1fr;gap:20px}}
+#how3{z-index:5;background:#0b0a10;padding:clamp(100px,11vw,170px) var(--pad)}
+#how3 .ey{font-size:clamp(17px,1.4vw,22px);opacity:.7}
+#how3 ol{list-style:none;margin:18px 0 44px;padding:0}
+#how3 li{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:4vw;align-items:center;padding:clamp(10px,1.4vw,22px) 0;border-bottom:1px solid rgba(255,255,255,.16)}
+#how3 li b{font:600 clamp(56px,10vw,190px)/.92 Clash;letter-spacing:-.055em;background:linear-gradient(90deg,#fff 40%,rgba(255,255,255,.28) 60%) 100% 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;transition:background-position 1.2s cubic-bezier(.32,.72,0,1)}
+#how3 li.on b{background-position:0 0}
+#how3 li span{font-size:clamp(18px,1.5vw,24px);line-height:1.4;color:#cfcbd6;max-width:20em}
+@media(max-width:860px){#how3 li{grid-template-columns:1fr;gap:6px;padding:16px 0}}
+
+/* ---- step 3 (rows 8824 and 8828): Who it's for, the marquee after it, the Who it's for menu. Prototype v0.21 in its own order. ---- */
+main #who .sl{left:62%}
+main #who .ct{background:none;box-shadow:none;transform:none;padding:0;width:min(36vw,580px);bottom:clamp(80px,10vh,130px)}
+main #who .ct{z-index:4}main #who .ct::before{display:none}
+main #who .ct h3{font:600 clamp(42px,4.8vw,92px)/.94 Clash;letter-spacing:-.05em}
+main #who .ct p{font-size:clamp(19px,1.6vw,27px);margin:18px 0 28px;max-width:19em}
+@media(max-width:760px){main #who .sl{left:50%}main #who .ct{left:20px;right:20px;width:auto;bottom:64px}main #who .ct h3{font-size:42px}main #who .ct p{font-size:17px;margin:10px 0 18px}}
+main #who .mw{position:absolute;inset:0;-webkit-mask:radial-gradient(ellipse 30vw 30vh at calc(var(--pad) + 15vw) calc(100% - 22vh),transparent 55%,#000 100%);mask:radial-gradient(ellipse 30vw 30vh at calc(var(--pad) + 15vw) calc(100% - 22vh),transparent 55%,#000 100%)}
+/* PHONE (row 8862): the silhouette lives in the top half, about 62% of the panel wide, and its bottom quarter fades into the panel colour so there is no hard edge. The heading and copy sit below the fade with 24px or more clear. On a short screen the height gives way first, so the figure shrinks rather than meets the text. */
+@media(max-width:760px){main #who .sl{bottom:50%;height:min(82.7vw,calc(50% - 84px));width:auto;aspect-ratio:3/4;-webkit-mask-image:linear-gradient(#000 72%,transparent 100%);mask-image:linear-gradient(#000 72%,transparent 100%)}main #who .mw{-webkit-mask:linear-gradient(#000 52%,transparent 66%);mask:linear-gradient(#000 52%,transparent 66%)}}
+/* PHONE (row 9074, Riz's call after Ric: "I'm not sure that the silhouettes on the home page work on mobile"): under 760px the Who it's for panels carry no silhouette at all. The colour, the giant drifting words, the heading, the copy and "See what you get" are the panel, and the people appear on the audience page you tap into. The text block moves up into the space this frees and is centred in the free area below the two drifting rows (they end at 11% + 62vw) and above the 84px the clock chip and the Artist pay pill take at the bottom, because centred on the whole panel it printed over the black words, and the step 5 fade masks come off with the figure. The `<img class="sl">` stays in the markup because `SiteHome` still reads and moves it; `display:none` keeps it out of layout and paint. Desktop is untouched. If a face is ever wanted back on phones, the fallback is a small arch window above the heading, like the audience about section, and it is not built. */
+@media(max-width:760px){main #who .sl,#who .sl{display:none}main #who .mw{-webkit-mask:none;mask:none}main #who .ct{top:calc((11% + 62vw + 100% - 84px) / 2);bottom:auto;transform:translateY(-50%)}}
+main #who .ct h3{font-size:clamp(34px,3.6vw,66px)}
+#who{height:calc(var(--H)*4.6);z-index:5}#who .pn{position:absolute;inset:0;overflow:hidden;color:var(--ink);will-change:clip-path}#who .pn::after{content:"";position:absolute;inset:0;background:url(/site-v2/img/grain.webp);background-size:180px;opacity:.5;mix-blend-mode:overlay;pointer-events:none}
+#who .mq{position:absolute;left:0;top:9%;font:600 25vw/.84 Clash;letter-spacing:-.055em;white-space:nowrap;will-change:transform}#who .mq+.mq{top:calc(9% + 21vw)}#who .mq span{display:inline-block;padding-right:.22em}
+#who .sl{position:absolute;bottom:0;left:50%;height:88%;will-change:transform}#who .ct{position:absolute;left:var(--pad);bottom:96px;width:min(33vw,450px);z-index:2;background:var(--bone);padding:30px 28px 18px;transform:rotate(-1.6deg);box-shadow:0 24px 60px rgba(0,0,0,.28)}#who .ct::before{content:"";position:absolute;left:50%;top:-14px;width:92px;height:28px;margin-left:-46px;background:#cdb7ff;transform:rotate(-2deg)}#who .ct p{margin:14px 0 8px;font-weight:500;line-height:1.35;font-size:clamp(18px,1.45vw,25px)}
+@media(max-width:760px){#who .mq{font-size:37vw;top:11%}#who .mq+.mq{top:calc(11% + 31vw)}#who .sl{height:66%;bottom:14%}#who .ct{width:auto;right:20px;left:20px;bottom:88px;padding:26px 20px 10px}#who .ct p{margin:10px 0 2px;font-size:17px}}
+
+/* the Who it's for menu: five colour cards that rise in one after another */
+/* NOT position:relative, which the prototype uses. There the panel is centred on its link, and the link sits at x 500 because "Inside RAAYDR" is before it. That page is not on the site yet, so here the link sits at x 361 and a centred panel ran 17px off the left edge at 1440. The panel hangs from the nav's own padding instead, 62px down, which is exactly the bottom of the 44px link in the 80px bar, so the pointer never crosses a gap on its way down. */
+.dd{display:flex}
+.dd>div{position:absolute;left:-18px;top:100%;background:var(--bone);color:var(--ink);border-radius:18px;padding:10px 8px;display:flex;flex-direction:column;min-width:250px;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:20% 0;transition:opacity .16s,transform .3s cubic-bezier(.32,.72,0,1),visibility 0s .2s;box-shadow:0 24px 70px rgba(0,0,0,.4)}
+.dd:hover>div,.dd:focus-within>div{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.dd>div a{padding:0 14px;border-radius:12px}
+.dd>div a:hover{background:rgba(124,77,255,.14)}
+.dd>.mxw{left:40px;top:62px;transform:translateY(-8px) scale(.98);transform-origin:80px 0;background:#121216;color:var(--bone);border-radius:26px;padding:12px;box-shadow:0 30px 90px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08)}
+.dd:hover>.mxw,.dd:focus-within>.mxw{transform:none}
+.dd>.mxw{display:grid;grid-template-columns:repeat(5,150px);gap:8px;min-width:0}
+.dd>.mxw a{position:relative;height:200px;padding:16px 14px!important;border-radius:18px!important;background:var(--c)!important;color:var(--ink);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;line-height:1.2;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.dd>.mxw a b{font:600 19px/1.02 Clash;letter-spacing:-.03em;position:relative;z-index:1}
+.dd>.mxw a span{font-size:13px;margin-top:6px;opacity:.8;position:relative;z-index:1;max-width:9em}
+.dd>.mxw a img{position:absolute;right:-18%;bottom:-6%;height:72%;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.dd>.mxw a:hover{transform:translateY(-4px) rotate(-1deg)}
+.dd>.mxw a:hover img{transform:translateY(-8%) scale(1.06)}
+.dd>.mxw{grid-template-columns:repeat(5,156px);padding:14px}
+.dd>.mxw .mxh{grid-column:1/-1;margin:2px 4px 6px;display:flex;align-items:center;gap:10px;font:12px/1 SpaceM,monospace;text-transform:uppercase;letter-spacing:.12em;color:rgba(245,242,236,.6)}
+.dd>.mxw .mxh img{width:18px;height:18px}
+.dd>.mxw a{height:220px}
+.dd>.mxw a::before{content:"";position:absolute;inset:0;background:url(/site-v2/img/grain.webp);background-size:160px;opacity:.5;mix-blend-mode:overlay;pointer-events:none}
+.dd>.mxw a em{font:12px/1 SpaceM,monospace;font-style:normal;text-transform:uppercase;letter-spacing:.1em;opacity:.7;position:relative;z-index:1}
+.dd>.mxw a b{font-size:26px;margin-top:6px;letter-spacing:-.045em}
+.dd>.mxw a{opacity:0;translate:0 14px;transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .35s,translate .55s cubic-bezier(.16,1,.3,1)}
+.dd:hover>.mxw a,.dd:focus-within>.mxw a{opacity:1;translate:0 0}
+.dd:hover>.mxw a:nth-of-type(2){transition-delay:0s,.04s,.04s}.dd:hover>.mxw a:nth-of-type(3){transition-delay:0s,.08s,.08s}.dd:hover>.mxw a:nth-of-type(4){transition-delay:0s,.12s,.12s}.dd:hover>.mxw a:nth-of-type(5){transition-delay:0s,.16s,.16s}
+.mxw a img.ph{left:0;right:0;bottom:0;width:100%;height:56%;object-fit:cover;object-position:50% 22%;filter:grayscale(1) contrast(1.1) brightness(1.3);mix-blend-mode:multiply;-webkit-mask:linear-gradient(transparent,#000 48%);mask:linear-gradient(transparent,#000 48%)}
+.mxw a:hover img.ph{transform:scale(1.05)}
+.mxw a img.ph.br{filter:grayscale(1) contrast(1.2) brightness(1.9)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+}

@@ -1,0 +1,94 @@
+"use client";
+
+import type { CSSProperties } from "react";
+import { TASTEMAKER_DAY_ONE_PLACES } from "@/lib/siteAudienceFigures";
+import { useOnce } from "./motion";
+import WrittenPage from "../shared/WrittenPage";
+
+/*
+ * WHAT LIVE /tastemakers HAS AND THE FIRST SITE V2 PORT LEFT OUT (row 9237, Ric 12:24, 26 December). The words are live's own
+ * (`app/tastemakers/page.tsx` on origin/main); no sentence names a rival service, and the one number, the places, is read
+ * from `lib/siteAudienceFigures.ts` where its source is written down. Every piece is drawn finished in the server markup;
+ * script only arms the movement and reduced motion never does.
+ */
+
+const style = (vars: Record<string, string | number>) => vars as CSSProperties;
+
+/** the three colours the site already uses for roles: orchid (tastemakers), amber and cyan, one per line */
+const POINT_ACCENTS = ["#e585ac", "#eba83a", "#3fc8d6"] as const;
+
+const POINTS = [
+  { title: "A ringfenced fund.", body: "The tastemaker fund is carved out before anything else. It exists only to reward taste." },
+  { title: "Reputation that compounds.", body: "Every early call you get right builds a track record everyone can see." },
+  { title: "Real influence.", body: "No playlist payola. Your picks rise because people rate them." },
+] as const;
+
+/**
+ * Live's three numbered points, as the shared written page (row 9267 point 3, Ric: "the three rounded boxes ... look like AI
+ * design"), with its line "Not follower counts..." as the heading. The words are live's own. Unsigned: these describe how the
+ * fund works, they are not promises, so the page carries no signature.
+ */
+export function TastemakerPoints() {
+  return (
+    <WrittenPage
+      id="tp"
+      headingId="tp-h"
+      heading="Not follower counts. Not industry connections. Ears."
+      kicker="What the tastemaker fund is for"
+      items={POINTS.map((p, i) => ({ ...p, accent: POINT_ACCENTS[i] }))}
+      stamp="The fund"
+    />
+  );
+}
+
+/** "No one can buy their way onto your list." One bold line, then live's body, its words coming in one at a time. */
+export function NoBuyLine() {
+  const ref = useOnce<HTMLElement>(0.35);
+  const words = "No one can buy their way onto your list.".split(" ");
+  return (
+    <section id="nobuy" ref={ref} className="solid lt" aria-labelledby="nobuy-h">
+      <h2 id="nobuy-h" aria-label="No one can buy their way onto your list.">
+        {words.map((w, i) => (
+          <span key={i} aria-hidden="true" style={style({ "--i": i })}>
+            {w}{" "}
+          </span>
+        ))}
+      </h2>
+      <p>
+        Tastemakers rise because people rate their picks, not because someone paid for placement. Every pick public, every
+        track record visible. Your name means something here.
+      </p>
+      <p className="nbn">You&apos;ve done this for free your whole life. Time to do it somewhere that pays.</p>
+    </section>
+  );
+}
+
+/**
+ * "100 Day One tastemaker places." A hundred seats, all open, and no count (Riz, row 9267 point 2): the seats used to fill
+ * as the section scrolled into view and a counter ran up to "100 OF 100", which reads as every place taken. Nobody has
+ * taken one, and no surface implies an audience that does not exist, so the seats are drawn as the places they are and
+ * nothing moves or counts. The number is the cap, read from production (`TASTEMAKER_DAY_ONE_PLACES`).
+ */
+export function SeatGrid() {
+  const total = TASTEMAKER_DAY_ONE_PLACES;
+
+  return (
+    <section id="seats" className="solid" aria-labelledby="seats-h">
+      <div className="g">
+        <div>
+          <h2 id="seats-h">{total} Day One tastemaker places.</h2>
+          <p>Every seat we add divides the same fund, so we are not adding many.</p>
+          <p className="b">Nothing comes back to us.</p>
+          <p>Any part of the tastemaker fund nobody earns goes to the artists. It never comes back to us.</p>
+        </div>
+        <div className="sg">
+          <div className="st" role="img" aria-label={`${total} seats`}>
+            {Array.from({ length: total }, (_, i) => (
+              <i key={i} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

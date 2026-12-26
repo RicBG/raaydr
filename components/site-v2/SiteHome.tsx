@@ -1,0 +1,583 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { IDLE_AFTER_MS, createTally, mmss } from "@/lib/attentionTally";
+import { PRICING } from "@/lib/raaydrRates";
+import AudienceEnd from "./audience/AudienceEnd";
+import { faqData } from "@/lib/faqData";
+import { createDayOneDots } from "./audience/dayOneDots";
+import Calculator from "./Calculator";
+import { createEngine, type LightState, type SceneFrame } from "./engine";
+import { c01, io, mix, P } from "./math";
+import HomeJoin from "./HomeJoin";
+import HowItWorks from "./HowItWorks";
+import JoinBand from "./JoinBand";
+import Marquee from "./Marquee";
+import { pillsUnderNav } from "./pillsUnderNav";
+import Pocket from "./Pocket";
+import Receipt from "./Receipt";
+import SiteNav from "./SiteNav";
+import WhoItsFor from "./WhoItsFor";
+import { whoRowShift } from "./whoPanels";
+import WhoWeAre from "./WhoWeAre";
+import "./site-v2.css";
+import "./audience/audience.css";
+import "./home-lower.css";
+
+/*
+ * THE NEW HOME PAGE. Steps 1 to 4 of the port from prototype v0.21: the stage (one WebGL light
+ * field and its frame loop), the opening, the logo flight and the hero (row 8803), then the Who we
+ * are card, the marquee and How it works (row 8818), then Who it's for and the marquee after it
+ * (rows 8824 and 8828), then the rest of the page (row 8838): the calculator, RAAYDR in your pocket,
+ * the receipt, Day One, the Join now band, the questions and the footer, with the attention clock
+ * and the "What artists earn" pill that point at them.
+ *
+ * THE HOME PAGE SHARES THE AUDIENCE PAGES' DAY ONE BLOCK AND FOOTER. The root carries `sv2a` as well
+ * as `sv2` so `audience/audience.css` (the prototype's `#join` and `#end` rules) reaches them, and the
+ * same `body:has(.sv2a)` rule that stands the site's older header and footer down on those pages does
+ * it here too.
+ *
+ * ONE CLIENT COMPONENT OWNS THE SCENE. Riz's ruling on row 8803: the scene is one React client
+ * component on `/` and the frame loop lives in a ref-held engine (`engine.ts`), not in React state,
+ * so a scroll never re-renders anything. Later sections are ordinary components rendered inside
+ * `<main>`; each adds one branch to `scene()` below and nothing else.
+ *
+ * THE OPENING IS THE PROTOTYPE'S OWN FILE. `public/site-v2/opening.html` is byte for byte the
+ * prototype's `opening.html`, embedded the way the prototype embeds it. It draws the bars and the
+ * colour wash on its own canvas, asks us where the nav logo is (`rd:target`), tells us when the
+ * colour blooms (`rd:bloom`) and when it is done (`rd:done`).
+ *
+ * THE LOGO FLIGHT. The hero carries a copy of the wordmark (`.lgo`) exactly where the opening left
+ * it. As you scroll the first 42% of a screen it translates and scales onto the nav logo (`.lo`),
+ * then hides, and `.lgofly` on the root hides the nav copy for the same stretch so there is only
+ * ever one.
+ */
+
+/* The sections whose position the scene needs, in page order. Each is measured, never assumed. */
+const SECTIONS = ["hello", "blurb", "mq1", "how3", "who", "mq2", "money", "appb", "receipt", "join", "cta", "end"] as const;
+type SectionId = (typeof SECTIONS)[number];
+type Sec = { e: HTMLElement; t: number; h: number };
+
+const out = (x: number) => 1 - Math.pow(1 - x, 3);
+
+const MARQUEE_ONE = [
+  { text: "Press play", bg: "#f5f2ec", fg: "#15151a", em: "#7c4dff" },
+  { text: "Pay the artist", bg: "#15151a", fg: "#f5f2ec", em: "#3fc8d6" },
+] as const;
+
+const MARQUEE_TWO = [
+  { text: "Attention pays", bg: "#3fc8d6", fg: "#15151a", em: "#f5f2ec" },
+  { text: "Your money follows your ears", bg: "#15151a", fg: "#f5f2ec", em: "#7c4dff" },
+] as const;
+
+const HELLO_FX = [
+  { k: [0.17, 0.25, 0.38, 0.44], text: "We fixed streaming." },
+  { k: [0.45, 0.53, 2, 3], text: "Now everyone wins." },
+] as const;
+
+type Box = { x: number; y: number; w: number };
+
+export default function SiteHome() {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [opening, setOpening] = useState(true);
+  const [tally] = useState(createTally);
+  const cpRef = useRef<HTMLDivElement>(null);
+  const ctRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    const canvas = canvasRef.current;
+    if (!root || !canvas) return;
+    const main = root.querySelector<HTMLElement>("main");
+    const hello = root.querySelector<HTMLElement>("#hello");
+    const ft = root.querySelector<HTMLElement>("#hello .ft");
+    const lgo = root.querySelector<HTMLElement>("#hello .lgo");
+    const lgoWord = root.querySelector<HTMLElement>("#hello .lgo .w");
+    const navLogo = root.querySelector<HTMLElement>(".lo");
+    if (!main || !hello || !ft || !lgo || !lgoWord || !navLogo) return;
+    const how3Items = [...root.querySelectorAll<HTMLElement>("#how3 li")];
+    const moneyDark = root.querySelector<HTMLElement>("#money .dk");
+    const moneyWords = [...root.querySelectorAll<HTMLElement>("#money .bk div")];
+    const rc = root.querySelector<HTMLElement>("#rc");
+    const cp = cpRef.current;
+    const ct = ctRef.current;
+    const dp = root.querySelector<HTMLCanvasElement>("#dp");
+    const dayOne = dp ? createDayOneDots(dp) : null;
+    /* the four Who it's for panels, each with its two giant rows, silhouette and card */
+    const whoPanels = [...root.querySelectorAll<HTMLElement>("#who .pn")].map((e) => ({
+      e,
+      rows: [...e.querySelectorAll<HTMLElement>(".mq")],
+      s: e.querySelector<HTMLElement>(".sl"),
+      c: e.querySelector<HTMLElement>(".ct"),
+    }));
+    /* the width of one repeated word on each giant row, measured when the page is laid out rather than every frame */
+    let whoUnits: number[][] = [];
+    const lines = [...root.querySelectorAll<HTMLElement>("#hello [data-a]")].map((e) => ({
+      e,
+      k: (e.dataset.a ?? "").split(",").map(Number),
+    }));
+
+    try {
+      if (sessionStorage.getItem("rd-cp-x") === "1") cp?.classList.add("x");
+    } catch {
+      /* storage can be refused; the pill simply shows */
+    }
+    const q = new URLSearchParams(location.search);
+    /* a link straight to a part of the page (`/#join`, `/#appb`, from another page) skips the opening, as it does in the prototype */
+    const hash = location.hash.slice(1);
+    const skip = q.has("skip") || q.has("still") || hash !== "";
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let W = innerWidth;
+    let H = innerHeight;
+    let ph = W <= 760;
+    const secs: Partial<Record<SectionId, Sec>> = {};
+    let LG: Box | null = null;
+    let NL: Box | null = null;
+    let open = false;
+    /* the attention clock: last time the visitor did anything, the frame before this one, the text on the chip, the part of the page nearest the middle of the screen */
+    let lastActive = performance.now();
+    let prevN = lastActive;
+    let clockText = "";
+    let nearReceipt = false;
+
+    const frameEl = () => document.querySelector<HTMLIFrameElement>("#op");
+
+    /* where the hero's wordmark sits, where the nav's does, and tell the opening where to land */
+    const lgoPos = () => {
+      lgo.style.transform = "";
+      lgo.style.removeProperty("--lw");
+      const ftTop = H - parseFloat(getComputedStyle(ft).bottom) - ft.offsetHeight;
+      const nb = ph ? 72 : 84;
+      /*
+       * `.lgo` is a zero height box: it carries both `top` and the older `bottom` rule, so its height
+       * is whatever is left between them, which is nothing, and the mark and wordmark are centred on
+       * its top edge by `align-items:center`. So `top` here is the visible CENTRE LINE of the mark,
+       * and its half height is the taller of the two images over two.
+       */
+      const gapMid = (nb + ftTop) / 2;
+      let top = Math.max(nb + 12, gapMid);
+      if (ph) {
+        /*
+         * PHONE ONLY (Ric, 26 December, row 9147, from two screenshots of his own iPhone, which replaces the
+         * 36% rule of rows 9074 and 9084): at rest the mark and wordmark are centred directly above the
+         * headline, wordmark about 60% of the screen wide, and the BOTTOM of the mark is 24px above the
+         * headline's own top. The headline's box is measured, never a share of the viewport, so a browser
+         * toolbar showing or hiding cannot move it. `offsetTop` ignores transforms, which the headline carries
+         * while it fades in, and it is the same in every browser.
+         *
+         * The mark's height is read from its computed style and not from `offsetHeight`, which is 0 until the SVG
+         * has loaded and would put the mark on the headline.
+         * Where the screen is too short for that size between the nav and the headline, the mark scales down
+         * (never below 55%) and only then moves.
+         */
+        const h1 = ft.querySelector<HTMLElement>("h1");
+        const headTop = ft.offsetTop + (h1?.offsetTop ?? 0);
+        const GAP = 24;
+        const markEl = lgo.querySelector<HTMLElement>(".m");
+        /* the mark's height is set by CSS (`#hello .lgo img:first-child`), so the COMPUTED height is right before the SVG has loaded, where `offsetHeight` is 0; the wordmark is `--lw` x about .175 tall */
+        const heightAt = (w: number) => Math.max(parseFloat(markEl ? getComputedStyle(markEl).height : "") || 44, w * 0.18);
+        let lw = Math.round(W * 0.6);
+        const room = headTop - GAP - (nb + 8);
+        if (heightAt(lw) > room) lw = Math.max(Math.round(lw * 0.55), Math.floor(room / 0.18));
+        lgo.style.setProperty("--lw", lw + "px");
+        top = Math.max(nb + 8 + heightAt(lw) / 2, headTop - GAP - heightAt(lw) / 2);
+      }
+      lgo.style.top = top + "px";
+      const r = lgo.getBoundingClientRect();
+      const w = lgoWord.getBoundingClientRect();
+      const k = navLogo.getBoundingClientRect();
+      LG = { x: r.left, y: r.top, w: r.width };
+      NL = { x: k.left, y: k.top, w: k.width };
+      frameEl()?.contentWindow?.postMessage(
+        { rd: "target", x: w.left, y: w.top + w.height / 2 - w.width * 0.024, w: w.width },
+        location.origin,
+      );
+    };
+
+    /* offsetTop ignores transforms, which the Who we are card carries while it rises */
+    const measure = () => {
+      const base = main.getBoundingClientRect().top + scrollY;
+      for (const id of SECTIONS) {
+        const e = root.querySelector<HTMLElement>("#" + id);
+        if (e) secs[id] = { e, t: base + e.offsetTop, h: e.offsetHeight };
+      }
+      whoUnits = whoPanels.map((o) => o.rows.map((r) => (r.firstElementChild as HTMLElement | null)?.offsetWidth || W));
+    };
+
+    const layout = () => {
+      W = innerWidth;
+      H = innerHeight;
+      ph = W <= 760;
+      root.style.setProperty("--H", H + "px");
+      lgoPos();
+      measure();
+      engine.resize();
+      dayOne?.size();
+    };
+
+    /* where to scroll to for a `data-to` link or a `#hash`: the top of the part, except the receipt and Day One, which are tall and pinned and read best late in their travel */
+    const jumpY = (to: string): number | null => {
+      const s = secs[to as SectionId];
+      if (!s) return null;
+      const k = to === "receipt" ? 0.9 : to === "join" ? 0.8 : 0;
+      return s.t + k * (s.h - H);
+    };
+    const scrollToPart = (to: string, instant: boolean) => {
+      const y = jumpY(to);
+      if (y === null) return false;
+      scrollTo({ top: y, behavior: !instant && !calm && Math.abs(y - scrollY) < H * 2.5 ? "smooth" : "instant" });
+      return true;
+    };
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element | null)?.closest<HTMLElement>("a[data-to]");
+      if (!a || !root.contains(a)) return;
+      if (jumpY(a.dataset.to ?? "") === null) return;
+      /* capture phase, and stopped here, so the router does not also run its own jump to the hash */
+      e.preventDefault();
+      e.stopPropagation();
+      if (a.closest("#menu")) root.querySelector<HTMLElement>("#mx")?.click();
+      scrollToPart(a.dataset.to ?? "", false);
+    };
+    root.addEventListener("click", onClick, true);
+    const onActive = () => {
+      lastActive = performance.now();
+    };
+    const ACTIVE = ["scroll", "keydown", "touchstart", "wheel", "pointermove", "pointerdown"] as const;
+    for (const ev of ACTIVE) addEventListener(ev, onActive, { passive: true });
+
+    const show = (id: SectionId, sy: number) => {
+      const s = secs[id];
+      return !!s && sy > s.t - H && sy < s.t + s.h;
+    };
+
+    const pillUnderNav = pillsUnderNav(root);
+    const scene = (f: SceneFrame): LightState | null => {
+      const { sy, t } = f;
+      let g: LightState | null = null;
+      const hs = secs.hello;
+      if (hs && show("hello", sy)) {
+        const p = (sy - hs.t) / (hs.h - H);
+        const z = io(P(p, 0.02, 0.9));
+        const R = f.ph ? 0.3 : 0.36;
+        const ry = f.ph ? -0.16 : -0.08;
+        if (f.lit) {
+          ft.style.opacity = String(1 - P(p, 0.04, 0.2));
+          ft.style.visibility = p > 0.22 ? "hidden" : "visible";
+        }
+        g = {
+          w: 1.12 * (1 - P(p, 0.92, 1.12)),
+          f: R * (1 + z * 3.4) + 0.012 * Math.sin(t * 0.9),
+          x: 0,
+          y: ry * (1 - z),
+          e: mix(0, R * (1 + z * 3.4) * 0.38, P(p, 0.15, 0.8)),
+          k: 0,
+          c: [1, 0.5, 0.2],
+          ax: 1,
+        };
+        for (const { e, k } of lines) {
+          const a = P(p, k[0], k[1]) * (1 - P(p, k[2], k[3]));
+          e.style.opacity = String(a);
+          e.style.visibility = a < 0.01 ? "hidden" : "visible";
+          e.style.translate = `0 ${(1 - P(p, k[0], k[1])) * 40 - P(p, k[2], k[3]) * 40}px`;
+        }
+      }
+      /* the Who we are card: it rises over the last screen of the hero, scaling up and squaring its corners */
+      const bl = secs.blurb;
+      if (bl && show("blurb", sy)) {
+        const r = c01((bl.t - sy) / H);
+        const radius = 44 * Math.min(1, r * 3);
+        bl.e.style.transform = `translateY(0) scale(${1 - 0.08 * out(r)})`;
+        bl.e.style.borderRadius = `${radius}px ${radius}px 0 0`;
+      }
+      /* the marquee strips slide against each other, on both marquees */
+      for (const id of ["mq1", "mq2"] as const) {
+        const mq = secs[id];
+        if (mq && show(id, sy)) {
+          const x = (sy - mq.t) * 0.5;
+          const [a, b] = [...mq.e.children].map((d) => d.firstElementChild as HTMLElement | null);
+          if (a) a.style.transform = `translateX(${-W * 0.4 - x}px)`;
+          if (b) b.style.transform = `translateX(${-W * 1.1 + x}px)`;
+        }
+      }
+      /* How it works: each line fills in once it is past 72% of the way up the screen */
+      if (show("how3", sy)) {
+        for (const l of how3Items) l.classList.toggle("on", l.getBoundingClientRect().top < H * 0.72);
+      }
+      /*
+       * Who it's for: four colour panels on one pinned screen. Each after the first opens as a circle
+       * out of the one before; the silhouette rises, the two giant rows slide against each other and
+       * the card fades in. `p` runs 0 to 3.55 across the section, so panel `i` is the whole screen
+       * from about `i + 0.42` and is gone at `i + 1.5` unless it is the last.
+       */
+      const wh = secs.who;
+      if (wh && show("who", sy)) {
+        const p = P(sy, wh.t, wh.t + wh.h - H) * 3.55;
+        whoPanels.forEach((o, i) => {
+          const a = i ? P(p, i - 0.12, i + 0.42) : 1;
+          const vis = a > 0 && (i === 3 || p < i + 1.5);
+          o.e.style.visibility = vis ? "visible" : "hidden";
+          if (!vis) return;
+          o.e.style.clipPath = i ? (a >= 1 ? "none" : `circle(${io(a) * 125}vmax at 50% ${f.ph ? 58 : 62}%)`) : "none";
+          const l = i ? P(p, i, i + 0.62) : P(sy, wh.t - H * 0.75, wh.t + H * 0.05);
+          const gone = P(p, i + 0.86, i + 1.4);
+          if (o.s) {
+            o.s.style.transform = `translate(-50%,${(1 - out(l)) * 78 - gone * 5}%) scale(${1 + gone * 0.1 + Math.max(0, p - i) * 0.03})`;
+          }
+          const m = (p - i) * W * 0.36 + (f.calm ? 0 : t * W * 0.02) + (sy - wh.t) * 0.25;
+          const [u0, u1] = whoUnits[i] ?? [W, W];
+          const [r0, r1] = o.rows;
+          if (r0) r0.style.transform = `translateX(${-whoRowShift(W * 0.08 + m, u0)}px)`;
+          if (r1) r1.style.transform = `translateX(${-whoRowShift(W * 0.95 - m, u1)}px)`;
+          if (o.c) o.c.style.opacity = String(P(l, 0.55, 0.95));
+        });
+      }
+      /* the calculator: the section darkens as it comes up, and its two giant words slide against each other */
+      const mo = secs.money;
+      if (mo && show("money", sy)) {
+        if (moneyDark) moneyDark.style.opacity = String(f.calm ? 1 : c01((H - (mo.t - sy)) / (H * 0.85)));
+        moneyWords.forEach((d, i) => {
+          d.style.transform = `translateX(${(i % 2 ? 1 : -1) * (sy - mo.t) * 0.16 - (i % 2 ? W * 0.3 : 0)}px)`;
+        });
+      }
+      /* the receipt slides out of its slot over the first three quarters of its travel */
+      const rs = secs.receipt;
+      if (rs && rc && show("receipt", sy)) {
+        const p = P(sy, rs.t, rs.t + rs.h - H);
+        rc.style.transform = `translateY(${-(1 - io(P(p, 0.02, 0.72))) * 101}%)`;
+      }
+      /*
+       * The attention clock. The part of the page across the middle of the screen is the one being
+       * paid attention to, unless the visitor has not touched anything for 30 seconds or the tab is
+       * hidden. The receipt, Day One and the footer are not parts of the page you can be said to read,
+       * so they count for nothing (the prototype's rule).
+       */
+      const mid = sy + H * 0.5;
+      let cur: string | null = null;
+      for (const id of SECTIONS) {
+        const s = secs[id];
+        if (s && mid >= s.t && mid < s.t + s.h) {
+          cur = id === "receipt" || id === "join" || id === "end" ? null : s.e.dataset.k || "RAAYDR";
+        }
+      }
+      const dt = Math.max(0, Math.min(0.1, (f.n - prevN) / 1000));
+      prevN = f.n;
+      if (open && !document.hidden && f.n - lastActive <= IDLE_AFTER_MS && cur) tally.add(cur, dt);
+      const text = mmss(tally.total());
+      const rsNear = !!rs && sy > rs.t - H * 1.2 && sy < rs.t + rs.h;
+      if (text !== clockText) {
+        clockText = text;
+        if (ct) ct.textContent = text;
+        if (rsNear) tally.publish();
+      } else if (rsNear && !nearReceipt) tally.publish();
+      nearReceipt = rsNear;
+      root.classList.toggle("rec", !!rs && sy > rs.t - H * 0.5);
+      /* the "What artists earn" pill shows once you are past the first screen, and steps aside over the calculator and the receipt */
+      if (cp) {
+        const inMoney = !!mo && sy > mo.t - H * 0.8 && sy < mo.t + mo.h;
+        cp.classList.toggle("o", open && sy > H * 0.5 && !inMoney && !(rs && sy > rs.t - H));
+      }
+      /* the nav turns to ink over the light Who it's for panels, and gets its bar over the dark sections that need one */
+      root.classList.toggle("lite", !!wh && sy + 42 > wh.t && sy + 42 < wh.t + wh.h);
+      root.classList.toggle(
+        "bar",
+        (["how3", "mq2", "money", "appb", "end"] as const).some((id) => {
+          const s = secs[id];
+          return !!s && sy + 10 > s.t && sy + 42 < s.t + s.h;
+        }) || pillUnderNav() || (!!bl && sy + 10 > bl.t),
+      );
+      /* Day One: the dots draw, and the light comes up behind them */
+      const jn = secs.join;
+      if (jn && show("join", sy)) {
+        dayOne?.draw(f.calm ? 3 : t);
+        const p = P(sy, jn.t - H * 0.8, jn.t + jn.h - H);
+        g = {
+          w: 0.98 * P(p, 0, 0.34),
+          f: mix(0.5, f.ph ? 0.62 : 0.8, p),
+          x: 0,
+          y: (f.ph ? 0.28 : 0.3) - 0.5,
+          e: mix(0.02, f.ph ? 0.17 : 0.235, io(P(p, 0.45, 1))),
+          k: 0,
+          c: [1, 1, 1],
+          ax: f.ph ? 1.1 : 0.86,
+        };
+      }
+      /* the logo flight: runs every frame, on the first 42% of a screen of scroll */
+      if (LG && NL) {
+        /* phones: the flight starts only on a real scroll, past 8px, so a toolbar resizing the viewport cannot start it (row 9147) */
+        const qq = c01(ph ? Math.max(sy - 8, 0) / (H * 0.42) : sy / (H * 0.42));
+        const qe = io(qq);
+        lgo.style.transform = `translate(${(NL.x - LG.x) * qe}px,${(NL.y - LG.y) * qe}px) scale(${1 + (NL.w / LG.w - 1) * qe})`;
+        lgo.style.visibility = qq >= 1 ? "hidden" : "";
+        root.classList.toggle("lgofly", qq < 1);
+      } else {
+        root.classList.remove("lgofly");
+      }
+      return g;
+    };
+
+    /* a solid section filling the screen hides the light, so skip drawing it */
+    const covered = (f: SceneFrame) =>
+      (["mq1", "how3", "who", "mq2", "money", "appb", "receipt", "cta", "end"] as const).some((id) => {
+        const s = secs[id];
+        return !!s && s.t <= f.sy && s.t + s.h >= f.sy + f.H;
+      });
+
+    const engine = createEngine({ canvas, host: { scene, covered }, still: q.has("still") });
+
+    const light = () => {
+      engine.light();
+      root.classList.add("lit");
+    };
+    const go = () => {
+      if (open) return;
+      light();
+      open = true;
+      engine.opened();
+      root.classList.add("on");
+      setOpening(false);
+      document.body.style.overflow = "";
+    };
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin !== location.origin) return;
+      if (e.data === "rd:bloom") light();
+      if (e.data === "rd:done") go();
+    };
+    addEventListener("message", onMessage);
+
+    const prevRestoration = history.scrollRestoration;
+    history.scrollRestoration = "manual";
+    layout();
+    let timer = 0;
+    if (skip) {
+      go();
+    } else {
+      scrollTo(0, 0);
+      document.body.style.overflow = "hidden";
+      timer = window.setTimeout(go, 9000);
+    }
+
+    let hashDone = false;
+    let lw = innerWidth;
+    const onResize = () => {
+      if (innerWidth === lw && ph) return;
+      lw = innerWidth;
+      layout();
+    };
+    addEventListener("resize", onResize);
+    const onFrameLoad = () => lgoPos();
+    frameEl()?.addEventListener("load", onFrameLoad);
+    void document.fonts.ready.then(() => {
+      layout();
+      if (hash && !hashDone) {
+        hashDone = true;
+        scrollToPart(hash, true);
+      }
+    });
+    addEventListener("load", measure);
+
+    return () => {
+      clearTimeout(timer);
+      removeEventListener("message", onMessage);
+      removeEventListener("resize", onResize);
+      removeEventListener("load", measure);
+      root.removeEventListener("click", onClick, true);
+      for (const ev of ACTIVE) removeEventListener(ev, onActive);
+      frameEl()?.removeEventListener("load", onFrameLoad);
+      document.body.style.overflow = "";
+      history.scrollRestoration = prevRestoration;
+      engine.destroy();
+      dayOne?.destroy();
+    };
+  }, [tally]);
+
+  return (
+    <div className="sv2 sv2a" ref={rootRef}>
+      <noscript>
+        <style>{`.sv2 #hello .in,.sv2 #nav{opacity:1}`}</style>
+      </noscript>
+      <canvas id="li" ref={canvasRef} aria-hidden="true" />
+      <div id="gn" aria-hidden="true" />
+      <SiteNav />
+      <div id="cp" ref={cpRef}>
+        <Link href="/#money" data-to="money" aria-label="See what artists earn. Open the calculator">
+          <i />
+          <em className="l1">What artists earn</em>
+          <em className="l2">Artist pay</em> <span aria-hidden="true">→</span>
+        </Link>
+        <button
+          type="button"
+          aria-label="Hide this"
+          onClick={() => {
+            cpRef.current?.classList.add("x");
+            try {
+              sessionStorage.setItem("rd-cp-x", "1");
+            } catch {
+              /* storage can be refused; the pill is hidden for this visit either way */
+            }
+          }}
+        >
+          ×
+        </button>
+      </div>
+      <Link id="clk" href="/#receipt" data-to="receipt" aria-label="Your attention so far. See your receipt">
+        <i aria-hidden="true">
+          <u />
+          <u />
+          <u />
+          <u />
+        </i>
+        <span>
+          <b ref={ctRef}>0:00</b> of your attention
+        </span>
+      </Link>
+      <main>
+        <section id="hello" data-k="RAAYDR" aria-label="RAAYDR">
+          <div className="pin">
+            <div className="ft in">
+              <h1>Attention pays.</h1>
+              <p>
+                Music streaming where your subscription goes to the artists you play. The more you listen, the
+                closer you get.
+              </p>
+              <div className="bts">
+                <Link className="sbtn bone" href="/#join" data-to="join">
+                  Sign up now
+                </Link>
+                <Link className="sbtn gl" href="/#appb" data-to="appb">
+                  Get the app
+                </Link>
+              </div>
+              <small>From £{PRICING.dayOne.toFixed(2)} a month. Cancel whenever you like.</small>
+            </div>
+            <div className="lgo" aria-label="RAAYDR">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="m" src="/site-v2/img/mark.svg" alt="" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="w" src="/site-v2/img/word.svg" alt="RAAYDR" />
+            </div>
+            {HELLO_FX.map((l) => (
+              <div className="ln" key={l.text} data-a={l.k.join(",")}>
+                {l.text}
+              </div>
+            ))}
+          </div>
+        </section>
+        <WhoWeAre />
+        <Marquee id="mq1" rows={MARQUEE_ONE} />
+        <HowItWorks />
+        <WhoItsFor />
+        <Marquee id="mq2" rows={MARQUEE_TWO} />
+        <Calculator />
+        <Pocket />
+        <Receipt tally={tally} />
+        <HomeJoin />
+        <JoinBand />
+        <AudienceEnd faq={faqData.home} />
+      </main>
+      {opening && <iframe id="op" src="/site-v2/opening.html" title="RAAYDR opening" />}
+    </div>
+  );
+}

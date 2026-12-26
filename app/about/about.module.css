@@ -114,3 +114,13 @@
   max-width: 62ch;
   margin: clamp(40px, 5vw, 64px) 0;
 }
+
+/* From 1100px the three paragraphs sit side by side, in the same order, so the page uses its width instead of
+   a 62ch strip with the rest empty (site v2, row 9077). On a phone and a tablet they stack as before. */
+@media (min-width: 1100px) {
+  .body {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(28px, 3.4vw, 56px);
+    max-width: none;
+  }
+}

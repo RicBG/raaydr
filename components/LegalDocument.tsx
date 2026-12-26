@@ -1,10 +1,13 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import PageSpectraNoise from "@/components/PageSpectraNoise";
 import type { Inline, LegalDoc } from "@/lib/legal";
 import styles from "./LegalDocument.module.css";
 
 /*
+ * One layout for all four legal pages and the help page, in the new look (site v2, row 9077): the page ground is
+ * the plain bone of the rest of the new site, where it used to carry an audience coloured WebGL wave. The words,
+ * the contents list and the order are unchanged.
+ *
  * One layout for all four legal pages. On a phone it is a single reading
  * column. From 1024px it uses the width on purpose: a sticky contents list on
  * the left (every section, one tap away) and the text on the right at a
@@ -60,24 +63,18 @@ function renderInline(nodes: Inline[], keyPrefix = ""): ReactNode[] {
 export default function LegalDocument({
   doc,
   current,
-  audience = "producers",
   eyebrow = "Legal",
   showLegalLinks = true,
 }: {
   doc: LegalDoc;
   current: string;
-  audience?: "artists" | "listeners" | "producers" | "tastemakers";
   /** The small word above the title. "Legal" for the four policies; the help page says "Help". */
   eyebrow?: string;
   /** The help page lists its own policies in the text, so it does not repeat them beside it. */
   showLegalLinks?: boolean;
 }) {
   return (
-    <main className={styles.page}>
-      <div className={styles.noiseBg}>
-        <PageSpectraNoise audience={audience} />
-      </div>
-
+    <main className={`v2p ${styles.page}`}>
       <div className={`container ${styles.content}`}>
         <p className="eyebrow">{eyebrow}</p>
         <h1 className={`display-section ${styles.title}`}>{doc.title}</h1>

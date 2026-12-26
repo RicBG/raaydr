@@ -15,7 +15,15 @@
 // has to reproduce from the rate model.
 
 import { DAY_ONE_TERMS } from "./dayOneTerms";
-import { CANONICAL, PRICING, SPLIT } from "./raaydrRates";
+import { CANONICAL, FOUNDING_COHORTS, PRICING, SPLIT } from "./raaydrRates";
+
+/**
+ * Row 9275: the artist and listener pages never name a rival service. `CANONICAL.claim` is pinned word for word by
+ * `calculator.test.ts` and mirrors the platform's rates, so it is not edited; the one place it says "from Spotify" is
+ * reworded here, so the figures and their denominator still come from the one source. If the claim's wording ever
+ * changes and this no longer matches, `audienceFaq.test.tsx` fails on the word.
+ */
+const withoutRival = (text: string) => text.replace("from Spotify", "elsewhere");
 
 export type FaqItem = {
   question: string;
@@ -48,7 +56,7 @@ export const faqData: Record<FaqPageKey, FaqItem[]> = {
     },
     {
       question: "What's the Day One offer?",
-      answer: `The first ${PRICING.dayOneCap} listeners are the Day Ones. They get RAAYDR at ${DAY_ONE_TERMS.they}, against the standard £${PRICING.standard}. The first 100 artists, 100 producers and songwriters, and 25 tastemakers get RAAYDR+ free forever.`,
+      answer: `The first ${PRICING.dayOneCap} listeners are the Day Ones. They get RAAYDR at ${DAY_ONE_TERMS.they}, against the standard £${PRICING.standard}. The first ${FOUNDING_COHORTS.artists} artists, ${FOUNDING_COHORTS.producersAndSongwriters} producers and songwriters, and ${FOUNDING_COHORTS.tastemakers} tastemakers get RAAYDR+ free forever.`,
     },
     {
       question: "Where is RAAYDR available?",
@@ -99,9 +107,9 @@ export const faqData: Record<FaqPageKey, FaqItem[]> = {
         "55% of every subscription, after tax, publishing royalties and card fees. Your share of that comes from how much of each fan's listening time you hold, so a fan who plays you constantly is worth more to you than one who plays you occasionally. Use the calculator to see what your own audience would look like.",
     },
     {
-      question: "How is this different from Spotify?",
+      question: "How is this different from other streaming apps?",
       answer:
-        `On Spotify your earnings come from a global pool, so your fans' money gets averaged out across everyone. On RAAYDR your fans' money goes to you, in proportion to how much of their listening you hold. ${CANONICAL.claim} That is ${CANONICAL.denominator}`,
+        `Elsewhere your earnings come from a global pool, so your fans' money gets averaged out across everyone. On RAAYDR your fans' money goes to you, in proportion to how much of their listening you hold. ${withoutRival(CANONICAL.claim)} That is ${CANONICAL.denominator}`,
     },
     {
       question: 'What counts as "attention share"?',
@@ -215,7 +223,7 @@ export const faqData: Record<FaqPageKey, FaqItem[]> = {
 
   listeners: [
     {
-      question: "Why would I pay for RAAYDR instead of Spotify or Apple Music?",
+      question: "Why pay for RAAYDR when I already have a streaming app?",
       answer:
         "Same idea, streaming your music, except your subscription goes directly to the artists you actually listen to, in proportion to how much you listen to them. If you want your money to matter to the artists you love, this is a more direct way to do it.",
     },

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import ReferralCalculator from "@/components/sections/ReferralCalculator";
+import ReferralBlock from "@/components/site-v2/shared/ReferralBlock";
 import FaqAccordion from "@/components/FaqAccordion";
 import type { FaqItem } from "@/lib/faqData";
 import { pageMetadata } from "@/lib/seo";
+import PageJoin from "@/components/site-v2/shared/PageJoin";
 import {
   REFERRAL_PAID_FROM,
   SIGN_OFF_LADDER,
@@ -47,7 +48,7 @@ const FAQ: FaqItem[] = [
 
 export default function ReferralCalculatorPage() {
   return (
-    <main className={styles.page}>
+    <main className={`v2p ${styles.page}`}>
       <header className={`container ${styles.header}`}>
         <p className="eyebrow">Free tool</p>
         <h1 className={`display-section ${styles.title}`}>Referral calculator</h1>
@@ -60,11 +61,9 @@ export default function ReferralCalculatorPage() {
         </p>
       </header>
 
-      <section className={styles.calc} id="calculator">
-        <div className="container">
-          <ReferralCalculator />
-        </div>
-      </section>
+      <ReferralBlock />
+
+      <PageJoin source="site-v2-tools-referral-calculator" role="Artist" />
 
       <section className={`container ${styles.more}`}>
         <h2 className={styles.moreHeading}>At a glance</h2>

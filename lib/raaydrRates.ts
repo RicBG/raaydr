@@ -215,6 +215,20 @@ export const ATTENTION_PRESETS = [
 export const ATTENTION_DEFAULT = 20;
 
 /**
+ * The attention levels of the NEW home page calculator (site v2, prototype v0.21, row 8818):
+ * "Now and then", "Regularly" and "On repeat". They are not ATTENTION_PRESETS above, which belong to
+ * the calculator on /artists, and they do not move ATTENTION_DEFAULT: CANONICAL's claim ("a fifth")
+ * is stated at 20 and stays there unless Riz rules otherwise (Codey, row 8812, flag 1).
+ *
+ * Money on these levels rounds DOWN to the penny with floorToPence, never with Math.round
+ * (economics doc §3). At the standard rate that makes the per fan figures 0.35, 1.06 and 2.13, never
+ * 0.36, 1.07 and 2.14.
+ */
+export const SITE_ATTENTION_NOW_AND_THEN = 10;
+export const SITE_ATTENTION_REGULARLY = 30;
+export const SITE_ATTENTION_ON_REPEAT = 60;
+
+/**
  * Spotify comparison anchors.
  *
  * `perStream` is the only observed number on this side of any comparison: it
@@ -515,7 +529,7 @@ export const MODELLED_SHARE_NOTE = {
 export const FOUNDING_COHORTS = {
   artists: 100,
   producersAndSongwriters: 100,
-  tastemakers: 25,
+  tastemakers: 100,
 } as const;
 
 export const PAYOUT = {
