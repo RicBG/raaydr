@@ -4,7 +4,7 @@ import styles from "@/app/about/about.module.css";
 /*
  * THE RIGHT SIDE OF THE ABOUT HEAD (row 9320 fix 2, Riz check at 1440: "text left, only a tape strip on the right"). One designed
  * object in the site's own language, not a filler: the split as a slip tucked into a tape case. A cream card, the tape ink,
- * mono small caps, and the hand-torn tape piece the page head already carries (`.ph2t`) holding it down. The three lines are
+ * mono small caps, on a dark page (row 9331: no tape strip, the J-card itself stays). The three lines are
  * the page's own paragraph two, drawn: the artists' share, the tastemakers' ring fenced share, and ours, as bars in proportion.
  *
  * NO NUMBER IS TYPED HERE. Every figure is read from `SPLIT` in `lib/raaydrRates`, the same source the paragraph below it reads, so the card and
@@ -20,7 +20,6 @@ const ROWS = [
 export default function AboutSplitCard() {
   return (
     <figure className={styles.slip}>
-      <span className={styles.slipTape} aria-hidden="true" />
       <figcaption className={styles.slipKicker}>
         <em aria-hidden="true">//</em> The split, in public
       </figcaption>

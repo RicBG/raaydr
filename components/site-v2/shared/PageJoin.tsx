@@ -30,8 +30,6 @@ export default function PageJoin({
         <p>{body}</p>
       </div>
       <div className="pjf">
-        <span className="pjx a" aria-hidden="true" />
-        <span className="pjx b" aria-hidden="true" />
         <WaitlistForm variant="closing" defaultRole={role} source={source} theme="dark" />
       </div>
     </section>

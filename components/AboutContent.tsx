@@ -57,7 +57,6 @@ export default function AboutContent() {
     <main className={`v2p ${styles.page}`}>
       <section className={styles.content}>
         <div className="container" style={{ position: "relative" }}>
-          <span className="ph2t" aria-hidden="true" />
           <div className={styles.head}>
             <div className={styles.headText}>
               <p className="ph2e">

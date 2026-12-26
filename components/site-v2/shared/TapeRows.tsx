@@ -4,12 +4,12 @@ import type { CSSProperties } from "react";
 import { useOnce } from "../audience/motion";
 
 /*
- * TAPE ROWS: the short "what you get / what you do / what changes" lists, as strips of masking tape stuck down the left
- * with the explanation beside them (rows 9250 and 9267 point 3: the plain list rows "read as AI"). One component for every
+ * TAPE ROWS: the short "what you get / what you do / what changes" lists, as a term on the left
+ * with the explanation beside it (the tape strip behind each term came off in row 9331) (rows 9250 and 9267 point 3: the plain list rows "read as AI"). One component for every
  * audience page, so the five pages cannot drift. Styles are the `.tr` block in `audience.css`.
  *
- * Every row is drawn finished by the server; script only arms the strips to peel on as the list scrolls in, and reduced
- * motion leaves them stuck down. The markup stays a description list so a screen reader still hears term and detail.
+ * Every row is drawn finished by the server; script only arms the rows to slide in as the list scrolls in, and reduced
+ * motion leaves them in place. The markup stays a description list so a screen reader still hears term and detail.
  */
 
 const style = (vars: Record<string, string | number>) => vars as CSSProperties;

@@ -170,18 +170,6 @@
   }
 }
 
-.slipTape {
-  position: absolute;
-  top: -16px;
-  left: 50%;
-  width: 120px;
-  height: 32px;
-  transform: translateX(-50%) rotate(3deg);
-  background: linear-gradient(180deg, #eadfb9, #e2d4a6);
-  box-shadow: 0 4px 10px rgba(21, 21, 26, 0.18);
-  clip-path: polygon(0 0, 100% 0, 98% 25%, 100% 50%, 98% 75%, 100% 100%, 0 100%, 2% 75%, 0 50%, 2% 25%);
-}
-
 .slipKicker {
   font: 12px/1.4 var(--font-mono);
   letter-spacing: 0.16em;

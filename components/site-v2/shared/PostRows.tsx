@@ -5,7 +5,7 @@ import { formatDate, isRemoteImage, type PostMeta } from "@/lib/pulse";
 
 /*
  * THE POST LIST (row 9257, The Pulse): a ruled list instead of a grid of identical rounded cards. Each post is a row: its date and
- * reading time in mono, its title big, its description, and its hero image stuck on with tape and tilted a little. The same
+ * reading time in mono, its title big, its description, and its hero image, tilted a little (no tape, row 9331). The same
  * component draws the index and "More from The Pulse" under a post. Every post keeps its hero image, its slug and its link;
  * the images are decorative here (the title carries the meaning), as they were on the cards.
  */

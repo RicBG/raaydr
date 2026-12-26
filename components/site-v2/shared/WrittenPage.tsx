@@ -5,7 +5,7 @@ import { useOnce } from "../audience/motion";
 
 /*
  * THE WRITTEN PAGE: one component, used wherever the site makes a set of promises or states a short list of rules
- * (rows 9250 point 5 and 9267 point 3; Ric on 26 December: "the boxes feel very AI"). A sheet of paper held up by tape,
+ * (rows 9250 point 5 and 9267 point 3; Ric on 26 December: "the boxes feel very AI"). A sheet of paper (the tape that held it up came off, row 9331),
  * a stamp on each ruled line, a marker line under each title in its own colour, and, if the page wants one, a signature.
  * It replaces a row of identical rounded cards.
  *
@@ -45,8 +45,6 @@ export default function WrittenPage({
     <section id={id} className="solid wp" aria-labelledby={headingId}>
       <h2 id={headingId}>{heading}</h2>
       <div className="pg" ref={ref}>
-        <span className="tpa a" aria-hidden="true" />
-        <span className="tpa b" aria-hidden="true" />
         <p className="pk" aria-hidden="true">
           <em>//</em> {kicker}
         </p>

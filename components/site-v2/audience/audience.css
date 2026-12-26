@@ -125,7 +125,6 @@
 .sv2a main #ex h2{font-size:clamp(52px,7.4vw,140px);line-height:.92;letter-spacing:-.04em}
 .sv2a main #ex p{font-size:clamp(18px,1.5vw,22px);font-weight:500;max-width:24em}
 .sv2a main #ex .sp{background:#15151a;color:#f5f2ec;border-radius:28px;padding:44px 38px 34px;transform:rotate(-1.6deg);box-shadow:0 40px 100px rgba(0,0,0,.35);max-width:680px}
-.sv2a main #ex .sp::before{background:#f5f2ec;opacity:.9}
 .sv2a main #ex .r{border-bottom:2px dashed rgba(245,242,236,.16)}
 .sv2a main #ex .r span{opacity:.75}
 .sv2a main #ex .r b{font-size:clamp(40px,4.6vw,78px)}
@@ -164,7 +163,6 @@
 .sv2a #ex h2{font-size:clamp(44px,6.2vw,112px)}
 .sv2a #ex p{margin-top:22px;max-width:27em}
 .sv2a #ex .sp{background:#fffdf6;padding:44px 34px 34px;transform:rotate(1.6deg);box-shadow:0 30px 70px rgba(40,30,10,.2);position:relative;max-width:640px}
-.sv2a #ex .sp::before{content:"";position:absolute;left:50%;top:-16px;width:110px;height:34px;margin-left:-55px;background:var(--c);opacity:.85;transform:rotate(-2deg)}
 .sv2a #ex .r{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:14px 0;border-bottom:2px dashed rgba(21,21,26,.2)}
 .sv2a #ex .r:last-of-type{border:0}
 .sv2a #ex .r b{flex:none;font:600 clamp(40px,5.2vw,88px)/.95 Clash;letter-spacing:-.05em}
@@ -410,17 +408,16 @@ body:has(.sv2a:not(.sv2p)) :is(header,footer):not(.sv2a *){display:none!importan
 @media(max-width:760px){.sv2a.sv2u main #ex .rc{transform:none}}
 
 /* ---- TAPE ROWS (shared: every audience page's "what you get / what you do / what changes" list; rows 9250 and 9267 point 3) ----
-   A strip of masking tape stuck down on the left, the explanation beside it. The tape is the same torn-edged strip as the
-   pinboard on /artists. The colour is the page's own (`--c`), used for the numbering and the marker line under each strip. */
+   The term on the left, the explanation beside it. No tape strip (row 9331: every tape strip came off sitewide); the term is plain
+   type on the black, with the marker line under it. The colour is the page's own (`--c`), used for the numbering and the marker line under each strip. */
 .sv2a .tr{background:#0b0a10;z-index:5;padding:clamp(90px,10vw,160px) var(--pad)}
 .sv2a.sv2u .tr{padding-block:var(--sec-y);padding-inline:var(--sec-x)}
 .sv2a .tr h2{font-size:clamp(44px,6.2vw,112px);max-width:10em;margin-bottom:clamp(34px,4vw,64px)}
 .sv2a.sv2u .tr h2{font-size:clamp(2.25rem,5.2vw,4.25rem);line-height:.98;letter-spacing:-.02em;max-width:16ch;margin-bottom:clamp(32px,4vw,56px)}
 .sv2a .tr dl{margin:0;display:grid;gap:clamp(18px,2.4vw,30px)}
 .sv2a .tr dl>div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr);gap:12px clamp(24px,5vw,80px);align-items:center}
-.sv2a .tr dt{position:relative;isolation:isolate;justify-self:start;max-width:100%;transform:rotate(var(--r,0deg));padding:.62em 1.5em .7em;font:600 clamp(1.35rem,2.4vw,2.1rem)/1.05 Clash;letter-spacing:-.035em;color:var(--ink);filter:drop-shadow(0 10px 16px rgba(0,0,0,.45))}
-.sv2a .tr dt::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#eadfb9,#e2d4a6);clip-path:polygon(0 0,100% 0,98.6% 14%,100% 28%,98.6% 42%,100% 57%,98.6% 71%,100% 86%,99% 100%,0 100%,1.4% 86%,0 71%,1.4% 57%,0 42%,1.4% 28%,0 14%)}
-.sv2a .tr dt i{display:block;margin-bottom:.35em;font:11px/1 SpaceM,monospace;font-style:normal;letter-spacing:.16em;color:color-mix(in srgb,var(--c) 55%,#15151a)}
+.sv2a .tr dt{position:relative;justify-self:start;max-width:100%;padding:0;font:600 clamp(1.35rem,2.4vw,2.1rem)/1.05 Clash;letter-spacing:-.035em;color:#f5f2ec}
+.sv2a .tr dt i{display:block;margin-bottom:.45em;font:11px/1 SpaceM,monospace;font-style:normal;letter-spacing:.16em;color:var(--c)}
 .sv2a .tr dt span{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--c) 62%,transparent) 62% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .sv2a .tr dd{margin:0;font-size:clamp(17px,1.4vw,22px);line-height:1.5;max-width:34em;color:#dcd8e2}
 .sv2a.sv2u .tr dd{font-size:16.5px;line-height:1.55;max-width:44ch}
@@ -629,8 +626,6 @@ body:has(.sv2a:not(.sv2p)) :is(header,footer):not(.sv2a *){display:none!importan
 /* 5. the pledges: one signed page */
 .sv2a .wp .pg{position:relative;margin-top:clamp(36px,4.4vw,60px);padding:clamp(40px,4.4vw,64px) clamp(22px,4.4vw,72px) clamp(26px,3vw,40px);background:#f5f2ec;color:var(--ink);border-radius:4px;transform:rotate(-.6deg);box-shadow:0 40px 90px rgba(0,0,0,.55)}
 .sv2a .wp .pg::after{content:"";position:absolute;inset:0;border-radius:inherit;background:url(/textures/grain-tile-alpha.png);background-size:512px;opacity:.07;pointer-events:none}
-.sv2a .wp .tpa{position:absolute;top:-16px;width:128px;height:36px;background:rgba(234,223,185,.92);box-shadow:0 4px 10px rgba(0,0,0,.25);z-index:1}
-.sv2a .wp .tpa.a{left:7%;transform:rotate(-4deg)}.sv2a .wp .tpa.b{right:7%;transform:rotate(3deg)}
 .sv2a .wp .pk{color:rgba(21,21,26,.7);margin-bottom:6px}
 .sv2a .wp ol{list-style:none;margin:0;padding:0;position:relative;z-index:1}
 .sv2a.sv2u .wp .pc{position:relative;display:grid;grid-template-columns:minmax(7.5rem,.42fr) minmax(0,1.1fr) minmax(0,1.5fr);gap:10px clamp(18px,3vw,48px);align-items:start;padding:26px 0;border-radius:0;background:none;border-top:1.5px dashed rgba(21,21,26,.3);transition:none}
