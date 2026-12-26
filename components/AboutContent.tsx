@@ -11,6 +11,7 @@ import { siteConfig } from "@/lib/siteConfig";
 import { useMaskedReveal } from "@/lib/useMaskedReveal";
 import { useReveal } from "@/lib/useReveal";
 import PageJoin from "@/components/site-v2/shared/PageJoin";
+import AboutSplitCard from "@/components/AboutSplitCard";
 import styles from "@/app/about/about.module.css";
 
 /**
@@ -57,21 +58,26 @@ export default function AboutContent() {
       <section className={styles.content}>
         <div className="container" style={{ position: "relative" }}>
           <span className="ph2t" aria-hidden="true" />
-          <p className="ph2e">
-            <em aria-hidden="true">//</em> About
-          </p>
-          <h1 ref={titleRef} className={`display-section ${styles.title}`}>
-            Built for the culture. Owned by the community.
-          </h1>
+          <div className={styles.head}>
+            <div className={styles.headText}>
+              <p className="ph2e">
+                <em aria-hidden="true">//</em> About
+              </p>
+              <h1 ref={titleRef} className={`display-section ${styles.title}`}>
+                Built for the culture. Owned by the community.
+              </h1>
 
-          {/* The attitude paragraph now leads, immediately after the hero. */}
-          <div ref={leadRef} className={styles.lead}>
-            <p data-reveal>
-              RAAYDR is built by people who make music, produce music, and spend
-              too much money going to see it live. If the last decade of
-              streaming worked for you, this platform isn&rsquo;t for you. If it
-              didn&rsquo;t, welcome.
-            </p>
+              {/* The attitude paragraph now leads, immediately after the hero. */}
+              <div ref={leadRef} className={styles.lead}>
+                <p data-reveal>
+                  RAAYDR is built by people who make music, produce music, and spend
+                  too much money going to see it live. If the last decade of
+                  streaming worked for you, this platform isn&rsquo;t for you. If it
+                  didn&rsquo;t, welcome.
+                </p>
+              </div>
+            </div>
+            <AboutSplitCard />
           </div>
         </div>
       </section>

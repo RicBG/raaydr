@@ -1,18 +1,20 @@
 import type { Block } from "@/lib/pulse";
 import { renderInline } from "./inline";
 import styles from "./Article.module.css";
+import { headingIds } from "./toc";
 
 // Renders the parsed Markdown block tree for a single post. Tables are a
 // first-class feature of these posts, so they get a horizontal-scroll wrapper
 // and mono small-caps headers; the single dashboard image renders full width.
 export default function PostBody({ blocks }: { blocks: Block[] }) {
+  const ids = headingIds(blocks);
   return (
     <>
       {blocks.map((block, i) => {
         switch (block.type) {
           case "heading":
             return (
-              <h2 key={i} className={styles.h2}>
+              <h2 key={i} id={ids.get(i)?.id} className={styles.h2}>
                 {renderInline(block.text, `h${i}`)}
               </h2>
             );

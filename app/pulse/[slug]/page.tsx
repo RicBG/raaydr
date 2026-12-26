@@ -15,6 +15,8 @@ import { SITE_URL } from "@/lib/site";
 import PostBody from "@/components/pulse/PostBody";
 import Faq from "@/components/pulse/Faq";
 import PulseCta from "@/components/pulse/PulseCta";
+import PostRail from "@/components/pulse/PostRail";
+import { tocItems } from "@/components/pulse/toc";
 import PostRows from "@/components/site-v2/shared/PostRows";
 import PageJoin from "@/components/site-v2/shared/PageJoin";
 import { joinRoleForPost } from "@/components/site-v2/shared/joinRole";
@@ -183,11 +185,20 @@ export default async function PulsePost({
           </figure>
         )}
 
-        <div className={styles.body}>
-          <PostBody blocks={post.blocks} />
-          <Faq items={post.faq} />
-          {post.note && <p className={article.note}>{post.note}</p>}
-          <PulseCta slug={post.slug} />
+        <div className={styles.read}>
+          <div className={styles.body}>
+            <PostBody blocks={post.blocks} />
+            <Faq items={post.faq} />
+            {post.note && <p className={article.note}>{post.note}</p>}
+            <PulseCta slug={post.slug} />
+          </div>
+          <PostRail
+            slug={post.slug}
+            title={post.title}
+            url={url}
+            toc={tocItems(post.blocks)}
+            role={joinRoleForPost(post.slug)}
+          />
         </div>
       </article>
 
