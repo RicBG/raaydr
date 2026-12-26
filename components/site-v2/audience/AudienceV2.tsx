@@ -496,7 +496,22 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
         {/* ROW 9235: the earnings calculator sits between the top form and the details, on the artist page only */}
         {audience.key === "artists" && <Calculator variant="artist" />}
 
-        <TapeRows id="fx" heading={audience.fx.heading} items={audience.fx.items} />
+        {/* ROW 9303 item 7: /artists keeps the plain details list Ric approved (as it was before row 9282); the other four pages draw tape rows */}
+        {audience.key === "artists" ? (
+          <section id="fx" className="solid" aria-label="Details">
+            <h2>{audience.fx.heading}</h2>
+            <dl>
+              {audience.fx.items.map(([term, detail]) => (
+                <div key={term}>
+                  <dt>{term}</dt>
+                  <dd>{detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        ) : (
+          <TapeRows id="fx" heading={audience.fx.heading} items={audience.fx.items} />
+        )}
 
         {/* ROW 9237: live's three numbered points and "No one can buy their way onto your list", tastemaker page only */}
         {audience.key === "tastemakers" && (

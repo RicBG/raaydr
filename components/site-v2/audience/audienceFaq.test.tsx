@@ -46,8 +46,8 @@ describe("each page's own FAQ set (row 9194)", () => {
     });
   }
 
-  it("names no rival service on the artist or listener pages, in the page or in its JSON-LD (row 9275)", () => {
-    for (const key of ["artists", "listeners"] as const) {
+  it("names no rival service on the home, artist or listener pages, in the page or in its JSON-LD (rows 9275, 9303)", () => {
+    for (const key of ["home", "artists", "listeners"] as const) {
       const { html } = render(key);
       expect(html.toLowerCase()).not.toContain("spotify");
     }

@@ -43,12 +43,12 @@ export const faqData: Record<FaqPageKey, FaqItem[]> = {
     {
       question: "What is RAAYDR?",
       answer:
-        "RAAYDR is a new music streaming platform built to pay artists, songwriters, producers and tastemakers based on real listener attention, not just play counts. Spotify pays for streams. RAAYDR pays for attention.",
+        "RAAYDR is a new music streaming platform built to pay artists, songwriters, producers and tastemakers based on real listener attention, not just play counts. Other services pay for streams. RAAYDR pays for attention.",
     },
     {
-      question: "How is RAAYDR different from Spotify or Apple Music?",
+      question: "How is RAAYDR different from other streaming apps?",
       answer:
-        `On Spotify your money goes into a global pool and gets averaged out across everyone. On RAAYDR your subscription goes to the artists you actually listen to, in proportion to how much of your listening each one holds. ${CANONICAL.claim} That is ${CANONICAL.denominator}`,
+        `On most streaming services your money goes into a global pool and gets averaged out across everyone. On RAAYDR your subscription goes to the artists you actually listen to, in proportion to how much of your listening each one holds. ${withoutRival(CANONICAL.claim)} That is ${CANONICAL.denominator}`,
     },
     {
       question: "Is RAAYDR live yet?",

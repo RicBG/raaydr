@@ -52,7 +52,7 @@ Artists are paid monthly via Stripe, with a £25 minimum payout threshold.
 | Day One listener, first 100 | £6.99/month | The price is theirs for good, and so are the Day One tape and number |
 | Standard listener | £9.99/month | After the Day One cohort fills |
 | RAAYDR+ (creator roles) | £3.99/month | Role-specific dashboards and tools |
-| Day One creators | Free RAAYDR+ forever | First 100 artists, 100 producers/songwriters, 25 tastemakers |
+| Day One creators | Free RAAYDR+ forever | First 100 artists, 100 producers/songwriters, 100 tastemakers |
 
 ## Is RAAYDR live?
 

@@ -9,9 +9,15 @@ import { pageMetadata } from "@/lib/seo";
  */
 const audience = AUDIENCES.producers;
 
+/*
+ * Row 9303 item 6: `/producers` is where the old `/producers-songwriters` page now lives (308), so it carries that
+ * page's title and meta description word for word, as they were before site v2 (`7b1df70^`). The on-page copy
+ * still comes from `audienceData.ts`; only the search listing is kept.
+ */
 export const metadata: Metadata = pageMetadata({
-  title: "Get Paid Your Split Every Month: RAAYDR for Producers",
-  description: audience.description,
+  title: "Royalty Splits for Producers and Songwriters | RAAYDR",
+  description:
+    "The split is built in, not begged for. When a record you helped make earns, your share arrives automatically.",
   path: audience.route,
 });
 

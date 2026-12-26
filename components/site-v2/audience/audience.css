@@ -153,6 +153,12 @@
 @media(max-width:860px){.sv2a #end .cols{grid-template-columns:1fr 1fr}}
 .sv2a #fx{background:#0b0a10;z-index:5;padding:clamp(90px,10vw,160px) var(--pad)}
 .sv2a #fx h2{font-size:clamp(44px,6.2vw,112px);max-width:10em;margin-bottom:clamp(34px,4vw,64px)}
+/* ROW 9303 item 7: the plain details list, back on /artists only (the other four pages are `.tr` tape rows) */
+.sv2a #fx:not(.tr) dl{margin:0}
+.sv2a #fx:not(.tr) dl>div{display:grid;grid-template-columns:1fr 1.15fr;gap:8px 5vw;padding:26px 0;border-top:1px solid rgba(255,255,255,.22);align-items:baseline}
+.sv2a #fx:not(.tr) dt{font:600 clamp(26px,2.9vw,48px)/1.02 Clash;letter-spacing:-.035em}
+.sv2a #fx:not(.tr) dd{margin:0;font-size:clamp(17px,1.4vw,23px);line-height:1.45;max-width:31em;color:#dcd8e2}
+@media(max-width:760px){.sv2a #fx:not(.tr) dl>div{grid-template-columns:1fr;padding:22px 0}}
 .sv2a #ex{z-index:5;background:#e9e4d9;color:var(--ink);padding:clamp(90px,10vw,160px) var(--pad);overflow:hidden}
 .sv2a #ex .g{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
 .sv2a #ex h2{font-size:clamp(44px,6.2vw,112px)}
@@ -282,6 +288,9 @@ body:has(.sv2a:not(.sv2p)) :is(header,footer):not(.sv2a *){display:none!importan
 .sv2a.sv2u #fx h2,.sv2a.sv2u #power h2,.sv2a.sv2u main #ex h2,.sv2a.sv2u #join h2{font-size:clamp(2.25rem,5.2vw,4.25rem);line-height:.98;letter-spacing:-.02em}
 .sv2a.sv2u #join h2.lg{font-size:clamp(2rem,4.4vw,3.5rem)}
 .sv2a.sv2u #fx h2{max-width:16ch;margin-bottom:clamp(32px,4vw,56px)}
+.sv2a.sv2u #fx:not(.tr) dl>div{padding:22px 0}
+.sv2a.sv2u #fx:not(.tr) dt{font-size:clamp(1.3rem,2.2vw,1.8rem);line-height:1.1}
+.sv2a.sv2u #fx:not(.tr) dd{font-size:16px;line-height:1.55;max-width:44ch}
 .sv2a.sv2u #power p,.sv2a.sv2u main #ex p,.sv2a.sv2u #join .pr{font-size:clamp(1.05rem,1.7vw,1.25rem);line-height:1.6;max-width:52ch}
 .sv2a.sv2u #power .g,.sv2a.sv2u #ex .g{gap:clamp(32px,5vw,80px)}
 .sv2a.sv2u #power .sbtn{margin-top:24px}

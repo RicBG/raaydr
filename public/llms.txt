@@ -10,9 +10,9 @@ an artist holds is the portion of that listener's subscription the artist
 earns. There is no global pool and no per-stream rate.
 
 The split, in one sentence: 55% of every subscription, after tax, publishing
-royalties and card fees, goes to artists. Up to 15% of the same subscription,
+royalties and card fees, goes to artists. Up to 10% of the same subscription,
 after the same deductions, is ring fenced for tastemakers, and whatever the
-tastemaker fund does not pay out goes to artists. RAAYDR keeps 30%.
+tastemaker fund does not pay out goes to artists. RAAYDR keeps 35%.
 
 ## Who it is for
 
