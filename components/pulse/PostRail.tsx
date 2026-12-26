@@ -56,7 +56,7 @@ export default function PostRail({
           Be a Day One.
         </h2>
         <p className={styles.joinBody}>Tell us who you are. We will tell you the moment your place opens.</p>
-        <WaitlistForm variant="closing" defaultRole={role} source={`site-v2-pulse-${slug}`} theme="light" />
+        <WaitlistForm variant="closing" defaultRole={role} source={`site-v2-pulse-${slug}`} theme="dark" />
       </section>
 
       <section className={styles.share} aria-labelledby={`rail-share-${slug}`}>

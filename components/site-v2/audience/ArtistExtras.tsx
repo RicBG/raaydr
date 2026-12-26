@@ -219,61 +219,39 @@ export function PledgeCards() {
 /* ------------------------------------------------------------------------------------------------------------- */
 
 /**
- * NO FAKE PLAYS (row 9285 note B, Ric 26 December 15:29: "a calculator feels wrong"). Nothing here is operated: it is read.
- * A play counter runs from 1 to 10,000 while that listener's month stays entirely the artist's, because what the artist is paid
- * is the listener's attention and not their streams. No money figure anywhere. The claim, from Riz's check, is worded "all of the
- * artist money from their subscription goes to you", never "the lion's share": the artist money is only part of what a listener
- * pays (the `/for-listeners` receipt), and this is that part.
+ * TWO CROWDS, THE SAME BAR (row 9331 item 5, Ric 26 December 18:19: "an example, to show the idea" is not enough, the penny has
+ * to drop). It started as a play counter that ran to 10,000 (row 9285 note B, "a calculator feels wrong"), and a counter shows
+ * one fan. This shows two crowds of the same size side by side: 1,000 fans who each played you once and listened to nobody else
+ * all month, and 1,000 who each played you 10,000 times and listened to nobody else. Each fan's month was all you, so the bar
+ * is the same and so is the pay. The line under it is Ric's: "It's not the number of plays. It's how much of their listening
+ * is you." A third, smaller note shows the other side: a fan who plays you a lot but listens to others more gives you only their
+ * share.
  *
- * The server renders the finished state (10,000 and the full bar). Script runs the count once, when the card scrolls into view,
- * writes straight to the element and stops at 10,000. Reduced motion keeps the finished state. There is no loop.
+ * Nothing here is operated: it is read. NO MONEY FIGURE anywhere, shares only, true to the rule (the page's test fails on a
+ * pound sign). The claim is worded "all of the artist money from their subscription goes to you", never "the lion's share": the
+ * artist money is only part of what a listener pays (the `/for-listeners` receipt), and this is that part.
+ *
+ * The server renders the finished comparison. Script only arms the bars to fill once as the block scrolls in; reduced motion
+ * keeps it finished. There is no loop.
  */
-const PLAYS_MAX = 10000;
-const COUNT_MS = 4200;
+const CROWD = 1000;
+const CROWDS = [
+  { id: "a", tag: "Crowd A", plays: "1", per: "once" },
+  { id: "b", tag: "Crowd B", plays: "10,000", per: "10,000 times" },
+] as const;
 
-function PlayCounter() {
-  const box = useRef<HTMLDivElement>(null);
-  const out = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const el = box.current;
-    const o = out.current;
-    if (!el || !o || calm() || typeof IntersectionObserver === "undefined") return;
-    let raf = 0;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e?.isIntersecting) return;
-        io.disconnect();
-        const t0 = performance.now();
-        const tick = (now: number) => {
-          const k = Math.min(1, (now - t0) / COUNT_MS);
-          /* slow start so "1" is read, then the count runs away to the end */
-          const eased = k * k * (3 - 2 * k);
-          o.textContent = Math.round(1 + (PLAYS_MAX - 1) * eased).toLocaleString("en-GB");
-          if (k < 1) raf = requestAnimationFrame(tick);
-        };
-        o.textContent = "1";
-        raf = requestAnimationFrame(tick);
-      },
-      { threshold: 0.45 },
-    );
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, []);
-
+function Crowd({ tag, plays, per }: (typeof CROWDS)[number]) {
   return (
-    <div className="pf" ref={box}>
+    <div className="cr">
       <p className="pft">
-        <em>//</em> One listener, one month
+        <em>//</em> {tag}
+      </p>
+      <p className="crh">
+        {CROWD.toLocaleString("en-GB")} fans who each played you <b>{per}</b> and listened to nobody else all month.
       </p>
       <div className="pfr">
-        <span>Plays of your song</span>
-        <b data-testid="proof-plays" ref={out}>
-          {PLAYS_MAX.toLocaleString("en-GB")}
-        </b>
+        <span>Plays of your song, per fan</span>
+        <b data-testid="proof-plays">{plays}</b>
       </div>
       <div className="pfm">
         <span>Their month</span>
@@ -283,8 +261,35 @@ function PlayCounter() {
           </u>
         </div>
       </div>
-      <p className="pfn">They played you and nothing else. One play or ten thousand, the month stays entirely yours.</p>
-      <p className="pfx">An example, to show the idea.</p>
+    </div>
+  );
+}
+
+function CrowdsCompared() {
+  const ref = useOnce<HTMLDivElement>(0.25);
+  return (
+    <div className="cmp" ref={ref}>
+      <div className="crw">
+        <Crowd {...CROWDS[0]} />
+        <p className="same">
+          <b>Same bar.</b> <b>Same pay.</b>
+        </p>
+        <Crowd {...CROWDS[1]} />
+      </div>
+      <p className="why">It’s not the number of plays. It’s how much of their listening is you.</p>
+      <div className="oth">
+        <p>
+          A fan who plays you a lot but listens to other artists more gives you only their share of that month.
+        </p>
+        <div className="pfb sm" role="img" aria-label="A fan who listens to others more: only your share of their month is yours">
+          <u>
+            <b>Yours</b>
+          </u>
+          <i>
+            <b>Everyone else</b>
+          </i>
+        </div>
+      </div>
     </div>
   );
 }
@@ -296,12 +301,12 @@ export function StreamsProof() {
         <div>
           <h2 id="proof-h">Streams are not what pays.</h2>
           <p>
-            There are no fake plays here. Say a listener plays you once and nothing else all month. Or plays you 10,000 times
-            and nothing else. It is the same: all of the artist money from their subscription goes to you. It is attention,
-            not streams.
+            There are no fake plays here. Take two crowds of the same size, where every fan listened to nobody else all month.
+            It is the same pay, because each fan’s month was all you: all of the artist money from their subscription goes to
+            you. It is attention, not streams.
           </p>
         </div>
-        <PlayCounter />
+        <CrowdsCompared />
       </div>
     </section>
   );

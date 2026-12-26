@@ -45,7 +45,7 @@ export default function PulseIndex() {
   };
 
   return (
-    <main className="v2p">
+    <main className="v2p dk">
       <JsonLd data={blogSchema} />
 
       <PageHero

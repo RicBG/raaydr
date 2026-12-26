@@ -62,3 +62,26 @@ main.v2p{
 
 /* THE LOCKED OPENING OVER AN INNER PAGE (row 9331 item 1). `#op`'s own rule is nested inside `.sv2`, which the page is not, so this is its twin. Click through: the page is usable from the first frame. */
 iframe.opx{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:90;background:none;pointer-events:none;color-scheme:dark}
+
+/*
+ * THE DARK INNER PAGES (row 9331 items 3 and 4, Ric 26 December 18:19): About, The Pulse and every post are black, like the rest
+ * of the site, not bone. `lib/darkPages.ts` is the list; the page sets `dk` on its own <main> and the nav follows it.
+ *
+ * It is done by the page's own tokens, not by a second set of rules: everything these pages are built from (the post body, the
+ * rail, the FAQ accordion, the sign-up block, the callout) already reads `--canvas`, `--ink` and `--brand-deep`, so moving those
+ * three on `main.dk` moves all of it together and nothing is restated. `--brand-deep` is the violet that is 7.5:1 on bone; on black
+ * it is the lighter violet (`#b79cff`, 8.9:1 on #0b0a10) for the same job, text and rings.
+ *
+ * The ground is painted on the root as well as on <main>, so the strip under a short page and the overscroll are black too.
+ */
+html:has(main.dk),body:has(main.dk){background:#0b0a10}
+main.v2p.dk{
+  --canvas:#0b0a10;
+  --ink:#f5f2ec;
+  --brand-deep:#b79cff;
+  background:#0b0a10;color:var(--ink);
+}
+/* the grain over the page is the one bone-coloured layer; on black it only dirties it */
+body:has(main.dk) .grain-overlay{display:none}
+/* the sign-up card is a darker slab on a black page: a hairline and a lifted ground keep its edge */
+main.dk .pjf{background:#15141c;box-shadow:inset 0 0 0 1px rgba(245,242,236,.1),0 30px 70px rgba(0,0,0,.5)}

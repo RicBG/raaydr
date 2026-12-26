@@ -133,7 +133,10 @@ main #blurb .pts li:nth-child(1){--c:#eba83a}
 main #blurb .pts li:nth-child(2){--c:#3bce7b}
 main #blurb .pts li:nth-child(3){--c:#3fc8d6}
 main #blurb .pts b{display:block;font:600 clamp(26px,2.4vw,42px)/1.04 Clash;color:#fff;letter-spacing:-.035em;margin-bottom:10px}
-main .mqb{background:#0b0a10;padding:clamp(60px,7vw,120px) 0;overflow:hidden;position:relative;z-index:5}
+/* THE MARQUEE IS THE SPLITTER (row 9331 item 6, Ric: the band itself divides the sections, minimal black either side). The band's own padding is only what its tilt needs (2.4vw), and the black padding of the section above and below is cut to the same small gap. `!important` because the neighbours set theirs against an id (`main #blurb`, `.sv2a.sv2u #plus`). A coloured section next to a band (the violet, the join gradient) keeps its own padding: it is not black space. */
+main section:has(+ .mqb){padding-bottom:clamp(28px,3vw,48px)!important}
+main .mqb+section.solid:not(#money):not(#join){padding-top:clamp(28px,3vw,48px)!important}
+main .mqb{background:#0b0a10;padding:calc(2.4vw + 8px) 0;overflow:hidden;position:relative;z-index:5}
 main .mqb>div{background:var(--bg);color:var(--fg);white-space:nowrap;font:600 clamp(40px,6.4vw,118px)/1.3 Clash;letter-spacing:-.04em;transform:rotate(-2.4deg);margin:0 -4vw}
 main .mqb>div+div{transform:rotate(2deg) translateY(-14%);box-shadow:0 10px 50px rgba(0,0,0,.5)}
 main .mqb span{display:inline-block;will-change:transform}

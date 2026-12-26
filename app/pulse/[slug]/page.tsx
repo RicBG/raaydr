@@ -121,7 +121,7 @@ export default async function PulsePost({
     : null;
 
   return (
-    <main className={`v2p ${styles.page}`}>
+    <main className={`v2p dk ${styles.page}`}>
       <JsonLd data={blogPosting} />
       {faqPage && <JsonLd data={faqPage} />}
 

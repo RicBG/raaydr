@@ -58,19 +58,32 @@ describe("the artist page carries live's content (row 9237)", () => {
     );
   });
 
-  it("says streams are not what pays by reading, not operating: a play counter, the whole month yours, no calculator, no pound figure (row 9285 note B)", () => {
+  it("shows two crowds side by side, the same bar and the same pay, and Ric's line: read, not operated, no pound figure (row 9331 item 5)", () => {
     const sec = html.slice(html.indexOf('id="proof"'), html.indexOf('id="plus"'));
     expect(sec).toContain("Streams are not what pays.");
     expect(text).toContain("all of the artist money from their subscription goes to you");
     expect(sec.toLowerCase()).not.toContain("lion");
     expect(sec).toContain("It is attention, not streams.");
-    expect(sec).toContain("10,000");
-    expect(sec).toContain('data-testid="proof-plays"');
-    expect(sec).toContain("One listener, one month");
-    expect(sec).toContain("All yours");
+    /* the two crowds, in Ric's own words, side by side */
+    expect(sec).toContain("Crowd A");
+    expect(sec).toContain("Crowd B");
+    expect(sec.match(/1,000 fans who each played you/g)).toHaveLength(2);
+    expect(sec).toContain("<b>once</b> and listened to nobody else all month");
+    expect(sec).toContain("<b>10,000 times</b> and listened to nobody else all month");
+    expect(sec.match(/All yours/g)).toHaveLength(2);
+    expect(sec).toContain("Same bar.");
+    expect(sec).toContain("Same pay.");
+    expect(sec).toContain("It’s not the number of plays. It’s how much of their listening is you.");
+    /* the third, smaller note: a fan who listens to others more gives only their share */
+    expect(sec).toContain("listens to other artists more gives you only their share");
+    expect(sec).toContain("Everyone else");
+    expect(sec).not.toContain("An example, to show the idea");
     for (const control of ["<button", "<input", 'role="radio"', 'type="range"', "<select"]) expect(sec).not.toContain(control);
     expect(sec).not.toContain("£");
+    expect(sec).not.toContain("$");
     expect(sec).not.toContain(`${PER_FAN.artist.standard.toFixed(2)}`);
+    /* no dashes of any kind in the copy */
+    expect(sec).not.toMatch(/[\u2012\u2013\u2014\u2015]| - /);
   });
 
   it("previews RAAYDR+ with the price from the rates file and the studio drop-ins line", () => {

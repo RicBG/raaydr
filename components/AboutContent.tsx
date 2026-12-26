@@ -54,7 +54,7 @@ export default function AboutContent() {
   }, []);
 
   return (
-    <main className={`v2p ${styles.page}`}>
+    <main className={`v2p dk ${styles.page}`}>
       <section className={styles.content}>
         <div className="container" style={{ position: "relative" }}>
           <div className={styles.head}>
