@@ -19,12 +19,19 @@ import { OPENING_FAILSAFE_MS, OPENING_SRC, shouldPlayOpening } from "@/lib/boot"
  * Reduced motion, a link to a part of a page (`#hash`) and a visitor who has already seen it this session get
  * nothing at all: `shouldPlayOpening` in `lib/boot.ts` is the whole rule.
  *
+ * THE GROUND IS BLACK (locked.md: "No off white anywhere"). The page stays painted underneath, but a black ground comes in over it
+ * with the opening, so the page's own words never run through the lockup, and it leaves again when the colour blooms (`rd:bloom`),
+ * which is the moment the locked piece hands over to the next screen. The ground is a pseudo element of `.opx`, so fading it never
+ * fades the opening itself.
+ *
  * It lands on the page's own wordmark: the message below is the home page's `rd:target`, pointed at the
  * navigation's logo instead of the hero's.
  */
 export default function SiteOpening() {
   const pathname = usePathname();
   const [play, setPlay] = useState(false);
+  /* the black ground comes in with the frame and goes when the colour blooms (`lit`) */
+  const [lit, setLit] = useState(false);
   const frame = useRef<HTMLIFrameElement>(null);
 
   useEffect(() => {
@@ -47,6 +54,7 @@ export default function SiteOpening() {
     let raf = requestAnimationFrame(() => {
       raf = requestAnimationFrame(() => {
         const start = () => {
+          setLit(false);
           setPlay(true);
           fail = window.setTimeout(() => setPlay(false), OPENING_FAILSAFE_MS);
         };
@@ -56,6 +64,7 @@ export default function SiteOpening() {
     });
     const onMessage = (e: MessageEvent) => {
       if (e.origin !== location.origin) return;
+      if (e.data === "rd:bloom") setLit(true);
       if (e.data === "rd:done") setPlay(false);
     };
     addEventListener("message", onMessage);
@@ -78,15 +87,8 @@ export default function SiteOpening() {
     );
   };
   return (
-    <iframe
-      ref={frame}
-      id="op"
-      className="opx"
-      src={OPENING_SRC}
-      title="RAAYDR opening"
-      aria-hidden="true"
-      tabIndex={-1}
-      onLoad={aim}
-    />
+    <div className={lit ? "opx lit" : "opx"} aria-hidden="true">
+      <iframe ref={frame} id="op" src={OPENING_SRC} title="RAAYDR opening" tabIndex={-1} onLoad={aim} />
+    </div>
   );
 }
