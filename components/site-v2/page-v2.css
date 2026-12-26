@@ -59,3 +59,6 @@ main.v2p{
 .v2p .ghost:active{transform:scale(.95)}
 
 @media (prefers-reduced-motion:reduce){.v2p .btn,.v2p .ghost{transition:none}}
+
+/* THE LOCKED OPENING OVER AN INNER PAGE (row 9331 item 1). `#op`'s own rule is nested inside `.sv2`, which the page is not, so this is its twin. Click through: the page is usable from the first frame. */
+iframe.opx{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:90;background:none;pointer-events:none;color-scheme:dark}

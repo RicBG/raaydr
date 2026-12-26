@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { AUDIENCE_PATHS, isAudiencePath } from "./audiencePaths";
-import { BOOT_PREPAINT_SCRIPT } from "./boot";
+import { HOME_PATHS } from "./boot";
 import { LENIS_OFF_ON } from "../components/LenisProvider";
 import { isHomePath } from "./trackingPaths";
 
@@ -41,8 +41,8 @@ describe("the five audience pages stand in for the old header, footer and curtai
     expect(read("components/AudienceGate.tsx")).toMatch(/isHomePath\(pathname\) \|\| isAudiencePath\(pathname\)/);
   });
 
-  it("stands the boot curtain down on all five", () => {
-    for (const p of AUDIENCE_PATHS) expect(BOOT_PREPAINT_SCRIPT).toContain(JSON.stringify(p));
+  it("leaves the inner page opening to the home page's own on all five", () => {
+    for (const p of AUDIENCE_PATHS) expect(HOME_PATHS).toContain(p);
   });
 
   it("turns smooth scrolling off on the home page and all five, in one list", () => {
