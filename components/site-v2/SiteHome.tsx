@@ -155,30 +155,33 @@ export default function SiteHome() {
        * its top edge by `align-items:center`. So `top` here is the visible CENTRE LINE of the mark,
        * and its half height is the taller of the two images over two.
        */
-      const markEl = lgo.querySelector<HTMLElement>(".m");
-      const halfOf = () => Math.max(lgoWord.offsetHeight, markEl?.offsetHeight ?? 0) / 2;
       const gapMid = (nb + ftTop) / 2;
       let top = Math.max(nb + 12, gapMid);
       if (ph) {
         /*
-         * PHONE ONLY (Ric, 25 December, row 9074, after his own line on a screenshot): the mark and
-         * wordmark are centred at 36% of the VISIBLE viewport. `H` is `innerHeight`, which on iPhone
-         * Safari is the visible height with the toolbars showing, not the layout viewport. The mark
-         * keeps 64px clear of the headline; where 36% would put it closer than that, the mark is
-         * scaled down (never moved up) until it fits, down to 55% of its size. On a very short
-         * screen (390x664 with Safari's bars) 36% plus 64px of clearance does not exist at any
-         * size, so the 36% line holds and the clearance shrinks to what is left, never below 40px,
-         * and only past that does the mark move up.
+         * PHONE ONLY (Ric, 26 December, row 9147, from two screenshots of his own iPhone, which replaces the
+         * 36% rule of rows 9074 and 9084): at rest the mark and wordmark are centred directly above the
+         * headline, wordmark about 60% of the screen wide, and the BOTTOM of the mark is 24px above the
+         * headline's own top. The headline's box is measured, never a share of the viewport, so a browser
+         * toolbar showing or hiding cannot move it. `offsetTop` ignores transforms, which the headline carries
+         * while it fades in, and it is the same in every browser.
+         *
+         * The mark's height is read from its computed style and not from `offsetHeight`, which is 0 until the SVG
+         * has loaded and would put the mark on the headline.
+         * Where the screen is too short for that size between the nav and the headline, the mark scales down
+         * (never below 55%) and only then moves.
          */
-        const centre = H * 0.36;
-        const avail = ftTop - 64 - centre;
-        let half = halfOf();
-        if (half > 0 && half > avail) {
-          const base = parseFloat(getComputedStyle(lgo).getPropertyValue("--lw")) || 200;
-          lgo.style.setProperty("--lw", base * Math.max(0.55, Math.max(avail, 0) / half) + "px");
-          half = halfOf();
-        }
-        top = Math.max(nb + 12, Math.min(centre, ftTop - 40 - half));
+        const h1 = ft.querySelector<HTMLElement>("h1");
+        const headTop = ft.offsetTop + (h1?.offsetTop ?? 0);
+        const GAP = 24;
+        const markEl = lgo.querySelector<HTMLElement>(".m");
+        /* the mark's height is set by CSS (`#hello .lgo img:first-child`), so the COMPUTED height is right before the SVG has loaded, where `offsetHeight` is 0; the wordmark is `--lw` x about .175 tall */
+        const heightAt = (w: number) => Math.max(parseFloat(markEl ? getComputedStyle(markEl).height : "") || 44, w * 0.18);
+        let lw = Math.round(W * 0.6);
+        const room = headTop - GAP - (nb + 8);
+        if (heightAt(lw) > room) lw = Math.max(Math.round(lw * 0.55), Math.floor(room / 0.18));
+        lgo.style.setProperty("--lw", lw + "px");
+        top = Math.max(nb + 8 + heightAt(lw) / 2, headTop - GAP - heightAt(lw) / 2);
       }
       lgo.style.top = top + "px";
       const r = lgo.getBoundingClientRect();
@@ -402,7 +405,8 @@ export default function SiteHome() {
       }
       /* the logo flight: runs every frame, on the first 42% of a screen of scroll */
       if (LG && NL) {
-        const qq = c01(sy / (H * 0.42));
+        /* phones: the flight starts only on a real scroll, past 8px, so a toolbar resizing the viewport cannot start it (row 9147) */
+        const qq = c01(ph ? Math.max(sy - 8, 0) / (H * 0.42) : sy / (H * 0.42));
         const qe = io(qq);
         lgo.style.transform = `translate(${(NL.x - LG.x) * qe}px,${(NL.y - LG.y) * qe}px) scale(${1 + (NL.w / LG.w - 1) * qe})`;
         lgo.style.visibility = qq >= 1 ? "hidden" : "";

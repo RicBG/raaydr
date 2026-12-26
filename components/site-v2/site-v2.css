@@ -100,7 +100,7 @@ section{position:relative}
 #hello .lgo{position:absolute;left:0;right:0;bottom:calc(100% + var(--lg,60px));display:flex;justify-content:center;align-items:center;gap:clamp(12px,1.2vw,20px);pointer-events:none}
 #hello .lgo img:first-child{height:clamp(44px,4.6vw,78px);width:auto}
 #hello .lgo img+img{height:clamp(38px,4vw,68px);width:auto}
-#hello .lgo{position:absolute;left:0;right:0;top:120px;margin:auto;width:max-content;display:flex;align-items:center;gap:calc(var(--lw) * .0763);transform-origin:0 0;z-index:5;pointer-events:none;opacity:0;--lw:clamp(220px,22vw,340px)}
+#hello .lgo{position:absolute;left:0;right:0;top:120px;margin:0 auto;width:max-content;display:flex;align-items:center;gap:calc(var(--lw) * .0763);transform-origin:0 0;z-index:5;pointer-events:none;opacity:0;--lw:clamp(220px,22vw,340px)}
 &.on #hello .lgo{opacity:1}
 #hello .lgo .m{opacity:0;transition:opacity .8s .1s}
 &.on #hello .lgo .m{opacity:1}
