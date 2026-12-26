@@ -5,9 +5,11 @@ import { isDarkPath } from "./darkPages";
 const read = (p: string) => readFileSync(p, "utf8");
 
 describe("the dark inner pages (row 9331 items 3 and 4)", () => {
-  it("are About, The Pulse and every post, and nothing else", () => {
-    for (const p of ["/about", "/pulse", "/pulse/a-post"]) expect(isDarkPath(p)).toBe(true);
-    for (const p of ["/", "/artists", "/help", "/contact", "/terms", "/privacy", "/tools/referral-calculator", "/pulsefoo", "/aboutus", null, undefined, ""]) {
+  it("are About, The Pulse, every post and the text pages (row 9343), and nothing else", () => {
+    for (const p of ["/about", "/pulse", "/pulse/a-post", "/help", "/contact", "/terms", "/privacy", "/cookies", "/website-terms", "/terms/"]) {
+      expect(isDarkPath(p), p).toBe(true);
+    }
+    for (const p of ["/", "/artists", "/tools/referral-calculator", "/pulsefoo", "/aboutus", "/terms/x", null, undefined, ""]) {
       expect(isDarkPath(p)).toBe(false);
     }
   });
@@ -16,6 +18,9 @@ describe("the dark inner pages (row 9331 items 3 and 4)", () => {
     expect(read("components/AboutContent.tsx")).toContain("v2p dk");
     expect(read("app/pulse/page.tsx")).toContain('className="v2p dk"');
     expect(read("app/pulse/[slug]/page.tsx")).toContain("v2p dk");
+    /* row 9343: the legal and help pages share one layout, and Contact is its own page */
+    expect(read("components/LegalDocument.tsx")).toContain("v2p dk");
+    expect(read("app/contact/page.tsx")).toContain("v2p dk");
     expect(read("components/site-v2/PageNavShell.tsx")).toContain("isDarkPath");
   });
 

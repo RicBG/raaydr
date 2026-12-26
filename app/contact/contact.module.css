@@ -2,23 +2,6 @@
    phone gets one column, a tablet two and a laptop three, with no breakpoint naming any of them. The email card
    takes two tracks where there are three or more, because it is the thing the page is for. */
 
-.header {
-  padding: clamp(40px, 7vw, 96px) var(--gutter) clamp(24px, 3vw, 40px);
-  display: grid;
-  gap: 14px;
-}
-
-.title {
-  margin-top: 4px;
-}
-
-.lead {
-  font-size: clamp(1.15rem, 1.8vw, 1.6rem);
-  line-height: 1.4;
-  max-width: 30ch;
-  color: color-mix(in srgb, var(--ink) 72%, transparent);
-}
-
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
@@ -32,7 +15,8 @@
   align-items: flex-start;
   gap: 16px;
   padding: clamp(24px, 2.6vw, 40px);
-  background: var(--stone);
+  background: #15141c;
+  box-shadow: inset 0 0 0 1px rgba(245, 242, 236, 0.1);
   border-radius: 28px;
 }
 
@@ -41,6 +25,7 @@
     grid-column: span 2;
     background: var(--ink);
     color: var(--canvas);
+    box-shadow: none;
   }
 }
 
@@ -54,6 +39,7 @@
   .main {
     background: var(--ink);
     color: var(--canvas);
+    box-shadow: none;
   }
 }
 

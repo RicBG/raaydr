@@ -1,27 +1,18 @@
+/* Black ground, bone type: `main.v2p.dk` moves --canvas, --ink and --brand-deep (components/site-v2/page-v2.css), so
+   everything below that reads those tokens is already right. The hairline is bone at a low alpha because --stone is a
+   bone-coloured fill and would be a bright line on black. */
 .page {
-  padding-top: 76px;
-}
-
-.noiseBg {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
+  --hair: color-mix(in srgb, var(--ink) 16%, transparent);
 }
 
 .content {
-  padding-top: clamp(56px, 8vw, 120px);
+  padding-top: clamp(8px, 2vw, 24px);
   padding-bottom: clamp(96px, 12vw, 160px);
-}
-
-.title {
-  margin-top: 20px;
-  max-width: 18ch;
 }
 
 .layout {
   display: grid;
   gap: clamp(32px, 5vw, 72px);
-  margin-top: clamp(40px, 5vw, 64px);
 }
 
 /* Phone: the contents list is long for the terms, so it stays out of the way
@@ -72,7 +63,7 @@
 }
 
 .others {
-  border-top: 1px solid var(--stone);
+  border-top: 1px solid var(--hair);
   padding-top: 20px;
 }
 
@@ -113,9 +104,9 @@
 .tableWrap {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  border: 1px solid var(--stone);
+  border: 1px solid var(--hair);
   border-radius: 14px;
-  background: color-mix(in srgb, var(--canvas) 86%, transparent);
+  background: #15141c;
 }
 
 .table {
@@ -130,7 +121,7 @@
   text-align: left;
   vertical-align: top;
   padding: 12px 16px;
-  border-bottom: 1px solid var(--stone);
+  border-bottom: 1px solid var(--hair);
 }
 
 .table th {
@@ -157,7 +148,7 @@
   .table tr {
     display: block;
     padding: 14px 16px;
-    border-bottom: 1px solid var(--stone);
+    border-bottom: 1px solid var(--hair);
   }
 
   .table tr:last-child {
@@ -194,6 +185,72 @@
   }
 }
 
+/* The sticky card. Two homes, one shown at a time: under the contents list below 1280, in its own right column from
+   1280 (see the head of LegalDocument.tsx). */
+.card {
+  display: grid;
+  gap: 10px;
+  padding: 22px 22px 24px;
+  border-radius: 20px;
+  background: #15141c;
+  box-shadow: inset 0 0 0 1px rgba(245, 242, 236, 0.1);
+}
+
+.cardLabel {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 70%, transparent);
+}
+
+.cardLabel em {
+  font-style: normal;
+  color: var(--brand-deep);
+}
+
+.card .cardMail {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  line-height: 1.2;
+  color: var(--ink);
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  transition: text-decoration-color 0.25s ease;
+}
+
+.card .cardMail:hover,
+.card .cardMail:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+.cardMeta {
+  font-size: 14px;
+  line-height: 1.45;
+  color: color-mix(in srgb, var(--ink) 66%, transparent);
+  padding-top: 10px;
+  border-top: 1px solid var(--hair);
+}
+
+.rail {
+  display: none;
+}
+
+.cardNarrow {
+  margin-top: 28px;
+}
+
+@media (min-width: 1024px) {
+  .cardNarrow {
+    margin-top: 0;
+  }
+}
+
 /* Desktop uses the width on purpose: contents on the left, sticky. */
 @media (min-width: 1024px) {
   .layout {
@@ -218,5 +275,34 @@
   .others {
     border-top: 0;
     padding-top: 0;
+  }
+}
+
+/* From 1280 the layout is three columns: contents, the text at its reading measure, and the card. */
+@media (min-width: 1280px) {
+  .layout {
+    grid-template-columns: 260px minmax(0, 68ch) minmax(240px, 300px);
+    justify-content: space-between;
+  }
+
+  .cardNarrow {
+    display: none;
+  }
+
+  /* the version line is in the card beside the text from here, so it is not drawn twice on one screen */
+  .meta {
+    display: none;
+  }
+
+  .rail {
+    display: block;
+    position: sticky;
+    top: 110px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card .cardMail {
+    transition: none;
   }
 }

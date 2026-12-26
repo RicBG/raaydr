@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
+import PageHero from "@/components/site-v2/shared/PageHero";
 import { socialAccounts } from "@/lib/socials";
 import styles from "./contact.module.css";
 
@@ -14,6 +15,9 @@ import styles from "./contact.module.css";
  * NO FORM. A form needs a route that sends mail, and that is Codey's, not this page's. A mailto link works
  * today and needs nothing built.
  *
+ * ROW 9343: the page is black like About and The Pulse (`lib/darkPages.ts`) and opens with the shared `PageHero`, the same `//`
+ * eyebrow and title. The words are the same words.
+ *
  * The words about signing in, a Day One price and a wrong credit are the help page's own (content/help.md),
  * shortened, not new claims.
  */
@@ -25,12 +29,8 @@ export const metadata: Metadata = pageMetadata({
 
 export default function ContactPage() {
   return (
-    <main className={`v2p ${styles.page}`}>
-      <header className={`container ${styles.header}`}>
-        <p className="eyebrow">Contact</p>
-        <h1 className={`display-section ${styles.title}`}>Talk to us.</h1>
-        <p className={styles.lead}>We read everything that comes in.</p>
-      </header>
+    <main className="v2p dk">
+      <PageHero eyebrow="Contact" title="Talk to us." lead="We read everything that comes in." />
 
       <div className={`container ${styles.grid}`}>
         <section className={`${styles.card} ${styles.main}`} aria-labelledby="contact-email">

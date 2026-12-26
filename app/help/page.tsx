@@ -17,11 +17,8 @@ export const metadata: Metadata = pageMetadata({
 
 export default function Page() {
   return (
-    <>
-      <LegalDocument doc={readHelp()} current="/help" eyebrow="Help" showLegalLinks={false} />
-      <div className="v2p">
-        <PageJoin source="site-v2-help" />
-      </div>
-    </>
+    <LegalDocument doc={readHelp()} current="/help" eyebrow="Help" showLegalLinks={false}>
+      <PageJoin source="site-v2-help" />
+    </LegalDocument>
   );
 }

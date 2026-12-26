@@ -1,18 +1,19 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Inline, LegalDoc } from "@/lib/legal";
+import PageHero from "@/components/site-v2/shared/PageHero";
 import styles from "./LegalDocument.module.css";
 
 /*
- * One layout for all four legal pages and the help page, in the new look (site v2, row 9077): the page ground is
- * the plain bone of the rest of the new site, where it used to carry an audience coloured WebGL wave. The words,
- * the contents list and the order are unchanged.
+ * One layout for all four legal pages and the help page, in the new look (site v2, rows 9077 and 9343). The page is
+ * black like About and The Pulse (`main.v2p.dk`, `lib/darkPages.ts`), opens with the same `//` eyebrow and Clash title
+ * (`PageHero`), and carries the same footer. The words, the contents list and the order are unchanged, and a test
+ * (`components/LegalDocument.test.tsx`) pins the rendered text to `content/legal/*.md` and `content/help.md`.
  *
- * One layout for all four legal pages. On a phone it is a single reading
- * column. From 1024px it uses the width on purpose: a sticky contents list on
- * the left (every section, one tap away) and the text on the right at a
- * reading measure, so a long document is never a narrow strip with empty space
- * beside it.
+ * On a phone it is a single reading column. From 1024px it uses the width on purpose: a sticky contents list on the
+ * left (every section, one tap away) and the text beside it at a reading measure. From 1280px there is a third
+ * column: a sticky card with the support address and the version line. Below 1280 the same card sits under the
+ * contents list in the left column, so the page never leaves a gap and never repeats it on one screen.
  */
 
 const OTHER_PAGES = [
@@ -60,11 +61,28 @@ function renderInline(nodes: Inline[], keyPrefix = ""): ReactNode[] {
   });
 }
 
+/** The sticky card: where to write, and the version line the document already carries. Nothing here is new wording
+ *  about the document itself; the version line is the document's own. */
+function HelpCard({ meta }: { meta: Inline[] | null }) {
+  return (
+    <div className={styles.card}>
+      <p className={styles.cardLabel}>
+        <em aria-hidden="true">//</em> Questions?
+      </p>
+      <a className={styles.cardMail} href="mailto:help@raaydr.com">
+        help@raaydr.com
+      </a>
+      {meta ? <p className={styles.cardMeta}>{renderInline(meta, "card-")}</p> : null}
+    </div>
+  );
+}
+
 export default function LegalDocument({
   doc,
   current,
   eyebrow = "Legal",
   showLegalLinks = true,
+  children,
 }: {
   doc: LegalDoc;
   current: string;
@@ -72,13 +90,15 @@ export default function LegalDocument({
   eyebrow?: string;
   /** The help page lists its own policies in the text, so it does not repeat them beside it. */
   showLegalLinks?: boolean;
+  /** Anything that follows the document inside the same dark page (the Help page's sign-up block). */
+  children?: ReactNode;
 }) {
+  const metaBlock = doc.blocks.find((b) => b.kind === "meta");
+  const meta = metaBlock && metaBlock.kind === "meta" ? metaBlock.content : null;
   return (
-    <main className={`v2p ${styles.page}`}>
+    <main className={`v2p dk ${styles.page}`}>
+      <PageHero eyebrow={eyebrow} title={doc.title} />
       <div className={`container ${styles.content}`}>
-        <p className="eyebrow">{eyebrow}</p>
-        <h1 className={`display-section ${styles.title}`}>{doc.title}</h1>
-
         <div className={styles.layout}>
           <aside className={styles.aside} aria-label="On this page">
             {doc.sections.length > 1 && (
@@ -109,6 +129,9 @@ export default function LegalDocument({
               </ul>
             </nav>
             ) : null}
+            <div className={styles.cardNarrow}>
+              <HelpCard meta={meta} />
+            </div>
           </aside>
 
           <article className={styles.body}>
@@ -174,8 +197,13 @@ export default function LegalDocument({
               }
             })}
           </article>
+
+          <div className={styles.rail}>
+            <HelpCard meta={meta} />
+          </div>
         </div>
       </div>
+      {children}
     </main>
   );
 }
