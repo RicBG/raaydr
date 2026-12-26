@@ -16,6 +16,8 @@ import {
 } from "@/lib/referralCalculator";
 import { PLEDGES, PLEDGE_ANCHOR } from "@/lib/pledges";
 import { calm, useOnce } from "./motion";
+import WrittenPage from "../shared/WrittenPage";
+import PlusBlock from "../shared/PlusBlock";
 import { FOUNDING_COHORTS, PER_FAN, PRICING, SITE_ATTENTION_REGULARLY, floorToPence } from "@/lib/raaydrRates";
 
 /*
@@ -226,41 +228,20 @@ export function ReferralCard() {
 export const PLEDGE_HEADING_ARTISTS = "We put it in writing. So we can’t take it back.";
 
 /**
- * The four pledges as one signed page: a sheet of paper held up by tape, a stamped clause on each ruled line, a marker
- * line under each promise in its own colour, and a signature at the foot. Not four matching boxes (row 9250, point 5,
- * Ric: "the four boxes feel very AI"). The ids the home page deep links to (`#pledges`) are kept, and so are the words.
+ * The four pledges as one signed page (the shared `WrittenPage`, which /tastemakers uses too). Not four matching boxes
+ * (row 9250, point 5, Ric: "the four boxes feel very AI"). The id the home page deep links to (`#pledges`) is kept, and so are the words.
  */
 export function PledgeCards() {
-  const ref = useOnce<HTMLDivElement>(0.2);
   return (
-    <section id={PLEDGE_ANCHOR} className="solid" aria-labelledby="pledges-h">
-      <h2 id="pledges-h">{PLEDGE_HEADING_ARTISTS}</h2>
-      <div className="pg" ref={ref}>
-        <span className="tpa a" aria-hidden="true" />
-        <span className="tpa b" aria-hidden="true" />
-        <p className="pk" aria-hidden="true">
-          <em>//</em> The RAAYDR promises, in writing
-        </p>
-        <ol>
-          {PLEDGES.map((p, i) => (
-            <li key={p.title} className="pc" style={style({ "--i": i, "--a": p.accent })}>
-              <span className="st" aria-hidden="true">
-                <b>In writing</b>
-                <i>{String(i + 1).padStart(2, "0")}</i>
-              </span>
-              <h3>
-                <mark>{p.title}</mark>
-              </h3>
-              <p>{p.body}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="sig" aria-hidden="true">
-          <span>signed,</span>
-          <b>RAAYDR</b>
-        </p>
-      </div>
-    </section>
+    <WrittenPage
+      id={PLEDGE_ANCHOR}
+      headingId="pledges-h"
+      heading={PLEDGE_HEADING_ARTISTS}
+      kicker="The RAAYDR promises, in writing"
+      items={PLEDGES.map((p) => ({ title: p.title, body: p.body, accent: p.accent }))}
+      stamp="In writing"
+      signedBy="RAAYDR"
+    />
   );
 }
 
@@ -361,26 +342,19 @@ export function PlusPreview({ dotsRef }: { dotsRef?: RefObject<HTMLCanvasElement
   const top = PREVIEW_CITIES[0].fans;
   const sel = PREVIEW_CITIES[pick];
   return (
-    <section id="plus" className="solid" aria-labelledby="plus-h">
-      {dotsRef && <canvas id="dp2" ref={dotsRef} aria-hidden="true" />}
-      <div className="g">
-        <div>
-          <p className="pk" aria-hidden="true">
-            <em>//</em> For artists who want to know their crowd
-          </p>
-          <h2 id="plus-h">RAAYDR+</h2>
-          <p>
-            The first {FOUNDING_COHORTS.artists} artists get it free, forever. Everyone after pays £{PRICING.plus.toFixed(2)} a
-            month. See your fans by city, with attention share and what each one is worth. Then message the ones that
-            matter: your top supporters, the people who found you last month, everyone in one town before you decide
-            whether to book it.
-          </p>
-          <p className="soon">
-            <span>
-              Coming soon: live studio drop-ins. A way for your most loyal fans to sit in on sessions as they happen.
-            </span>
-          </p>
-        </div>
+    <PlusBlock
+      dotsRef={dotsRef}
+      kicker="For artists who want to know their crowd"
+      copy={
+        <p>
+          The first {FOUNDING_COHORTS.artists} artists get it free, forever. Everyone after pays £{PRICING.plus.toFixed(2)} a
+          month. See your fans by city, with attention share and what each one is worth. Then message the ones that
+          matter: your top supporters, the people who found you last month, everyone in one town before you decide
+          whether to book it.
+        </p>
+      }
+      soon="Coming soon: live studio drop-ins. A way for your most loyal fans to sit in on sessions as they happen."
+      preview={
         <div className="pv" ref={ref}>
           <div className="pvh">
             <b>Your fans by city</b>
@@ -405,7 +379,7 @@ export function PlusPreview({ dotsRef }: { dotsRef?: RefObject<HTMLCanvasElement
             <em>With RAAYDR+</em>
           </div>
         </div>
-      </div>
-    </section>
+      }
+    />
   );
 }

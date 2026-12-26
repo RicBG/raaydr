@@ -153,11 +153,6 @@
 @media(max-width:860px){.sv2a #end .cols{grid-template-columns:1fr 1fr}}
 .sv2a #fx{background:#0b0a10;z-index:5;padding:clamp(90px,10vw,160px) var(--pad)}
 .sv2a #fx h2{font-size:clamp(44px,6.2vw,112px);max-width:10em;margin-bottom:clamp(34px,4vw,64px)}
-.sv2a #fx dl{margin:0}
-.sv2a #fx dl>div{display:grid;grid-template-columns:1fr 1.15fr;gap:8px 5vw;padding:26px 0;border-top:1px solid rgba(255,255,255,.22);align-items:baseline}
-.sv2a #fx dt{font:600 clamp(26px,2.9vw,48px)/1.02 Clash;letter-spacing:-.035em}
-.sv2a #fx dd{margin:0;font-size:clamp(17px,1.4vw,23px);line-height:1.45;max-width:31em;color:#dcd8e2}
-@media(max-width:760px){.sv2a #fx dl>div{grid-template-columns:1fr;padding:22px 0}}
 .sv2a #ex{z-index:5;background:#e9e4d9;color:var(--ink);padding:clamp(90px,10vw,160px) var(--pad);overflow:hidden}
 .sv2a #ex .g{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
 .sv2a #ex h2{font-size:clamp(44px,6.2vw,112px)}
@@ -287,9 +282,6 @@ body:has(.sv2a:not(.sv2p)) :is(header,footer):not(.sv2a *){display:none!importan
 .sv2a.sv2u #fx h2,.sv2a.sv2u #power h2,.sv2a.sv2u main #ex h2,.sv2a.sv2u #join h2{font-size:clamp(2.25rem,5.2vw,4.25rem);line-height:.98;letter-spacing:-.02em}
 .sv2a.sv2u #join h2.lg{font-size:clamp(2rem,4.4vw,3.5rem)}
 .sv2a.sv2u #fx h2{max-width:16ch;margin-bottom:clamp(32px,4vw,56px)}
-.sv2a.sv2u #fx dl>div{padding:22px 0}
-.sv2a.sv2u #fx dt{font-size:clamp(1.3rem,2.2vw,1.8rem);line-height:1.1}
-.sv2a.sv2u #fx dd{font-size:16px;line-height:1.55;max-width:44ch}
 .sv2a.sv2u #power p,.sv2a.sv2u main #ex p,.sv2a.sv2u #join .pr{font-size:clamp(1.05rem,1.7vw,1.25rem);line-height:1.6;max-width:52ch}
 .sv2a.sv2u #power .g,.sv2a.sv2u #ex .g{gap:clamp(32px,5vw,80px)}
 .sv2a.sv2u #power .sbtn{margin-top:24px}
@@ -408,21 +400,30 @@ body:has(.sv2a:not(.sv2p)) :is(header,footer):not(.sv2a *){display:none!importan
 .sv2a.sv2u main #ex .rc .note{margin-top:16px;font-size:14px;line-height:1.5;max-width:none}
 @media(max-width:760px){.sv2a.sv2u main #ex .rc{transform:none}}
 
-/* ---- Some things we'll put in writing: four pledges that stamp in one by one ---- */
-.sv2a.sv2u #pledges{position:relative;z-index:5;background:#0b0a10;padding-block:var(--sec-y);padding-inline:var(--sec-x)}
-.sv2a.sv2u #pledges h2{font-size:clamp(2.25rem,5.2vw,4.25rem);line-height:.98;letter-spacing:-.02em;max-width:16ch;margin-bottom:clamp(32px,4vw,56px)}
-.sv2a.sv2u #pledges .pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:clamp(14px,1.6vw,22px)}
-.sv2a.sv2u #pledges .pc{position:relative;padding:62px 24px 28px;border-radius:22px;background:rgba(245,242,236,.05);box-shadow:inset 0 0 0 1px rgba(245,242,236,.1),inset 0 3px 0 var(--a);transition:transform .35s cubic-bezier(.34,1.4,.64,1),background .3s}
-.sv2a.sv2u #pledges .pc:hover{transform:translateY(-4px);background:rgba(245,242,236,.08)}
-.sv2a.sv2u #pledges .pc h3{font:600 clamp(1.3rem,2.2vw,1.8rem)/1.1 Clash;letter-spacing:-.03em;margin:0 0 14px}
-.sv2a.sv2u #pledges .pc p{margin:0;font-size:16px;line-height:1.55;color:#dcd8e2}
-.sv2a.sv2u #pledges .st{position:absolute;top:14px;left:20px;display:inline-flex;align-items:center;gap:8px;padding:5px 10px 5px 12px;border:2px solid var(--a);border-radius:8px;color:var(--a);font:11px/1 SpaceM,monospace;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-4deg);transform-origin:0 50%}
-.sv2a.sv2u #pledges .st b{font:inherit}
-.sv2a.sv2u #pledges .st i{font-style:normal;opacity:.7}
-.sv2a.sv2u #pledges .pl.arm:not(.in) .pc{opacity:0;transform:translateY(18px)}
-.sv2a.sv2u #pledges .pl.arm:not(.in) .st{opacity:0;transform:scale(1.9) rotate(-16deg)}
-.sv2a.sv2u #pledges .pl.arm.in .pc{animation:pcin .6s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*.3s)}
-.sv2a.sv2u #pledges .pl.arm.in .st{animation:ststamp .55s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i)*.3s + .3s)}
+/* ---- TAPE ROWS (shared: every audience page's "what you get / what you do / what changes" list; rows 9250 and 9267 point 3) ----
+   A strip of masking tape stuck down on the left, the explanation beside it. The tape is the same torn-edged strip as the
+   pinboard on /artists. The colour is the page's own (`--c`), used for the numbering and the marker line under each strip. */
+.sv2a .tr{background:#0b0a10;z-index:5;padding:clamp(90px,10vw,160px) var(--pad)}
+.sv2a.sv2u .tr{padding-block:var(--sec-y);padding-inline:var(--sec-x)}
+.sv2a .tr h2{font-size:clamp(44px,6.2vw,112px);max-width:10em;margin-bottom:clamp(34px,4vw,64px)}
+.sv2a.sv2u .tr h2{font-size:clamp(2.25rem,5.2vw,4.25rem);line-height:.98;letter-spacing:-.02em;max-width:16ch;margin-bottom:clamp(32px,4vw,56px)}
+.sv2a .tr dl{margin:0;display:grid;gap:clamp(18px,2.4vw,30px)}
+.sv2a .tr dl>div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr);gap:12px clamp(24px,5vw,80px);align-items:center}
+.sv2a .tr dt{position:relative;isolation:isolate;justify-self:start;max-width:100%;transform:rotate(var(--r,0deg));padding:.62em 1.5em .7em;font:600 clamp(1.35rem,2.4vw,2.1rem)/1.05 Clash;letter-spacing:-.035em;color:var(--ink);filter:drop-shadow(0 10px 16px rgba(0,0,0,.45))}
+.sv2a .tr dt::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#eadfb9,#e2d4a6);clip-path:polygon(0 0,100% 0,98.6% 14%,100% 28%,98.6% 42%,100% 57%,98.6% 71%,100% 86%,99% 100%,0 100%,1.4% 86%,0 71%,1.4% 57%,0 42%,1.4% 28%,0 14%)}
+.sv2a .tr dt i{display:block;margin-bottom:.35em;font:11px/1 SpaceM,monospace;font-style:normal;letter-spacing:.16em;color:color-mix(in srgb,var(--c) 55%,#15151a)}
+.sv2a .tr dt span{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--c) 62%,transparent) 62% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sv2a .tr dd{margin:0;font-size:clamp(17px,1.4vw,22px);line-height:1.5;max-width:34em;color:#dcd8e2}
+.sv2a.sv2u .tr dd{font-size:16.5px;line-height:1.55;max-width:44ch}
+.sv2a .tr dl.arm:not(.in)>div{opacity:0;transform:translateX(-26px)}
+.sv2a .tr dl.arm.in>div{animation:trin .6s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*.12s)}
+@keyframes trin{from{opacity:0;transform:translateX(-26px)}}
+@media(max-width:760px){.sv2a .tr dl>div{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.sv2a .tr dl>div{animation:none!important;opacity:1!important;transform:none!important}}
+
+/* ---- THE WRITTEN PAGE (shared: /artists pledges, /tastemakers points). Replaces the rows of identical rounded cards (rows 9250 point 5, 9267 point 3) ---- */
+.sv2a.sv2u .wp{position:relative;z-index:5;background:#0b0a10;padding-block:var(--sec-y);padding-inline:var(--sec-x)}
+.sv2a.sv2u .wp h2{font-size:clamp(2.25rem,5.2vw,4.25rem);line-height:.98;letter-spacing:-.02em;max-width:15ch;margin-bottom:clamp(32px,4vw,56px)}
 @keyframes pcin{from{opacity:0;transform:translateY(18px)}}
 @keyframes ststamp{from{opacity:0;transform:scale(1.9) rotate(-16deg)}}
 
@@ -451,9 +452,6 @@ body:has(.sv2a:not(.sv2p)) :is(header,footer):not(.sv2a *){display:none!importan
 /* ---- RAAYDR+: the fans by city preview, with the RAAYDR+ line beside it ---- */
 .sv2a.sv2u #plus{background:var(--ink);color:var(--bone)}
 .sv2a.sv2u #plus p{color:#dcd8e2}
-.sv2a.sv2u #plus .soon{display:flex;gap:14px;align-items:flex-start;font-size:16px;line-height:1.55;font-weight:400;padding:18px 20px;border-radius:18px;background:rgba(235,168,58,.1);box-shadow:inset 0 0 0 1px rgba(235,168,58,.35);max-width:44ch}
-.sv2a.sv2u #plus .soon i{flex:none;width:12px;height:12px;margin-top:.45em;border-radius:50%;background:var(--c);animation:plp 1.8s ease-in-out infinite}
-.sv2a.sv2u #plus .soon b{color:var(--bone);font-weight:600}
 @keyframes plp{0%,100%{box-shadow:0 0 0 0 rgba(235,168,58,.6)}60%{box-shadow:0 0 0 12px rgba(235,168,58,0)}}
 .sv2a.sv2u #plus .pv{background:var(--bone);color:var(--ink);border-radius:28px;padding:26px 22px 22px;box-shadow:0 30px 80px rgba(0,0,0,.4);max-width:600px;justify-self:end;width:100%}
 .sv2a.sv2u #plus .pvh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:0 4px 14px}
@@ -479,7 +477,7 @@ body:has(.sv2a:not(.sv2p)) :is(header,footer):not(.sv2a *){display:none!importan
 @keyframes pvbar{from{width:0}}
 @media(max-width:860px){.sv2a.sv2u #proof .g,.sv2a.sv2u #plus .g{grid-template-columns:minmax(0,1fr)}.sv2a.sv2u #proof h2,.sv2a.sv2u #plus h2{max-width:none}.sv2a.sv2u #plus .pv{justify-self:stretch}}
 @media(max-width:480px){.sv2a.sv2u #plus .pv li button{grid-template-columns:minmax(0,5.2em) minmax(0,1fr) auto;gap:2px 10px;padding:10px 12px}.sv2a.sv2u #proof .pf{padding:24px 18px 20px}}
-@media(prefers-reduced-motion:reduce){.sv2a.sv2u #plus .soon i{animation:none}.sv2a.sv2u #proof .pfr u{transition:none}}
+@media(prefers-reduced-motion:reduce){.sv2a.sv2u #proof .pfr u{transition:none}}
 
 /*
  * ROW 9237, /for-listeners: "Do the maths: where your £9.99 goes" (`#maths`, `ListenerReceipt`). Live's two step split drawn as a
@@ -537,17 +535,6 @@ body:has(.sv2a:not(.sv2p)) :is(header,footer):not(.sv2a *){display:none!importan
  * `auto-fit`; the seat grid is ten across at every width so a hundred is always a square you can count. The server markup
  * is finished (every seat filled, every word shown); `.arm` and `.live` only add the movement.
  */
-.sv2a.sv2u #tp{position:relative;z-index:5;background:#0b0a10;padding:0 var(--sec-x) var(--sec-y)}
-.sv2a.sv2u #tp .tpn{font:600 clamp(1.5rem,3.4vw,2.75rem)/1.1 Clash;letter-spacing:-.03em;margin:0 0 clamp(24px,3vw,40px);max-width:20ch;padding-top:clamp(8px,2vw,24px);border-top:1px solid rgba(255,255,255,.22);padding-top:clamp(24px,3vw,40px)}
-.sv2a.sv2u #tp .tpl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
-@media(max-width:760px){.sv2a.sv2u #tp .tpl{grid-template-columns:minmax(0,1fr)}}
-.sv2a.sv2u #tp .tpc{position:relative;padding:26px 24px 28px;border-radius:22px;background:rgba(245,242,236,.05);box-shadow:inset 0 0 0 1px rgba(245,242,236,.1),inset 0 3px 0 var(--c);transition:transform .35s cubic-bezier(.34,1.4,.64,1),background .3s}
-.sv2a.sv2u #tp .tpc:hover{transform:translateY(-4px);background:rgba(245,242,236,.08)}
-.sv2a.sv2u #tp .tpc i{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--c);color:var(--ink);font:600 15px SpaceM,monospace;font-style:normal;margin-bottom:18px}
-.sv2a.sv2u #tp .tpc h3{font:600 clamp(1.3rem,2.2vw,1.8rem)/1.1 Clash;letter-spacing:-.03em;margin:0 0 12px}
-.sv2a.sv2u #tp .tpc p{margin:0;font-size:16px;line-height:1.55;color:#dcd8e2}
-.sv2a.sv2u #tp .tpl.arm:not(.in) .tpc{opacity:0;transform:translateY(18px)}
-.sv2a.sv2u #tp .tpl.arm.in .tpc{animation:pcin .6s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*.15s)}
 
 .sv2a.sv2u #nobuy{position:relative;z-index:5;background:var(--bone);color:var(--ink);padding-block:var(--sec-y);padding-inline:var(--sec-x)}
 .sv2a.sv2u #nobuy h2{font:600 clamp(2.25rem,6.4vw,5.5rem)/1.02 Clash;letter-spacing:-.04em;max-width:13em;text-wrap:balance;margin:0}
@@ -668,27 +655,26 @@ body:has(.sv2a:not(.sv2p)) :is(header,footer):not(.sv2a *){display:none!importan
 @keyframes awb{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.5)}}
 
 /* 5. the pledges: one signed page */
-.sv2a.sv2u.sv2art #pledges h2{max-width:15ch}
-.sv2art #pledges .pg{position:relative;margin-top:clamp(36px,4.4vw,60px);padding:clamp(40px,4.4vw,64px) clamp(22px,4.4vw,72px) clamp(26px,3vw,40px);background:#f5f2ec;color:var(--ink);border-radius:4px;transform:rotate(-.6deg);box-shadow:0 40px 90px rgba(0,0,0,.55)}
-.sv2art #pledges .pg::after{content:"";position:absolute;inset:0;border-radius:inherit;background:url(/textures/grain-tile-alpha.png);background-size:512px;opacity:.07;pointer-events:none}
-.sv2art #pledges .tpa{position:absolute;top:-16px;width:128px;height:36px;background:rgba(234,223,185,.92);box-shadow:0 4px 10px rgba(0,0,0,.25);z-index:1}
-.sv2art #pledges .tpa.a{left:7%;transform:rotate(-4deg)}.sv2art #pledges .tpa.b{right:7%;transform:rotate(3deg)}
-.sv2art #pledges .pk{color:rgba(21,21,26,.7);margin-bottom:6px}
-.sv2art #pledges ol{list-style:none;margin:0;padding:0;position:relative;z-index:1}
-.sv2a.sv2u.sv2art #pledges .pc{position:relative;display:grid;grid-template-columns:minmax(7.5rem,.42fr) minmax(0,1.1fr) minmax(0,1.5fr);gap:10px clamp(18px,3vw,48px);align-items:start;padding:26px 0;border-radius:0;background:none;border-top:1.5px dashed rgba(21,21,26,.3);transition:none}
-.sv2a.sv2u.sv2art #pledges .pc:hover{transform:none;background:none}
-.sv2a.sv2u.sv2art #pledges .st{position:static;justify-self:start;align-self:start;display:inline-flex;gap:8px;padding:7px 10px;border:2px solid var(--a);border-radius:8px;color:color-mix(in srgb,var(--a) 62%,#15151a);font:11px/1 SpaceM,monospace;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-5deg)}
-.sv2a.sv2u.sv2art #pledges .pc h3{margin:0;font:600 clamp(1.35rem,2.3vw,1.9rem)/1.12 Clash;letter-spacing:-.03em;color:var(--ink)}
-.sv2art #pledges .pc mark{color:inherit;padding:0 .08em;background:linear-gradient(transparent 56%,color-mix(in srgb,var(--a) 70%,transparent) 56% 90%,transparent 90%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.sv2a.sv2u.sv2art #pledges .pc p{margin:0;font-size:16.5px;line-height:1.55;color:#3a3833}
-.sv2art #pledges .sig{position:relative;z-index:1;display:flex;align-items:baseline;justify-content:flex-end;gap:14px;margin:14px 0 0;border-top:1.5px dashed rgba(21,21,26,.3);padding-top:18px}
-.sv2art #pledges .sig span{font:400 2rem/1 'Reenie Beanie',cursive;color:rgba(21,21,26,.7)}
-.sv2art #pledges .sig b{font:400 clamp(2.8rem,5vw,4.2rem)/1 'Reenie Beanie',cursive;border-bottom:3px solid var(--ink);padding:0 .3em;transform:rotate(-3deg)}
-.sv2a.sv2u.sv2art #pledges .pg.arm:not(.in) .pc{opacity:0;transform:translateY(14px)}
-.sv2a.sv2u.sv2art #pledges .pg.arm:not(.in) .st{opacity:0;transform:scale(1.9) rotate(-16deg)}
-.sv2a.sv2u.sv2art #pledges .pg.arm.in .pc{animation:pcin .6s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*.22s)}
-.sv2a.sv2u.sv2art #pledges .pg.arm.in .st{animation:ststamp .55s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i)*.22s + .25s)}
-@media(max-width:860px){.sv2a.sv2u.sv2art #pledges .pc{grid-template-columns:minmax(0,1fr);gap:12px}.sv2art #pledges .pg{transform:none}}
+.sv2a .wp .pg{position:relative;margin-top:clamp(36px,4.4vw,60px);padding:clamp(40px,4.4vw,64px) clamp(22px,4.4vw,72px) clamp(26px,3vw,40px);background:#f5f2ec;color:var(--ink);border-radius:4px;transform:rotate(-.6deg);box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.sv2a .wp .pg::after{content:"";position:absolute;inset:0;border-radius:inherit;background:url(/textures/grain-tile-alpha.png);background-size:512px;opacity:.07;pointer-events:none}
+.sv2a .wp .tpa{position:absolute;top:-16px;width:128px;height:36px;background:rgba(234,223,185,.92);box-shadow:0 4px 10px rgba(0,0,0,.25);z-index:1}
+.sv2a .wp .tpa.a{left:7%;transform:rotate(-4deg)}.sv2a .wp .tpa.b{right:7%;transform:rotate(3deg)}
+.sv2a .wp .pk{color:rgba(21,21,26,.7);margin-bottom:6px}
+.sv2a .wp ol{list-style:none;margin:0;padding:0;position:relative;z-index:1}
+.sv2a.sv2u .wp .pc{position:relative;display:grid;grid-template-columns:minmax(7.5rem,.42fr) minmax(0,1.1fr) minmax(0,1.5fr);gap:10px clamp(18px,3vw,48px);align-items:start;padding:26px 0;border-radius:0;background:none;border-top:1.5px dashed rgba(21,21,26,.3);transition:none}
+.sv2a.sv2u .wp .pc:hover{transform:none;background:none}
+.sv2a.sv2u .wp .st{position:static;justify-self:start;align-self:start;display:inline-flex;gap:8px;padding:7px 10px;border:2px solid var(--a);border-radius:8px;color:color-mix(in srgb,var(--a) 62%,#15151a);font:11px/1 SpaceM,monospace;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-5deg)}
+.sv2a.sv2u .wp .pc h3{margin:0;font:600 clamp(1.35rem,2.3vw,1.9rem)/1.12 Clash;letter-spacing:-.03em;color:var(--ink)}
+.sv2a .wp .pc mark{color:inherit;padding:0 .08em;background:linear-gradient(transparent 56%,color-mix(in srgb,var(--a) 70%,transparent) 56% 90%,transparent 90%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sv2a.sv2u .wp .pc p{margin:0;font-size:16.5px;line-height:1.55;color:#3a3833}
+.sv2a .wp .sig{position:relative;z-index:1;display:flex;align-items:baseline;justify-content:flex-end;gap:14px;margin:14px 0 0;border-top:1.5px dashed rgba(21,21,26,.3);padding-top:18px}
+.sv2a .wp .sig span{font:400 2rem/1 'Reenie Beanie',cursive;color:rgba(21,21,26,.7)}
+.sv2a .wp .sig b{font:400 clamp(2.8rem,5vw,4.2rem)/1 'Reenie Beanie',cursive;border-bottom:3px solid var(--ink);padding:0 .3em;transform:rotate(-3deg)}
+.sv2a.sv2u .wp .pg.arm:not(.in) .pc{opacity:0;transform:translateY(14px)}
+.sv2a.sv2u .wp .pg.arm:not(.in) .st{opacity:0;transform:scale(1.9) rotate(-16deg)}
+.sv2a.sv2u .wp .pg.arm.in .pc{animation:pcin .6s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*.22s)}
+.sv2a.sv2u .wp .pg.arm.in .st{animation:ststamp .55s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i)*.22s + .25s)}
+@media(max-width:860px){.sv2a.sv2u .wp .pc{grid-template-columns:minmax(0,1fr);gap:12px}.sv2a .wp .pg{transform:none}}
 
 /* 6. streams are not what pays: one fan, one month, shares only */
 .sv2art #proof .pft{color:rgba(245,242,236,.75);margin-bottom:18px}
@@ -707,15 +693,15 @@ body:has(.sv2a:not(.sv2p)) :is(header,footer):not(.sv2a *){display:none!importan
 @media(prefers-reduced-motion:reduce){.sv2art #proof .pfb u{transition:none}}
 
 /* 7. RAAYDR+: black, the moving dots, big */
-.sv2a.sv2u.sv2art #plus{background:#000;overflow:hidden;padding-block:clamp(70px,9vw,140px)}
-.sv2art #dp2{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.55}
-.sv2a.sv2u.sv2art #plus .g{position:relative;z-index:1}
-.sv2art #plus .pk{color:rgba(245,242,236,.7)}
-.sv2a.sv2u.sv2art #plus h2{font-size:clamp(3.2rem,7.2vw,6.2rem);line-height:.86;letter-spacing:-.055em;max-width:none;margin:0}
-.sv2a.sv2u.sv2art #plus .g>div:first-child{text-shadow:0 0 22px #000,0 0 8px #000}
-.sv2art #plus .pk{display:block;line-height:1.5}
-.sv2a.sv2u.sv2art #plus .soon{display:block;margin-top:30px;padding:0;border-radius:0;background:none;box-shadow:none;max-width:46ch;font:12px/1.7 SpaceM,monospace;letter-spacing:.05em;color:rgba(245,242,236,.78)}
-.sv2a.sv2u.sv2art #plus .pv{max-width:640px;box-shadow:0 0 0 1px rgba(245,242,236,.16),0 0 140px color-mix(in srgb,var(--c) 34%,transparent),0 40px 90px rgba(0,0,0,.65)}
+.sv2a.sv2u #plus{background:#000;overflow:hidden;padding-block:clamp(70px,9vw,140px)}
+.sv2a #dp2{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.55}
+.sv2a.sv2u #plus .g{position:relative;z-index:1}
+.sv2a #plus .pk{color:rgba(245,242,236,.7)}
+.sv2a.sv2u #plus h2{font-size:clamp(3.2rem,7.2vw,6.2rem);line-height:.86;letter-spacing:-.055em;max-width:none;margin:0}
+.sv2a.sv2u #plus .g>div:first-child{text-shadow:0 0 22px #000,0 0 8px #000}
+.sv2a #plus .pk{display:block;line-height:1.5}
+.sv2a.sv2u #plus .soon{display:block;margin-top:30px;padding:0;border-radius:0;background:none;box-shadow:none;max-width:46ch;font:12px/1.7 SpaceM,monospace;letter-spacing:.05em;color:rgba(245,242,236,.78)}
+.sv2a.sv2u #plus .pv{max-width:640px;box-shadow:0 0 0 1px rgba(245,242,236,.16),0 0 140px color-mix(in srgb,var(--c) 34%,transparent),0 40px 90px rgba(0,0,0,.65)}
 
 /* 8. the closing call to action (row 9275): a slow CSS mesh of the site's own colours. No grey or neutral in the field: the base is the RAAYDR violet (`--brand`), and every blob is a saturated brand or audience colour (orchid, amber, cyan) fading to transparent. `LiquidGradient` is NOT used: its shader cancelled to grey on a real GPU. The type is ink; the form card keeps its own dark panel. */
 .sv2a.sv2art #join{background:#9b6bff;color:var(--ink)}

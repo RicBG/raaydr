@@ -2,12 +2,13 @@
 
 /* eslint-disable @next/next/no-img-element -- the published covers are webp, sized by this page's CSS, as on the rest of the page */
 
-import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { formatGbp as gbp, sliderToFans } from "@/lib/calculator";
 import { ATTENTION_DEFAULT, FOUNDING_COHORTS, MODELLED_SHARE_NOTE, PRICING } from "@/lib/raaydrRates";
 import { cutFigures } from "@/lib/siteHomeFigures";
 import { SPLIT_EXAMPLE } from "@/lib/siteAudienceFigures";
 import { calm, useOnce } from "./motion";
+import PlusBlock from "../shared/PlusBlock";
 
 /*
  * WHAT /producers-songwriters HAD ON LIVE AND THE FIRST SITE V2 PORT LEFT OUT (row 9237, Ric 12:24, 26 December: "the new
@@ -252,34 +253,31 @@ export const CATALOGUE: readonly (Track & { pct: number })[] = [
   { ...OWED_TRACKS[4], pct: 10 },
 ] as const;
 
-export function CataloguePlus({ role }: { role: Role }) {
+export function CataloguePlus({ role, dotsRef }: { role: Role; dotsRef?: RefObject<HTMLCanvasElement | null> }) {
   const [pick, setPick] = useState(0);
   const ref = useOnce<HTMLDivElement>(0.25);
   const top = Math.max(...CATALOGUE.map((c) => c.pct));
   const sel = CATALOGUE[pick];
   return (
-    <section id="plus" className="solid" aria-labelledby="plus-h">
-      <div className="g">
-        <div>
-          <h2 id="plus-h">RAAYDR+</h2>
+    <PlusBlock
+      dotsRef={dotsRef}
+      kicker="For people with credits on released tracks"
+      copy={
+        <>
           <p>
             The first {FOUNDING_COHORTS.producersAndSongwriters} producers and songwriters get it free, forever. Everyone
             after pays £{PRICING.plus.toFixed(2)} a month. Your whole catalogue in one place, across every artist you work
             with, with your split tracked on every song. We are building toward paying your share directly from source, so
             you never have to ask an artist for money again.
           </p>
-          <p className="soon">
-            <i aria-hidden="true" />
-            <span>
-              <b>Coming soon: claim your credit.</b> Helped make a track that’s already up under someone else’s upload?
-              You’ll be able to flag it, agree the split with the artist, and start earning from it.
-            </span>
-          </p>
           <p>
             This role is for producers and songwriters with credits on released tracks. That is where the money comes
             from: your share of every track your name is on.
           </p>
-        </div>
+        </>
+      }
+      soon="Coming soon: claim your credit. Helped make a track that’s already up under someone else’s upload? You’ll be able to flag it, agree the split with the artist, and start earning from it."
+      preview={
         <div className="pv cat" ref={ref}>
           <div className="pvh">
             <b>Your catalogue</b>
@@ -309,7 +307,7 @@ export function CataloguePlus({ role }: { role: Role }) {
             <em>With RAAYDR+</em>
           </div>
         </div>
-      </div>
-    </section>
+      }
+    />
   );
 }

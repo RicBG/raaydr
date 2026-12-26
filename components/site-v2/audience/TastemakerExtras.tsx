@@ -3,6 +3,7 @@
 import type { CSSProperties } from "react";
 import { TASTEMAKER_DAY_ONE_PLACES } from "@/lib/siteAudienceFigures";
 import { useOnce } from "./motion";
+import WrittenPage from "../shared/WrittenPage";
 
 /*
  * WHAT LIVE /tastemakers HAS AND THE FIRST SITE V2 PORT LEFT OUT (row 9237, Ric 12:24, 26 December). The words are live's own
@@ -13,28 +14,30 @@ import { useOnce } from "./motion";
 
 const style = (vars: Record<string, string | number>) => vars as CSSProperties;
 
+/** the three colours the site already uses for roles: orchid (tastemakers), amber and cyan, one per line */
+const POINT_ACCENTS = ["#e585ac", "#eba83a", "#3fc8d6"] as const;
+
 const POINTS = [
   { title: "A ringfenced fund.", body: "The tastemaker fund is carved out before anything else. It exists only to reward taste." },
   { title: "Reputation that compounds.", body: "Every early call you get right builds a track record everyone can see." },
   { title: "Real influence.", body: "No playlist payola. Your picks rise because people rate them." },
 ] as const;
 
-/** Live's three numbered points, as a short row under "Three things you do", with its line "Not follower counts..." */
+/**
+ * Live's three numbered points, as the shared written page (row 9267 point 3, Ric: "the three rounded boxes ... look like AI
+ * design"), with its line "Not follower counts..." as the heading. The words are live's own. Unsigned: these describe how the
+ * fund works, they are not promises, so the page carries no signature.
+ */
 export function TastemakerPoints() {
-  const ref = useOnce<HTMLDivElement>(0.3);
   return (
-    <section id="tp" className="solid" aria-label="What the fund is for">
-      <p className="tpn">Not follower counts. Not industry connections. Ears.</p>
-      <div className="tpl" ref={ref}>
-        {POINTS.map((p, i) => (
-          <article key={p.title} className="tpc" style={style({ "--i": i })}>
-            <i aria-hidden="true">{String(i + 1).padStart(2, "0")}</i>
-            <h3>{p.title}</h3>
-            <p>{p.body}</p>
-          </article>
-        ))}
-      </div>
-    </section>
+    <WrittenPage
+      id="tp"
+      headingId="tp-h"
+      heading="Not follower counts. Not industry connections. Ears."
+      kicker="What the tastemaker fund is for"
+      items={POINTS.map((p, i) => ({ ...p, accent: POINT_ACCENTS[i] }))}
+      stamp="The fund"
+    />
   );
 }
 

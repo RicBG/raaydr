@@ -11,6 +11,7 @@ import { ARTIST_HERO, AUDIENCE_FAQ_KEY, type Audience } from "./audienceData";
 import { faqData } from "@/lib/faqData";
 import { createDayOneDots } from "./dayOneDots";
 import AudienceEnd from "./AudienceEnd";
+import TapeRows from "../shared/TapeRows";
 import AlphaFilm from "./AlphaFilm";
 import Calculator from "../Calculator";
 import ListenerReceipt from "./ListenerReceipt";
@@ -321,7 +322,7 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
     /* ---- the Day One dots ---- */
     const dayOne = dotsRef.current ? createDayOneDots(dotsRef.current) : null;
     dayOne?.size();
-    /* ROW 9250 point 7: on /artists the black dot field belongs to RAAYDR+, so it has its own canvas */
+    /* ROW 9250 point 7: the black dot field belongs to RAAYDR+ wherever it shows (/artists, /producers, /songwriters), so it has its own canvas */
     const plusDots = plusDotsRef.current ? createDayOneDots(plusDotsRef.current) : null;
     plusDots?.size();
 
@@ -493,17 +494,7 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
         {/* ROW 9235: the earnings calculator sits between the top form and the details, on the artist page only */}
         {audience.key === "artists" && <Calculator variant="artist" />}
 
-        <section id="fx" className="solid" aria-label="Details">
-          <h2>{audience.fx.heading}</h2>
-          <dl>
-            {audience.fx.items.map(([term, detail]) => (
-              <div key={term}>
-                <dt>{term}</dt>
-                <dd>{detail}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
+        <TapeRows id="fx" heading={audience.fx.heading} items={audience.fx.items} />
 
         {/* ROW 9237: live's three numbered points and "No one can buy their way onto your list", tastemaker page only */}
         {audience.key === "tastemakers" && (
@@ -563,7 +554,7 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
         )}
 
         {(audience.key === "producers" || audience.key === "songwriters") && (
-          <CataloguePlus role={audience.key === "producers" ? "Producer" : "Songwriter"} />
+          <CataloguePlus role={audience.key === "producers" ? "Producer" : "Songwriter"} dotsRef={plusDotsRef} />
         )}
 
         {audience.marquee && <Marquee />}
