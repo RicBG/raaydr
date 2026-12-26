@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { getAllPosts } from "@/lib/pulse";
 import { pageMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
-import PostCard from "@/components/pulse/PostCard";
+import PostRows from "@/components/site-v2/shared/PostRows";
+import PageHero from "@/components/site-v2/shared/PageHero";
+import PageJoin from "@/components/site-v2/shared/PageJoin";
 import JsonLd from "@/components/JsonLd";
-import styles from "./pulse.module.css";
 
 const INDEX_DESCRIPTION =
   "The RAAYDR blog. Numbers, models and honest answers about the music economy, streaming royalties and attention-based payment.";
@@ -44,22 +45,18 @@ export default function PulseIndex() {
   };
 
   return (
-    <main className={`v2p ${styles.page}`}>
+    <main className="v2p">
       <JsonLd data={blogSchema} />
 
-      <header className={`container ${styles.header}`}>
-        <p className="eyebrow">The RAAYDR Blog</p>
-        <h1 className={`display-section ${styles.title}`}>The Pulse</h1>
-        <p className={styles.strap}>
-          Numbers, models and honest answers about the music economy.
-        </p>
-      </header>
+      <PageHero
+        eyebrow="The RAAYDR Blog"
+        title="The Pulse"
+        lead="Numbers, models and honest answers about the music economy."
+      />
 
-      <div className={`container ${styles.grid}`}>
-        {posts.map((post, i) => (
-          <PostCard key={post.slug} post={post} feature={i === 0} />
-        ))}
-      </div>
+      <PostRows posts={posts} firstIsLead />
+
+      <PageJoin source="site-v2-pulse" />
     </main>
   );
 }

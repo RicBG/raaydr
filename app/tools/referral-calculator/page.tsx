@@ -4,6 +4,7 @@ import ReferralCalculator from "@/components/sections/ReferralCalculator";
 import FaqAccordion from "@/components/FaqAccordion";
 import type { FaqItem } from "@/lib/faqData";
 import { pageMetadata } from "@/lib/seo";
+import PageJoin from "@/components/site-v2/shared/PageJoin";
 import {
   REFERRAL_PAID_FROM,
   SIGN_OFF_LADDER,
@@ -65,6 +66,8 @@ export default function ReferralCalculatorPage() {
           <ReferralCalculator />
         </div>
       </section>
+
+      <PageJoin source="site-v2-tools-referral-calculator" role="Artist" />
 
       <section className={`container ${styles.more}`}>
         <h2 className={styles.moreHeading}>At a glance</h2>

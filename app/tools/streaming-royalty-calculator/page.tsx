@@ -5,6 +5,7 @@ import FaqAccordion from "@/components/FaqAccordion";
 import type { FaqItem } from "@/lib/faqData";
 import { MODELLED_SHARE_NOTE } from "@/lib/raaydrRates";
 import { pageMetadata } from "@/lib/seo";
+import PageJoin from "@/components/site-v2/shared/PageJoin";
 import styles from "./tool.module.css";
 
 // The calculator used to live only inside /artists, so nothing could rank for
@@ -68,6 +69,8 @@ export default function StreamingRoyaltyCalculatorPage() {
           <Calculator disclaimer />
         </div>
       </section>
+
+      <PageJoin source="site-v2-tools-streaming-royalty-calculator" role="Artist" />
 
       <FaqAccordion items={FAQ} />
 

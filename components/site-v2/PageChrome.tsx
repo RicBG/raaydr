@@ -3,6 +3,7 @@ import SiteNav from "./SiteNav";
 import "./site-v2.css";
 import "./audience/audience.css";
 import "./page-v2.css";
+import "./shared/pages.css";
 
 /*
  * THE NAVIGATION AND FOOTER OF EVERY PAGE THAT IS NOT THE HOME PAGE OR AN AUDIENCE PAGE (site v2, row 9077).

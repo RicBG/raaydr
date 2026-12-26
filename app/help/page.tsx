@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import LegalDocument from "@/components/LegalDocument";
 import { readHelp } from "@/lib/legal";
 import { pageMetadata } from "@/lib/seo";
+import PageJoin from "@/components/site-v2/shared/PageJoin";
 
 /*
  * The support page. Ric, board row 3902 ruling 5: "a page on raaydr.com, with the in-app Help
@@ -15,5 +16,12 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function Page() {
-  return <LegalDocument doc={readHelp()} current="/help" eyebrow="Help" showLegalLinks={false} />;
+  return (
+    <>
+      <LegalDocument doc={readHelp()} current="/help" eyebrow="Help" showLegalLinks={false} />
+      <div className="v2p">
+        <PageJoin source="site-v2-help" />
+      </div>
+    </>
+  );
 }

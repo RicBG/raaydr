@@ -15,7 +15,9 @@ import { SITE_URL } from "@/lib/site";
 import PostBody from "@/components/pulse/PostBody";
 import Faq from "@/components/pulse/Faq";
 import PulseCta from "@/components/pulse/PulseCta";
-import PostCard from "@/components/pulse/PostCard";
+import PostRows from "@/components/site-v2/shared/PostRows";
+import PageJoin from "@/components/site-v2/shared/PageJoin";
+import { joinRoleForPost } from "@/components/site-v2/shared/joinRole";
 import JsonLd from "@/components/JsonLd";
 import article from "@/components/pulse/Article.module.css";
 import styles from "./post.module.css";
@@ -189,16 +191,14 @@ export default async function PulsePost({
         </div>
       </article>
 
+      <PageJoin source={`site-v2-pulse-${post.slug}`} role={joinRoleForPost(post.slug)} />
+
       {more.length > 0 && (
-        <section className={`container ${styles.more}`} aria-labelledby="more-heading">
+        <section className="container" aria-labelledby="more-heading">
           <h2 id="more-heading" className={styles.moreHeading}>
             More from The Pulse
           </h2>
-          <div className={styles.moreGrid}>
-            {more.map((p) => (
-              <PostCard key={p.slug} post={p} />
-            ))}
-          </div>
+          <PostRows posts={more} />
         </section>
       )}
     </main>
