@@ -84,8 +84,8 @@ export default function SiteHome() {
   const rootRef = useRef<HTMLDivElement>(null);
   usePauseOffscreen(rootRef);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  /* the opening's iframe: not there until the hero has painted ("wait"), over it while it plays ("play"), gone ("done") */
-  const [opening, setOpening] = useState<"wait" | "play" | "done">("wait");
+  /* the opening's iframe is in the served page, so it is loading while the page is, and is taken out once it is done (or skipped) */
+  const [opening, setOpening] = useState(true);
   const lgoPosRef = useRef<() => void>(() => {});
   const [tally] = useState(createTally);
   const cpRef = useRef<HTMLDivElement>(null);
@@ -204,10 +204,22 @@ export default function SiteHome() {
       const r = lgo.getBoundingClientRect();
       const w = lgoWord.getBoundingClientRect();
       const k = navLogo.getBoundingClientRect();
+      /* the mark's own square (the picture is drawn inside its box, centred), beside the wordmark, in units of the wordmark's width */
+      const mr = lgo.querySelector<HTMLElement>(".m")?.getBoundingClientRect();
+      const side = mr ? Math.min(mr.width, mr.height) : 0;
+      const markLeft = mr ? mr.left + (mr.width - side) / 2 : 0;
       LG = { x: r.left, y: r.top, w: r.width };
       NL = { x: k.left, y: k.top, w: k.width };
       frameEl()?.contentWindow?.postMessage(
-        { rd: "target", x: w.left, y: w.top + w.height / 2 - w.width * 0.024, w: w.width },
+        {
+          rd: "target",
+          x: w.left,
+          y: w.top + w.height / 2,
+          w: w.width,
+          /* where the hero's own mark sits, so the opening ends with its mark on it, the same size (row 9404 item 1) */
+          dx: side > 0 ? (w.left - markLeft) / w.width : 0,
+          ms: side > 0 ? side / w.width : 0,
+        },
         location.origin,
       );
     };
@@ -454,7 +466,7 @@ export default function SiteHome() {
       open = true;
       engine.opened();
       root.classList.add("on");
-      setOpening("done");
+      setOpening(false);
       document.body.style.overflow = "";
     };
     const onMessage = (e: MessageEvent) => {
@@ -468,36 +480,19 @@ export default function SiteHome() {
     history.scrollRestoration = "manual";
     layout();
     let timer = 0;
-    let idle = 0;
-    let raf = 0;
     if (skip) {
+      root.classList.add("skip");
       go();
     } else {
       scrollTo(0, 0);
       document.body.style.overflow = "hidden";
       /*
-       * THE HERO PAINTS FIRST, THE OPENING PLAYS OVER IT (row 9322). The headline is in the HTML and
-       * visible from the first paint (`#hello .in` is no longer hidden until the colour blooms), and the
-       * iframe is not mounted until the browser has painted it and has a quiet moment, so the opening
-       * never decides when the page counts as loaded. The 9 second fail-safe starts when the opening
-       * does, so a later start cannot cut it short; the opening itself is the same file at the same speed.
+       * THE OPENING LOADS BY ITSELF AND THE PAGE COMES IN AFTER IT (Ric, 27 December, row 9404 item 1:
+       * "that is the correct mechanism"). The iframe is in the served page, the headline waits for the
+       * colour (`.lit`), and the opening ends by telling us where it is done. This undoes row 9322's
+       * "headline painted behind the bars". The 9 second fail-safe is for an opening that never finishes.
        */
-      const start = () => {
-        if (open) return;
-        /* somebody already scrolled or followed a link in the moment before it began: no opening over a page they are using */
-        if (scrollY > 0) {
-          go();
-          return;
-        }
-        setOpening("play");
-        timer = window.setTimeout(go, 9000);
-      };
-      raf = requestAnimationFrame(() => {
-        raf = requestAnimationFrame(() => {
-          if (typeof window.requestIdleCallback === "function") idle = window.requestIdleCallback(start, { timeout: 800 });
-          else idle = window.setTimeout(start, 300);
-        });
-      });
+      timer = window.setTimeout(go, 9000);
     }
 
     let hashDone = false;
@@ -519,9 +514,6 @@ export default function SiteHome() {
 
     return () => {
       clearTimeout(timer);
-      cancelAnimationFrame(raf);
-      if (typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(idle);
-      clearTimeout(idle);
       removeEventListener("message", onMessage);
       removeEventListener("resize", onResize);
       removeEventListener("load", measure);
@@ -618,9 +610,7 @@ export default function SiteHome() {
         <JoinBand />
         <AudienceEnd faq={faqData.home} />
       </main>
-      {opening === "play" && (
-        <iframe id="op" src="/site-v2/opening.html" title="RAAYDR opening" onLoad={() => lgoPosRef.current()} />
-      )}
+      {opening && <iframe id="op" src="/site-v2/opening.html" title="RAAYDR opening" onLoad={() => lgoPosRef.current()} />}
     </div>
   );
 }
