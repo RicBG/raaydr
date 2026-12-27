@@ -43,10 +43,13 @@ type HeroCalloutProps = {
   /** Whether the section is on screen — gates the WebGL context. Controlled by
    *  the parent so PageSpectraNoise can be unmounted from the same signal. */
   active: boolean;
+  /** Set the words in black. The gradient is always a light cream wash, so on a
+   *  dark page the inherited cream ink vanishes into it (row 9404 item 7). */
+  blackInk?: boolean;
 };
 
 const HeroCallout = forwardRef<HTMLElement, HeroCalloutProps>(function HeroCallout(
-  { audience, color, heading, body, boldNote, active },
+  { audience, color, heading, body, boldNote, active, blackInk },
   ref
 ) {
   const reducedMotion = usePrefersReducedMotion();
@@ -61,7 +64,7 @@ const HeroCallout = forwardRef<HTMLElement, HeroCalloutProps>(function HeroCallo
   return (
     <section
       ref={ref}
-      className={styles.callout}
+      className={`${styles.callout}${blackInk ? ` ${styles.blackInk}` : ""}`}
       style={{ "--callout-accent": accent } as React.CSSProperties}
       aria-labelledby={`callout-${audience}`}
     >

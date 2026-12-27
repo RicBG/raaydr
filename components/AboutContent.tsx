@@ -86,6 +86,7 @@ export default function AboutContent() {
         audience="listeners"
         color="#9B6BFF"
         active={calloutActive}
+        blackInk
         heading="The industry isn't broken. It was built this way."
         body={[
           "Streaming was designed to reward volume over connection. A formula, not a relationship. That's not an accident. That's the business model.",
