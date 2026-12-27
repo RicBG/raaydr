@@ -711,7 +711,10 @@ body:has(.sv2a:not(.sv2p)) :is(header,footer):not(.sv2a *){display:none!importan
 .sv2a.sv2u #plus .g{position:relative;z-index:1}
 .sv2a #plus .pk{color:rgba(245,242,236,.7)}
 .sv2a.sv2u #plus h2{font-size:clamp(3.2rem,7.2vw,6.2rem);line-height:.86;letter-spacing:-.055em;max-width:none;margin:0}
-.sv2a.sv2u #plus .g>div:first-child{text-shadow:0 0 22px #000,0 0 8px #000}
+/* THE SOLID BLACK BOX BEHIND THE WORDS, AS ON THE LIVE SITE (row 9404 item 4: live's `TintedSection` with `DotPulse` puts the copy in a black box, 640px wide, 20px corners, a hairline edge, and that is why it reads over the dots). It replaces the text shadow this block used. */
+.sv2a.sv2u #plus .g>div:first-child{background:#000;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:clamp(28px,4vw,48px);box-shadow:0 30px 80px -30px rgba(0,0,0,.9);max-width:640px}
+.sv2a.sv2u #plus .g>div:first-child p:last-child{margin-bottom:0}
+.sv2a.sv2u #plus .g>div:first-child h2{font-size:clamp(2.8rem,5.8vw,5.2rem)}
 .sv2a #plus .pk{display:block;line-height:1.5}
 .sv2a.sv2u #plus .soon{display:block;margin-top:30px;padding:0;border-radius:0;background:none;box-shadow:none;max-width:46ch;font:12px/1.7 SpaceM,monospace;letter-spacing:.05em;color:rgba(245,242,236,.78)}
 .sv2a.sv2u #plus .pv{max-width:640px;box-shadow:0 0 0 1px rgba(245,242,236,.16),0 0 140px color-mix(in srgb,var(--c) 34%,transparent),0 40px 90px rgba(0,0,0,.65)}
