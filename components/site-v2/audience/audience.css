@@ -151,7 +151,11 @@
 .sv2a #end .cols a{display:flex;align-items:center;min-height:40px;font-size:16px}
 .sv2a #end .fs{display:flex;gap:8px;margin:2px 0 6px}
 .sv2a #end .fs a{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);justify-content:center}
-.sv2a #end .legal{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:14px;opacity:.72;margin-top:8px}
+/* ROW 9404 item 9: the legals were 14px at 72% under the wordmark and read as nothing. Full opacity, 16px, ruled off from the wordmark, links underlined on hover and focus. */
+.sv2a #end .legal{display:flex;flex-wrap:wrap;gap:4px 28px;font-size:16px;line-height:1.4;opacity:1;color:inherit;margin-top:clamp(28px,3vw,44px);padding-top:clamp(20px,2vw,28px);border-top:1px solid rgba(255,255,255,.22)}
+.sv2a #end .legal a,.sv2a #end .legal button{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:500;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:4px}
+.sv2a #end .legal a:hover,.sv2a #end .legal button:hover,.sv2a #end .legal a:focus-visible,.sv2a #end .legal button:focus-visible{text-decoration-color:currentColor}
+.sv2a #end .legal span{font-size:14px;line-height:1.5}
 @media(max-width:860px){.sv2a #end .cols{grid-template-columns:1fr 1fr}}
 .sv2a #fx{background:#0b0a10;z-index:5;padding:clamp(90px,10vw,160px) var(--pad)}
 .sv2a #fx h2{font-size:clamp(44px,6.2vw,112px);max-width:10em;margin-bottom:clamp(34px,4vw,64px)}
