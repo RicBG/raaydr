@@ -11,6 +11,7 @@ import { siteConfig } from "@/lib/siteConfig";
 import { useMaskedReveal } from "@/lib/useMaskedReveal";
 import { useReveal } from "@/lib/useReveal";
 import PageJoin from "@/components/site-v2/shared/PageJoin";
+import ScrollPassage from "@/components/ScrollPassage";
 import AboutSplitCard from "@/components/AboutSplitCard";
 import styles from "@/app/about/about.module.css";
 
@@ -35,11 +36,9 @@ import styles from "@/app/about/about.module.css";
 export default function AboutContent() {
   const titleRef = useRef<HTMLHeadingElement>(null);
   const leadRef = useRef<HTMLDivElement>(null);
-  const bodyRef = useRef<HTMLDivElement>(null);
   const calloutRef = useRef<HTMLElement>(null);
   useMaskedReveal(titleRef);
   useReveal(leadRef);
-  useReveal(bodyRef);
 
   const [calloutActive, setCalloutActive] = useState(false);
   useEffect(() => {
@@ -95,35 +94,14 @@ export default function AboutContent() {
         ]}
       />
 
-      <section className={styles.content}>
-        <div className="container">
-          <div ref={bodyRef} className={styles.body}>
-            <p data-reveal>
-              RAAYDR is an independent music streaming platform that pays the
-              artists you actually listen to. No pooled royalties, no black-box
-              algorithm, no gatekeepers. Your subscription follows your
-              listening, and you can trace where it went.
-            </p>
-            <p data-reveal>
-              The split is simple and public. {SPLIT.artists}% of every
-              subscription goes to artists, up to {SPLIT.tastemakers}% is ring
-              fenced for the tastemakers who find music first, and we keep{" "}
-              {SPLIT.raaydr}%, each a share of what is left after
-              tax, publishing royalties and card fees. The artists&rsquo; share
-              follows the ones you actually listened to, divided by attention,
-              not by play count. Producers and songwriters are paid
-              automatically from splits built into every record.
-            </p>
-            <p data-reveal>
-              We&rsquo;re launching in waves. The first{" "}
-              {siteConfig.pricing.dayOneCap} Day Ones back the first cohort of
-              independent artists on the platform, at {DAY_ONE_TERMS.they}. After
-              that, RAAYDR is £{siteConfig.pricing.standard}. Early counts here.
-            </p>
-          </div>
-
-        </div>
-      </section>
+      <ScrollPassage
+        label="About RAAYDR"
+        paragraphs={[
+          "RAAYDR is an independent music streaming platform that pays the artists you actually listen to. No pooled royalties, no black-box algorithm, no gatekeepers. Your subscription follows your listening, and you can trace where it went.",
+          `The split is simple and public. ${SPLIT.artists}% of every subscription goes to artists, up to ${SPLIT.tastemakers}% is ring fenced for the tastemakers who find music first, and we keep ${SPLIT.raaydr}%, each a share of what is left after tax, publishing royalties and card fees. The artists\u2019 share follows the ones you actually listened to, divided by attention, not by play count. Producers and songwriters are paid automatically from splits built into every record.`,
+          `We\u2019re launching in waves. The first ${siteConfig.pricing.dayOneCap} Day Ones back the first cohort of independent artists on the platform, at ${DAY_ONE_TERMS.they}. After that, RAAYDR is \u00a3${siteConfig.pricing.standard}. Early counts here.`,
+        ]}
+      />
 
       <PageJoin source="site-v2-about" />
 
