@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getAllPosts } from "@/lib/pulse";
 import { pageMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
-import PostRows from "@/components/site-v2/shared/PostRows";
+import PostGrid from "@/components/site-v2/shared/PostGrid";
 import PageHero from "@/components/site-v2/shared/PageHero";
 import PageJoin from "@/components/site-v2/shared/PageJoin";
 import JsonLd from "@/components/JsonLd";
@@ -11,7 +11,7 @@ const INDEX_DESCRIPTION =
   "The RAAYDR blog. Numbers, models and honest answers about the music economy, streaming royalties and attention-based payment.";
 
 export const metadata: Metadata = pageMetadata({
-  title: "The Pulse · The RAAYDR Blog",
+  title: "Blog: RAAYDR",
   description: INDEX_DESCRIPTION,
   path: "/pulse",
 });
@@ -22,7 +22,7 @@ export default function PulseIndex() {
   const blogSchema = {
     "@context": "https://schema.org",
     "@type": "Blog",
-    name: "The Pulse",
+    name: "The RAAYDR Blog",
     description: INDEX_DESCRIPTION,
     url: `${SITE_URL}/pulse`,
     publisher: {
@@ -49,12 +49,12 @@ export default function PulseIndex() {
       <JsonLd data={blogSchema} />
 
       <PageHero
-        eyebrow="The RAAYDR Blog"
-        title="The Pulse"
+        eyebrow="RAAYDR"
+        title="Blog"
         lead="Numbers, models and honest answers about the music economy."
       />
 
-      <PostRows posts={posts} firstIsLead />
+      <PostGrid posts={posts} hero />
 
       <PageJoin source="site-v2-pulse" />
     </main>

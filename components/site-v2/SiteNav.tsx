@@ -142,7 +142,7 @@ export default function SiteNav({ home = true, cta }: { home?: boolean; cta?: Na
               ))}
             </div>
           </div>
-          <Link href="/pulse">Posts</Link>
+          <Link href="/pulse">Blog</Link>
           <Link href="/about">About</Link>
         </div>
         <span className="sp" />
@@ -201,7 +201,7 @@ export default function SiteNav({ home = true, cta }: { home?: boolean; cta?: Na
         ))}
         <p>Join</p>
         <Link href="/pulse" onClick={() => setOpen(false)}>
-          Posts
+          Blog
         </Link>
         <Link href="/about" onClick={() => setOpen(false)}>
           About

@@ -55,7 +55,7 @@ share and subscription tier — and are projections, not guarantees.
 - https://raaydr.com/tastemakers — for tastemakers
 - https://raaydr.com/for-listeners — for listeners
 - https://raaydr.com/about — who is building it and why
-- https://raaydr.com/pulse — The Pulse, long-form writing on streaming
+- https://raaydr.com/pulse — The Blog, long-form writing on streaming
   economics, royalties and attention-based payment
 - https://raaydr.com/privacy — privacy
 - https://raaydr.com/terms — terms

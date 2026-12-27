@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { getAllPosts } from "@/lib/pulse";
 import PageJoin from "./PageJoin";
-import PostRows from "./PostRows";
+import PostGrid from "./PostGrid";
 import { joinRoleForPost } from "./joinRole";
 
 /*
@@ -39,7 +39,7 @@ describe("a way in on every inner page", () => {
 
 describe("The Pulse list keeps every post", () => {
   const posts = getAllPosts();
-  const html = renderToStaticMarkup(<PostRows posts={posts} firstIsLead />);
+  const html = renderToStaticMarkup(<PostGrid posts={posts} hero />);
 
   it("links every post at its own slug, in the same order, and draws a hero image for each that has one", () => {
     const hrefs = [...html.matchAll(/href="(\/pulse\/[^"]+)"/g)].map((m) => m[1]);

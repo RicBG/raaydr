@@ -17,7 +17,7 @@ import Faq from "@/components/pulse/Faq";
 import PulseCta from "@/components/pulse/PulseCta";
 import PostRail from "@/components/pulse/PostRail";
 import { tocItems } from "@/components/pulse/toc";
-import PostRows from "@/components/site-v2/shared/PostRows";
+import PostGrid from "@/components/site-v2/shared/PostGrid";
 import PageJoin from "@/components/site-v2/shared/PageJoin";
 import { joinRoleForPost } from "@/components/site-v2/shared/joinRole";
 import JsonLd from "@/components/JsonLd";
@@ -128,7 +128,7 @@ export default async function PulsePost({
       <article className={styles.article}>
         <header className={styles.head}>
           <Link href="/pulse" className={`eyebrow ${styles.eyebrowLink}`}>
-            The Pulse
+            Blog
           </Link>
           <h1 className={styles.title}>{post.title}</h1>
           <div className={styles.byline}>
@@ -207,9 +207,9 @@ export default async function PulsePost({
       {more.length > 0 && (
         <section className="container" aria-labelledby="more-heading">
           <h2 id="more-heading" className={styles.moreHeading}>
-            More from The Pulse
+            More from the blog
           </h2>
-          <PostRows posts={more} />
+          <PostGrid posts={more} />
         </section>
       )}
     </main>
