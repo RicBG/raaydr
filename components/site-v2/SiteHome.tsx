@@ -324,7 +324,8 @@ export default function SiteHome() {
       /* the marquee strips slide against each other, on both marquees */
       for (const id of ["mq1", "mq2"] as const) {
         const mq = secs[id];
-        if (mq && show(id, sy)) {
+        /* the band is a zero height box on the seam now (row 9404 item 3), so "on screen" is a window round the seam, wide enough for the strips' half height either side */
+        if (mq && sy > mq.t - H - 300 && sy < mq.t + 300) {
           const x = (sy - mq.t) * 0.5;
           const [a, b] = [...mq.e.children].map((d) => d.firstElementChild as HTMLElement | null);
           if (a) a.style.transform = `translateX(${-W * 0.4 - x}px)`;

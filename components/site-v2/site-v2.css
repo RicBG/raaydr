@@ -136,9 +136,12 @@ main #blurb .pts li:nth-child(2){--c:#3bce7b}
 main #blurb .pts li:nth-child(3){--c:#3fc8d6}
 main #blurb .pts b{display:block;font:600 clamp(26px,2.4vw,42px)/1.04 Clash;color:#fff;letter-spacing:-.035em;margin-bottom:10px}
 /* THE MARQUEE IS THE SPLITTER (row 9331 item 6, Ric: the band itself divides the sections, minimal black either side). The band's own padding is only what its tilt needs (2.4vw), and the black padding of the section above and below is cut to the same small gap. `!important` because the neighbours set theirs against an id (`main #blurb`, `.sv2a.sv2u #plus`). A coloured section next to a band (the violet, the join gradient) keeps its own padding: it is not black space. */
-main section:has(+ .mqb){padding-bottom:clamp(28px,3vw,48px)!important}
-main .mqb+section.solid:not(#money):not(#join){padding-top:clamp(28px,3vw,48px)!important}
-main .mqb{background:#0b0a10;padding:calc(2.4vw + 8px) 0;overflow:hidden;position:relative;z-index:5}
+/* THE MARQUEE IS LAID OVER THE SEAM (row 9404 item 3, Ric: the two sections sit right next to each other and the marquee straddles both, no black band, "the marquee is the divider"). The band itself takes no space: it is a zero height box on the seam and its two tilted strips are centred on it, half over the section above and half over the one below. `--mq` is half the height the strips reach (strip height 1.3 x font size twice, less the overlap, plus the tilt across half the screen), so each neighbour keeps that much clear space (`--mqp`) where it has content to protect. The pink last Who it's for panel runs right up to the seam and the calculator already pads its top further than this. */
+&{--mq:calc(1.21 * clamp(30px,4.4vw,76px) + 2.3vw);--mqp:calc(var(--mq) + clamp(20px,2.5vw,40px))}
+main section:has(+ .mqb){padding-bottom:var(--mqp)!important}
+main #who:has(+ .mqb){padding-bottom:0!important}
+main .mqb+section.solid:not(#money):not(#join){padding-top:var(--mqp)!important}
+main .mqb{background:none;padding:0;height:0;overflow-x:clip;overflow-y:visible;position:relative;z-index:6;display:flex;flex-direction:column;justify-content:center;pointer-events:none}
 main .mqb>div{background:var(--bg);color:var(--fg);white-space:nowrap;font:600 clamp(40px,6.4vw,118px)/1.3 Clash;letter-spacing:-.04em;transform:rotate(-2.4deg);margin:0 -4vw}
 main .mqb>div+div{transform:rotate(2deg) translateY(-14%);box-shadow:0 10px 50px rgba(0,0,0,.5)}
 main .mqb span{display:inline-block;will-change:transform}
