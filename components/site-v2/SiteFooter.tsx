@@ -12,7 +12,7 @@ import { socialAccounts } from "@/lib/socials";
  *  - `SiteFooter` is the same block as a section of its own, for every other page (row 9077: the Pulse, About,
  *    Help, the legal pages and the tools were carried into the new look).
  *
- * EVERY PAGE ON THE SITE IS REACHABLE FROM HERE (row 9077). How it works, About, Blog and the two free
+ * EVERY PAGE ON THE SITE IS REACHABLE FROM HERE (row 9077). How it works (its own page, row 9404), About, Blog and the two free
  * tools are in the first column; Help and Contact are in Company; the four legal pages are the last line.
  * `data-to` marks the links that scroll to a part of the home page when you are on it; anywhere else they
  * are ordinary links to `/#part`.
@@ -36,7 +36,7 @@ export function FooterColumns({ home = true }: { home?: boolean }) {
       <div className="cols">
         <div>
           <h4>RAAYDR</h4>
-          <Link href="/#how3" data-to="how3">
+          <Link href="/how-it-works">
             How it works
           </Link>
           <Link href="/about">About</Link>

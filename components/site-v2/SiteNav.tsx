@@ -18,7 +18,7 @@ import { socialAccounts } from "@/lib/socials";
  * checked 22 December 2026) and neither is signed off, so they are left out rather than pointed at
  * nothing. The Who it's for photo menu came in step 3 (row 8828).
  *
- * Section anchors (`#how3`, `#who`, `#appb`, `#join`) are the prototype's own section ids. They
+ * Section anchors (`#who`, `#appb`, `#join`) are the prototype's own section ids. They
  * land as each section is ported, so until then they scroll nowhere.
  */
 const PEOPLE = [
@@ -113,7 +113,7 @@ export default function SiteNav({ home = true, cta }: { home?: boolean; cta?: Na
           </span>
         </Link>
         <div className="ls">
-          <Link href="/#how3" data-to="how3">
+          <Link href="/how-it-works">
             How it works
           </Link>
           <div className="dd">
@@ -190,7 +190,7 @@ export default function SiteNav({ home = true, cta }: { home?: boolean; cta?: Na
         <Link href="/" onClick={() => setOpen(false)}>
           Home
         </Link>
-        <Link href="/#how3" data-to="how3" onClick={() => setOpen(false)}>
+        <Link href="/how-it-works" onClick={() => setOpen(false)}>
           How it works
         </Link>
         <p>Who it’s for</p>

@@ -16,6 +16,7 @@ export function isDarkPath(pathname: string | null | undefined): boolean {
   const bare = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
   return (
     bare === "/about" ||
+    bare === "/how-it-works" ||
     bare === "/pulse" ||
     bare.startsWith("/pulse/") ||
     (DARK_TEXT_PATHS as readonly string[]).includes(bare)

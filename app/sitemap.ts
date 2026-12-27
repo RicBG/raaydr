@@ -7,6 +7,7 @@ import { SITE_URL } from "@/lib/site";
 const STATIC_ROUTES = [
   "/",
   "/about",
+  "/how-it-works",
   "/artists",
   "/producers",
   "/songwriters",

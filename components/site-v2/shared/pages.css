@@ -54,3 +54,45 @@
 .sv2a.sv2u.rb #ex .rc .rt{font-size:14px;line-height:1.5;margin-top:12px;max-width:none;color:rgba(245,242,236,.65)}
 .sv2a.sv2u.rb #ex .rc .note{margin-top:16px;font-size:14px;line-height:1.5;max-width:none;color:rgba(245,242,236,.6)}
 @media(max-width:760px){.sv2a.sv2u.rb #ex .rc{transform:none;padding:34px 22px 24px}}
+
+/* the How it works page (row 9404 item 10). Each group is a row: the heading and link on the left, three steps on the right, so the page uses its width. */
+.hw .hw-h{margin:0;font-size:clamp(2.25rem,5vw,4.25rem);line-height:.98;max-width:16ch}
+.hw .hw-p{margin:0;max-width:44ch;font-size:clamp(1.05rem,1.5vw,1.3rem);line-height:1.5;color:color-mix(in srgb,var(--ink) 80%,transparent)}
+.hw .hw-sm{font-size:.9rem;line-height:1.5;color:color-mix(in srgb,var(--ink) 66%,transparent)}
+.hw section{padding-top:clamp(40px,6vw,88px);padding-bottom:clamp(8px,2vw,24px)}
+.hw-rows{list-style:none;margin:clamp(24px,3vw,44px) 0 0;padding:0;display:grid;gap:clamp(16px,1.8vw,24px)}
+.hw-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(24px,4vw,72px);padding:clamp(22px,2.6vw,40px);border-radius:28px;background:color-mix(in srgb,var(--ink) 6%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent),inset 4px 0 0 var(--c)}
+.hw-name{margin:0 0 14px;display:flex;align-items:center;gap:10px;font:12px/1.4 SpaceM,'Space Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 78%,transparent)}
+.hw-name i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.hw-rowh h3{margin:0 0 18px;font:600 clamp(1.6rem,2.5vw,2.5rem)/1.04 Clash,sans-serif;letter-spacing:-.03em;text-wrap:balance}
+.hw-lk{display:inline-flex;align-items:center;min-height:44px;color:var(--c);font-weight:500;text-decoration:underline;text-underline-offset:4px}
+.hw-lk:hover,.hw-lk:focus-visible{text-decoration-thickness:2px}
+.hw-lk:focus-visible{outline:3px solid var(--brand-deep);outline-offset:3px;border-radius:6px}
+.hw-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,32px);align-content:start}
+.hw-steps li{display:grid;gap:8px;align-content:start}
+.hw-n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--c);color:#15151a;font:600 15px/1 Clash,sans-serif}
+.hw-steps b{font:600 clamp(1.1rem,1.4vw,1.35rem)/1.15 Clash,sans-serif;letter-spacing:-.02em}
+.hw-steps li>span:not(.hw-n){font-size:clamp(.98rem,1.1vw,1.08rem);line-height:1.5;color:color-mix(in srgb,var(--ink) 76%,transparent)}
+.hw-money{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,72px);align-items:start}
+.hw-mt{display:grid;gap:16px;align-content:start}
+.hw-mb{display:grid;gap:18px}
+.hw-bar{display:flex;gap:6px;height:clamp(96px,10vw,140px)}
+.hw-bar span{display:grid;align-content:end;gap:2px;padding:14px 16px;border-radius:18px;min-width:0;font-size:.9rem;color:#15151a;background:var(--k)}
+.hw-bar span b{font:600 clamp(1.4rem,2.6vw,2.4rem)/1 Clash,sans-serif;letter-spacing:-.03em}
+.hw-bar [data-k=artists],.hw-keys [data-k=artists]{--k:#eba83a}
+.hw-bar [data-k=tastemakers],.hw-keys [data-k=tastemakers]{--k:#e585ac}
+.hw-bar [data-k=raaydr],.hw-keys [data-k=raaydr]{--k:#9b6bff}
+.hw-keys{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.hw-keys li{display:grid;gap:2px;padding-left:16px;border-left:4px solid var(--k)}
+.hw-keys b{font:600 1.1rem/1.2 Clash,sans-serif;letter-spacing:-.02em}
+.hw-keys li>span{color:color-mix(in srgb,var(--ink) 74%,transparent);line-height:1.45}
+.hw-ex{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,72px);padding-top:clamp(20px,2.4vw,32px);border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.hw-ex h3{margin:0;font:600 clamp(1.3rem,1.9vw,1.8rem)/1.1 Clash,sans-serif;letter-spacing:-.03em}
+.hw-ex p{margin:0;max-width:56ch;font-size:clamp(1.02rem,1.25vw,1.18rem);line-height:1.55;color:color-mix(in srgb,var(--ink) 82%,transparent)}
+.hw-ex p+p{margin-top:12px}
+.hw-ex .hw-sm{max-width:56ch}
+.hw-d1{display:grid;gap:16px}
+.hw-d1g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,72px);margin-top:8px}
+@media(max-width:1100px){.hw-row{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.hw-steps,.hw-money,.hw-ex,.hw-d1g{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.hw-bar{height:auto;flex-direction:column}.hw-bar span{flex-grow:0!important;min-height:76px}}
