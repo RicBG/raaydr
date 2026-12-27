@@ -36,13 +36,31 @@ const PEOPLE = [
  * Every card goes to its own route. It opens on hover and on keyboard focus, as in the prototype;
  * on a phone the full screen menu below lists the same five as links.
  */
-type Card = { href: string; c: string; img: string; art: string; role: string; line: string; bright?: boolean };
+type Card = {
+  href: string;
+  c: string;
+  /** the generated photo, `public/site-v2/img` */
+  img: string;
+  /** the silhouette, the same four people the home page's Who it's for panels use (`whoPanels.ts`) */
+  sil: string;
+  art: string;
+  role: string;
+  line: string;
+  bright?: boolean;
+};
+/*
+ * WHICH PICTURE THE MENU CARDS CARRY (Ric, 27 December, row 9404 item 5, Riz's call on "I'm unsure if I want to
+ * go back to the silhouettes rather than images. Think about it"): the SILHOUETTES, so there is one set of
+ * people across the home page, the menu and the audience pages, with colour carrying the meaning. The photos
+ * stay in `public/site-v2/img` and in `CARDS` below; changing this one word to "photos" brings them back.
+ */
+const MENU_PEOPLE: "silhouettes" | "photos" = "silhouettes";
 const CARDS: readonly Card[] = [
-  { href: "/for-listeners", c: "#3bce7b", img: "h_listeners", art: "I’m a", role: "listener", line: "Get closer to the artists you play" },
-  { href: "/artists", c: "#eba83a", img: "h_singer", art: "I’m an", role: "artist", line: "Paid by the people who play you" },
-  { href: "/producers", c: "#3fc8d6", img: "h_credits", art: "I’m a", role: "producer", line: "Your split, every month" },
-  { href: "/songwriters", c: "#8ab4ff", img: "h_writer", art: "I’m a", role: "songwriter", line: "Your name and your share", bright: true },
-  { href: "/tastemakers", c: "#e585ac", img: "h_tastemakers", art: "I’m a", role: "tastemaker", line: "Put someone on, get paid" },
+  { href: "/for-listeners", c: "#3bce7b", img: "h_listeners", sil: "s12", art: "I’m a", role: "listener", line: "Get closer to the artists you play" },
+  { href: "/artists", c: "#eba83a", img: "h_singer", sil: "s06", art: "I’m an", role: "artist", line: "Paid by the people who play you" },
+  { href: "/producers", c: "#3fc8d6", img: "h_credits", sil: "s14", art: "I’m a", role: "producer", line: "Your split, every month" },
+  { href: "/songwriters", c: "#8ab4ff", img: "h_writer", sil: "s14", art: "I’m a", role: "songwriter", line: "Your name and your share", bright: true },
+  { href: "/tastemakers", c: "#e585ac", img: "h_tastemakers", sil: "s08", art: "I’m a", role: "tastemaker", line: "Put someone on, get paid" },
 ];
 
 /**
@@ -110,8 +128,13 @@ export default function SiteNav({ home = true, cta }: { home?: boolean; cta?: Na
               </p>
               {CARDS.map((c) => (
                 <Link key={c.href} href={c.href} style={{ "--c": c.c } as CSSProperties}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className={c.bright ? "ph br" : "ph"} src={`/site-v2/img/${c.img}.webp`} alt="" />
+                  {MENU_PEOPLE === "photos" ? (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img className={c.bright ? "ph br" : "ph"} src={`/site-v2/img/${c.img}.webp`} alt="" />
+                  ) : (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img className="sv" data-sil={c.sil} src={`/site-v2/img/${c.sil}.webp`} alt="" />
+                  )}
                   <em>{c.art}</em>
                   <b>{c.role}</b>
                   <span>{c.line}</span>
