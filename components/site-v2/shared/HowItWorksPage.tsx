@@ -3,6 +3,7 @@ import PageHero from "./PageHero";
 import PageJoin from "./PageJoin";
 import { CANONICAL, FOUNDING_COHORTS, MODELLED_SHARE_NOTE, PAYOUT, PRICING, REFERRAL_REWARD, SPLIT } from "@/lib/raaydrRates";
 import { DAY_ONE_TERMS } from "@/lib/dayOneTerms";
+import { withoutRival } from "@/lib/faqData";
 import { SPLIT_EXAMPLE, SPLIT_EXAMPLE_YOU_GET, gbp } from "@/lib/siteAudienceFigures";
 
 /*
@@ -166,7 +167,7 @@ export default function HowItWorksPage() {
         <div className="hw-ex">
           <h3>What that looks like</h3>
           <div>
-          <p>{CANONICAL.claim}</p>
+          <p>{withoutRival(CANONICAL.claim)}</p>
           <p className="hw-sm">
             {CANONICAL.denominator} {MODELLED_SHARE_NOTE.attention}
           </p>

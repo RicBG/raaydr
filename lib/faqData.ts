@@ -23,7 +23,7 @@ import { CANONICAL, FOUNDING_COHORTS, PRICING, SPLIT } from "./raaydrRates";
  * reworded here, so the figures and their denominator still come from the one source. If the claim's wording ever
  * changes and this no longer matches, `audienceFaq.test.tsx` fails on the word.
  */
-const withoutRival = (text: string) => text.replace("from Spotify", "elsewhere");
+export const withoutRival = (text: string) => text.replace("from Spotify", "elsewhere");
 
 export type FaqItem = {
   question: string;
