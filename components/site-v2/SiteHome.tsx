@@ -534,6 +534,7 @@ export default function SiteHome() {
       </noscript>
       <canvas id="li" ref={canvasRef} aria-hidden="true" />
       <div id="gn" aria-hidden="true" />
+      <div id="cv" aria-hidden="true" />
       <SiteNav />
       <div id="cp" ref={cpRef}>
         <Link href="/#money" data-to="money" aria-label="See what artists earn. Open the calculator">

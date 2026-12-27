@@ -112,10 +112,16 @@ main #hello h1{font-size:clamp(58px,10vw,188px)}
 /* THREE screens, not four: the prototype's `main #hello` rule says four but the page measures 2700px at 900 high, and the Who we are card is pulled up over the last screen. Step 1 kept the four and the scroll ran a screen late (row 8818). */
 #hello{height:calc(var(--H)*3)}
 #hello .ln{position:absolute;left:var(--pad);right:var(--pad);top:50%;transform:translateY(-50%);text-align:center;font:600 clamp(44px,7.4vw,136px)/.95 Clash;letter-spacing:-.05em;text-wrap:balance;opacity:0;z-index:4;text-shadow:0 2px 18px rgba(10,0,40,.55),0 4px 80px rgba(10,0,40,.6)}
-/* the headline, the line under it and the buttons come in with the colour, after the opening (row 9404 item 1, which undoes row 9322); a visit that skips the opening shows them at once */
-#hello .in{opacity:0;transition:opacity 1.2s}
-&.lit #hello .in{opacity:1}
-&.skip #hello .in{transition:none}
+/*
+ * THE HERO IS PAINTED FROM THE FIRST FRAME, UNDER A BLACK COVER (row 9430 fix 2). Row 9404 item 1 hid the headline, the line and the
+ * buttons with `opacity:0` until the colour, so the browser counted nothing as painted until the opening ended and Lighthouse put LCP at
+ * 10 s. The words are now ordinary, visible, painted text, and `#cv` covers them: it sits above the page and under the opening
+ * (`#op`, z-index 90), is black like the stage behind the bars, and fades out over the same 1.2s the words used to fade in. A visit that
+ * skips the opening has no cover. The opening itself is transparent, so it does NOT hide the words: do not remove `#cv`.
+ */
+#cv{position:fixed;inset:0;background:#000;z-index:89;pointer-events:none;transition:opacity 1.2s}
+&.lit #cv{opacity:0}
+&.skip #cv{display:none}
 #hello .ft{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(var(--H)*.06 + 40px);text-align:center;display:flex;flex-direction:column;align-items:center;z-index:4}
 #hello h1{font-size:clamp(70px,13vw,250px);line-height:.88;text-shadow:0 2px 50px rgba(0,0,0,.6);max-width:12em}
 #hello .ft p{font-size:clamp(18px,1.5vw,24px);line-height:1.35;margin:18px 0 24px;font-weight:500;text-shadow:0 1px 20px rgba(0,0,0,.8)}
