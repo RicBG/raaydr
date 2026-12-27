@@ -73,6 +73,6 @@ the locked opening is the first thing a visitor sees. The other nine items are h
 - **The score fell, and the cause is the opening.** The hero text is revealed when the opening hands over, so LCP is the end of the opening. On
   this machine's software GL the opening runs to its 9 second safety timer; on a real GPU it ends earlier, so a real phone will score better
   than this. That is unmeasured here. Whether to accept the cost, shorten the safety timer, or let the hero paint under the opening is Riz's to
-  take to Ric.
+  take to Ric. **Answered by row 9430: see `2026-12-27-site-v2-three-fixes-from-9421.md`** (the words are painted under a cover; performance 63, LCP 1.2 s).
 - I could not open live raaydr.com from this environment, so the RAAYDR+ box follows the live component's source, not a screenshot of it.
 - The switch to live and the other platforms' logos on the calculators are not in this run.
