@@ -19,6 +19,8 @@ export function isDarkPath(pathname: string | null | undefined): boolean {
   return (
     bare === "/about" ||
     bare === "/how-it-works" ||
+    bare === "/inside" ||
+    bare.startsWith("/inside/") ||
     bare === "/pulse" ||
     bare.startsWith("/pulse/") ||
     bare === "/tools/streaming-royalty-calculator" ||

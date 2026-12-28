@@ -11,6 +11,7 @@ import { ARTIST_HERO, AUDIENCE_FAQ_KEY, type Audience } from "./audienceData";
 import { faqData } from "@/lib/faqData";
 import { createDayOneDots } from "./dayOneDots";
 import AudienceEnd from "./AudienceEnd";
+import { InsideDrop } from "../inside/InsideSections";
 import { usePauseOffscreen, useSteps } from "./motion";
 import TapeRows from "../shared/TapeRows";
 import AlphaFilm from "./AlphaFilm";
@@ -603,6 +604,9 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
         )}
 
         {audience.marquee && <Marquee />}
+
+        {/* ROW 9652 item 5: Inside RAAYDR, the features mapped to this audience (`INSIDE_DROPS`). One line, so Ric can move it. */}
+        <InsideDrop audience={audience.key} />
 
         <section id="join" aria-label="Subscribe">
           <div className="pin">

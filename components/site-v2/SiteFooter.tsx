@@ -39,6 +39,7 @@ export function FooterColumns({ home = true }: { home?: boolean }) {
           <Link href="/how-it-works">
             How it works
           </Link>
+          <Link href="/inside">Inside RAAYDR</Link>
           <Link href="/about">About</Link>
           <Link href="/#money" data-to="money">
             Calculator

@@ -17,7 +17,7 @@ const text = (h: string) => h.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").r
 
 describe("the tastemaker page carries live's content (row 9237)", () => {
   it("runs hero, About, details, the three points, no one can buy, the worked example, the places, marquee, join", () => {
-    expect(ids(html)).toEqual(["ph", "pw", "fx", "tp", "nobuy", "ex", "seats", "mq3", "join", "end"]);
+    expect(ids(html)).toEqual(["ph", "pw", "fx", "tp", "nobuy", "ex", "seats", "mq3", "inside", "join", "end"]);
   });
 
   it("has live's three points in live's words", () => {

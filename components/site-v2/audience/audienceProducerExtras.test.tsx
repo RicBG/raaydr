@@ -24,7 +24,7 @@ describe.each(["producers", "songwriters"] as const)("the %s page carries live's
   const html = render(key);
 
   it("runs hero, About, details, we tell you, your cut, RAAYDR+, marquee, join", () => {
-    expect(ids(html)).toEqual(["ph", "pw", "fx", "owed", "ex", "plus", "mq3", "join", "end"]);
+    expect(ids(html)).toEqual(["ph", "pw", "fx", "owed", "ex", "plus", "mq3", "inside", "join", "end"]);
   });
 
   it("makes Your cut a calculator: role toggle, people on repeat slider, split slider, live's words", () => {
