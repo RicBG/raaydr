@@ -116,11 +116,11 @@ main #hello h1{font-size:clamp(58px,10vw,188px)}
  * THE HERO IS PAINTED FROM THE FIRST FRAME, UNDER A BLACK COVER (row 9430 fix 2). Row 9404 item 1 hid the headline, the line and the
  * buttons with `opacity:0` until the colour, so the browser counted nothing as painted until the opening ended and Lighthouse put LCP at
  * 10 s. The words are now ordinary, visible, painted text, and `#cv` covers them: it sits above the page and under the opening
- * (`#op`, z-index 90), is black like the stage behind the bars, and fades out over the same 1.2s the words used to fade in. A visit that
+ * (`#op`, z-index 90), is black like the stage behind the bars, and fades out over the same 1.2s the words used to fade in, starting when the opening's mark has LANDED on the hero's (`.land`, row 9464), not when the colour blooms. A visit that
  * skips the opening has no cover. The opening itself is transparent, so it does NOT hide the words: do not remove `#cv`.
  */
 #cv{position:fixed;inset:0;background:#000;z-index:89;pointer-events:none;transition:opacity 1.2s}
-&.lit #cv{opacity:0}
+&.land #cv{opacity:0}
 &.skip #cv{display:none}
 #hello .ft{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(var(--H)*.06 + 40px);text-align:center;display:flex;flex-direction:column;align-items:center;z-index:4}
 #hello h1{font-size:clamp(70px,13vw,250px);line-height:.88;text-shadow:0 2px 50px rgba(0,0,0,.6);max-width:12em}

@@ -86,7 +86,7 @@ export default function SiteHome() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   /* the opening's iframe is in the served page, so it is loading while the page is, and is taken out once it is done (or skipped) */
   const [opening, setOpening] = useState(true);
-  const lgoPosRef = useRef<() => void>(() => {});
+  const resendRef = useRef<() => void>(() => {});
   const [tally] = useState(createTally);
   const cpRef = useRef<HTMLDivElement>(null);
   const ctRef = useRef<HTMLElement>(null);
@@ -202,28 +202,47 @@ export default function SiteHome() {
       }
       lgo.style.top = top + "px";
       const r = lgo.getBoundingClientRect();
-      const w = lgoWord.getBoundingClientRect();
       const k = navLogo.getBoundingClientRect();
+      LG = { x: r.left, y: r.top, w: r.width };
+      NL = { x: k.left, y: k.top, w: k.width };
+      sendTarget();
+    };
+    /*
+     * WHERE THE OPENING LANDS IS READ OFF THE HERO'S OWN MARK, EVERY TIME IT MOVES (row 9464). The opening used to be told once or twice
+     * (when the iframe loaded, when the first layout ran), and anything that moved the hero after that left it landing on an old box:
+     * the font arriving late shifts the headline and so the mark by tens of pixels, the phone's toolbars change the height, and
+     * `document.fonts.ready` resolves before a font has even started, so it did not wait for the one that mattered. Ric saw it land at
+     * about 78% of the hero's mark with the words fading in under it, then snap. The box is now measured from the real DOM
+     * (`getBoundingClientRect`, after the layout above has run) and posted whenever it differs from what was last sent, from
+     * `lgoPos`, from a per-frame watch while the opening plays, and in answer to the opening's own `rd:ready`.
+     */
+    let sentTarget = "";
+    const sendTarget = (force = false) => {
+      const w = lgoWord.getBoundingClientRect();
+      if (w.width <= 0) return;
       /* the mark's own square (the picture is drawn inside its box, centred), beside the wordmark, in units of the wordmark's width */
       const mr = lgo.querySelector<HTMLElement>(".m")?.getBoundingClientRect();
       const side = mr ? Math.min(mr.width, mr.height) : 0;
       const markLeft = mr ? mr.left + (mr.width - side) / 2 : 0;
-      LG = { x: r.left, y: r.top, w: r.width };
-      NL = { x: k.left, y: k.top, w: k.width };
-      frameEl()?.contentWindow?.postMessage(
-        {
-          rd: "target",
-          x: w.left,
-          y: w.top + w.height / 2,
-          w: w.width,
-          /* where the hero's own mark sits, so the opening ends with its mark on it, the same size (row 9404 item 1) */
-          dx: side > 0 ? (w.left - markLeft) / w.width : 0,
-          ms: side > 0 ? side / w.width : 0,
-        },
-        location.origin,
-      );
+      const msg = {
+        rd: "target",
+        x: w.left,
+        y: w.top + w.height / 2,
+        w: w.width,
+        /* where the hero's own mark sits, so the opening ends with its mark on it, the same size (row 9404 item 1) */
+        dx: side > 0 ? (w.left - markLeft) / w.width : 0,
+        ms: side > 0 ? side / w.width : 0,
+      };
+      const key = [msg.x, msg.y, msg.w, msg.dx * 1000, msg.ms * 1000].map((n) => Math.round(n * 10)).join("|");
+      if (!force && key === sentTarget) return;
+      sentTarget = key;
+      frameEl()?.contentWindow?.postMessage(msg, location.origin);
     };
-    lgoPosRef.current = lgoPos;
+    /* the iframe has just loaded, or said it is ready: whatever it was sent before may have gone to a page that was not listening yet */
+    resendRef.current = () => {
+      sentTarget = "";
+      lgoPos();
+    };
 
     /* offsetTop ignores transforms, which the Who we are card carries while it rises */
     const measure = () => {
@@ -457,13 +476,48 @@ export default function SiteHome() {
 
     const engine = createEngine({ canvas, host: { scene, covered }, still: q.has("still") });
 
+    /* the colour has bloomed: the light may be drawn at full strength. The words are NOT shown yet (see `land`) */
     const light = () => {
       engine.light();
       root.classList.add("lit");
     };
+    /*
+     * ON A PHONE THE WORDS ARRIVE WHEN THE MARK HAS LANDED, NOT WHEN THE COLOUR BLOOMS (row 9464). The black cover `#cv` goes with `.land`, and
+     * `.land` is added when the opening says its mark is on the hero's (`rd:landed`), so the headline, the line and the buttons never
+     * share the screen with a mark that is still flying. Fonts still loading are waited for first, because a font arriving after the
+     * landing moves the headline and so the mark, which is the snap this replaces; the wait is capped.
+     */
+    const settle = (fn: () => void) => {
+      if (document.fonts.status !== "loading") {
+        fn();
+        return;
+      }
+      let fired = false;
+      const once = () => {
+        if (fired) return;
+        fired = true;
+        clearTimeout(cap);
+        document.fonts.removeEventListener("loadingdone", check);
+        fn();
+      };
+      const check = () => {
+        if (document.fonts.status !== "loading") once();
+      };
+      const cap = window.setTimeout(once, 2500);
+      document.fonts.addEventListener("loadingdone", check);
+    };
+    const land = () => {
+      settle(() => {
+        layout();
+        root.classList.add("land");
+      });
+    };
     const go = () => {
       if (open) return;
       light();
+      /* one last measure: the opening is removed in this same step, so the hero is where it is told to be */
+      layout();
+      root.classList.add("land");
       open = true;
       engine.opened();
       root.classList.add("on");
@@ -472,8 +526,14 @@ export default function SiteHome() {
     };
     const onMessage = (e: MessageEvent) => {
       if (e.origin !== location.origin) return;
-      if (e.data === "rd:bloom") light();
-      if (e.data === "rd:done") go();
+      if (e.data === "rd:ready") resendRef.current();
+      if (e.data === "rd:bloom") {
+        light();
+        /* above phone width the words still come in with the colour, as signed off; the landing gate is the phone's (row 9464, "desktop 1440 must stay as it is") */
+        if (!ph) root.classList.add("land");
+      }
+      if (e.data === "rd:landed") land();
+      if (e.data === "rd:done") settle(go);
     };
     addEventListener("message", onMessage);
 
@@ -499,12 +559,37 @@ export default function SiteHome() {
     let hashDone = false;
     let lw = innerWidth;
     const onResize = () => {
-      if (innerWidth === lw && ph) return;
+      /* once the page is open a phone's toolbars sliding in and out must not re-lay it out, but while the opening plays nothing is scrolling and every size is real */
+      if (open && innerWidth === lw && ph) return;
       lw = innerWidth;
       layout();
     };
     addEventListener("resize", onResize);
-    void document.fonts.ready.then(() => {
+    /*
+     * KEEP THE TARGET TRUE WHILE THE OPENING PLAYS (row 9464). Anything that moves the hero, the viewport, the visual viewport (a phone's
+     * toolbars), or a font arriving, re-runs the layout, and the box is re-read and sent if it changed. This is a signature compare once a
+     * frame, so it costs nothing when nothing moves.
+     */
+    let watchSig = "";
+    let watchRaf = 0;
+    const h1El = ft.querySelector<HTMLElement>("h1");
+    const watch = () => {
+      if (open) return;
+      const vv = window.visualViewport;
+      const sig = [innerWidth, innerHeight, vv?.width ?? 0, vv?.height ?? 0, ft.offsetTop, h1El?.offsetTop ?? 0, h1El?.offsetHeight ?? 0, document.fonts.status].join("|");
+      if (sig !== watchSig) {
+        watchSig = sig;
+        lw = innerWidth;
+        layout();
+      } else {
+        sendTarget();
+      }
+      watchRaf = requestAnimationFrame(watch);
+    };
+    if (!skip) watchRaf = requestAnimationFrame(watch);
+    /* ask for the hero's fonts now, so `fonts.ready` below waits for them: it resolves at once when nothing has started loading */
+    const heroFonts = Promise.all([document.fonts.load('600 1em Clash'), document.fonts.load('500 1em General')]).catch(() => []);
+    void heroFonts.then(() => document.fonts.ready).then(() => {
       layout();
       if (hash && !hashDone) {
         hashDone = true;
@@ -515,6 +600,7 @@ export default function SiteHome() {
 
     return () => {
       clearTimeout(timer);
+      cancelAnimationFrame(watchRaf);
       removeEventListener("message", onMessage);
       removeEventListener("resize", onResize);
       removeEventListener("load", measure);
@@ -612,7 +698,7 @@ export default function SiteHome() {
         <JoinBand />
         <AudienceEnd faq={faqData.home} />
       </main>
-      {opening && <iframe id="op" src="/site-v2/opening.html" title="RAAYDR opening" onLoad={() => lgoPosRef.current()} />}
+      {opening && <iframe id="op" src="/site-v2/opening.html" title="RAAYDR opening" onLoad={() => resendRef.current()} />}
     </div>
   );
 }

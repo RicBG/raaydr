@@ -15,9 +15,9 @@ describe("the hero is painted under the opening, not hidden until it ends", () =
     expect(css).not.toMatch(/#hello \.in\s*\{[^}]*(opacity:\s*0|visibility:\s*hidden)/);
   });
 
-  it("covers them with #cv, under the opening (z-index 90) and gone with `.lit` or `.skip`", () => {
+  it("covers them with #cv, under the opening (z-index 90) and gone with `.land` (the mark has landed) or `.skip`", () => {
     expect(css).toMatch(/#cv\s*\{[^}]*position:fixed[^}]*z-index:89/);
-    expect(css).toMatch(/&\.lit #cv\s*\{\s*opacity:0\s*\}/);
+    expect(css).toMatch(/&\.land #cv\s*\{\s*opacity:0\s*\}/);
     expect(css).toMatch(/&\.skip #cv\s*\{\s*display:none\s*\}/);
     expect(css).toMatch(/#op\{[^}]*z-index:90/);
     expect(home).toContain('<div id="cv" aria-hidden="true" />');

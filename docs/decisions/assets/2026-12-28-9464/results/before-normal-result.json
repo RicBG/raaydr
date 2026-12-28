@@ -1,0 +1,621 @@
+{
+ "scenario": "normal",
+ "profiles": {
+  "iPhone15ProMax-430x932": {
+   "checks": {
+    "frames": 42,
+    "boxGapAtLandedMessagePx": null,
+    "boxGapAtDoneMessagePx": 0.02,
+    "heroMovedAcrossHandoverPx": 0.01,
+    "framesWithWordsLiftingEarly": 7,
+    "landedAt": null,
+    "doneAt": 6335,
+    "openingGoneAt": 6507,
+    "pass": false
+   },
+   "snap": {
+    "rd:done": {
+     "t": 6335,
+     "ow": [
+      117.83536529541016,
+      298.9913330078125,
+      258,
+      45.58270263671875
+     ],
+     "T": [
+      0.24679021317829458,
+      0.17054263565891473
+     ],
+     "hw": [
+      117.828125,
+      298.984375,
+      258,
+      45.578125
+     ],
+     "hm": [
+      54.15625,
+      299.765625,
+      44,
+      44
+     ],
+     "cover": 0
+    }
+   },
+   "viewport": {
+    "width": 430,
+    "height": 739
+   },
+   "frames": [
+    {
+     "t": 200,
+     "on": false,
+     "land": false,
+     "cover": 1,
+     "fonts": "loading",
+     "ow": null,
+     "hw": [
+      122.6,
+      120,
+      200,
+      0
+     ],
+     "hm": [
+      107.4,
+      98,
+      0,
+      44
+     ]
+    },
+    {
+     "t": 2634,
+     "on": false,
+     "land": false,
+     "cover": 1,
+     "fonts": "loaded",
+     "ow": [
+      121.2,
+      352.2,
+      196.2,
+      34.7
+     ],
+     "hw": [
+      117.8,
+      299,
+      258,
+      45.6
+     ],
+     "hm": [
+      54.2,
+      299.8,
+      44,
+      44
+     ]
+    },
+    {
+     "t": 4318,
+     "on": false,
+     "land": false,
+     "cover": 0.108663,
+     "fonts": "loaded",
+     "ow": [
+      140.9,
+      352.1,
+      196.8,
+      34.8
+     ],
+     "hw": [
+      117.8,
+      299,
+      258,
+      45.6
+     ],
+     "hm": [
+      54.2,
+      299.8,
+      44,
+      44
+     ]
+    },
+    {
+     "t": 6507,
+     "on": true,
+     "land": false,
+     "cover": 0,
+     "fonts": "loaded",
+     "ow": null,
+     "hw": [
+      117.8,
+      299,
+      258,
+      45.6
+     ],
+     "hm": [
+      54.2,
+      299.8,
+      44,
+      44
+     ]
+    },
+    {
+     "t": 7797,
+     "on": true,
+     "land": false,
+     "cover": 0,
+     "fonts": "loaded",
+     "ow": null,
+     "hw": [
+      117.8,
+      299,
+      258,
+      45.6
+     ],
+     "hm": [
+      54.2,
+      299.8,
+      44,
+      44
+     ]
+    },
+    {
+     "t": 8864,
+     "on": true,
+     "land": false,
+     "cover": 0,
+     "fonts": "loaded",
+     "ow": null,
+     "hw": [
+      117.8,
+      299,
+      258,
+      45.6
+     ],
+     "hm": [
+      54.2,
+      299.8,
+      44,
+      44
+     ]
+    },
+    {
+     "t": 9958,
+     "on": true,
+     "land": false,
+     "cover": 0,
+     "fonts": "loaded",
+     "ow": null,
+     "hw": [
+      117.8,
+      299,
+      258,
+      45.6
+     ],
+     "hm": [
+      54.2,
+      299.8,
+      44,
+      44
+     ]
+    }
+   ]
+  },
+  "iPhone15-393x852": {
+   "checks": {
+    "frames": 43,
+    "boxGapAtLandedMessagePx": null,
+    "boxGapAtDoneMessagePx": 0.01,
+    "heroMovedAcrossHandoverPx": 0.01,
+    "framesWithWordsLiftingEarly": 8,
+    "landedAt": null,
+    "doneAt": 5998,
+    "openingGoneAt": 6115,
+    "pass": false
+   },
+   "snap": {
+    "rd:done": {
+     "t": 5998,
+     "ow": [
+      109.50544738769531,
+      222.16055297851562,
+      235.99998474121094,
+      41.69580078125
+     ],
+     "T": [
+      0.2627118644067797,
+      0.1864406779661017
+     ],
+     "hw": [
+      109.5,
+      222.15625,
+      236,
+      41.6875
+     ],
+     "hm": [
+      47.5,
+      221,
+      44,
+      44
+     ],
+     "cover": 0
+    }
+   },
+   "viewport": {
+    "width": 393,
+    "height": 659
+   },
+   "frames": [
+    {
+     "t": 204,
+     "on": false,
+     "land": false,
+     "cover": 1,
+     "fonts": "loading",
+     "ow": null,
+     "hw": [
+      126.1,
+      102.3,
+      200,
+      35.3
+     ],
+     "hm": [
+      66.9,
+      98,
+      44,
+      44
+     ]
+    },
+    {
+     "t": 2476,
+     "on": false,
+     "land": false,
+     "cover": 1,
+     "fonts": "loaded",
+     "ow": [
+      102.7,
+      312.2,
+      196.2,
+      34.7
+     ],
+     "hw": [
+      109.5,
+      222.2,
+      236,
+      41.7
+     ],
+     "hm": [
+      47.5,
+      221,
+      44,
+      44
+     ]
+    },
+    {
+     "t": 3704,
+     "on": false,
+     "land": false,
+     "cover": 1,
+     "fonts": "loaded",
+     "ow": [
+      124.2,
+      312.2,
+      196.2,
+      34.7
+     ],
+     "hw": [
+      109.5,
+      222.2,
+      236,
+      41.7
+     ],
+     "hm": [
+      47.5,
+      221,
+      44,
+      44
+     ]
+    },
+    {
+     "t": 5443,
+     "on": false,
+     "land": false,
+     "cover": 0,
+     "fonts": "loaded",
+     "ow": [
+      116.1,
+      310,
+      218,
+      38.5
+     ],
+     "hw": [
+      109.5,
+      222.2,
+      236,
+      41.7
+     ],
+     "hm": [
+      47.5,
+      221,
+      44,
+      44
+     ]
+    },
+    {
+     "t": 7054,
+     "on": true,
+     "land": false,
+     "cover": 0,
+     "fonts": "loaded",
+     "ow": null,
+     "hw": [
+      109.5,
+      222.2,
+      236,
+      41.7
+     ],
+     "hm": [
+      47.5,
+      221,
+      44,
+      44
+     ]
+    },
+    {
+     "t": 8089,
+     "on": true,
+     "land": false,
+     "cover": 0,
+     "fonts": "loaded",
+     "ow": null,
+     "hw": [
+      109.5,
+      222.2,
+      236,
+      41.7
+     ],
+     "hm": [
+      47.5,
+      221,
+      44,
+      44
+     ]
+    },
+    {
+     "t": 9103,
+     "on": true,
+     "land": false,
+     "cover": 0,
+     "fonts": "loaded",
+     "ow": null,
+     "hw": [
+      109.5,
+      222.2,
+      236,
+      41.7
+     ],
+     "hm": [
+      47.5,
+      221,
+      44,
+      44
+     ]
+    },
+    {
+     "t": 10107,
+     "on": true,
+     "land": false,
+     "cover": 0,
+     "fonts": "loaded",
+     "ow": null,
+     "hw": [
+      109.5,
+      222.2,
+      236,
+      41.7
+     ],
+     "hm": [
+      47.5,
+      221,
+      44,
+      44
+     ]
+    }
+   ]
+  },
+  "iPhone-440x956": {
+   "checks": {
+    "frames": 37,
+    "boxGapAtLandedMessagePx": null,
+    "boxGapAtDoneMessagePx": 0.02,
+    "heroMovedAcrossHandoverPx": 0.01,
+    "framesWithWordsLiftingEarly": 6,
+    "landedAt": null,
+    "doneAt": 6133,
+    "openingGoneAt": 6365,
+    "pass": false
+   },
+   "snap": {
+    "rd:done": {
+     "t": 6133,
+     "ow": [
+      120.06501007080078,
+      514.9302368164062,
+      264,
+      46.642822265625
+     ],
+     "T": [
+      0.24295691287878787,
+      0.16666666666666666
+     ],
+     "hw": [
+      120.0625,
+      514.921875,
+      264,
+      46.640625
+     ],
+     "hm": [
+      55.921875,
+      516.234375,
+      44,
+      44
+     ],
+     "cover": 0
+    }
+   },
+   "viewport": {
+    "width": 440,
+    "height": 956
+   },
+   "frames": [
+    {
+     "t": 229,
+     "on": false,
+     "land": false,
+     "cover": 1,
+     "fonts": "loading",
+     "ow": null,
+     "hw": [
+      149.6,
+      102.3,
+      200,
+      35.3
+     ],
+     "hm": [
+      90.4,
+      98,
+      44,
+      44
+     ]
+    },
+    {
+     "t": 3017,
+     "on": false,
+     "land": false,
+     "cover": 1,
+     "fonts": "loaded",
+     "ow": [
+      142.1,
+      460.7,
+      196.2,
+      34.7
+     ],
+     "hw": [
+      120.1,
+      514.9,
+      264,
+      46.6
+     ],
+     "hm": [
+      55.9,
+      516.2,
+      44,
+      44
+     ]
+    },
+    {
+     "t": 5520,
+     "on": false,
+     "land": false,
+     "cover": 0,
+     "fonts": "loaded",
+     "ow": [
+      137,
+      460.2,
+      219.2,
+      38.7
+     ],
+     "hw": [
+      120.1,
+      514.9,
+      264,
+      46.6
+     ],
+     "hm": [
+      55.9,
+      516.2,
+      44,
+      44
+     ]
+    },
+    {
+     "t": 8011,
+     "on": true,
+     "land": false,
+     "cover": 0,
+     "fonts": "loaded",
+     "ow": null,
+     "hw": [
+      120.1,
+      514.9,
+      264,
+      46.6
+     ],
+     "hm": [
+      55.9,
+      516.2,
+      44,
+      44
+     ]
+    },
+    {
+     "t": 9870,
+     "on": true,
+     "land": false,
+     "cover": 0,
+     "fonts": "loaded",
+     "ow": null,
+     "hw": [
+      120.1,
+      514.9,
+      264,
+      46.6
+     ],
+     "hm": [
+      55.9,
+      516.2,
+      44,
+      44
+     ]
+    },
+    {
+     "t": 11773,
+     "on": true,
+     "land": false,
+     "cover": 0,
+     "fonts": "loaded",
+     "ow": null,
+     "hw": [
+      120.1,
+      514.9,
+      264,
+      46.6
+     ],
+     "hm": [
+      55.9,
+      516.2,
+      44,
+      44
+     ]
+    },
+    {
+     "t": 13736,
+     "on": true,
+     "land": false,
+     "cover": 0,
+     "fonts": "loaded",
+     "ow": null,
+     "hw": [
+      120.1,
+      514.9,
+      264,
+      46.6
+     ],
+     "hm": [
+      55.9,
+      516.2,
+      44,
+      44
+     ]
+    }
+   ]
+  }
+ }
+}
