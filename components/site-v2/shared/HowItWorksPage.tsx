@@ -1,7 +1,9 @@
-import Link from "next/link";
 import PageHero from "./PageHero";
 import PageJoin from "./PageJoin";
-import { CANONICAL, FOUNDING_COHORTS, MODELLED_SHARE_NOTE, PAYOUT, PRICING, REFERRAL_REWARD, SPLIT } from "@/lib/raaydrRates";
+import HowWho, { type HowWhoGroup } from "./HowWho";
+import ListenerReceipt from "../audience/ListenerReceipt";
+import { WHO_PANELS } from "../whoPanels";
+import { CANONICAL, FOUNDING_COHORTS, MODELLED_SHARE_NOTE, PAYOUT, PRICING, REFERRAL_REWARD } from "@/lib/raaydrRates";
 import { DAY_ONE_TERMS } from "@/lib/dayOneTerms";
 import { withoutRival } from "@/lib/faqData";
 import { SPLIT_EXAMPLE, SPLIT_EXAMPLE_YOU_GET, gbp } from "@/lib/siteAudienceFigures";
@@ -10,8 +12,9 @@ import { SPLIT_EXAMPLE, SPLIT_EXAMPLE_YOU_GET, gbp } from "@/lib/siteAudienceFig
  * THE HOW IT WORKS PAGE (row 9404 item 10). It was `/#how3` on the home page and a 404 on the live site. The home page keeps its three
  * big lines as the short version and links here for the rest.
  *
- * Built in four parts: who does what (a short run of steps for each of the four groups), how attention turns into money, Day One, and
- * the way in. EVERY FIGURE IS READ FROM `lib/raaydrRates.ts` (or `lib/siteAudienceFigures.ts`, which reads it): the price, the split,
+ * Built in four parts: who does what (an audience switcher, `HowWho`, with a numbered line of three steps for each of the four groups),
+ * the money (the receipt that follows a subscription to the artists, tastemakers and RAAYDR, then a words only note on what RAAYDR's
+ * share pays for, then the worked examples), Day One, and the way in. EVERY FIGURE IS READ FROM `lib/raaydrRates.ts` (or `lib/siteAudienceFigures.ts`, which reads it): the price, the split,
  * the payout minimum, the referral reward, the Day One cap and the worked examples. Nothing here is typed as a number, and a test fails
  * if a pound sign or a percentage turns up as a literal in this file.
  *
@@ -19,46 +22,54 @@ import { SPLIT_EXAMPLE, SPLIT_EXAMPLE_YOU_GET, gbp } from "@/lib/siteAudienceFig
  * never earn money or rewards.
  */
 
-type Who = {
-  key: string;
-  colour: string;
-  name: string;
-  line: string;
-  href: string;
-  cta: string;
-  steps: [string, string][];
+/*
+ * WHO DOES WHAT reads its colours and silhouettes from `whoPanels.ts`, the home page's Who it's for list, so the four groups here are
+ * the same four, in the same colours, with the same people. (Producers and songwriters are one group and one colour, as there.)
+ * The words of each step are written here. Listeners step 1 and artists step 2 were replaced on row 9558 (Ric, 28 December).
+ * ARTISTS STEP 1 IS LEFT AS IT WAS: it waits on Ric's ruling about artists applying (Riz will post it).
+ */
+const panel = (id: string) => {
+  const p = WHO_PANELS.find((x) => x.id === id);
+  if (!p) throw new Error(`HowItWorksPage: no Who it's for panel called ${id}`);
+  return p;
 };
 
-const WHO: Who[] = [
+const WHO: HowWhoGroup[] = [
   {
     key: "listeners",
-    colour: "#3bce7b",
+    colour: panel("listeners").c,
+    sil: panel("listeners").sil,
+    pill: "Listeners",
     name: "Listeners",
     line: "Your subscription follows your ears.",
     href: "/for-listeners",
     cta: "For listeners",
     steps: [
-      ["Sign up and play", "Play the songs artists have opened up to everyone, in full, for free."],
+      ["Find your sound", "Discover independent artists through tastemakers\u2019 Must hears, Wild Card and Signal, and follow the ones that stop you in your tracks."],
       ["Subscribe", "Your money is shared between the artists you play, by how long you listen to each one."],
       ["Get closer", "Play someone more and their Front Row opens: early drops, bonus tracks, money off merch and tickets. Likes and shares push them up the chart."],
     ],
   },
   {
     key: "artists",
-    colour: "#eba83a",
+    colour: panel("artists").c,
+    sil: panel("artists").sil,
+    pill: "Artists",
     name: "Artists",
     line: "You are paid for the attention your fans give you.",
     href: "/artists",
     cta: "For artists",
     steps: [
       ["Apply and upload", "Uploading is free and your masters stay yours. No label, no gatekeeper."],
-      ["Credit everyone", "Add the producers, songwriters and features, with their shares, when the track goes up."],
+      ["Know your fans", "See who is listening, how long they stay and where they found you, with the fans who choose to show it by name. Deeper analytics than you have had anywhere, so you can build real relationships."],
       ["Get paid every month", "Your share follows who listened and for how long. You see who showed up, and it lands in your bank once you reach the minimum."],
     ],
   },
   {
     key: "credits",
-    colour: "#3fc8d6",
+    colour: panel("producers").c,
+    sil: panel("producers").sil,
+    pill: "Producers and songwriters",
     name: "Producers and songwriters",
     line: "Your name is on the credits. Your money is too.",
     href: "/producers",
@@ -71,7 +82,9 @@ const WHO: Who[] = [
   },
   {
     key: "tastemakers",
-    colour: "#e585ac",
+    colour: panel("tastemakers").c,
+    sil: panel("tastemakers").sil,
+    pill: "Tastemakers",
     name: "Tastemakers",
     line: "Put someone on. Get paid for it.",
     href: "/tastemakers",
@@ -84,12 +97,6 @@ const WHO: Who[] = [
   },
 ];
 
-const BAR = [
-  { k: "artists", label: "Artists", pct: SPLIT.artists, note: "Follows each listener's attention" },
-  { k: "tastemakers", label: "Tastemakers", pct: SPLIT.tastemakers, note: "A ceiling. What is not paid out goes back to the artists" },
-  { k: "raaydr", label: "RAAYDR", pct: SPLIT.raaydr, note: "What keeps the platform running" },
-] as const;
-
 export default function HowItWorksPage() {
   return (
     <main className="v2p dk hw">
@@ -99,71 +106,43 @@ export default function HowItWorksPage() {
         lead="You listen. We count it. The money lands with the people who made what you played."
       />
 
-      <section className="hw-who container" aria-labelledby="hw-who-h">
-        <h2 id="hw-who-h" className="hw-h">
-          Who does what
+      <HowWho groups={WHO} />
+
+      {/*
+        * THE MONEY (row 9558 item 7d). The three cards (55, 10, 35 percent) are replaced by the "who gets what" the live site draws:
+        * a subscription followed through tax, publishing royalties and card fees, then what is left split between artists,
+        * tastemakers (their own ring fenced share, up to a ceiling, with what is not paid out going back to the artists) and RAAYDR.
+        * It is the receipt the listeners page uses, so it reads every figure from `lib/raaydrRates.ts` and none is typed here.
+        */}
+      <ListenerReceipt
+        eyebrow="The money"
+        lead="A listener's subscription is shared by attention, not by play count: each artist is paid by how long that listener actually listened to them."
+      />
+
+      <section className="hw-rs container" aria-labelledby="hw-rs-h">
+        <h2 id="hw-rs-h" className="hw-h2">
+          What RAAYDR&rsquo;s share pays for
         </h2>
-        <ol className="hw-rows">
-          {WHO.map((w) => (
-            <li key={w.key} className="hw-row" style={{ "--c": w.colour } as React.CSSProperties}>
-              <div className="hw-rowh">
-                <p className="hw-name">
-                  <i aria-hidden="true" /> {w.name}
-                </p>
-                <h3>{w.line}</h3>
-                <Link className="hw-lk" href={w.href}>
-                  {w.cta}
-                </Link>
-              </div>
-              <ol className="hw-steps">
-                {w.steps.map(([t, d], i) => (
-                  <li key={t}>
-                    <span className="hw-n" aria-hidden="true">
-                      {i + 1}
-                    </span>
-                    <b>{t}</b>
-                    <span>{d}</span>
-                  </li>
-                ))}
-              </ol>
-            </li>
-          ))}
-        </ol>
+        <p className="hw-p">RAAYDR&rsquo;s share keeps the platform going. It pays for three things.</p>
+        <ul className="hw-rsl">
+          <li>
+            <b>Bringing listeners in</b>
+            <span>
+              £{REFERRAL_REWARD.gbp} a month for every paying listener an artist or tastemaker brings in, for as long as that listener stays.
+            </span>
+          </li>
+          <li>
+            <b>Marketing</b>
+            <span>Telling people RAAYDR exists, so the artists on it are heard by more of them.</span>
+          </li>
+          <li>
+            <b>Running and building the platform</b>
+            <span>The team, the servers and the work of making RAAYDR better every month.</span>
+          </li>
+        </ul>
       </section>
 
-      <section className="hw-money container" aria-labelledby="hw-money-h">
-        <div className="hw-mt">
-          <p className="ph2e">
-            <em aria-hidden="true">//</em> The money
-          </p>
-          <h2 id="hw-money-h" className="hw-h">
-            How attention turns into money
-          </h2>
-          <p className="hw-p">
-            A listener pays £{PRICING.standard} a month. After VAT, publishing royalties and card fees, what is left is shared three ways. The
-            artists&rsquo; share is divided by attention, not by play count: it follows the ones each listener actually listened to.
-          </p>
-        </div>
-        <div className="hw-mb">
-          <div className="hw-bar" role="img" aria-label={BAR.map((b) => `${b.label} ${b.pct}%`).join(", ")}>
-            {BAR.map((b) => (
-              <span key={b.k} data-k={b.k} style={{ flexGrow: b.pct }}>
-                <b>{b.pct}%</b>
-                {b.label}
-              </span>
-            ))}
-          </div>
-          <ul className="hw-keys">
-            {BAR.map((b) => (
-              <li key={b.k} data-k={b.k}>
-                <b>
-                  {b.pct}% {b.label}
-                </b>
-                <span>{b.note}.</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <section className="hw-money container" aria-label="Worked examples">
         <div className="hw-ex">
           <h3>What that looks like</h3>
           <div>

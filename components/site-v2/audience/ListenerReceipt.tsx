@@ -32,7 +32,17 @@ const SLICES: { key: Slice; name: string; label: string; width: number; colour: 
   { key: "raaydr", name: "RAAYDR", label: `${SPLIT.raaydr}%`, width: SPLIT.raaydr, colour: "#3bce7b" },
 ];
 
-export default function ListenerReceipt() {
+/*
+ * ROW 9558 item 7d: the same receipt is the money block on /how-it-works, so the words around it can be passed in. Left out,
+ * it is exactly the /for-listeners section. Nothing here is a figure: the heading's price is still read from `PRICING`.
+ */
+export default function ListenerReceipt({
+  eyebrow = "Do the maths",
+  lead = "Every month you will see exactly which artists and tastemakers your money went to. By name.",
+}: {
+  eyebrow?: string;
+  lead?: string;
+} = {}) {
   const [tier, setTier] = useState<PricingTier>("standard");
   const [open, setOpen] = useState<Slice>("artists");
   const ref = useRef<HTMLDivElement>(null);
@@ -71,9 +81,9 @@ export default function ListenerReceipt() {
     <section id="maths" className="solid lt" aria-labelledby="maths-h">
       <div className="g">
         <div>
-          <p className="ey">Do the maths</p>
+          <p className="ey">{eyebrow}</p>
           <h2 id="maths-h">Where your {pounds(price)} goes.</h2>
-          <p>Every month you will see exactly which artists and tastemakers your money went to. By name.</p>
+          <p>{lead}</p>
           <div className="tg" role="radiogroup" aria-label="Your tier">
             {PRICING_TIERS.map((t) => (
               <button key={t} type="button" role="radio" aria-checked={tier === t} onClick={() => setTier(t)}>

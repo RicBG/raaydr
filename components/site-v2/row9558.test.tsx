@@ -1,0 +1,103 @@
+import { readFileSync, existsSync } from "node:fs";
+import { join } from "node:path";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import HowItWorksPage from "./shared/HowItWorksPage";
+import { WHO_PANELS } from "./whoPanels";
+import { socialAccounts } from "@/lib/socials";
+
+/* Row 9558 (Ric, 28 December, desktop review). One file for the checks that guard each item, so a later change cannot quietly undo one. */
+const root = join(import.meta.dirname, "..", "..");
+const read = (p: string) => readFileSync(join(root, p), "utf8");
+
+describe("row 9558 item 1: the keyline is on every audience, in its own colour", () => {
+  const css = read("components/site-v2/site-v2.css");
+  it("draws the keyline from each figure's own colour, on the home panels and in the menu", () => {
+    expect(css).toMatch(/#who \.pn \.sl,\.dd>\.mxw a img\.sv\{filter:drop-shadow\(var\(--tk\) 0 0 var\(--c\)\)/);
+    expect(css).not.toContain('data-who="tastemakers"] .sl');
+  });
+});
+
+describe("row 9558 item 2: the menu's producers is the man in the cap", () => {
+  const nav = read("components/site-v2/SiteNav.tsx");
+  it("uses its own figure for producers and keeps s14 for songwriters", () => {
+    expect(nav).toMatch(/href: "\/producers"[^\n]*sil: "s14cap"/);
+    expect(nav).toMatch(/href: "\/songwriters"[^\n]*sil: "s14"/);
+    expect(existsSync(join(root, "public/site-v2/img/s14cap.webp"))).toBe(true);
+  });
+});
+
+describe("row 9558 item 3: the join pills wear their audience's colour in every state", () => {
+  const css = read("components/WaitlistForm.module.css");
+  const form = read("components/WaitlistForm.tsx");
+  it("reads the colours from the Who it's for panels", () => {
+    expect(form).toContain("WHO_PANELS");
+    expect(form).toContain('"--aud"');
+  });
+  it("styles hover, pressed, focus visible and selected from --aud, and the dark theme cannot turn a selected pill white", () => {
+    for (const rule of [".segment:hover", ".segment:active", ".segment:has(input:focus-visible)", ".segmentOn"]) expect(css).toContain(rule);
+    expect(css).toMatch(/\.dark \.segmentOn:hover \{[^}]*var\(--aud\)/);
+    expect(css).not.toMatch(/\.dark \.segmentOn \{\s*background: var\(--canvas\)/);
+  });
+});
+
+describe("row 9558 item 4: the Apply note has air", () => {
+  it("spaces the note from the Apply button and no longer dims the button", () => {
+    const css = read("components/WaitlistForm.module.css");
+    expect(css).toMatch(/div\.note \{[^}]*gap: 18px;[^}]*opacity: 1;/);
+    expect(read("components/site-v2/audience/audience.css")).toContain(".sv2a #join .ja{gap:28px");
+  });
+});
+
+describe("row 9558 item 5: Threads and LinkedIn sit beside Instagram and TikTok", () => {
+  it("lists all four, with Ric's two addresses", () => {
+    const hrefs = socialAccounts.map((a) => a.href);
+    expect(socialAccounts.map((a) => a.label)).toEqual(["Instagram", "Threads", "TikTok", "LinkedIn"]);
+    expect(hrefs.some((h) => h.startsWith("https://www.threads.net/@raaydrmusic"))).toBe(true);
+    expect(hrefs.some((h) => h.startsWith("https://www.linkedin.com/company/135967092"))).toBe(true);
+  });
+});
+
+describe("row 9558 item 7: How it works", () => {
+  const html = renderToStaticMarkup(<HowItWorksPage />);
+  const page = read("components/site-v2/shared/HowItWorksPage.tsx");
+
+  it("is an audience switcher: four pills in the home page's colours, listeners first", () => {
+    expect(html.match(/role="tab"/g)?.length).toBe(4);
+    expect(html).toMatch(/id="hw-tab-listeners"[^>]*aria-selected="true"/);
+    for (const id of ["listeners", "artists", "producers", "tastemakers"]) {
+      expect(WHO_PANELS.some((p) => p.id === id)).toBe(true);
+    }
+    for (const p of WHO_PANELS) expect(html).toContain(p.c);
+  });
+
+  it("keeps every link out to the audience pages", () => {
+    for (const href of ["/for-listeners", "/artists", "/producers", "/tastemakers"]) expect(html).toContain(`href="${href}"`);
+  });
+
+  it("carries the new steps and drops the two it replaced, and leaves artists step 1 alone", () => {
+    expect(html).toContain("Find your sound");
+    expect(html).toContain("Know your fans");
+    expect(html).toContain("Deeper analytics than you have had anywhere");
+    expect(html).not.toContain("Sign up and play");
+    expect(html).not.toContain("Credit everyone");
+    expect(html).toContain("Apply and upload");
+  });
+
+  it("swaps the three percentage cards for the receipt, then says what RAAYDR's share pays for in words", () => {
+    expect(html).toContain("Step 1");
+    expect(html).toContain("What is left splits three ways");
+    expect(html).not.toContain("hw-bar");
+    expect(html).toContain("What RAAYDR\u2019s share pays for");
+    expect(html).toContain("Marketing");
+    expect(html).toContain("Running and building the platform");
+    expect(html).toContain("What that looks like");
+    expect(html).toContain("Splits for everyone on the record");
+  });
+
+  it("has no dash of any kind in its words", () => {
+    const text = html.replace(/<[^>]*>/g, " ");
+    expect(text).not.toMatch(/[\u2013\u2014]/);
+    expect(page).not.toMatch(/[\u2013\u2014]/);
+  });
+});
