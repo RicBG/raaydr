@@ -121,6 +121,25 @@
   color: var(--ink);
 }
 
+/* Subscribe (rows 9583 and 9586): in the bar ONLY on a phone or tablet, as the outlined pill in the media query below, beside the menu button. A desktop
+   bar cannot take a sixth item: with it at 1440 "Claim your spot" and the Producers pill both wrapped (measured), so on a desktop the door is the
+   line under the hero's button instead (`Hero.module.css`). */
+.subscribeLink {
+  display: none;
+}
+
+/* In the open menu: the main account line, above Log in, in the display face like the pages. */
+.mobileSubscribeLink {
+  font-family: var(--font-body);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  padding-block: 9px;
+  margin-top: -18px;
+}
+
 /* In the open menu it sits under the waitlist button, a size down and in the
    body face, so it reads as a way in for existing artists rather than a peer
    of the menu's pages. */
@@ -237,6 +256,40 @@
   .loginLink,
   .navSocial {
     display: none;
+  }
+
+  /* On a phone or tablet the bar holds only the menu button, so Subscribe is an outlined pill beside it, 44px tall to tap. */
+  .subscribeLink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1.5px var(--ink);
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+
+  .subscribeLink:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 4px;
+  }
+
+  .subscribeLink:hover {
+    background: var(--ink);
+    color: var(--canvas);
+  }
+
+  .subscribeLink:active {
+    transform: scale(0.96);
+  }
+
+  .mobileLoginLink {
+    margin-top: -22px;
   }
 
   .menuButton {

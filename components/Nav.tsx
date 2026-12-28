@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ctaCopy, platformLoginUrl } from "@/lib/siteConfig";
+import { ctaCopy, platformLoginUrl, platformSubscribeUrl } from "@/lib/siteConfig";
 import { isHomePath } from "@/lib/trackingPaths";
 import { socialAccounts } from "@/lib/socials";
 import styles from "./Nav.module.css";
@@ -114,6 +114,12 @@ export default function Nav() {
           <a href={platformLoginUrl} className={styles.loginLink}>
             Log in
           </a>
+          {/* The Subscribe door (rows 9583 and 9586): for somebody sent here from the app, or already a listener, who is ready to pay or to manage
+              their account. It stays in the bar at every width (a quiet link on a desktop, a pill beside the menu on a phone) so it is seen
+              without scrolling. */}
+          <a href={platformSubscribeUrl} className={styles.subscribeLink}>
+            Subscribe
+          </a>
           <a href={ctaHref} className={`btn ${styles.cta}`}>
             {ctaCopy().primary}
           </a>
@@ -142,6 +148,9 @@ export default function Nav() {
           ))}
           <a href={ctaHref} className="btn" onClick={() => setOpen(false)}>
             {ctaCopy().primary}
+          </a>
+          <a href={platformSubscribeUrl} className={styles.mobileSubscribeLink} onClick={() => setOpen(false)}>
+            Subscribe or manage your account
           </a>
           <a
             href={platformLoginUrl}

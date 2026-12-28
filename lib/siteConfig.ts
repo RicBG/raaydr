@@ -28,6 +28,17 @@ export const ctaCopy = () => siteConfig.cta[siteConfig.mode];
 export const platformLoginUrl = "https://app.raaydr.com/login";
 
 /*
+ * THE SUBSCRIBE DOOR (board rows 9583 and 9586, Ric 28 December). The app's "Want the rest?" link opens this site, and the only account link
+ * here was Log in, which lands a listener on Discover, so somebody ready to pay had to go looking. This goes to the platform's own
+ * /subscription page, with UTMs so the platform can tell where they came from.
+ *
+ * SIGNED OUT, THE PLATFORM DOES THE REST: `GET app.raaydr.com/subscription` answers 307 to `/login?...&next=%2Fsubscription` (read off production
+ * on 28 December), so they sign in and come back to /subscription. No price is typed anywhere near this: /subscription draws it.
+ */
+export const platformSubscribeUrl =
+  "https://app.raaydr.com/subscription?utm_source=raaydr_site&utm_medium=web&utm_campaign=app_return";
+
+/*
  * THE PLATFORM APPLICATION FORMS, and the UTMs are part of the URL rather than added by a
  * caller. Board rows 5347 and 5369, Ric 11 November.
  *
