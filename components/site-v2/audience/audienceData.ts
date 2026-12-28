@@ -58,7 +58,7 @@ export type Audience = {
   fx: { heading: string; items: [string, string][] };
   example?: Example;
   /** `button` is the page's call to action everywhere on it: hero, About, the nav pill and the Join block. "Apply now" where the
-   *  audience applies (artists, producers, songwriters, tastemakers), "Sign up now" where it joins (listeners). Row 9190. */
+   *  audience applies (producers, songwriters, tastemakers), "Sign up now" where it joins (listeners) or signs up straight in (artists, row 9576). Row 9190. */
   join: { heading: string; body: string; button: string };
   joinAction: JoinKind;
   /** Marquee between What changes and the join block. Not on the listener page. */
@@ -163,8 +163,8 @@ export const AUDIENCES: Record<AudienceKey, Audience> = {
     },
     join: {
       heading: "You’re in good company.",
-      body: "The first 100 artists get a numbered Day One tape and RAAYDR+ free forever. Tell us who you are and send your music.",
-      button: "Apply now",
+      body: "The first 100 artists get a numbered Day One tape and RAAYDR+ free forever. Create your account and upload your music.",
+      button: "Sign up now",
     },
     joinAction: { kind: "waitlist", role: "Artist", source: "site-v2-artists" },
     marquee: true,

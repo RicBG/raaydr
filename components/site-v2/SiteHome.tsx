@@ -78,7 +78,6 @@ const HELLO_FX = [
   { k: [0.45, 0.53, 2, 3], text: "Now everyone wins." },
 ] as const;
 
-type Box = { x: number; y: number; w: number };
 /* a rectangle read off the page, and a mark or wordmark with the box it rests in on the hero (row 9514) */
 type Rect4 = { l: number; t: number; w: number; h: number };
 type FlyPart = { el: HTMLElement; from: Rect4 };
@@ -164,10 +163,8 @@ export default function SiteHome() {
     let H = innerHeight;
     let ph = W <= 760;
     const secs: Partial<Record<SectionId, Sec>> = {};
-    let LG: Box | null = null;
-    let NL: Box | null = null;
     /* PHONE ONLY (row 9514): the hero's mark and wordmark each fly to the matching part of the nav logo, so the last frame IS the nav logo */
-    let fly: { m: FlyPart; w: FlyPart } | null = null;
+    let fly: { m: FlyPart; w: FlyPart; x: number; y: number } | null = null;
     let open = false;
     /* the attention clock: last time the visitor did anything, the frame before this one, the text on the chip, the part of the page nearest the middle of the screen */
     let lastActive = performance.now();
@@ -228,11 +225,9 @@ export default function SiteHome() {
         top = Math.min(flush, Math.max(nb + 8 + heightAt(lw) / 2, svh * 0.32));
       }
       lgo.style.top = top + "px";
-      const r = lgo.getBoundingClientRect();
-      const k = navLogo.getBoundingClientRect();
-      LG = { x: r.left, y: r.top, w: r.width };
-      NL = { x: k.left, y: k.top, w: k.width };
-      fly = ph ? { m: { el: lgoMark, from: rect4(lgoMark) }, w: { el: lgoWord, from: rect4(lgoWord) } } : null;
+      /* ROW 9576 item 5: the same per part flight on desktop, so the last frame is the nav logo at every width. A desktop keeps its own range and ease (42% of a screen, `io`), which are signed off */
+      const lgoBox = lgo.getBoundingClientRect();
+      fly = { m: { el: lgoMark, from: rect4(lgoMark) }, w: { el: lgoWord, from: rect4(lgoWord) }, x: lgoBox.left, y: lgoBox.top };
       sendTarget();
     };
     /*
@@ -492,25 +487,22 @@ export default function SiteHome() {
          * nothing. Scrolling back down runs the same path in reverse.
          */
         /* half a screen of scroll rather than 42%, and a sine ease (its fastest moment is about half the cubic's), so the same travel is spread over more frames and no frame moves far (row 9514, "make everything a little more smooth") */
-        const qq = c01(Math.max(sy - 8, 0) / (H * 0.5));
-        const qe = (1 - Math.cos(Math.PI * qq)) / 2;
+        const qq = ph ? c01(Math.max(sy - 8, 0) / (H * 0.5)) : c01(sy / (H * 0.42));
+        const qe = ph ? (1 - Math.cos(Math.PI * qq)) / 2 : io(qq);
         if (qq <= 0) {
           fly.m.el.style.transform = "";
           fly.w.el.style.transform = "";
         } else {
+          /* ROW 9576 item 5: the hero's own box moves with the page for the first few pixels of scroll (8px at 1440) before it pins, so the start boxes read in `lgoPos` go stale by exactly that. `lgo` is a zero height box that carries no transform of its own, so how far IT has moved since then is the drift to take off the travel. Without it a desktop flight ended 8px short and the swap to the nav logo dropped it */
+          const lb = lgo.getBoundingClientRect();
+          const dx = lb.left - fly.x;
+          const dy = lb.top - fly.y;
           for (const [part, twin] of [[fly.m, navMark], [fly.w, navWord]] as const) {
             const to = rect4(twin);
             const from = part.from;
-            part.el.style.transform = `translate(${(to.l - from.l) * qe}px,${(to.t - from.t) * qe}px) scale(${1 + (to.w / from.w - 1) * qe},${1 + (to.h / from.h - 1) * qe})`;
+            part.el.style.transform = `translate(${(to.l - from.l - dx) * qe}px,${(to.t - from.t - dy) * qe}px) scale(${1 + (to.w / from.w - 1) * qe},${1 + (to.h / from.h - 1) * qe})`;
           }
         }
-        lgo.style.visibility = qq >= 1 ? "hidden" : "";
-        root.classList.toggle("lgofly", qq < 1);
-      } else if (LG && NL) {
-        /* desktop: the whole lockup scales onto the nav logo's width, as it always has */
-        const qq = c01(sy / (H * 0.42));
-        const qe = io(qq);
-        lgo.style.transform = `translate(${(NL.x - LG.x) * qe}px,${(NL.y - LG.y) * qe}px) scale(${1 + (NL.w / LG.w - 1) * qe})`;
         lgo.style.visibility = qq >= 1 ? "hidden" : "";
         root.classList.toggle("lgofly", qq < 1);
       } else {

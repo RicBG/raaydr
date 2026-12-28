@@ -75,13 +75,15 @@ describe("row 9558 item 7: How it works", () => {
     for (const href of ["/for-listeners", "/artists", "/producers", "/tastemakers"]) expect(html).toContain(`href="${href}"`);
   });
 
-  it("carries the new steps and drops the two it replaced, and leaves artists step 1 alone", () => {
+  it("carries the new steps and drops the two it replaced, and artists step 1 is Sign up and upload (row 9576)", () => {
     expect(html).toContain("Find your sound");
     expect(html).toContain("Know your fans");
     expect(html).toContain("Deeper analytics than you have had anywhere");
     expect(html).not.toContain("Sign up and play");
     expect(html).not.toContain("Credit everyone");
-    expect(html).toContain("Apply and upload");
+    expect(html).toContain("Sign up and upload");
+    expect(html).toContain("Create your artist account and you\u2019re in. Upload your music, set your splits and share your link.");
+    expect(html).not.toContain("Apply and upload");
   });
 
   it("swaps the three percentage cards for the receipt, then says what RAAYDR's share pays for in words", () => {
@@ -158,7 +160,7 @@ describe("row 9573: copy fixes, the black About FAQ and the Radar filter", () =>
     for (const rule of [".trigger:hover .question", ".trigger:focus-visible", '.trigger[data-open="true"] .question']) expect(css).toContain(rule);
   });
 
-  it("the Radar filter: the About tiles and the How it works pills both carry the site grain, under their type", () => {
+  it("the Radar filter: the About tiles and the How it works switcher tiles both carry the site grain, under their type", () => {
     const aboutCss = read("app/about/about.module.css");
     const pages = read("components/site-v2/shared/pages.css");
     expect(aboutCss).toMatch(/\.people a::before \{[^}]*\/site-v2\/img\/grain\.webp/);

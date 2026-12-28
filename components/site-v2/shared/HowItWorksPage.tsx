@@ -26,7 +26,7 @@ import { SPLIT_EXAMPLE, SPLIT_EXAMPLE_YOU_GET, gbp } from "@/lib/siteAudienceFig
  * WHO DOES WHAT reads its colours and silhouettes from `whoPanels.ts`, the home page's Who it's for list, so the four groups here are
  * the same four, in the same colours, with the same people. (Producers and songwriters are one group and one colour, as there.)
  * The words of each step are written here. Listeners step 1 and artists step 2 were replaced on row 9558 (Ric, 28 December).
- * ARTISTS STEP 1 IS LEFT AS IT WAS: it waits on Ric's ruling about artists applying (Riz will post it).
+ * ARTISTS STEP 1 (row 9576 item 3, Ric's ruling on row 9575): artists sign up straight in, so the step is "Sign up and upload". Tastemakers, producers and songwriters keep Apply.
  */
 const panel = (id: string) => {
   const p = WHO_PANELS.find((x) => x.id === id);
@@ -60,7 +60,7 @@ const WHO: HowWhoGroup[] = [
     href: "/artists",
     cta: "For artists",
     steps: [
-      ["Apply and upload", "Uploading is free and your masters stay yours. No label, no gatekeeper."],
+      ["Sign up and upload", "Create your artist account and you\u2019re in. Upload your music, set your splits and share your link."],
       ["Know your fans", "See who is listening, how long they stay and where they found you, with the fans who choose to show it by name. Deeper analytics than you have had anywhere, so you can build real relationships."],
       ["Get paid every month", "Your share follows who listened and for how long. You see who showed up, and it lands in your bank once you reach the minimum."],
     ],

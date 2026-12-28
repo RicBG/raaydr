@@ -145,8 +145,10 @@ describe("the call to action says what the visitor is doing (row 9190)", () => {
     return data.slice(start, data.indexOf("\n  },\n", start));
   };
 
-  it("is Apply now for artists, producers, songwriters and tastemakers", () => {
-    for (const key of ["artists", "producers", "songwriters", "tastemakers"]) {
+  it("is Apply now for producers, songwriters and tastemakers, and Sign up now for artists (row 9576, Ric's ruling on row 9575)", () => {
+    expect(block("artists")).toContain('button: "Sign up now"');
+    expect(block("artists")).not.toContain('button: "Apply now"');
+    for (const key of ["producers", "songwriters", "tastemakers"]) {
       expect(block(key), key).toContain('button: "Apply now"');
       expect(block(key), key).not.toContain('button: "Sign up now"');
     }

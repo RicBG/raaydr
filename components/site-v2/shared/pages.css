@@ -63,18 +63,25 @@
 /* WHO DOES WHAT, the audience switcher (row 9558 item 7a). Pills in the four audience colours on the dark page; the stage under them floods in the picked colour. */
 .hw .hw-who{padding-top:clamp(40px,6vw,88px);padding-bottom:0}
 .hw-whead{display:grid;gap:clamp(20px,2.4vw,32px)}
-.hw-pills{display:flex;gap:10px;flex-wrap:wrap}
-.hw-pill{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border:0;border-radius:999px;background:transparent;color:inherit;font:500 clamp(.98rem,1.1vw,1.08rem)/1 General,Arial,sans-serif;cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--c);transition:background-color .25s,color .25s,transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .25s;white-space:nowrap;scroll-snap-align:start}
-/* THE RADAR FILTER (row 9573): the same dot grain as the About tiles, on the pill fill only. The pill is its own stacking context so the grain
-   sits above its fill and below its label and dot; an unselected pill carries a faint tint of its colour so there is a fill for it to sit on. */
-.hw-pill{position:relative;isolation:isolate;background:color-mix(in srgb,var(--c) 14%,transparent)}
+/* THE SWITCHER, as four portrait tiles (row 9576 item 1, replacing the pills of rows 9558 and 9573 on How it works only; About keeps its pills).
+   Ric loves the mechanism and called the pills "a bit vibe coded", so this is the home page's Who it's for language: each tile is a keylined silhouette of that
+   audience (the same four figures, the same four hard shadow keyline) with the audience's name in Clash underneath, on the site's dot grain.
+   REST: a dark tile, the figure and the keyline in the audience colour. HOVER: the tile tints toward the colour. PRESSED: it settles. FOCUS: a ring in the colour.
+   SELECTED: it floods with its colour, the figure goes dark on it (no keyline, it would vanish) and the tile lifts. The stage under it is the same colour, so the
+   selected tile reads as the tab of the stage. Four across at every width a desktop or tablet has; on a phone they scroll sideways and snap. */
+.hw-pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,20px);align-items:end;padding-top:10px}
+.hw-pill{position:relative;isolation:isolate;display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0;aspect-ratio:4/5;padding:0;border:0;border-radius:clamp(14px,1.6vw,22px);overflow:hidden;background:#15151a;color:#f5f2ec;font:inherit;text-align:left;cursor:pointer;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent);transition:background-color .3s,color .3s,transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;scroll-snap-align:start;-webkit-tap-highlight-color:transparent}
 .hw-pill::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:url(/site-v2/img/grain.webp);background-size:180px;opacity:.5;mix-blend-mode:overlay;pointer-events:none}
-.hw-pill i{width:11px;height:11px;border-radius:50%;background:var(--c);transition:background-color .25s}
-.hw-pill:hover{background:color-mix(in srgb,var(--c) 30%,transparent);transform:translateY(-2px)}
-.hw-pill:active{transform:scale(.96)}
+.hw-tf{position:relative;display:block;min-height:0;overflow:hidden}
+.hw-tsil{position:absolute;left:50%;bottom:0;height:96%;width:auto;max-width:100%;object-fit:contain;object-position:bottom;translate:-50% 0;--tk:clamp(1px,.104vw,2px);filter:drop-shadow(var(--tk) 0 0 var(--c)) drop-shadow(calc(var(--tk) * -1) 0 0 var(--c)) drop-shadow(0 var(--tk) 0 var(--c)) drop-shadow(0 calc(var(--tk) * -1) 0 var(--c));transition:filter .3s,scale .45s cubic-bezier(.16,1,.3,1);transform-origin:50% 100%;pointer-events:none;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.hw-tn{position:relative;display:flex;align-items:center;min-height:calc(2.1em + clamp(24px,2.8vw,36px));padding:clamp(12px,1.4vw,18px) clamp(12px,1.4vw,20px);font:600 clamp(1.05rem,1.7vw,1.6rem)/1 Clash,sans-serif;letter-spacing:-.03em;text-wrap:balance}
+.hw-pill:hover{background:color-mix(in srgb,var(--c) 26%,#15151a);transform:translateY(-3px)}
+.hw-pill:hover .hw-tsil{scale:1.03}
+.hw-pill:active{transform:translateY(0) scale(.97)}
 .hw-pill:focus-visible{outline:3px solid var(--c);outline-offset:4px}
-.hw-pill[aria-selected=true],.hw-pill[aria-selected=true]:hover{background:var(--c);color:#15151a;transform:none}
-.hw-pill[aria-selected=true] i{background:#15151a}
+.hw-pill[aria-selected=true],.hw-pill[aria-selected=true]:hover{background:var(--c);color:#15151a;transform:translateY(-8px);box-shadow:0 16px 28px -14px color-mix(in srgb,var(--c) 70%,transparent)}
+.hw-pill[aria-selected=true] .hw-tsil{filter:none}
+.hw-pill[aria-selected=true]:active{transform:translateY(-4px) scale(.98)}
 .hw-stage{margin-top:clamp(20px,2.4vw,32px);background:var(--c);color:#15151a;position:relative;overflow:hidden;transition:background-color .5s ease}
 .hw-stage::before{content:"";position:absolute;inset:0;background:url(/site-v2/img/grain.webp);background-size:180px;opacity:.35;mix-blend-mode:overlay;pointer-events:none}
 .hw-sbox{position:relative}
@@ -101,7 +108,7 @@
 .hw-rsl li{display:grid;gap:8px;align-content:start;padding:22px 24px;border-radius:22px;background:color-mix(in srgb,var(--ink) 6%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent)}
 .hw-rsl b{font:600 clamp(1.15rem,1.5vw,1.4rem)/1.15 Clash,sans-serif;letter-spacing:-.02em}
 .hw-rsl li>span{line-height:1.5;color:color-mix(in srgb,var(--ink) 80%,transparent)}
-@media(prefers-reduced-motion:reduce){.hw-panel{animation:none}.hw-stage,.hw-pill,.hw-pill i,.hw .hw-stage .hw-lk{transition:none}}
+@media(prefers-reduced-motion:reduce){.hw-panel{animation:none}.hw-stage,.hw-pill,.hw-tsil,.hw .hw-stage .hw-lk{transition:none}.hw-pill:hover .hw-tsil{scale:1}}
 .hw-money{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,2.4vw,32px);align-items:start}
 .hw-ex{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,72px);padding-top:clamp(20px,2.4vw,32px);border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
 .hw-ex h3{margin:0;font:600 clamp(1.3rem,1.9vw,1.8rem)/1.1 Clash,sans-serif;letter-spacing:-.03em}
@@ -117,5 +124,7 @@
 .hw-line li{grid-template-columns:40px minmax(0,1fr);column-gap:18px;row-gap:6px}
 .hw-line li .hw-n{grid-row:1/span 2}
 .hw-line b{margin-top:0}
-.hw-pills{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(var(--gutter,20px) * -1);padding:6px var(--gutter,20px);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.hw-pills{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gutter,20px) * -1);padding:14px var(--gutter,20px) 6px;scroll-padding-inline:var(--gutter,20px);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.hw-pill{flex:0 0 clamp(138px,38vw,190px);aspect-ratio:3/4}
+.hw-tn{font-size:15px;min-height:calc(3.1em + 20px);padding:10px 12px}
 .hw-pills::-webkit-scrollbar{display:none}}

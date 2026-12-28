@@ -5,10 +5,14 @@ import Link from "next/link";
 
 /*
  * WHO DOES WHAT, as an audience switcher (row 9558 item 7a, Ric 28 December). It was four identical card grids and read as built
- * from a template. Now it speaks the home page's Who it's for language: four pills in the audience colours, and picking one floods
- * the stage under them in that colour with that audience's silhouette (keylined, as on the home page), and its three steps run left
- * to right as one numbered line with the step titles big. Listeners are selected first. On a phone the pills scroll sideways and
- * the steps stack.
+ * from a template. Now it speaks the home page's Who it's for language: picking an audience floods the stage under the switcher in that
+ * colour with that audience's silhouette (keylined, as on the home page), and its three steps run left to right as one numbered line
+ * with the step titles big. Listeners are selected first. On a phone the steps stack.
+ *
+ * THE SWITCHER IS FOUR PORTRAIT TILES (row 9576 item 1, Ric 28 December 14:47: he loves the mechanism and said the pills "look a bit vibe
+ * coded"). Each tile is that audience's keylined silhouette with its name in Clash underneath, on the site's dot grain; the selected one
+ * floods with its colour and lifts. The mechanism, the roles and the keys are exactly as they were. On a phone the four tiles scroll
+ * sideways and snap.
  *
  * ALL FOUR PANELS ARE IN THE PAGE. The ones not showing carry `hidden`, so the words and every link out to the audience pages are
  * still in the markup for anyone who reads without script, and a search engine reads all four. A tablist: arrow keys move between
@@ -74,8 +78,11 @@ export default function HowWho({ groups }: { groups: HowWhoGroup[] }) {
               onClick={() => setOn(i)}
               onKeyDown={(e) => onKey(e, i)}
             >
-              <i aria-hidden="true" />
-              {x.pill}
+              <span className="hw-tf" aria-hidden="true">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="hw-tsil" src={`/site-v2/img/${x.sil}.webp`} alt="" loading="lazy" decoding="async" />
+              </span>
+              <span className="hw-tn">{x.pill}</span>
             </button>
           ))}
         </div>
