@@ -13,6 +13,7 @@
 
 import { useEffect, useRef, type CSSProperties } from "react";
 import { createRenderGate } from "@/lib/renderGate";
+import { webglAllowed } from "@/lib/webgl";
 
 type Pattern = "ripple" | "wave" | "spiral" | "breathe";
 
@@ -235,6 +236,8 @@ export default function DotPulse({
     const container = containerRef.current;
     if (!container) return;
     if (typeof window === "undefined") return;
+    /* ROW 9682: no WebGL on a touch phone; the stand-in stays. */
+    if (!webglAllowed()) return;
 
     // Create the canvas per mount rather than reusing a ref'd element: cleanup
     // calls loseContext(), which permanently poisons the canvas it ran on, so a

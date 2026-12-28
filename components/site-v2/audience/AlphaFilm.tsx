@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { webglAllowed } from "@/lib/webgl";
 
 /**
  * A SILHOUETTE FILM WITH REAL TRANSPARENCY (row 9074).
@@ -58,6 +59,8 @@ export default function AlphaFilm({ name }: { name: string }) {
     const alphaWebm = webm.current;
     if (!boxEl || !cv || !vid || !posterEl || !alphaWebm) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    /* ROW 9682: on a touch phone the film stays the poster. No WebGL canvas, and no second video decoder started either. */
+    if (!webglAllowed()) return;
 
     const h264 = !!vid.canPlayType('video/mp4; codecs="avc1.42E01E"');
     const gl = h264

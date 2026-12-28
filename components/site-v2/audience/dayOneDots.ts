@@ -9,6 +9,8 @@
  * prototype does, and is capped at 60,000 points however large the screen.
  */
 
+import { releaseGL, webglAllowed } from "@/lib/webgl";
+
 const VERTEX = `precision highp float;attribute vec2 aP;attribute float aR;uniform vec2 uR;uniform float uT,uD;varying float vP;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),u.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),u.x),u.y);}void main(){float ph=n(aP/(400.*uD))*3.;float t=uT*.2-ph+(aR-.5)*.15,c=fract(t)-.5,p=exp(-(c*c)/.04);vP=p;vec2 d=vec2(cos(aR*6.2832),sin(aR*6.2832));vec2 q=aP+d*p*20.*uD;vec2 k=q/uR*2.-1.;gl_Position=vec4(k.x,-k.y,0,1);gl_PointSize=1.*uD*(1.+3.*p);}`;
 
 const FRAGMENT = `precision mediump float;varying float vP;void main(){float r=length(gl_PointCoord-.5)*2.;float a=smoothstep(1.,.82,r)*(.35+.65*vP);gl_FragColor=vec4(vec3(1.)*a,a);}`;
@@ -20,6 +22,8 @@ export type DayOneDots = {
 };
 
 export function createDayOneDots(canvas: HTMLCanvasElement): DayOneDots | null {
+  /* ROW 9682: no WebGL on a touch phone; the section keeps its flat black and the dots are simply not drawn. */
+  if (!webglAllowed()) return null;
   const g = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false });
   if (!g) return null;
 
@@ -91,7 +95,13 @@ export function createDayOneDots(canvas: HTMLCanvasElement): DayOneDots | null {
       g.uniform1f(uT, seconds);
       g.drawArrays(g.POINTS, 0, count);
     },
-    /* Nothing to release: the context belongs to the canvas, which React removes with the page. */
-    destroy() {},
+    /* ROW 9682: this said "nothing to release, React removes the canvas". Removing a canvas does not free its context; the browser
+       does that when it next collects garbage, which on a phone is after the next page change. Each audience page builds two of these. */
+    destroy() {
+      g.deleteBuffer(positions);
+      g.deleteBuffer(randoms);
+      g.deleteProgram(o);
+      releaseGL(g);
+    },
   };
 }

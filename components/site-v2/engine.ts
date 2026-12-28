@@ -1,4 +1,5 @@
 import { FULLSCREEN_VERTEX, LIGHT_FRAGMENT } from "./lightShader";
+import { releaseGL, webglAllowed } from "@/lib/webgl";
 
 /*
  * THE SCENE: ONE WEBGL LIGHT FIELD, ONE FRAME LOOP, SHARED BY EVERY SECTION OF THE HOME PAGE.
@@ -117,11 +118,15 @@ export function createEngine({ canvas, host, still }: EngineOptions): Engine {
   let open = false;
   let litA = 0;
 
-  const gl = canvas.getContext("webgl", {
-    alpha: false,
-    antialias: false,
-    powerPreference: "high-performance",
-  });
+  /* ROW 9682: a touch phone gets no WebGL. The canvas is marked, and `site-v2.css` paints the static stand-in behind it. */
+  const gl = webglAllowed()
+    ? canvas.getContext("webgl", {
+        alpha: false,
+        antialias: false,
+        powerPreference: "high-performance",
+      })
+    : null;
+  if (!gl) canvas.dataset.gl = "off";
   let prog: Program | null = null;
   if (gl) {
     prog = program(gl, FULLSCREEN_VERTEX, LIGHT_FRAGMENT);
@@ -323,6 +328,8 @@ export function createEngine({ canvas, host, still }: EngineOptions): Engine {
       removeEventListener("pointermove", onMove);
       removeEventListener("touchmove", onTouch);
       removeEventListener("pointerdown", onDown);
+      /* ROW 9682: dropping the canvas from the page does not free its context. Lose it now. */
+      releaseGL(gl);
     },
   };
 }
