@@ -6,6 +6,8 @@
  * Row 9343 (Ric, 26 December 22:13, "we've missed the legal pages"): the text pages are black too. Terms, Privacy, Cookies, Website
  * terms, Contact and Help (which shares the legal layout). Their words are untouched; only the ground and the head move.
  *
+ * Row 9591 item 13 (Ric, 28 December 15:43): the two tools pages are black too, in the v2 style, so they match the pages around them.
+ *
  * Both the page (`main.v2p.dk`, set by the page itself) and the navigation (`PageHeader`, which reads this) follow it, so
  * there is one list and the nav can never be ink on black.
  */
@@ -19,6 +21,8 @@ export function isDarkPath(pathname: string | null | undefined): boolean {
     bare === "/how-it-works" ||
     bare === "/pulse" ||
     bare.startsWith("/pulse/") ||
+    bare === "/tools/streaming-royalty-calculator" ||
+    bare === "/tools/referral-calculator" ||
     (DARK_TEXT_PATHS as readonly string[]).includes(bare)
   );
 }

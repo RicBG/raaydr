@@ -306,3 +306,54 @@
     transition: none;
   }
 }
+
+
+/* THE LEGAL SWITCHER (row 9591 item 15): the four legal pages in a row under the title, the current one marked with a line in the page's violet. No pill
+   outlines. A row of text that wraps on a phone; every link has every state. */
+.switch {
+  padding-block: 4px clamp(20px, 3vw, 36px);
+}
+
+.switch ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px clamp(20px, 3vw, 40px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.switch a,
+.switch span {
+  display: inline-block;
+  padding: 10px 0;
+  font: 600 clamp(1rem, 1.4vw, 1.2rem) / 1.2 Clash, sans-serif;
+  letter-spacing: -0.02em;
+  border-bottom: 2px solid transparent;
+}
+
+.switch a {
+  color: color-mix(in srgb, var(--ink) 66%, transparent);
+  text-decoration: none;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.switch a:hover {
+  color: var(--ink);
+  border-bottom-color: color-mix(in srgb, var(--ink) 40%, transparent);
+}
+
+.switch a:active {
+  color: var(--brand-deep);
+}
+
+.switch a:focus-visible {
+  outline: 3px solid var(--brand-deep);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.switch span[aria-current="page"] {
+  color: var(--ink);
+  border-bottom-color: var(--brand-deep);
+}

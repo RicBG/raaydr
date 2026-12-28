@@ -6,10 +6,10 @@ const read = (p: string) => readFileSync(p, "utf8");
 
 describe("the dark inner pages (row 9331 items 3 and 4)", () => {
   it("are About, The Pulse, every post and the text pages (row 9343), and nothing else", () => {
-    for (const p of ["/about", "/pulse", "/pulse/a-post", "/help", "/contact", "/terms", "/privacy", "/cookies", "/website-terms", "/terms/"]) {
+    for (const p of ["/about", "/pulse", "/pulse/a-post", "/help", "/contact", "/terms", "/privacy", "/cookies", "/website-terms", "/terms/", "/tools/streaming-royalty-calculator", "/tools/referral-calculator"]) {
       expect(isDarkPath(p), p).toBe(true);
     }
-    for (const p of ["/", "/artists", "/tools/referral-calculator", "/pulsefoo", "/aboutus", "/terms/x", null, undefined, ""]) {
+    for (const p of ["/", "/artists", "/tools/other", "/pulsefoo", "/aboutus", "/terms/x", null, undefined, ""]) {
       expect(isDarkPath(p)).toBe(false);
     }
   });

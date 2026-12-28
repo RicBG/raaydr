@@ -67,3 +67,40 @@ describe("row 9591 item 11: no gradient on any money figure", () => {
     expect(css).toMatch(/\.sv2a\.sv2u #ex \.rtot b,\.sv2a\.sv2u\.sv2art #ex \.rtot b\{background:none;[^}]*color:var\(--c\)/);
   });
 });
+
+describe("row 9591 item 13: the two tools pages are in the v2 look", () => {
+  const roy = read("app/tools/streaming-royalty-calculator/page.tsx");
+  const ref = read("app/tools/referral-calculator/page.tsx");
+  it("are black v2 pages with the shared hero, and no longer use the old page module's ground", () => {
+    for (const src of [roy, ref]) {
+      expect(src).toContain("v2p dk tl");
+      expect(src).toContain("<PageHero");
+    }
+    expect(read("app/tools/streaming-royalty-calculator/tool.module.css")).not.toMatch(/var\(--stone\)|var\(--canvas\)/);
+  });
+  it("keep their logic and their figures: the same calculator, the same ladder, read from the rates files", () => {
+    expect(roy).toContain("<Calculator disclaimer />");
+    expect(roy).toContain("MODELLED_SHARE_NOTE");
+    expect(ref).toContain("<ReferralBlock />");
+    expect(ref).toContain("SIGN_OFF_LADDER");
+    expect(ref).toContain("referralFigures(n");
+    expect(roy + ref).not.toMatch(/£\s?\d/);
+  });
+  it("makes the referral page's own header visible by marking the block as page chrome", () => {
+    expect(read("components/site-v2/shared/ReferralBlock.tsx")).toContain("sv2 sv2a sv2u sv2p on rb");
+  });
+});
+
+describe("row 9591 item 15: every legal page has a switcher with the current page marked", () => {
+  const doc = read("components/LegalDocument.tsx");
+  it("lists all four legal pages above the text and marks the current one", () => {
+    expect(doc).toContain("styles.switch");
+    for (const label of ["Terms of service", "Website terms", "Privacy policy", "Cookie policy"]) expect(doc).toContain(label);
+    expect(doc).toContain('aria-current="page"');
+  });
+  it("links to nothing but the four legal pages, so it is safe on the app's legal only pages (row 7729)", () => {
+    const sw = doc.slice(doc.indexOf("<nav className={`container ${styles.switch}`}"), doc.indexOf("</nav>", doc.indexOf("styles.switch")));
+    const hrefs = [...sw.matchAll(/href=\{?"?([^"}\s]+)/g)].map((m) => m[1]);
+    expect(hrefs.every((h) => h === "p.href")).toBe(true);
+  });
+});

@@ -98,6 +98,24 @@ export default function LegalDocument({
   return (
     <main className={`v2p dk ${styles.page}`}>
       <PageHero eyebrow={eyebrow} title={doc.title} />
+      {showLegalLinks ? (
+        /* ROW 9591 ITEM 15 (Ric, 28 December 15:47): "there is no way back to the main site from them". A switcher at the top of every legal page lists all four, the
+           current one marked, so people can move between them. It links to the four legal pages and nothing else, so it is safe on /terms and /privacy, which are
+           shown in the app's in-app browser and carry no other way out (row 7729, `lib/legalChrome.ts`). */
+        <nav className={`container ${styles.switch}`} aria-label="Legal pages">
+          <ul>
+            {OTHER_PAGES.map((p) => (
+              <li key={p.href}>
+                {p.href === current ? (
+                  <span aria-current="page">{p.label}</span>
+                ) : (
+                  <Link href={p.href}>{p.label}</Link>
+                )}
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ) : null}
       <div className={`container ${styles.content}`}>
         <div className={styles.layout}>
           <aside className={styles.aside} aria-label="On this page">
@@ -114,7 +132,7 @@ export default function LegalDocument({
               </nav>
             )}
             {showLegalLinks ? (
-            <nav className={styles.others} aria-label="Legal pages">
+            <nav className={styles.others} aria-label="Other legal pages">
               <p className={styles.asideLabel}>Legal</p>
               <ul>
                 {OTHER_PAGES.map((p) => (
