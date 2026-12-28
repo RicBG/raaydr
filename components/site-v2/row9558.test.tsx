@@ -101,3 +101,37 @@ describe("row 9558 item 7: How it works", () => {
     expect(page).not.toMatch(/[\u2013\u2014]/);
   });
 });
+
+describe("row 9558 item 6: the About words", () => {
+  const about = read("components/AboutContent.tsx");
+  const people = read("components/AboutPeople.tsx");
+  const words = about.replace(/^\s*(\/\*|\*|\/\/).*$/gm, "");
+
+  it("has lost the split and the maths", () => {
+    expect(existsSync(join(root, "components/AboutSplitCard.tsx"))).toBe(false);
+    expect(about).not.toContain("SPLIT");
+    expect(words).not.toMatch(/\b\d+(\.\d+)?\s?%/);
+    expect(words).not.toMatch(/The split is simple/i);
+    expect(words).not.toMatch(/pre-launch|launching soon|coming soon/i);
+  });
+
+  it("keeps the Day One paragraph as it was, and says RAAYDR is live", () => {
+    expect(about).toContain("We\\u2019re launching in waves. The first ${siteConfig.pricing.dayOneCap} Day Ones back the first cohort");
+    expect(about).toContain("and it is live");
+  });
+
+  it("has no dash of any kind and no 'not this, it is that' turn in its words", () => {
+    expect(words).not.toMatch(/[\u2013\u2014]/);
+    expect(words).not.toMatch(/isn['\u2019]t [^.]*\. It was|not a feature\. That|, not a relationship/);
+  });
+
+  it("draws the four groups from the home page's own list, each linking to its page", () => {
+    expect(people).toContain("WHO_PANELS");
+    expect(about).toContain("<AboutPeople />");
+  });
+
+  it("gives Follow the build the two new accounts", () => {
+    expect(about).toContain("Threads");
+    expect(about).toContain("LinkedIn");
+  });
+});

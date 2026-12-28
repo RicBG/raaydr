@@ -41,7 +41,7 @@ describe("no tape strips are left (row 9331 item 2)", () => {
       "components/site-v2/shared/PageHero.tsx",
       "components/site-v2/shared/PageJoin.tsx",
       "components/site-v2/shared/WrittenPage.tsx",
-      "components/AboutSplitCard.tsx",
+      "components/AboutPeople.tsx",
       "components/AboutContent.tsx",
     ];
     for (const f of files) {

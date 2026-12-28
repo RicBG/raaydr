@@ -125,137 +125,104 @@
   }
 }
 
-/* ---------- The head, from 1024 (row 9320 fix 2) ----------
-   Text left, one designed object right. The split slip is the page's own paragraph two, drawn. Under 1024 the head is the
-   single column it was and the slip is not drawn (the paragraph below says the same in words). */
+/* ---------- The head (row 9558 item 6) ----------
+   Text left, the four groups RAAYDR is for on the right, from 1024. Under 1024 the head is one column and the four tiles sit under
+   the opening paragraph as a two by two. The tiles are links to the audience pages, each in its audience colour with its figure keylined
+   in that colour, as on the home page. */
 
 .head {
-  display: block;
-}
-
-.slip {
-  display: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 56px);
+  align-items: center;
 }
 
 @media (min-width: 1024px) {
   .head {
-    display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     gap: clamp(40px, 6vw, 112px);
-    align-items: center;
-  }
-
-  .slip {
-    position: relative;
-    display: grid;
-    gap: 1rem;
-    margin: 0;
-    padding: clamp(28px, 3vw, 44px) clamp(24px, 3vw, 40px) clamp(24px, 2.6vw, 36px);
-    background: #f1ead6;
-    color: #141210;
-    border-radius: 6px;
-    box-shadow: 0 30px 70px rgba(21, 21, 26, 0.22);
-    transform: rotate(-1.6deg);
-    justify-self: center;
-    width: min(100%, 30rem);
-  }
-
-  .slip::before {
-    content: "";
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 14px;
-    background: #b07c28;
-    border-radius: 6px 0 0 6px;
   }
 }
 
-.slipKicker {
-  font: 12px/1.4 var(--font-mono);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(20, 18, 16, 0.7);
-}
-
-.slipKicker em {
-  font-style: normal;
-  color: var(--brand-deep);
-}
-
-.slipHead {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(1.7rem, 2.6vw, 2.4rem);
-  line-height: 1.02;
-  letter-spacing: -0.02em;
-}
-
-.slipRows {
+.people {
   list-style: none;
-  margin: 0.4rem 0 0;
+  margin: 0;
   padding: 0;
   display: grid;
-  gap: 1.15rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.2vw, 16px);
 }
 
-.slipRow {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0.4rem 1rem;
-  align-items: baseline;
-  padding-bottom: 0.2rem;
-  border-bottom: 1.5px dashed rgba(20, 18, 16, 0.35);
+.people li {
+  --tk: clamp(1px, 0.104vw, 2px);
 }
 
-.slipName {
-  font: 13px/1.2 var(--font-mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+.people a {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  padding: clamp(14px, 1.6vw, 22px);
+  border-radius: 22px;
+  background: var(--c);
+  color: #15151a;
+  text-decoration: none;
+  transition:
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s ease;
 }
 
-.slipFigure {
+.people a:hover {
+  transform: translateY(-4px) rotate(-0.6deg);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+}
+
+.people a:active {
+  transform: scale(0.97);
+}
+
+.people a:focus-visible {
+  outline: 3px solid #f5f2ec;
+  outline-offset: 4px;
+}
+
+.people b {
+  position: relative;
+  z-index: 1;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
-  line-height: 1;
+  font-size: clamp(1.1rem, 1.9vw, 1.7rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  max-width: 7em;
 }
 
-.slipBar {
-  grid-column: 1 / -1;
-  display: block;
-  height: 8px;
-  margin-bottom: 0.5rem;
-  border-radius: 2px;
-}
-
-.slipBar[data-tone="a"] {
-  background: #141210;
-}
-
-.slipBar[data-tone="t"] {
-  background: #b07c28;
-}
-
-.slipBar[data-tone="r"] {
-  background: rgba(20, 18, 16, 0.32);
-}
-
-.slipNote {
-  margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.5;
-  color: rgba(20, 18, 16, 0.74);
-  max-width: 34ch;
-}
-
-.slipSide {
+.people img {
   position: absolute;
-  right: 1.4rem;
-  bottom: 1rem;
-  margin: 0;
-  font: 12px/1 var(--font-mono);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(20, 18, 16, 0.5);
+  right: 4%;
+  bottom: 0;
+  height: 62%;
+  width: auto;
+  max-width: 92%;
+  object-fit: contain;
+  object-position: bottom right;
+  filter: drop-shadow(var(--tk) 0 0 var(--c)) drop-shadow(calc(var(--tk) * -1) 0 0 var(--c))
+    drop-shadow(0 var(--tk) 0 var(--c)) drop-shadow(0 calc(var(--tk) * -1) 0 var(--c));
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.people a:hover img {
+  transform: translateY(-3%) scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .people a,
+  .people img {
+    transition: none;
+  }
+  .people a:hover,
+  .people a:hover img {
+    transform: none;
+  }
 }

@@ -4,15 +4,15 @@ import { useEffect, useRef, useState } from "react";
 import HeroCallout from "@/components/HeroCallout";
 import FaqAccordion from "@/components/FaqAccordion";
 import { InstagramIcon, TikTokIcon } from "@/components/SocialIcons";
+import { socialAccounts } from "@/lib/socials";
 import { DAY_ONE_TERMS } from "@/lib/dayOneTerms";
 import { faqData } from "@/lib/faqData";
-import { SPLIT } from "@/lib/raaydrRates";
 import { siteConfig } from "@/lib/siteConfig";
 import { useMaskedReveal } from "@/lib/useMaskedReveal";
 import { useReveal } from "@/lib/useReveal";
 import PageJoin from "@/components/site-v2/shared/PageJoin";
 import ScrollPassage from "@/components/ScrollPassage";
-import AboutSplitCard from "@/components/AboutSplitCard";
+import AboutPeople from "@/components/AboutPeople";
 import styles from "@/app/about/about.module.css";
 
 /**
@@ -75,7 +75,7 @@ export default function AboutContent() {
                 </p>
               </div>
             </div>
-            <AboutSplitCard />
+            <AboutPeople />
           </div>
         </div>
       </section>
@@ -86,19 +86,19 @@ export default function AboutContent() {
         color="#9B6BFF"
         active={calloutActive}
         blackInk
-        heading="The industry isn't broken. It was built this way."
+        heading="Why we built RAAYDR."
         body={[
-          "Streaming was designed to reward volume over connection. A formula, not a relationship. That's not an accident. That's the business model.",
-          "We believe artists should be able to earn a living from their music alone. That producers and songwriters should be paid the moment their work plays, not chase a statement months later. That the people with the ears to find music first should be paid for that instinct. That the people who listen should know exactly where their money goes, and have a real say in what happens next.",
-          "That's not a feature. That's why RAAYDR exists.",
+          "We make music, we produce it and we go to far too many gigs. We kept seeing the same things. Artists with real fans were paid pocket change. Producers and songwriters waited months for a statement they could not check. The people who find great music first got nothing for it.",
+          "So we built the platform we wanted to use. Your subscription follows your listening, so the artists you play are the artists you pay. Producers and songwriters are paid when their work plays, every month, with nobody to chase. Tastemakers are paid for putting people on. And if you listen, you can see where your money went.",
+          "That is why RAAYDR exists. Everything we build starts there.",
         ]}
       />
 
       <ScrollPassage
         label="About RAAYDR"
         paragraphs={[
-          "RAAYDR is an independent music streaming platform that pays the artists you actually listen to. No pooled royalties, no black-box algorithm, no gatekeepers. Your subscription follows your listening, and you can trace where it went.",
-          `The split is simple and public. ${SPLIT.artists}% of every subscription goes to artists, up to ${SPLIT.tastemakers}% is ring fenced for the tastemakers who find music first, and we keep ${SPLIT.raaydr}%, each a share of what is left after tax, publishing royalties and card fees. The artists\u2019 share follows the ones you actually listened to, divided by attention, not by play count. Producers and songwriters are paid automatically from splits built into every record.`,
+          "RAAYDR is an independent music streaming platform, and it is live. Artists upload their own music and keep their masters. Listeners subscribe and play. Tastemakers pick the music they believe in and put it in front of people. Producers and songwriters are credited on every song they worked on and paid their share every month.",
+          "Everyone on RAAYDR has a name. Fans can follow the artists they love, and artists can see who is listening, so the people who make the music and the people who love it can find each other. The money follows the listening, and you can trace where it went.",
           `We\u2019re launching in waves. The first ${siteConfig.pricing.dayOneCap} Day Ones back the first cohort of independent artists on the platform, at ${DAY_ONE_TERMS.they}. After that, RAAYDR is \u00a3${siteConfig.pricing.standard}. Early counts here.`,
         ]}
       />
@@ -110,9 +110,9 @@ export default function AboutContent() {
           <div className={styles.followInner}>
             <h2 className={styles.followHeading}>Follow the build</h2>
             <p className={styles.followText}>
-              We&rsquo;re building RAAYDR in public. Follow along on Instagram
-              and TikTok for the process, the progress, and everything in
-              between.
+              We&rsquo;re building RAAYDR in public. Follow along on Instagram,
+              TikTok, Threads and LinkedIn for the process, the progress, and
+              everything in between.
             </p>
             <div className={styles.followLinks}>
               <a
@@ -133,6 +133,14 @@ export default function AboutContent() {
                 <TikTokIcon className={styles.followIcon} />
                 TikTok
               </a>
+              {socialAccounts
+                .filter((a) => a.label === "Threads" || a.label === "LinkedIn")
+                .map(({ label, href, Icon }) => (
+                  <a key={label} href={href} target="_blank" rel="noopener noreferrer" className={styles.followGhost}>
+                    <Icon className={styles.followIcon} aria-hidden="true" />
+                    {label}
+                  </a>
+                ))}
             </div>
           </div>
         </div>
