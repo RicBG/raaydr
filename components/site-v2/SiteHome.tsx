@@ -79,6 +79,13 @@ const HELLO_FX = [
 ] as const;
 
 type Box = { x: number; y: number; w: number };
+/* a rectangle read off the page, and a mark or wordmark with the box it rests in on the hero (row 9514) */
+type Rect4 = { l: number; t: number; w: number; h: number };
+type FlyPart = { el: HTMLElement; from: Rect4 };
+const rect4 = (e: Element): Rect4 => {
+  const r = e.getBoundingClientRect();
+  return { l: r.left, t: r.top, w: r.width, h: r.height };
+};
 
 export default function SiteHome() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -101,7 +108,10 @@ export default function SiteHome() {
     const lgo = root.querySelector<HTMLElement>("#hello .lgo");
     const lgoWord = root.querySelector<HTMLElement>("#hello .lgo .w");
     const navLogo = root.querySelector<HTMLElement>(".lo");
-    if (!main || !hello || !ft || !lgo || !lgoWord || !navLogo) return;
+    const lgoMark = root.querySelector<HTMLElement>("#hello .lgo .m");
+    const navMark = root.querySelector<HTMLElement>(".lo .mk");
+    const navWord = root.querySelector<HTMLElement>(".lo .wm img");
+    if (!main || !hello || !ft || !lgo || !lgoWord || !navLogo || !lgoMark || !navMark || !navWord) return;
     /* a box exactly one SMALL viewport high (`svh`): the page height with a phone's toolbars showing, which does not change when they slide away (row 9500) */
     const svhProbe = document.createElement("div");
     svhProbe.setAttribute("aria-hidden", "true");
@@ -156,6 +166,8 @@ export default function SiteHome() {
     const secs: Partial<Record<SectionId, Sec>> = {};
     let LG: Box | null = null;
     let NL: Box | null = null;
+    /* PHONE ONLY (row 9514): the hero's mark and wordmark each fly to the matching part of the nav logo, so the last frame IS the nav logo */
+    let fly: { m: FlyPart; w: FlyPart } | null = null;
     let open = false;
     /* the attention clock: last time the visitor did anything, the frame before this one, the text on the chip, the part of the page nearest the middle of the screen */
     let lastActive = performance.now();
@@ -168,6 +180,8 @@ export default function SiteHome() {
     /* where the hero's wordmark sits, where the nav's does, and tell the opening where to land */
     const lgoPos = () => {
       lgo.style.transform = "";
+      lgoMark.style.transform = "";
+      lgoWord.style.transform = "";
       lgo.style.removeProperty("--lw");
       const ftTop = H - parseFloat(getComputedStyle(ft).bottom) - ft.offsetHeight;
       const nb = ph ? 72 : 84;
@@ -184,7 +198,7 @@ export default function SiteHome() {
          * PHONE ONLY (Ric, 26 December, row 9147, from two screenshots of his own iPhone, which replaces the
          * 36% rule of rows 9074 and 9084): at rest the mark and wordmark are centred directly above the
          * headline, wordmark about 60% of the screen wide, and the BOTTOM of the mark is 24px above the
-         * headline's own top. ROW 9500 BELOW MOVES IT UP: the size stays, the position is 27% of svh. The headline's box is measured, never a share of the viewport, so a browser
+         * headline's own top. ROWS 9500 AND 9514 BELOW MOVE IT: the size stays, the position is 32% of svh. The headline's box is measured, never a share of the viewport, so a browser
          * toolbar showing or hiding cannot move it. `offsetTop` ignores transforms, which the headline carries
          * while it fades in, and it is the same in every browser.
          *
@@ -206,18 +220,19 @@ export default function SiteHome() {
         const flush = Math.max(nb + 8 + heightAt(lw) / 2, headTop - GAP - heightAt(lw) / 2);
         /*
          * ROW 9500 (Ric, 28 December, 10:07, from a line he drew on a screenshot of his own iPhone, replacing row 9498): the lockup keeps
-         * its size and sits HIGHER, its centre line 27% of the way down the visible page, which lands it about halfway between the nav
-         * pill row and the headline. The share is of `svh` and not of `innerHeight`, so it holds when the toolbars slide away. It is
+         * its size and sits HIGHER, its centre line 27% of the way down the visible page (ROW 9514, Ric 10:54: "nudge it down a touch, a little
+         * closer to centre", so 32%), which lands it about halfway between the nav pill row and the headline. The share is of `svh` and not of `innerHeight`, so it holds when the toolbars slide away. It is
          * never lower than the old spot just above the headline, and never up inside the nav row.
          */
         const svh = svhProbe.offsetHeight || H;
-        top = Math.min(flush, Math.max(nb + 8 + heightAt(lw) / 2, svh * 0.27));
+        top = Math.min(flush, Math.max(nb + 8 + heightAt(lw) / 2, svh * 0.32));
       }
       lgo.style.top = top + "px";
       const r = lgo.getBoundingClientRect();
       const k = navLogo.getBoundingClientRect();
       LG = { x: r.left, y: r.top, w: r.width };
       NL = { x: k.left, y: k.top, w: k.width };
+      fly = ph ? { m: { el: lgoMark, from: rect4(lgoMark) }, w: { el: lgoWord, from: rect4(lgoWord) } } : null;
       sendTarget();
     };
     /*
@@ -467,9 +482,33 @@ export default function SiteHome() {
         };
       }
       /* the logo flight: runs every frame, on the first 42% of a screen of scroll */
-      if (LG && NL) {
-        /* phones: the flight starts only on a real scroll, past 8px, so a toolbar resizing the viewport cannot start it (row 9147) */
-        const qq = c01(ph ? Math.max(sy - 8, 0) / (H * 0.42) : sy / (H * 0.42));
+      if (fly) {
+        /*
+         * PHONES (row 9514, Ric 10:54: "that last frame, it jumps down"). The hero lockup and the nav logo are NOT the same shape: the nav
+         * mark is 26px beside a 104px wordmark and the hero's is 44px beside a 264px one, so scaling the whole lockup by its width ended
+         * the flight 13px too high with a mark 30% too small, and the swap to the real nav logo then moved both. The mark and the wordmark
+         * now each travel to the box of their own twin in the nav, read from the page EVERY FRAME (the nav is fixed, but a toolbar sliding or
+         * a resize cannot leave an old number behind), with one easing for both, so the last frame is the nav logo and the swap changes
+         * nothing. Scrolling back down runs the same path in reverse.
+         */
+        /* half a screen of scroll rather than 42%, and a sine ease (its fastest moment is about half the cubic's), so the same travel is spread over more frames and no frame moves far (row 9514, "make everything a little more smooth") */
+        const qq = c01(Math.max(sy - 8, 0) / (H * 0.5));
+        const qe = (1 - Math.cos(Math.PI * qq)) / 2;
+        if (qq <= 0) {
+          fly.m.el.style.transform = "";
+          fly.w.el.style.transform = "";
+        } else {
+          for (const [part, twin] of [[fly.m, navMark], [fly.w, navWord]] as const) {
+            const to = rect4(twin);
+            const from = part.from;
+            part.el.style.transform = `translate(${(to.l - from.l) * qe}px,${(to.t - from.t) * qe}px) scale(${1 + (to.w / from.w - 1) * qe},${1 + (to.h / from.h - 1) * qe})`;
+          }
+        }
+        lgo.style.visibility = qq >= 1 ? "hidden" : "";
+        root.classList.toggle("lgofly", qq < 1);
+      } else if (LG && NL) {
+        /* desktop: the whole lockup scales onto the nav logo's width, as it always has */
+        const qq = c01(sy / (H * 0.42));
         const qe = io(qq);
         lgo.style.transform = `translate(${(NL.x - LG.x) * qe}px,${(NL.y - LG.y) * qe}px) scale(${1 + (NL.w / LG.w - 1) * qe})`;
         lgo.style.visibility = qq >= 1 ? "hidden" : "";

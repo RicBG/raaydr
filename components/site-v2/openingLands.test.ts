@@ -37,11 +37,22 @@ describe("the opening lands on the hero's mark, and the words wait for it on a p
     expect(opening).toContain("if(self.fin)draw(END())");
     expect(opening).toContain("parent!==self");
   });
-  /* ROW 9500: on a phone the lockup's centre is 27% of the small viewport height down, and the share is of svh so the toolbars cannot move it */
-  it("on a phone the lockup centre sits at 27% of svh, never lower than the spot above the headline", () => {
+  /* ROWS 9500 AND 9514: on a phone the lockup's centre is 32% of the small viewport height down, and the share is of svh so the toolbars cannot move it */
+  it("on a phone the lockup centre sits at 32% of svh, never lower than the spot above the headline", () => {
     expect(home).toContain("100svh");
     expect(home).toContain("svhProbe.offsetHeight || H");
-    expect(home).toContain("top = Math.min(flush, Math.max(nb + 8 + heightAt(lw) / 2, svh * 0.27))");
+    expect(home).toContain("top = Math.min(flush, Math.max(nb + 8 + heightAt(lw) / 2, svh * 0.32))");
     expect(home).toContain("svhProbe.remove()");
+  });
+  /* ROW 9514: on a phone the mark and the wordmark each fly to their own twin in the nav, read every frame, so the last frame is the nav logo */
+  it("on a phone the dock moves the mark and the wordmark to the nav's own mark and wordmark, read every frame", () => {
+    expect(home).toContain('root.querySelector<HTMLElement>(".lo .mk")');
+    expect(home).toContain('root.querySelector<HTMLElement>(".lo .wm img")');
+    expect(home).toContain("for (const [part, twin] of [[fly.m, navMark], [fly.w, navWord]] as const)");
+    expect(home).toContain("scale(${1 + (to.w / from.w - 1) * qe},${1 + (to.h / from.h - 1) * qe})");
+  });
+  it("on a phone the headline block sits 24px higher than it did, and the desktop rule is untouched", () => {
+    expect(css).toContain("@media(max-width:760px){#hello .ft{bottom:104px}");
+    expect(css).toContain("bottom:calc(var(--H)*.06 + 40px)");
   });
 });

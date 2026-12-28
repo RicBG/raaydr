@@ -106,6 +106,7 @@ section{position:relative}
 &.on #hello .lgo .m{opacity:1}
 #hello .lgo .m{width:calc(var(--lw) * .2203);height:calc(var(--lw) * .2203)}
 #hello .lgo .w{width:var(--lw);height:auto}
+#hello .lgo .m,#hello .lgo .w{transform-origin:0 0}
 &.lgofly .lo{opacity:0}
 main #hello h1{font-size:clamp(58px,10vw,188px)}
 @media(max-width:760px){#hello .lgo{--lw:200px}}
@@ -128,7 +129,7 @@ main #hello h1{font-size:clamp(58px,10vw,188px)}
 .bts{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
 .sbtn.gl{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 #hello small{margin-top:16px;font-size:14px;opacity:.8}
-@media(max-width:760px){#hello .ft{bottom:80px}#hello h1{font-size:19vw}#hello .ft p{margin:12px 0 18px;font-size:16.5px}}
+@media(max-width:760px){#hello .ft{bottom:104px}#hello h1{font-size:19vw}#hello .ft p{margin:12px 0 18px;font-size:16.5px}}
 
 /* ---- step 2 (row 8818): the Who we are card, the marquee and How it works. Prototype v0.21 in its own order. ---- */
 .solid{z-index:5}
