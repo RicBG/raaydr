@@ -4,6 +4,7 @@ import { REFERRAL_REWARD } from "@/lib/raaydrRates";
 import { gbp } from "@/lib/siteAudienceFigures";
 import AttentionReceipt from "./AttentionReceipt";
 import FrontRowCrowd from "./FrontRowCrowd";
+import PocketPhones from "./PocketPhones";
 import WildCardHand from "./WildCardHand";
 
 /*
@@ -45,29 +46,6 @@ export const CosignMark = ({ size }: { size?: number }) => (
   </Mark>
 );
 
-function Signal() {
-  return (
-    <div className="iv iv-sg">
-      <div className="ph">
-        <svg viewBox="0 0 60 120" aria-hidden="true">
-          <rect x="1.5" y="1.5" width="57" height="117" rx="11" fill="none" stroke="currentColor" strokeWidth="2" />
-          <path d="M8 66h10l5-14 8 28 6-22 4 8h11" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-        <div className="rail">
-          <i />
-          <i />
-          <i />
-        </div>
-        <div className="cap">
-          <b />
-          <u />
-        </div>
-      </div>
-      <span className="full">Full song</span>
-    </div>
-  );
-}
-
 function Tastemakers() {
   return (
     <div className="iv iv-tm">
@@ -100,24 +78,6 @@ function Splits() {
         </div>
       ))}
       <p>Invitation sent</p>
-    </div>
-  );
-}
-
-function Community() {
-  return (
-    <div className="iv iv-co">
-      <div className="top8" aria-hidden="true">
-        {Array.from({ length: 8 }, (_, i) => (
-          <i key={i} style={{ opacity: 1 - i * 0.06 }} />
-        ))}
-      </div>
-      <div className="note">
-        <b />
-        <u />
-        <u />
-        <span>Fan Wall</span>
-      </div>
     </div>
   );
 }
@@ -162,14 +122,17 @@ function Referral() {
   );
 }
 
+const SignalPhones = ({ still }: { still: boolean }) => <PocketPhones focus="signal" still={still} />;
+const FanWallPhones = ({ still }: { still: boolean }) => <PocketPhones focus="fan-wall" still={still} />;
+
 const VISUALS: Record<InsideSlug, (p: { still: boolean }) => ReactNode> = {
   "attention-engine": AttentionReceipt,
   "front-row": FrontRowCrowd,
   "wild-card": WildCardHand,
-  signal: Signal,
+  signal: SignalPhones,
   tastemakers: Tastemakers,
   splits: Splits,
-  community: Community,
+  community: FanWallPhones,
   "day-one": DayOne,
   "raaydr-plus": Plus,
   "bring-people-in": Referral,
