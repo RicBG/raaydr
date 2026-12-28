@@ -68,6 +68,10 @@ export function NoBuyLine() {
  * as the section scrolled into view and a counter ran up to "100 OF 100", which reads as every place taken. Nobody has
  * taken one, and no surface implies an audience that does not exist, so the seats are drawn as the places they are and
  * nothing moves or counts. The number is the cap, read from production (`TASTEMAKER_DAY_ONE_PLACES`).
+ *
+ * ROW 9591 ITEM 12 (Ric, 28 December 15:38): a small ILLUSTRATIVE animation of places being taken. The seats fill one by one in a scattered order with a soft
+ * pop in the tastemaker colour, hold, clear and start again, gently. It is CSS only and never a count: the markup is still a hundred open seats, nothing says
+ * how many are taken or left, and there are no names or faces. Reduced motion keeps the static open grid.
  */
 export function SeatGrid() {
   const total = TASTEMAKER_DAY_ONE_PLACES;
@@ -84,7 +88,7 @@ export function SeatGrid() {
         <div className="sg">
           <div className="st" role="img" aria-label={`${total} seats`}>
             {Array.from({ length: total }, (_, i) => (
-              <i key={i} />
+              <i key={i} style={style({ "--i": (i * 37) % total })} />
             ))}
           </div>
         </div>

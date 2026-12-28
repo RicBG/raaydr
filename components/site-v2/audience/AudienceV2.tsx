@@ -11,7 +11,7 @@ import { ARTIST_HERO, AUDIENCE_FAQ_KEY, type Audience } from "./audienceData";
 import { faqData } from "@/lib/faqData";
 import { createDayOneDots } from "./dayOneDots";
 import AudienceEnd from "./AudienceEnd";
-import { usePauseOffscreen } from "./motion";
+import { usePauseOffscreen, useSteps } from "./motion";
 import TapeRows from "../shared/TapeRows";
 import AlphaFilm from "./AlphaFilm";
 import Calculator from "../Calculator";
@@ -196,7 +196,7 @@ function HeroPiece({ audience }: { audience: Audience }) {
               </div>
             ))}
             <div className="stamp">
-              <img src="/site-v2/img/mark.svg" alt="" />
+              <MustHearIcon />
               <b>Must hear</b>
               <span>by you</span>
             </div>
@@ -205,6 +205,44 @@ function HeroPiece({ audience }: { audience: Audience }) {
         </div>
       );
   }
+}
+
+/**
+ * The Must hear icon, row 9591 item 6 (Ric, 28 December): the page drew the radar mark inside the stamp. It is the signed off drawing,
+ * option P, "a note with sparkle" (15 November, board rows 6084 and 6101), with its path data copied unchanged from `MUST_HEAR_PATHS` in
+ * raaydr-platform `apps/web/src/components/listening/RaaydrIcon.tsx`: 24 box, 1.8 stroke, round caps and joins, no fill, `currentColor`.
+ */
+function MustHearIcon() {
+  return (
+    <svg className="mh" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="10.5" cy="16.5" r="2.8" />
+      <path d="M13.3 16.5V4" />
+      <path d="M13.3 4c.8 2.2 4 2.8 4 6" />
+      <path d="M5 4.5v2.4M3.8 5.7h2.4" />
+      <path d="M19.5 13.5v2.4M18.3 14.7h2.4" />
+    </svg>
+  );
+}
+
+/** The plain details list on /artists, with the same scroll lit rows and numbers as the tape rows on the other four pages (row 9591 item 7). */
+function PlainSteps({ heading, items }: { heading: string; items: readonly (readonly [string, string])[] }) {
+  const ref = useSteps<HTMLDListElement>();
+  return (
+    <section id="fx" className="solid" aria-label="Details">
+      <h2>{heading}</h2>
+      <dl ref={ref} className="sl">
+        {items.map(([term, detail], i) => (
+          <div key={term} style={style({ "--i": i })}>
+            <dt>
+              <i aria-hidden="true">// {String(i + 1).padStart(2, "0")}</i>
+              <span>{term}</span>
+            </dt>
+            <dd>{detail}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
 }
 
 function Marquee() {
@@ -498,17 +536,7 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
 
         {/* ROW 9303 item 7: /artists keeps the plain details list Ric approved (as it was before row 9282); the other four pages draw tape rows */}
         {audience.key === "artists" ? (
-          <section id="fx" className="solid" aria-label="Details">
-            <h2>{audience.fx.heading}</h2>
-            <dl>
-              {audience.fx.items.map(([term, detail]) => (
-                <div key={term}>
-                  <dt>{term}</dt>
-                  <dd>{detail}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
+          <PlainSteps heading={audience.fx.heading} items={audience.fx.items} />
         ) : (
           <TapeRows id="fx" heading={audience.fx.heading} items={audience.fx.items} />
         )}
@@ -579,8 +607,10 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
         <section id="join" aria-label="Subscribe">
           <div className="pin">
             {audience.key === "artists" ? <JoinGradient /> : <canvas id="dp" ref={dotsRef} aria-hidden="true" />}
-            <h2 className={audience.join.heading.length > 16 ? "lg" : undefined}>{audience.join.heading}</h2>
-            <p className="pr">{audience.join.body}</p>
+            <div className="jbox">
+              <h2 className={audience.join.heading.length > 16 ? "lg" : undefined}>{audience.join.heading}</h2>
+              <p className="pr">{audience.join.body}</p>
+            </div>
             {joinAction.kind === "waitlist" ? (
               <div className="jf">
                 <WaitlistForm variant="closing" defaultRole={joinAction.role} source={joinAction.source} theme="dark" />

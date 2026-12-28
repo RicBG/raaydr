@@ -92,7 +92,7 @@ export const AUDIENCES: Record<AudienceKey, Audience> = {
     },
     film: "listeners",
     fx: {
-      heading: "What changes when you switch.",
+      heading: "What you get on RAAYDR.",
       items: [
         ["Your money has a direction", "It goes to the artists you play, shared by how long you listen to each one."],
         ["You’re seen", "Play someone enough and you show up in their Top listeners. You choose if your name shows."],
@@ -100,7 +100,6 @@ export const AUDIENCES: Record<AudienceKey, Audience> = {
         ["People put you on", "DJs, curators and friends with taste. Real people choosing what you hear."],
         ["Get closer", "Front Row opens up an artist’s world when you show up for them."],
         ["Your data, your call", "You choose whether your name shows on an artist’s page. Nobody sees your numbers."],
-        ["Try it first", "Sign up free and play the songs artists have opened up to everyone, in full."],
       ],
     },
     join: { heading: "Be a Day One.", body: DAY_ONE_LISTENER_LINE, button: "Sign up now" },

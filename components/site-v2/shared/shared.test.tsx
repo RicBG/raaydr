@@ -11,12 +11,12 @@ const render = (key: AudienceKey) => renderToStaticMarkup(<AudienceV2 audience={
 const ALL = ["listeners", "artists", "producers", "songwriters", "tastemakers"] as const;
 
 describe("TapeRows: the details list on every audience page except /artists (row 9303 item 7)", () => {
-  it("/artists keeps its plain details list, as approved before row 9282, with every item in a description list", () => {
+  it("/artists keeps its plain details list, as approved before row 9282, with every item in a description list (row 9591 item 7 added the scroll lit numbers to it)", () => {
     const html = render("artists");
     const sec = html.slice(html.indexOf('id="fx"'), html.indexOf("</section>", html.indexOf('id="fx"')));
     expect(sec).toContain('class="solid"');
     expect(sec).not.toContain("solid tr");
-    expect(sec).not.toContain("<i ");
+    expect(sec).toContain('class="sl"');
     expect((sec.match(/<dt>/g) ?? []).length).toBe(AUDIENCES.artists.fx.items.length);
     expect((sec.match(/<dd>/g) ?? []).length).toBe(AUDIENCES.artists.fx.items.length);
   });

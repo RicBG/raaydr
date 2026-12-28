@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import AudienceV2 from "./AudienceV2";
@@ -43,13 +45,21 @@ describe("the tastemaker page carries live's content (row 9237)", () => {
   it("draws one open seat per place and no count, the places read from the figures file, with 'nothing comes back to us'", () => {
     const sec = html.slice(html.indexOf('id="seats"'), html.indexOf('id="mq3"'));
     expect(TASTEMAKER_DAY_ONE_PLACES).toBe(100);
-    expect(sec.match(/<i><\/i>/g)).toHaveLength(TASTEMAKER_DAY_ONE_PLACES);
+    expect(sec.match(/<i style="--i:\d+"><\/i>/g)).toHaveLength(TASTEMAKER_DAY_ONE_PLACES);
     expect(sec).not.toContain("data-seat-count");
     expect(sec).not.toContain('class="on"');
     expect(text(sec)).not.toMatch(/\bof\s+100\b/i);
     expect(text(sec)).toContain(`${TASTEMAKER_DAY_ONE_PLACES} Day One tastemaker places.`);
     expect(text(sec)).toContain("Nothing comes back to us.");
     expect(text(sec)).toContain("It never comes back to us.");
+  });
+
+  it("row 9591 item 12: the seats animation is illustrative only, CSS only and calm under reduced motion", () => {
+    const css = readFileSync(join(import.meta.dirname, "audience.css"), "utf8");
+    expect(css).toMatch(/@media\(prefers-reduced-motion:no-preference\)\{\s*\.sv2a\.sv2u #seats \.st i\{animation:seatTake/);
+    expect(css).toContain("@keyframes seatTake");
+    const sec = html.slice(html.indexOf('id="seats"'), html.indexOf('id="mq3"'));
+    expect(sec).not.toMatch(/data-|aria-live|<img|<canvas/);
   });
 
   it("names no rival service in what it added and is on no other page", () => {
