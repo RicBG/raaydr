@@ -40,6 +40,7 @@ export default function InsideHub({ variant = "page" }: { variant?: "page" | "ho
   useEffect(() => {
     if (variant !== "page") return;
     const s = hashSlug();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the address is only readable in the browser, so a reload on /inside#splits opens Splits after mount
     if (s) setOpen(s);
     const onHash = () => {
       const n = hashSlug();

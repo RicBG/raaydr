@@ -223,7 +223,6 @@ export const INSIDE_FEATURES: readonly InsideFeature[] = [
     colour: "#8ab4ff",
     live: true,
     audiences: ["artists", "producers", "songwriters"],
-    more: { label: "For producers and songwriters", href: "/producers" },
   },
   {
     slug: "community",
