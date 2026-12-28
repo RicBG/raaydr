@@ -102,6 +102,11 @@ export default function SiteHome() {
     const lgoWord = root.querySelector<HTMLElement>("#hello .lgo .w");
     const navLogo = root.querySelector<HTMLElement>(".lo");
     if (!main || !hello || !ft || !lgo || !lgoWord || !navLogo) return;
+    /* a box exactly one SMALL viewport high (`svh`): the page height with a phone's toolbars showing, which does not change when they slide away (row 9500) */
+    const svhProbe = document.createElement("div");
+    svhProbe.setAttribute("aria-hidden", "true");
+    svhProbe.style.cssText = "position:fixed;left:0;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none";
+    root.appendChild(svhProbe);
     const how3Items = [...root.querySelectorAll<HTMLElement>("#how3 li")];
     const moneyDark = root.querySelector<HTMLElement>("#money .dk");
     const moneyWords = [...root.querySelectorAll<HTMLElement>("#money .bk div")];
@@ -179,7 +184,7 @@ export default function SiteHome() {
          * PHONE ONLY (Ric, 26 December, row 9147, from two screenshots of his own iPhone, which replaces the
          * 36% rule of rows 9074 and 9084): at rest the mark and wordmark are centred directly above the
          * headline, wordmark about 60% of the screen wide, and the BOTTOM of the mark is 24px above the
-         * headline's own top. The headline's box is measured, never a share of the viewport, so a browser
+         * headline's own top. ROW 9500 BELOW MOVES IT UP: the size stays, the position is 27% of svh. The headline's box is measured, never a share of the viewport, so a browser
          * toolbar showing or hiding cannot move it. `offsetTop` ignores transforms, which the headline carries
          * while it fades in, and it is the same in every browser.
          *
@@ -198,7 +203,15 @@ export default function SiteHome() {
         const room = headTop - GAP - (nb + 8);
         if (heightAt(lw) > room) lw = Math.max(Math.round(lw * 0.55), Math.floor(room / 0.18));
         lgo.style.setProperty("--lw", lw + "px");
-        top = Math.max(nb + 8 + heightAt(lw) / 2, headTop - GAP - heightAt(lw) / 2);
+        const flush = Math.max(nb + 8 + heightAt(lw) / 2, headTop - GAP - heightAt(lw) / 2);
+        /*
+         * ROW 9500 (Ric, 28 December, 10:07, from a line he drew on a screenshot of his own iPhone, replacing row 9498): the lockup keeps
+         * its size and sits HIGHER, its centre line 27% of the way down the visible page, which lands it about halfway between the nav
+         * pill row and the headline. The share is of `svh` and not of `innerHeight`, so it holds when the toolbars slide away. It is
+         * never lower than the old spot just above the headline, and never up inside the nav row.
+         */
+        const svh = svhProbe.offsetHeight || H;
+        top = Math.min(flush, Math.max(nb + 8 + heightAt(lw) / 2, svh * 0.27));
       }
       lgo.style.top = top + "px";
       const r = lgo.getBoundingClientRect();
@@ -604,6 +617,7 @@ export default function SiteHome() {
       removeEventListener("message", onMessage);
       removeEventListener("resize", onResize);
       removeEventListener("load", measure);
+      svhProbe.remove();
       root.removeEventListener("click", onClick, true);
       for (const ev of ACTIVE) removeEventListener(ev, onActive);
       document.body.style.overflow = "";
