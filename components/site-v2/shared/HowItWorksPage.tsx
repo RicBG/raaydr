@@ -23,8 +23,8 @@ import { SPLIT_EXAMPLE, SPLIT_EXAMPLE_YOU_GET, gbp } from "@/lib/siteAudienceFig
  */
 
 /*
- * WHO DOES WHAT reads its colours and silhouettes from `whoPanels.ts`, the home page's Who it's for list, so the four groups here are
- * the same four, in the same colours, with the same people. (Producers and songwriters are one group and one colour, as there.)
+ * WHO DOES WHAT reads its colours from `whoPanels.ts`, the home page's Who it's for list, so the four groups here are
+ * the same four, in the same colours, with the same colours. (Producers and songwriters are one group and one colour, as there.)
  * The words of each step are written here. Listeners step 1 and artists step 2 were replaced on row 9558 (Ric, 28 December).
  * ARTISTS STEP 1 (row 9576 item 3, Ric's ruling on row 9575): artists sign up straight in, so the step is "Sign up and upload". Tastemakers, producers and songwriters keep Apply.
  */
@@ -38,8 +38,9 @@ const WHO: HowWhoGroup[] = [
   {
     key: "listeners",
     colour: panel("listeners").c,
-    sil: panel("listeners").sil,
-    pill: "Listeners",
+    photo: "h_listeners",
+    art: "I\u2019m a",
+    role: "Listener",
     name: "Listeners",
     line: "Your subscription follows your ears.",
     href: "/for-listeners",
@@ -53,8 +54,9 @@ const WHO: HowWhoGroup[] = [
   {
     key: "artists",
     colour: panel("artists").c,
-    sil: panel("artists").sil,
-    pill: "Artists",
+    photo: "h_singer",
+    art: "I\u2019m an",
+    role: "Artist",
     name: "Artists",
     line: "You are paid for the attention your fans give you.",
     href: "/artists",
@@ -68,8 +70,9 @@ const WHO: HowWhoGroup[] = [
   {
     key: "credits",
     colour: panel("producers").c,
-    sil: panel("producers").sil,
-    pill: "Producers and songwriters",
+    photo: "h_credits",
+    art: "I\u2019m a",
+    role: "Producer or songwriter",
     name: "Producers and songwriters",
     line: "Your name is on the credits. Your money is too.",
     href: "/producers",
@@ -83,8 +86,9 @@ const WHO: HowWhoGroup[] = [
   {
     key: "tastemakers",
     colour: panel("tastemakers").c,
-    sil: panel("tastemakers").sil,
-    pill: "Tastemakers",
+    photo: "h_tastemakers",
+    art: "I\u2019m a",
+    role: "Tastemaker",
     name: "Tastemakers",
     line: "Put someone on. Get paid for it.",
     href: "/tastemakers",

@@ -160,11 +160,39 @@ describe("row 9573: copy fixes, the black About FAQ and the Radar filter", () =>
     for (const rule of [".trigger:hover .question", ".trigger:focus-visible", '.trigger[data-open="true"] .question']) expect(css).toContain(rule);
   });
 
-  it("the Radar filter: the About tiles and the How it works switcher tiles both carry the site grain, under their type", () => {
+  it("the Radar filter: the About tiles and the How it works photo cards both carry the site grain (row 9591: over the photo, under the type)", () => {
     const aboutCss = read("app/about/about.module.css");
     const pages = read("components/site-v2/shared/pages.css");
     expect(aboutCss).toMatch(/\.people a::before \{[^}]*\/site-v2\/img\/grain\.webp/);
-    expect(pages).toMatch(/\.hw-pill::before\{[^}]*z-index:-1[^}]*\/site-v2\/img\/grain\.webp|\.hw-pill::before\{[^}]*grain\.webp[^}]*z-index:-1/);
+    expect(pages).toMatch(/\.hw-pill::before\{[^}]*grain\.webp/);
     expect(pages).toMatch(/\.hw-pill\{[^}]*isolation:isolate/);
+  });
+});
+
+describe("row 9591 items 1 to 5: the How it works tabs are photo cards", () => {
+  const html = renderToStaticMarkup(<HowItWorksPage />);
+  const css = read("components/site-v2/shared/pages.css");
+  it("uses the four menu photos, with the I'm a line and the role, and no silhouette on the tabs or the stage", () => {
+    for (const f of ["h_listeners", "h_singer", "h_credits", "h_tastemakers"]) {
+      expect(html).toContain(`/site-v2/img/${f}.webp`);
+      expect(existsSync(join(root, `public/site-v2/img/${f}.webp`))).toBe(true);
+    }
+    expect(html).toContain("I\u2019m an</em><b>Artist");
+    expect(html).toContain("I\u2019m a</em><b>Listener");
+    expect(html).not.toContain("hw-sil");
+    expect(html).not.toContain("hw-tsil");
+  });
+  it("is black and white at rest, lifts on hover, full colour with an audience edge when selected, with a focus ring", () => {
+    expect(css).toMatch(/\.hw-ph\{[^}]*grayscale\(1\)[^}]*brightness\(\.72\)/);
+    expect(css).toMatch(/\.hw-pill:hover \.hw-ph\{[^}]*brightness\(\.95\)/);
+    expect(css).toMatch(/\.hw-pill\[aria-selected=true\] \.hw-ph\{filter:none/);
+    expect(css).toMatch(/\.hw-pill\[aria-selected=true\],[^{]*\{[^}]*inset 0 0 0 2px var\(--c\)/);
+    expect(css).toMatch(/\.hw-pill:focus-visible\{outline:3px solid var\(--c\)/);
+  });
+  it("is four across on desktop and a snapping row of 132px cards on a phone", () => {
+    expect(css).toMatch(/\.hw-pills\{display:grid;grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
+    expect(css).toMatch(/\.hw-pill\{aspect-ratio:3\/4|aspect-ratio:3\/4/);
+    expect(css).toMatch(/\.hw-pill\{flex:0 0 132px\}/);
+    expect(css).toContain("scroll-snap-type:x mandatory");
   });
 });

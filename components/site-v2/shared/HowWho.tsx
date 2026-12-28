@@ -6,28 +6,34 @@ import Link from "next/link";
 /*
  * WHO DOES WHAT, as an audience switcher (row 9558 item 7a, Ric 28 December). It was four identical card grids and read as built
  * from a template. Now it speaks the home page's Who it's for language: picking an audience floods the stage under the switcher in that
- * colour with that audience's silhouette (keylined, as on the home page), and its three steps run left to right as one numbered line
+ * colour, and its three steps run left to right as one numbered line
  * with the step titles big. Listeners are selected first. On a phone the steps stack.
  *
- * THE SWITCHER IS FOUR PORTRAIT TILES (row 9576 item 1, Ric 28 December 14:47: he loves the mechanism and said the pills "look a bit vibe
- * coded"). Each tile is that audience's keylined silhouette with its name in Clash underneath, on the site's dot grain; the selected one
- * floods with its colour and lifts. The mechanism, the roles and the keys are exactly as they were. On a phone the four tiles scroll
- * sideways and snap.
+ * THE SWITCHER IS FOUR PHOTO CARDS (row 9591 items 1 to 5, Ric 28 December 15:29, "yea agree lets get this in"; it replaces the
+ * silhouette tiles of row 9576 item 1 on this page only). Each card is the audience's photo from the old Who it's for menu filling a
+ * portrait card, with the small "I\u2019m a" line and the role bottom left in Clash, light on the image. REST is black and white and
+ * dimmed; HOVER lifts the brightness and lets a hint of the audience colour in; SELECTED is full colour with a thin edge in the audience
+ * colour, a light wash of it over the photo, and lifts a little; FOCUS VISIBLE is a ring in the audience colour. No dots, no pill
+ * outlines. The mechanism, the roles and the keys are exactly as they were. Desktop: the four cards side by side across the content
+ * width. Phone: the row scrolls sideways and snaps, cards about 132px wide, the first starting at the page margin.
+ * The stage under the cards no longer carries a silhouette: the page has one picture language, the photos above.
  *
  * ALL FOUR PANELS ARE IN THE PAGE. The ones not showing carry `hidden`, so the words and every link out to the audience pages are
  * still in the markup for anyone who reads without script, and a search engine reads all four. A tablist: arrow keys move between
  * the pills, Home and End jump, and the selected one is the one tab stop.
  *
- * The colours and the figures' silhouettes come in as props from `HowItWorksPage`, which reads them from `whoPanels.ts`, so nothing
+ * The colours come in as props from `HowItWorksPage`, which reads them from `whoPanels.ts`, so nothing
  * here can drift from the home page.
  */
 export type HowWhoGroup = {
   key: string;
   colour: string;
-  /** silhouette file in `public/site-v2/img`, no extension */
-  sil: string;
-  /** the pill */
-  pill: string;
+  /** the tab's photo in `public/site-v2/img`, no extension: the same four photos the Who it's for menu cards carry */
+  photo: string;
+  /** the small line over the role, "I\u2019m a" or "I\u2019m an" */
+  art: string;
+  /** the role under it */
+  role: string;
   name: string;
   line: string;
   href: string;
@@ -78,11 +84,12 @@ export default function HowWho({ groups }: { groups: HowWhoGroup[] }) {
               onClick={() => setOn(i)}
               onKeyDown={(e) => onKey(e, i)}
             >
-              <span className="hw-tf" aria-hidden="true">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="hw-tsil" src={`/site-v2/img/${x.sil}.webp`} alt="" loading="lazy" decoding="async" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="hw-ph" src={`/site-v2/img/${x.photo}.webp`} alt="" loading="lazy" decoding="async" />
+              <span className="hw-tn">
+                <em>{x.art}</em>
+                <b>{x.role}</b>
               </span>
-              <span className="hw-tn">{x.pill}</span>
             </button>
           ))}
         </div>
@@ -117,8 +124,6 @@ export default function HowWho({ groups }: { groups: HowWhoGroup[] }) {
                   </li>
                 ))}
               </ol>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="hw-sil" src={`/site-v2/img/${x.sil}.webp`} alt="" loading="lazy" decoding="async" />
             </div>
           ))}
         </div>
