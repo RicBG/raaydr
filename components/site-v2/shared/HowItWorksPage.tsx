@@ -148,7 +148,7 @@ export default function HowItWorksPage() {
           <div>
           <p>{withoutRival(CANONICAL.claim)}</p>
           <p className="hw-sm">
-            {CANONICAL.denominator} {MODELLED_SHARE_NOTE.attention}
+            {CANONICAL.denominator} {MODELLED_SHARE_NOTE.attention.replace("RAAYDR is pre-launch, so there is no", "There is no")}
           </p>
           </div>
         </div>

@@ -135,3 +135,34 @@ describe("row 9558 item 6: the About words", () => {
     expect(about).toContain("LinkedIn");
   });
 });
+
+/* Row 9573 (Ric 28 December 14:42, with the three copy fixes of row 9571). */
+describe("row 9573: copy fixes, the black About FAQ and the Radar filter", () => {
+  const about = read("components/AboutContent.tsx");
+  const howPage = renderToStaticMarkup(<HowItWorksPage />);
+
+  it("About: the Why we built paragraph starts at 'We kept seeing the same things.' and the fans line says by name", () => {
+    expect(about).toContain('"We kept seeing the same things.');
+    expect(about).not.toContain("far too many gigs");
+    expect(about).toContain("artists can see who is listening, by name for the fans who choose to show it");
+  });
+
+  it("How it works: the small print no longer says pre-launch and still says there is no measured average", () => {
+    expect(howPage).not.toMatch(/pre-launch/i);
+    expect(howPage).toContain("There is no measured average yet.");
+  });
+
+  it("the FAQ section is set back to a black ground with light type on the dark pages, and keeps its states", () => {
+    const css = read("components/FaqAccordion.module.css");
+    expect(css).toMatch(/:global\(main\.dk\) \.section \{[^}]*--canvas: #f5f2ec;[^}]*--ink: #15151a;/);
+    for (const rule of [".trigger:hover .question", ".trigger:focus-visible", '.trigger[data-open="true"] .question']) expect(css).toContain(rule);
+  });
+
+  it("the Radar filter: the About tiles and the How it works pills both carry the site grain, under their type", () => {
+    const aboutCss = read("app/about/about.module.css");
+    const pages = read("components/site-v2/shared/pages.css");
+    expect(aboutCss).toMatch(/\.people a::before \{[^}]*\/site-v2\/img\/grain\.webp/);
+    expect(pages).toMatch(/\.hw-pill::before\{[^}]*z-index:-1[^}]*\/site-v2\/img\/grain\.webp|\.hw-pill::before\{[^}]*grain\.webp[^}]*z-index:-1/);
+    expect(pages).toMatch(/\.hw-pill\{[^}]*isolation:isolate/);
+  });
+});

@@ -173,6 +173,19 @@
     box-shadow 0.25s ease;
 }
 
+/* THE RADAR FILTER (Ric's name, row 9573): the site's dot grain over the tile fill. It sits under the silhouette and the name, so the
+   type stays crisp, and it is the same texture and blend the Who it's for panels use (site-v2.css `#who .pn::after`). */
+.people a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(/site-v2/img/grain.webp);
+  background-size: 180px;
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
 .people a:hover {
   transform: translateY(-4px) rotate(-0.6deg);
   box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);

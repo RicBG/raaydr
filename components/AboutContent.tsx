@@ -88,7 +88,7 @@ export default function AboutContent() {
         blackInk
         heading="Why we built RAAYDR."
         body={[
-          "We make music, we produce it and we go to far too many gigs. We kept seeing the same things. Artists with real fans were paid pocket change. Producers and songwriters waited months for a statement they could not check. The people who find great music first got nothing for it.",
+          "We kept seeing the same things. Artists with real fans were paid pocket change. Producers and songwriters waited months for a statement they could not check. The people who find great music first got nothing for it.",
           "So we built the platform we wanted to use. Your subscription follows your listening, so the artists you play are the artists you pay. Producers and songwriters are paid when their work plays, every month, with nobody to chase. Tastemakers are paid for putting people on. And if you listen, you can see where your money went.",
           "That is why RAAYDR exists. Everything we build starts there.",
         ]}
@@ -98,7 +98,7 @@ export default function AboutContent() {
         label="About RAAYDR"
         paragraphs={[
           "RAAYDR is an independent music streaming platform, and it is live. Artists upload their own music and keep their masters. Listeners subscribe and play. Tastemakers pick the music they believe in and put it in front of people. Producers and songwriters are credited on every song they worked on and paid their share every month.",
-          "Everyone on RAAYDR has a name. Fans can follow the artists they love, and artists can see who is listening, so the people who make the music and the people who love it can find each other. The money follows the listening, and you can trace where it went.",
+          "Everyone on RAAYDR has a name. Fans can follow the artists they love, and artists can see who is listening, by name for the fans who choose to show it, so the people who make the music and the people who love it can find each other. The money follows the listening, and you can trace where it went.",
           `We\u2019re launching in waves. The first ${siteConfig.pricing.dayOneCap} Day Ones back the first cohort of independent artists on the platform, at ${DAY_ONE_TERMS.they}. After that, RAAYDR is \u00a3${siteConfig.pricing.standard}. Early counts here.`,
         ]}
       />
