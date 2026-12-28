@@ -183,6 +183,46 @@
   font-size: 15px;
 }
 
+/* Subscribe door for somebody sent here from the app (board row 9583). Hidden
+   above the phone and tablet layout, where the nav carries Log in. 44px tall to
+   tap, and the underlined word is what reads as the link. */
+.appDoor {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.2;
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
+  transition: color 0.2s ease;
+}
+
+.appDoor span {
+  margin-left: 0.35em;
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1.5px;
+}
+
+.appDoor:hover {
+  color: var(--ink);
+}
+
+.appDoor:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (max-width: 920px) {
+  .appDoor {
+    display: inline-flex;
+  }
+}
+
 /* Mobile hero: the desktop 61vw orb shrinks to a small ~230px disc on a
    phone, cramming a 21px heading and the subcopy into it with dead space
    below. Give mobile its own treatment — a substantial orb that reads as a

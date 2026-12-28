@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger, SplitText } from "@/lib/gsap";
-import { ctaCopy } from "@/lib/siteConfig";
+import { ctaCopy, platformSubscribeUrl } from "@/lib/siteConfig";
 import { usePrefersReducedMotion } from "@/lib/useReducedMotion";
 import dynamic from "next/dynamic";
 import Ring from "@/components/Ring";
@@ -239,6 +239,12 @@ export default function Hero() {
               className={`btn ${styles.heroCta}`}
             >
               {ctaCopy().primary} <span aria-hidden="true">↓</span>
+            </a>
+            {/* The way in for somebody sent here from the app. Phone and tablet layouts
+                only, where it is the one account door on the page; the desktop nav
+                already carries Log in. */}
+            <a href={platformSubscribeUrl} className={styles.appDoor}>
+              Already in the app? <span>Subscribe</span>
             </a>
           </div>
         </div>

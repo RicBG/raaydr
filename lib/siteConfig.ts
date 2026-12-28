@@ -28,6 +28,20 @@ export const ctaCopy = () => siteConfig.cta[siteConfig.mode];
 export const platformLoginUrl = "https://app.raaydr.com/login";
 
 /*
+ * THE SUBSCRIBE DOOR, board row 9583 (Ric, 28 December 2026, 15:10). Somebody who joined in the
+ * app pays on the web, and the app's "Want the rest?" link lands on this site's home page, where
+ * the only account link used to be Log in, which then lands a listener on Discover rather than on
+ * the page that takes payment.
+ *
+ * One constant with the UTMs inside it, for the reason `APPLY_UTMS` below gives: a UTM typed at
+ * each button is a campaign that splits in two. Read off production on 28 December 2026: a
+ * signed-out request for this path answers 307 to `/login?...&next=%2Fsubscription` with the UTMs
+ * kept, and the login form sends an explicit `next` on to `/subscription` after sign in.
+ */
+export const platformSubscribeUrl =
+  "https://app.raaydr.com/subscription?utm_source=raaydr_site&utm_medium=web&utm_campaign=subscribe_door";
+
+/*
  * THE PLATFORM APPLICATION FORMS, and the UTMs are part of the URL rather than added by a
  * caller. Board rows 5347 and 5369, Ric 11 November.
  *

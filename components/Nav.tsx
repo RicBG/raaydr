@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ctaCopy, platformLoginUrl } from "@/lib/siteConfig";
+import { ctaCopy, platformLoginUrl, platformSubscribeUrl } from "@/lib/siteConfig";
 import { isHomePath } from "@/lib/trackingPaths";
 import { socialAccounts } from "@/lib/socials";
 import styles from "./Nav.module.css";
@@ -142,6 +142,13 @@ export default function Nav() {
           ))}
           <a href={ctaHref} className="btn" onClick={() => setOpen(false)}>
             {ctaCopy().primary}
+          </a>
+          <a
+            href={platformSubscribeUrl}
+            className={styles.mobileLoginLink}
+            onClick={() => setOpen(false)}
+          >
+            Subscribe
           </a>
           <a
             href={platformLoginUrl}
