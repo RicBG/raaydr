@@ -482,7 +482,7 @@ body:has(.sv2a:not(.sv2p)) :is(header,footer):not(.sv2a *){display:none!importan
  * `.in` only add the movement, and reduced motion never arms it. Pale section, so the nav counts it as `lite`.
  */
 /* row 9558 item 7d: the same receipt on /how-it-works, which is a dark page where `--ink` is the light colour. The receipt is a pale card, so it names its own ground and ink, and its own section padding. */
-main.hw #maths{--ink:#15151a;--bone:#f5f2ec;--sec-y:clamp(56px,7vw,112px);--sec-x:max(var(--gutter,24px),calc((100% - 1180px)/2));margin-top:clamp(40px,6vw,88px);padding-top:var(--sec-y)}
+main.hw #maths{--ink:#15151a;--bone:#f5f2ec;--sec-y:clamp(56px,7vw,112px);--sec-x:max(var(--gutter,24px),calc((100% - 1180px)/2));margin-top:0;padding-top:var(--sec-y)}
 :is(.sv2a.sv2u,main.hw) #maths{position:relative;z-index:5;background:var(--bone);color:var(--ink);padding-block:var(--sec-y);padding-inline:var(--sec-x)}
 :is(.sv2a.sv2u,main.hw) #maths .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,80px);align-items:center}
 :is(.sv2a.sv2u,main.hw) #maths .ey{font:13px/1 SpaceM,monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin:0 0 18px}

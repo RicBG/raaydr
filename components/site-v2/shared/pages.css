@@ -70,13 +70,13 @@
    SELECTED: it floods with its colour, the figure goes dark on it (no keyline, it would vanish) and the tile lifts. The stage under it is the same colour, so the
    selected tile reads as the tab of the stage. Four across at every width a desktop or tablet has; on a phone they scroll sideways and snap. */
 .hw-pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,20px);align-items:end;padding-top:10px}
-.hw-pill{position:relative;isolation:isolate;display:block;min-width:0;aspect-ratio:3/4;padding:0;border:0;border-radius:clamp(14px,1.6vw,22px);overflow:hidden;background:#15151a;color:#f5f2ec;font:inherit;text-align:left;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(245,242,236,.1);transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;scroll-snap-align:start;-webkit-tap-highlight-color:transparent}
+.hw-pill{position:relative;isolation:isolate;display:block;min-width:0;aspect-ratio:16/9;padding:0;border:0;border-radius:clamp(14px,1.6vw,22px);overflow:hidden;background:#15151a;color:#f5f2ec;font:inherit;text-align:left;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(245,242,236,.1);transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;scroll-snap-align:start;-webkit-tap-highlight-color:transparent}
 .hw-pill::before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;background:url(/site-v2/img/grain.webp);background-size:180px;opacity:.4;mix-blend-mode:overlay;pointer-events:none}
 .hw-pill::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;background:linear-gradient(to top,rgba(10,10,12,.78),rgba(10,10,12,0) 55%),var(--c);background-blend-mode:normal;opacity:0;pointer-events:none;transition:opacity .3s}
 .hw-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;filter:grayscale(1) brightness(.72) contrast(1.05);transition:filter .35s,scale .6s cubic-bezier(.16,1,.3,1);pointer-events:none}
 .hw-tn{position:absolute;left:0;right:0;bottom:0;z-index:3;display:grid;gap:4px;padding:clamp(12px,1.4vw,20px);background:linear-gradient(to top,rgba(10,10,12,.72),rgba(10,10,12,0));color:#f5f2ec;pointer-events:none}
 .hw-tn em{font:11px/1 SpaceM,'Space Mono',monospace;font-style:normal;text-transform:uppercase;letter-spacing:.12em;opacity:.78}
-.hw-tn b{font:600 clamp(1.15rem,1.9vw,1.75rem)/1 Clash,sans-serif;letter-spacing:-.035em;text-wrap:balance}
+.hw-tn b{font:600 clamp(1.05rem,1.5vw,1.5rem)/1 Clash,sans-serif;letter-spacing:-.035em;text-wrap:balance}
 .hw-pill:hover{transform:translateY(-3px)}
 .hw-pill:hover .hw-ph{filter:grayscale(1) brightness(.95) contrast(1.05);scale:1.03}
 .hw-pill:hover::after{opacity:.16}
@@ -110,6 +110,8 @@
 .hw-rsl li{display:grid;gap:8px;align-content:start;padding:22px 24px;border-radius:22px;background:color-mix(in srgb,var(--ink) 6%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent)}
 .hw-rsl b{font:600 clamp(1.15rem,1.5vw,1.4rem)/1.15 Clash,sans-serif;letter-spacing:-.02em}
 .hw-rsl li>span{line-height:1.5;color:color-mix(in srgb,var(--ink) 80%,transparent)}
+/* ROW 9618 item 1: the cards are shorter, landscape 16:9 on a laptop, so the cards and the coloured steps under them sit in one 1440x900 screen. 4:3 on a tablet where four cards are narrow. */
+@media(max-width:1100px){.hw-pill{aspect-ratio:4/3}}
 @media(prefers-reduced-motion:reduce){.hw-panel{animation:none}.hw-stage,.hw-pill,.hw-ph,.hw-pill::after,.hw .hw-stage .hw-lk{transition:none}.hw-pill:hover .hw-ph{scale:1}}
 .hw-money{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,2.4vw,32px);align-items:start}
 .hw-ex{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,72px);padding-top:clamp(20px,2.4vw,32px);border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
@@ -127,7 +129,7 @@
 .hw-line li .hw-n{grid-row:1/span 2}
 .hw-line b{margin-top:0}
 .hw-pills{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gutter,20px) * -1);padding:14px var(--gutter,20px) 6px;scroll-padding-inline:var(--gutter,20px);scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.hw-pill{flex:0 0 132px}
+.hw-pill{flex:0 0 132px;aspect-ratio:7/8}
 .hw-tn{padding:10px 12px}.hw-tn b{font-size:17px}
 .hw-pills::-webkit-scrollbar{display:none}}
 

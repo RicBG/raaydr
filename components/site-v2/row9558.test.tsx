@@ -191,8 +191,10 @@ describe("row 9591 items 1 to 5: the How it works tabs are photo cards", () => {
   });
   it("is four across on desktop and a snapping row of 132px cards on a phone", () => {
     expect(css).toMatch(/\.hw-pills\{display:grid;grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
-    expect(css).toMatch(/\.hw-pill\{aspect-ratio:3\/4|aspect-ratio:3\/4/);
-    expect(css).toMatch(/\.hw-pill\{flex:0 0 132px\}/);
+    /* row 9618: shorter cards, 16:9 on a laptop, 4:3 on a tablet, 7:8 on a phone */
+    expect(css).toMatch(/\.hw-pill\{position:relative;isolation:isolate;display:block;min-width:0;aspect-ratio:16\/9/);
+    expect(css).toMatch(/@media\(max-width:1100px\)\{\.hw-pill\{aspect-ratio:4\/3\}\}/);
+    expect(css).toMatch(/\.hw-pill\{flex:0 0 132px;aspect-ratio:7\/8\}/);
     expect(css).toContain("scroll-snap-type:x mandatory");
   });
 });

@@ -23,6 +23,7 @@ import SiteNav from "./SiteNav";
 import WhoItsFor from "./WhoItsFor";
 import { whoRowShift } from "./whoPanels";
 import WhoWeAre from "./WhoWeAre";
+import { LEGACY_HASH } from "./legacyHash";
 import "./site-v2.css";
 import "./audience/audience.css";
 import "./home-lower.css";
@@ -145,7 +146,8 @@ export default function SiteHome() {
     }
     const q = new URLSearchParams(location.search);
     /* a link straight to a part of the page (`/#join`, `/#appb`, from another page) skips the opening, as it does in the prototype */
-    const hash = location.hash.slice(1);
+    const rawHash = location.hash.slice(1);
+    const hash = LEGACY_HASH[rawHash] ?? rawHash;
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     /* reduced motion skips the opening entirely and shows the hero (row 9322) */
     /* it plays on the first visit of a session only (row 9338); `?opening=1` replays it */
@@ -641,6 +643,12 @@ export default function SiteHome() {
       }
     });
     addEventListener("load", measure);
+    /* a legacy link followed while the home page is already open (the page does not reload for a hash change) */
+    const onHashChange = () => {
+      const to = LEGACY_HASH[location.hash.slice(1)];
+      if (to) scrollToPart(to, false);
+    };
+    addEventListener("hashchange", onHashChange);
 
     return () => {
       clearTimeout(timer);
@@ -648,6 +656,7 @@ export default function SiteHome() {
       removeEventListener("message", onMessage);
       removeEventListener("resize", onResize);
       removeEventListener("load", measure);
+      removeEventListener("hashchange", onHashChange);
       svhProbe.remove();
       root.removeEventListener("click", onClick, true);
       for (const ev of ACTIVE) removeEventListener(ev, onActive);
