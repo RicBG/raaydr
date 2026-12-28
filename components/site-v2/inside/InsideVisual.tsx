@@ -1,11 +1,13 @@
 import type { ReactNode } from "react";
 import type { InsideSlug } from "@/lib/inside";
-import { REFERRAL_REWARD } from "@/lib/raaydrRates";
-import { gbp } from "@/lib/siteAudienceFigures";
+import { CosignMark, MustHearMark } from "./marks";
 import AttentionReceipt from "./AttentionReceipt";
 import FrontRowCrowd from "./FrontRowCrowd";
 import PocketPhones from "./PocketPhones";
+import { DayOneTapes, PlusTools, ReferralCrowd, SplitsSheet, TastemakerPair } from "./SetPieces";
 import WildCardHand from "./WildCardHand";
+
+export { CosignMark, MustHearMark };
 
 /*
  * THE PRODUCT VISUALS OF INSIDE RAAYDR (row 9652 item 1): one small drawing per feature, in the platform's own language.
@@ -21,107 +23,6 @@ import WildCardHand from "./WildCardHand";
  * Colour comes from the `--c` the wrapper sets, so one drawing serves a tile, a stage, a page and a drop.
  */
 
-const Mark = ({ children, size = 28 }: { children: ReactNode; size?: number }) => (
-  <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    {children}
-  </svg>
-);
-
-/** The Must hear note, option P. Path data copied unchanged from the platform. */
-export const MustHearMark = ({ size }: { size?: number }) => (
-  <Mark size={size}>
-    <circle cx="10.5" cy="16.5" r="2.8" />
-    <path d="M13.3 16.5V4" />
-    <path d="M13.3 4c.8 2.2 4 2.8 4 6" />
-    <path d="M5 4.5v2.4M3.8 5.7h2.4" />
-    <path d="M19.5 13.5v2.4M18.3 14.7h2.4" />
-  </Mark>
-);
-
-/** The Cosign signature, option B. Path data copied unchanged from the platform. */
-export const CosignMark = ({ size }: { size?: number }) => (
-  <Mark size={size}>
-    <path d="M4 15c3-1 4-8 7-8 2.5 0 1 7 4 7 1.4 0 2.6-1.3 5-3.6" />
-    <path d="M4 19.5h16" />
-  </Mark>
-);
-
-function Tastemakers() {
-  return (
-    <div className="iv iv-tm">
-      <div className="stamp a">
-        <MustHearMark size={34} />
-        <span>Must hear</span>
-      </div>
-      <div className="stamp b">
-        <CosignMark size={34} />
-        <span>Cosign</span>
-      </div>
-    </div>
-  );
-}
-
-function Splits() {
-  const rows: [string, number][] = [
-    ["Artist", 78],
-    ["Producer", 52],
-    ["Songwriter", 40],
-  ];
-  return (
-    <div className="iv iv-sp">
-      {rows.map(([role, w]) => (
-        <div className="r" key={role}>
-          <span>{role}</span>
-          <b>
-            <u style={{ width: `${w}%` }} />
-          </b>
-        </div>
-      ))}
-      <p>Invitation sent</p>
-    </div>
-  );
-}
-
-function DayOne() {
-  return (
-    <div className="iv iv-d1">
-      <div className="tape">
-        <div className="lab">
-          <span>Day One</span>
-          <em />
-        </div>
-        <div className="win">
-          <i />
-          <i />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Plus() {
-  return (
-    <div className="iv iv-pl">
-      <div className="card">
-        <b>RAAYDR+</b>
-        <u />
-        <u />
-        <u />
-      </div>
-    </div>
-  );
-}
-
-function Referral() {
-  return (
-    <div className="iv iv-rf">
-      <div className="chip">Your link</div>
-      <div className="plus">+{gbp(REFERRAL_REWARD.gbp)}</div>
-      <p>a month</p>
-    </div>
-  );
-}
-
 const SignalPhones = ({ still }: { still: boolean }) => <PocketPhones focus="signal" still={still} />;
 const FanWallPhones = ({ still }: { still: boolean }) => <PocketPhones focus="fan-wall" still={still} />;
 
@@ -130,12 +31,12 @@ const VISUALS: Record<InsideSlug, (p: { still: boolean }) => ReactNode> = {
   "front-row": FrontRowCrowd,
   "wild-card": WildCardHand,
   signal: SignalPhones,
-  tastemakers: Tastemakers,
-  splits: Splits,
+  tastemakers: TastemakerPair,
+  splits: SplitsSheet,
   community: FanWallPhones,
-  "day-one": DayOne,
-  "raaydr-plus": Plus,
-  "bring-people-in": Referral,
+  "day-one": DayOneTapes,
+  "raaydr-plus": PlusTools,
+  "bring-people-in": ReferralCrowd,
 };
 
 export default function InsideVisual({ slug, still = false }: { slug: InsideSlug; still?: boolean }) {
