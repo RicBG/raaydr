@@ -115,7 +115,7 @@ export default function InsideHub({ variant = "page" }: { variant?: "page" | "ho
                 onClick={() => choose(f.slug)}
               >
                 <span className="tv">
-                  <InsideVisual slug={f.slug} />
+                  <InsideVisual slug={f.slug} still />
                 </span>
                 <span className="tn">{f.name}</span>
                 <span className="tk">{f.kicker}</span>

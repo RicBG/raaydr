@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { InsideSlug } from "@/lib/inside";
 import { REFERRAL_REWARD } from "@/lib/raaydrRates";
 import { gbp } from "@/lib/siteAudienceFigures";
+import FrontRowCrowd from "./FrontRowCrowd";
 
 /*
  * THE PRODUCT VISUALS OF INSIDE RAAYDR (row 9652 item 1): one small drawing per feature, in the platform's own language.
@@ -9,15 +10,13 @@ import { gbp } from "@/lib/siteAudienceFigures";
  * Where the platform has a signed off drawing it is used with its path data unchanged: the Must hear note, option P (15 November,
  * board rows 6084 and 6101, `MUST_HEAR_PATHS`) and the Cosign signature, option B, "Signed on the line" (board row 6082,
  * `COSIGN_PATHS`), both from raaydr-platform `apps/web/src/components/listening/RaaydrIcon.tsx`: 24 box, 1.8 stroke, round caps and
- * joins, no fill, `currentColor`. The Front Row bands are the four the platform uses, in its words. Everything else is drawn here from
+ * joins, no fill, `currentColor`. Front Row is the prototype's own crowd (`FrontRowCrowd`). Everything else is drawn here from
  * shapes, because nothing on the platform is a picture to copy: it is a screen.
  *
  * Every drawing is decoration. The words around it carry the meaning, so each one is `aria-hidden`. There are no numbers in any of
  * them except the referral reward, which is read from `lib/raaydrRates.ts`, and no names of real artists, listeners or services.
  * Colour comes from the `--c` the wrapper sets, so one drawing serves a tile, a stage, a page and a drop.
  */
-
-const FRONT_ROW_BANDS = ["Picked up", "Tuned in", "Locked in", "Front Row"] as const;
 
 const Mark = ({ children, size = 28 }: { children: ReactNode; size?: number }) => (
   <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -57,19 +56,6 @@ function Attention() {
         </div>
       ))}
       <p>Time you listened</p>
-    </div>
-  );
-}
-
-function FrontRow() {
-  return (
-    <div className="iv iv-fr">
-      {FRONT_ROW_BANDS.map((b, i) => (
-        <div className="band" key={b} style={{ ["--n" as string]: i }}>
-          <span>{b}</span>
-          <em />
-        </div>
-      ))}
     </div>
   );
 }
@@ -206,9 +192,9 @@ function Referral() {
   );
 }
 
-const VISUALS: Record<InsideSlug, () => ReactNode> = {
+const VISUALS: Record<InsideSlug, (p: { still: boolean }) => ReactNode> = {
   "attention-engine": Attention,
-  "front-row": FrontRow,
+  "front-row": FrontRowCrowd,
   "wild-card": WildCard,
   signal: Signal,
   tastemakers: Tastemakers,
@@ -219,11 +205,11 @@ const VISUALS: Record<InsideSlug, () => ReactNode> = {
   "bring-people-in": Referral,
 };
 
-export default function InsideVisual({ slug }: { slug: InsideSlug }) {
+export default function InsideVisual({ slug, still = false }: { slug: InsideSlug; still?: boolean }) {
   const Draw = VISUALS[slug];
   return (
-    <div className="ins-vis" aria-hidden="true">
-      <Draw />
+    <div className={`ins-vis v-${slug}`} aria-hidden="true">
+      <Draw still={still} />
     </div>
   );
 }

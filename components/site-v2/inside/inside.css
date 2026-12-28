@@ -269,7 +269,6 @@
 .ins-tile .iv .full,
 .ins-tile .iv .lab span,
 .ins-tile .iv .stamp span,
-.ins-tile .iv .band span,
 .ins-tile .iv .note span,
 .ins-tile .iv .r > span,
 .ins-tile .iv .card span,
@@ -538,12 +537,50 @@
 .iv-att .r b { height: 3.4cqmin; border-radius: 4cqmin; background: rgba(255, 255, 255, 0.18); overflow: hidden; }
 .iv-att .r u { height: 100%; border-radius: inherit; background: #fff; }
 
-/* front row: four bands, the top one lit */
-.iv-fr { align-content: center; gap: 2.6cqmin; }
-.iv-fr .band { width: calc(46cqmin + var(--n) * 12cqmin); display: flex; align-items: center; justify-content: space-between; height: 11cqmin; padding: 0 4.4cqmin; border-radius: 6cqmin; background: rgba(255, 255, 255, calc(0.1 + var(--n) * 0.07)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2); font-size: 3.8cqmin; letter-spacing: 0.1em; text-transform: uppercase; }
-.iv-fr .band em { width: 3.6cqmin; height: 3.6cqmin; border-radius: 50%; background: rgba(255, 255, 255, 0.35); }
-.iv-fr .band:last-child { background: #fff; color: #15151a; box-shadow: 0 0 6cqmin rgba(255, 255, 255, 0.45); }
-.iv-fr .band:last-child em { background: var(--c); }
+/* front row: the prototype's crowd walking through to the card (FrontRowCrowd.tsx). The warm ground is the prototype's own, drawn
+   with gradients rather than blurred blobs so a phone has nothing to composite. Sizes are container units, so a tile, a stage, a
+   page and a drop all draw the same picture. */
+.ins-vis.v-front-row,
+.ins-tile .tv .ins-vis.v-front-row {
+  background:
+    radial-gradient(95% 75% at 50% 58%, #ffcf5a 0%, #f59a3a 34%, rgba(240, 122, 42, 0.7) 58%, transparent 82%),
+    radial-gradient(62% 56% at 96% 14%, rgba(210, 36, 159, 0.85), transparent 72%),
+    radial-gradient(60% 52% at 4% 4%, #f07a2a, transparent 70%),
+    #8c2a12;
+}
+.iv-fr { display: block; padding: 0; overflow: hidden; }
+.iv-fr .fr-head {
+  position: absolute; left: 0; right: 0; top: 11%;
+  text-align: center; white-space: nowrap;
+  font: 600 min(17cqw, 34cqh) / 0.9 Clash, "Clash Display", sans-serif; letter-spacing: -0.055em; text-transform: none;
+  will-change: transform, opacity;
+}
+.iv-fr .fr-crowd { position: absolute; inset: 0; }
+.iv-fr .fr-row {
+  position: absolute; left: -30cqw; right: -30cqw; bottom: 0; height: 62%;
+  display: flex; justify-content: center; align-items: flex-end;
+  transform-origin: 50% 22%; will-change: transform, opacity; visibility: hidden;
+}
+/* the floor under a row, so the rows behind it are never seen through its feet */
+.iv-fr .fr-row::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 99%; height: 130%;
+  background: linear-gradient(rgba(5, 4, 7, 0.985), rgba(5, 4, 7, 0.97));
+}
+.iv-fr .fr-row i {
+  display: block; flex: none; height: 100%; aspect-ratio: 3 / 4; margin: 0 -3.4cqh;
+  -webkit-mask: var(--m) 50% 100% / contain no-repeat; mask: var(--m) 50% 100% / contain no-repeat;
+  background: linear-gradient(#3a1a08, #0a0605 40%);
+  filter: drop-shadow(0 -2px 0 rgba(255, 176, 90, 0.6));
+}
+.iv-fr .fr-card {
+  position: absolute; left: 50%; top: 50%; z-index: 12; opacity: 0;
+  width: min(66cqw, 92cqh); transform-origin: 50% -200%; will-change: transform, opacity;
+}
+.iv-fr .fr-card img { display: block; width: 100%; height: auto; border-radius: 3.4cqmin; box-shadow: 0 8cqmin 20cqmin rgba(0, 0, 0, 0.7); }
+.iv-fr .fr-card i {
+  position: absolute; left: 50%; bottom: 99%; width: 2.6cqmin; height: 120cqh; margin-left: -1.3cqmin;
+  background: linear-gradient(90deg, #5a2fd6, #7c4dff 40%, #5a2fd6);
+}
 
 /* wild card: a hand of three */
 .iv-wc { grid-auto-flow: column; }

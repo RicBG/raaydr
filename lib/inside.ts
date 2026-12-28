@@ -111,7 +111,7 @@ export const INSIDE_FEATURES: readonly InsideFeature[] = [
     description:
       "Front Row on RAAYDR: play an artist more and their Front Row opens, with early drops, bonus tracks and money off merch and tickets.",
     visual: "front-row",
-    colour: "#3bce7b",
+    colour: "#f07a2a",
     live: true,
     audiences: ["listeners", "artists"],
   },
