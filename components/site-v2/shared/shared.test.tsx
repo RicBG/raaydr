@@ -49,13 +49,17 @@ describe("WrittenPage: the promises and the tastemaker points", () => {
     expect(sec).not.toContain("wp");
   });
 
-  it("/tastemakers draws its three points on the same page, unsigned, and keeps the id", () => {
+  it("/tastemakers draws its three points as the same scroll lit tape rows as the other pages, unsigned, and keeps the id (row 9651 item D)", () => {
     const html = render("tastemakers");
     const sec = html.slice(html.indexOf('id="tp"'), html.indexOf('id="nobuy"'));
-    expect(sec).toContain("solid wp");
-    expect((sec.match(/class="pc"/g) ?? []).length).toBe(3);
+    expect(sec).toContain("solid tr");
+    expect(sec).toContain('class="sl"');
+    expect((sec.match(/<dd>/g) ?? []).length).toBe(3);
+    for (const n of ["// 01", "// 02", "// 03"]) expect(sec).toContain(n);
+    expect(sec).not.toContain("wp");
     expect(sec).not.toContain("signed,");
     expect(sec).not.toContain("tpc");
+    expect(sec).toContain("What the tastemaker fund is for");
   });
 });
 

@@ -20,16 +20,27 @@ export default function TapeRows({
   heading,
   items,
   label = "Details",
+  headingId,
+  kicker,
 }: {
   id: string;
   heading: string;
   items: readonly (readonly [string, string])[];
   label?: string;
+  /** when set, the heading carries this id and names the section, instead of `label` */
+  headingId?: string;
+  /** an optional mono line over the heading, without the leading `//` (row 9651 item D: /tastemakers' "What the tastemaker fund is for") */
+  kicker?: string;
 }) {
   const ref = useSteps<HTMLDListElement>();
   return (
-    <section id={id} className="solid tr" aria-label={label}>
-      <h2>{heading}</h2>
+    <section id={id} className="solid tr" {...(headingId ? { "aria-labelledby": headingId } : { "aria-label": label })}>
+      {kicker && (
+        <p className="ek">
+          <em>//</em> {kicker}
+        </p>
+      )}
+      <h2 id={headingId}>{heading}</h2>
       <dl ref={ref} className="sl">
         {items.map(([term, detail], i) => (
           <div key={term} style={style({ "--i": i })}>

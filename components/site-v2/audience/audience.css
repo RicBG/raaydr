@@ -775,3 +775,9 @@ main.hw #maths{--ink:#15151a;--bone:#f5f2ec;--sec-y:clamp(56px,7vw,112px);--sec-
 4.4%,84%{background-color:var(--c);border-color:var(--c);transform:scale(1)}
 92%,100%{background-color:transparent;border-color:color-mix(in srgb,var(--c) 70%,transparent);transform:scale(1)}
 }
+
+/* ROW 9651 ITEM D: /tastemakers' three points are tape rows (`TapeRows`), the same list every other audience page draws. The only addition is the mono line over the heading, on the
+   scale (`--rh-eyebrow-lg`), and the section sitting straight under "Three things you do" so the two lists read as two parts of one run, not two pages. */
+.sv2a .tr .ek{margin:0 0 var(--rh-eyebrow-lg);font:13px/1.2 SpaceM,monospace;letter-spacing:.12em;text-transform:uppercase;color:rgba(245,242,236,.7)}
+.sv2a .tr .ek em{font-style:normal;color:var(--c)}
+.sv2a.sv2u #fx+#tp{padding-top:0}

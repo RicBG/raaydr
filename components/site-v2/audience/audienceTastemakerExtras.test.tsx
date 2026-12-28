@@ -35,6 +35,20 @@ describe("the tastemaker page carries live's content (row 9237)", () => {
     }
   });
 
+  it("row 9651 item D: the points are the same tape rows as 'Three things you do' and the other pages, not a one off sheet", () => {
+    const fx = html.slice(html.indexOf('id="fx"'), html.indexOf('id="tp"'));
+    const tp = html.slice(html.indexOf('id="tp"'), html.indexOf('id="nobuy"'));
+    for (const sec of [fx, tp]) {
+      expect(sec).toContain("solid tr");
+      expect(sec).toContain('<dl class="sl">');
+      expect(sec).toMatch(/<dt><i aria-hidden="true">\/\/ 01<\/i><span>/);
+    }
+    expect(tp).toContain('aria-labelledby="tp-h"');
+    expect(tp).toContain('id="tp-h"');
+    const css = readFileSync(join(import.meta.dirname, "audience.css"), "utf8");
+    expect(css).toContain(".sv2a.sv2u #fx+#tp{padding-top:0}");
+  });
+
   it("has the bold line and live's body under it", () => {
     const t = text(html.slice(html.indexOf('id="nobuy"'), html.indexOf('id="ex"')));
     expect(t).toContain("No one can buy their way onto your list.");
