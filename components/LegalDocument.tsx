@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { MarkedLink } from "@/components/AppMarker";
 import type { ReactNode } from "react";
 import type { Inline, LegalDoc } from "@/lib/legal";
 import PageHero from "@/components/site-v2/shared/PageHero";
@@ -42,9 +42,9 @@ function renderInline(nodes: Inline[], keyPrefix = ""): ReactNode[] {
       case "link": {
         const internal = n.href.startsWith("/");
         return internal ? (
-          <Link key={key} href={n.href} className="link-sweep">
+          <MarkedLink key={key} href={n.href} className="link-sweep">
             {renderInline(n.children, `${key}-`)}
-          </Link>
+          </MarkedLink>
         ) : (
           <a
             key={key}
@@ -101,7 +101,8 @@ export default function LegalDocument({
       {showLegalLinks ? (
         /* ROW 9591 ITEM 15 (Ric, 28 December 15:47): "there is no way back to the main site from them". A switcher at the top of every legal page lists all four, the
            current one marked, so people can move between them. It links to the four legal pages and nothing else, so it is safe on /terms and /privacy, which are
-           shown in the app's in-app browser and carry no other way out (row 7729, `lib/legalChrome.ts`). */
+           shown in the app's in-app browser and carry no other way out (row 7729, `lib/legalChrome.ts`). Row 9636: the links keep `?app=1` when
+           the visitor arrived with it, so the marker the apps send survives a tap to the next legal page. */
         <nav className={`container ${styles.switch}`} aria-label="Legal pages">
           <ul>
             {OTHER_PAGES.map((p) => (
@@ -109,7 +110,7 @@ export default function LegalDocument({
                 {p.href === current ? (
                   <span aria-current="page">{p.label}</span>
                 ) : (
-                  <Link href={p.href}>{p.label}</Link>
+                  <MarkedLink href={p.href}>{p.label}</MarkedLink>
                 )}
               </li>
             ))}
@@ -140,7 +141,7 @@ export default function LegalDocument({
                     {p.href === current ? (
                       <span aria-current="page">{p.label}</span>
                     ) : (
-                      <Link href={p.href}>{p.label}</Link>
+                      <MarkedLink href={p.href}>{p.label}</MarkedLink>
                     )}
                   </li>
                 ))}
