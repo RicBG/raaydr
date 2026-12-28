@@ -179,6 +179,45 @@
   color: color-mix(in srgb, currentColor 78%, transparent);
 }
 
+/* The Subscribe door on a desktop (rows 9583 and 9586): one quiet line under the main button, below the orb's centre. Hidden up to 1200px, where the
+   bar carries a Subscribe pill beside the menu button. Rest, hover, pressed, focus visible. */
+.doorLine {
+  display: none;
+}
+
+@media (min-width: 1201px) {
+  .doorLine {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: calc(50% + 150px);
+    transform: translateX(-50%);
+    padding: 12px 8px;
+    white-space: nowrap;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 5px;
+    transition: text-decoration-thickness 0.2s ease, opacity 0.2s ease;
+  }
+
+  .doorLine:hover {
+    text-decoration-thickness: 3px;
+  }
+
+  .doorLine:active {
+    opacity: 0.7;
+  }
+
+  .doorLine:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
 .heroCta {
   font-size: 15px;
 }
