@@ -13,6 +13,7 @@ import JsonLd from "@/components/JsonLd";
 import JoinedModal from "@/components/JoinedModal";
 import AttributionCapture from "@/components/AttributionCapture";
 import ConsentBanner from "@/components/ConsentBanner";
+import NavSafetyNet from "@/components/NavSafetyNet";
 import { JOINED_PREPAINT_SCRIPT } from "@/lib/joined";
 import { MOTION_PREPAINT_SCRIPT } from "@/lib/boot";
 import { CONSENT_PREPAINT_SCRIPT, META_PIXEL_SCRIPT } from "@/lib/consent";
@@ -118,6 +119,8 @@ export default function RootLayout({
             themselves are untouched and any page can receive the handoff. */}
         <JoinedModal />
         <ConsentBanner />
+        {/* Row 9651 item B: a page change that sticks or lands blank falls back to a plain page load. */}
+        <NavSafetyNet />
         {/* Vercel Analytics and Speed Insights are cookieless and set no
             identifier, so they are outside PECR's consent requirement and are
             not gated. If either is ever configured to identify visitors, it

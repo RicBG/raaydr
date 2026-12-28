@@ -32,7 +32,27 @@ const PageSpectraNoise = dynamic(() => import("@/components/PageSpectraNoise"), 
 export function ArtistNoise() {
   const [on, setOn] = useState(false);
   const [held, setHeld] = useState(false);
-  useEffect(() => setOn(!calm()), []);
+  /* ROW 9651 ITEM B: the grain is built AFTER the page has settled, not in the same breath as the page change. It used to start the moment
+     /artists mounted, which is when the browser is also changing page, running the page's own effects and starting the film, and the
+     shader that follows is the heaviest thing on the site. Wait for the first paint (800 ms), then for an idle moment (at most 2 s more).
+     The server markup is the static wash, so nothing is missing while it waits. */
+  useEffect(() => {
+    if (calm()) return;
+    let cancelled = false;
+    let idleId = 0;
+    const start = () => {
+      if (!cancelled) setOn(true);
+    };
+    const timer = window.setTimeout(() => {
+      if (typeof window.requestIdleCallback === "function") idleId = window.requestIdleCallback(start, { timeout: 2000 });
+      else start();
+    }, 800);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+      if (idleId && typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(idleId);
+    };
+  }, []);
   useEffect(() => {
     if (!on || typeof IntersectionObserver === "undefined") return;
     const solid = ["#pw", "#plus"].map((q) => document.querySelector(q)).filter((el): el is Element => !!el);
@@ -51,7 +71,7 @@ export function ArtistNoise() {
     <div className="nb" aria-hidden="true">
       {on && (
         <LazyMount eager persistent style={{ position: "absolute", inset: 0 }}>
-          <PageSpectraNoise audience="artists" paused={held} />
+          <PageSpectraNoise audience="artists" paused={held} resolutionScale={0.55} />
         </LazyMount>
       )}
     </div>
