@@ -3,15 +3,15 @@
  * the component's own class, so nothing here can reach the home page or the audience pages. Colours are the site's tokens.
  */
 /* page head */
-.ph2{position:relative;padding:clamp(40px,7vw,96px) var(--gutter) clamp(28px,4vw,52px);display:grid;gap:14px}
+.ph2{position:relative;padding:clamp(40px,7vw,96px) var(--gutter) clamp(28px,4vw,52px);display:grid;gap:var(--rh-eyebrow-lg)}
 .ph2e{margin:0;font:12px/1.4 SpaceM,'Space Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 70%,transparent)}
 .ph2e em{font-style:normal;color:var(--brand-deep)}
 .ph2h{margin:0;font-size:clamp(46px,7.4vw,124px);line-height:.94}
-.ph2l{margin:6px 0 0;max-width:34ch;font-size:clamp(1.15rem,1.8vw,1.6rem);line-height:1.4;color:color-mix(in srgb,var(--ink) 74%,transparent)}
+.ph2l{margin:0;max-width:34ch;font-size:clamp(1.15rem,1.8vw,1.6rem);line-height:1.4;color:color-mix(in srgb,var(--ink) 74%,transparent)}
 
 /* the way in */
 .pj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(48px,7vw,110px) var(--gutter)}
-.pj h2{margin:10px 0 14px;font-size:clamp(2.25rem,5.2vw,4.25rem);line-height:.98;max-width:12ch}
+.pj h2{margin:var(--rh-eyebrow-lg) 0 var(--rh-head);font-size:clamp(2.25rem,5.2vw,4.25rem);line-height:.98;max-width:12ch}
 .pj .pjt>p:not(.ph2e){margin:0;max-width:34ch;font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.5;color:color-mix(in srgb,var(--ink) 76%,transparent)}
 .pjf{position:relative;padding:clamp(22px,3vw,40px);border-radius:6px;background:#15151a;color:#f5f2ec;box-shadow:0 30px 70px rgba(21,21,26,.28);transform:rotate(-.5deg)}
 @media(max-width:860px){.pj{grid-template-columns:minmax(0,1fr)}.pjf{transform:none}}
@@ -59,9 +59,9 @@
 .hw .hw-h{margin:0;font-size:clamp(2.25rem,5vw,4.25rem);line-height:.98;max-width:16ch}
 .hw .hw-p{margin:0;max-width:44ch;font-size:clamp(1.05rem,1.5vw,1.3rem);line-height:1.5;color:color-mix(in srgb,var(--ink) 80%,transparent)}
 .hw .hw-sm{font-size:.9rem;line-height:1.5;color:color-mix(in srgb,var(--ink) 66%,transparent)}
-.hw section{padding-top:clamp(40px,6vw,88px);padding-bottom:clamp(8px,2vw,24px)}
+.hw section{padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(8px,2vw,24px)}
 /* WHO DOES WHAT, the audience switcher (row 9558 item 7a). Pills in the four audience colours on the dark page; the stage under them floods in the picked colour. */
-.hw .hw-who{padding-top:clamp(40px,6vw,88px);padding-bottom:0}
+.hw .hw-who{padding-top:clamp(48px,7vw,96px);padding-bottom:0}
 .hw-whead{display:grid;gap:clamp(20px,2.4vw,32px)}
 /* THE SWITCHER, as four portrait tiles (row 9576 item 1, replacing the pills of rows 9558 and 9573 on How it works only; About keeps its pills).
    Ric loves the mechanism and called the pills "a bit vibe coded", so this is the home page's Who it's for language: each tile is a keylined silhouette of that
@@ -92,7 +92,7 @@
 .hw-panel{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,3.4vw,52px);padding-block:clamp(36px,5vw,80px);min-height:clamp(340px,30vw,440px);align-content:start;animation:hwin .5s cubic-bezier(.16,1,.3,1) both}
 .hw-panel[hidden]{display:none}
 @keyframes hwin{from{opacity:0;transform:translateY(10px)}}
-.hw-lead{display:grid;gap:12px;justify-items:start}
+.hw-lead{display:grid;gap:var(--rh-eyebrow);justify-items:start}
 .hw .hw-name{margin:0;display:flex;align-items:center;gap:10px;font:12px/1.4 SpaceM,'Space Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#15151a}
 .hw-lead h3{margin:0;font:600 clamp(1.8rem,3.2vw,3rem)/1.02 Clash,sans-serif;letter-spacing:-.035em;text-wrap:balance;max-width:20ch}
 .hw .hw-stage .hw-lk{color:#15151a;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;font-weight:600;transition:transform .3s cubic-bezier(.34,1.56,.64,1),text-decoration-thickness .2s}
@@ -100,14 +100,14 @@
 .hw .hw-stage .hw-lk:focus-visible{outline:3px solid #15151a;outline-offset:4px}
 .hw-line{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,40px);position:relative}
 .hw-line::before{content:"";position:absolute;left:0;right:0;top:19px;height:3px;background:#15151a;border-radius:2px}
-.hw-line li{display:grid;gap:10px;align-content:start;position:relative}
+.hw-line li{display:grid;gap:var(--sp-3);align-content:start;position:relative}
 .hw-n{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#15151a;color:var(--c);font:600 17px/1 Clash,sans-serif;position:relative;z-index:1}
 .hw-line b{font:600 clamp(1.5rem,2.6vw,2.4rem)/1.02 Clash,sans-serif;letter-spacing:-.035em;margin-top:8px;text-wrap:balance}
 .hw-line li>span:not(.hw-n){font-size:clamp(1rem,1.15vw,1.12rem);line-height:1.5;font-weight:500;max-width:34ch}
-.hw-rs{display:grid;gap:16px}
+.hw-rs{display:grid;gap:var(--rh-eyebrow)}
 .hw .hw-h2{margin:0;font-size:clamp(1.9rem,3.6vw,3.2rem);line-height:1;max-width:20ch}
 .hw-rsl{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,32px)}
-.hw-rsl li{display:grid;gap:8px;align-content:start;padding:22px 24px;border-radius:22px;background:color-mix(in srgb,var(--ink) 6%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent)}
+.hw-rsl li{display:grid;gap:var(--sp-3);align-content:start;padding:var(--rh-card);border-radius:22px;background:color-mix(in srgb,var(--ink) 6%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent)}
 .hw-rsl b{font:600 clamp(1.15rem,1.5vw,1.4rem)/1.15 Clash,sans-serif;letter-spacing:-.02em}
 .hw-rsl li>span{line-height:1.5;color:color-mix(in srgb,var(--ink) 80%,transparent)}
 /* ROW 9618 item 1: the cards are shorter, landscape 16:9 on a laptop, so the cards and the coloured steps under them sit in one 1440x900 screen. 4:3 on a tablet where four cards are narrow. */
@@ -117,9 +117,9 @@
 .hw-ex{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,72px);padding-top:clamp(20px,2.4vw,32px);border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
 .hw-ex h3{margin:0;font:600 clamp(1.3rem,1.9vw,1.8rem)/1.1 Clash,sans-serif;letter-spacing:-.03em}
 .hw-ex p{margin:0;max-width:56ch;font-size:clamp(1.02rem,1.25vw,1.18rem);line-height:1.55;color:color-mix(in srgb,var(--ink) 82%,transparent)}
-.hw-ex p+p{margin-top:12px}
+.hw-ex p+p{margin-top:var(--sp-4)}
 .hw-ex .hw-sm{max-width:56ch}
-.hw-d1{display:grid;gap:16px}
+.hw-d1{display:grid;gap:var(--rh-eyebrow-lg)}
 .hw-d1g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,72px);margin-top:8px}
 @media(max-width:1000px){.hw-panel{min-height:0}}
 @media(max-width:860px){.hw-money,.hw-ex,.hw-d1g,.hw-rsl{grid-template-columns:minmax(0,1fr)}

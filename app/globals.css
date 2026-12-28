@@ -46,6 +46,25 @@
 /* ---------- Tokens ---------- */
 
 :root {
+  /* ONE SPACING SCALE (row 9651 item C, Ric 28 December: "give everything breathing room"). Every gap between an eyebrow and its
+     heading, a heading and its words, words and their button, a field label and its control, and the inside of a card, reads from
+     here, so a new page cannot invent its own. The steps are the base scale; the --rh-* names say what each is FOR and clamp
+     between a phone and a wide screen. Change a value here and the whole site moves together. */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+  --rh-eyebrow: clamp(16px, 1.5vw, 24px); /* eyebrow to a heading up to about 3rem */
+  --rh-eyebrow-lg: clamp(24px, 2.4vw, 36px); /* eyebrow to a display heading (the page title, a section title) */
+  --rh-head: clamp(16px, 1.6vw, 24px); /* heading to its first paragraph */
+  --rh-cta: clamp(24px, 2.4vw, 32px); /* last paragraph to its button or link */
+  --rh-label: 12px; /* a field label to its control */
+  --rh-card: clamp(22px, 2.6vw, 36px); /* the inside of a card */
   --canvas: #f5f2ec; /* warm light base */
   --ink: #15151a; /* all primary type */
   --stone: #e6e1d8; /* cards, dividers, form fields */

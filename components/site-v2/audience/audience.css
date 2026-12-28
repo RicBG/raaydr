@@ -41,7 +41,7 @@
 .sv2a .mqb>div{font-size:clamp(30px,4.4vw,76px)}
 .sv2a #ph .mq{z-index:0;will-change:transform;pointer-events:none}
 .sv2a #ph .pa{position:absolute;z-index:1;right:var(--pad);top:50%;transform:translateY(-50%);width:min(40vw,580px);color:#15151a}
-.sv2a #ph .pa2 .k{font:13px/1 SpaceM,monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.sv2a #ph .pa2 .k{margin-bottom:var(--sp-2);font:13px/1 SpaceM,monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
 .sv2a #ph .pa2 .num{display:block;font:600 clamp(72px,9vw,160px)/.9 Clash;letter-spacing:-.06em;margin:14px 0 24px;font-variant-numeric:tabular-nums}
 .sv2a #ph .pa2 .dots{display:grid;grid-template-columns:repeat(20,1fr);gap:6px;max-width:440px}
 .sv2a #ph .pa2 .dots i{aspect-ratio:1;border-radius:50%;background:rgba(21,21,26,.16);transition:background .3s,transform .3s}
@@ -289,7 +289,7 @@ body:has(.sv2a:not(.sv2p)) :is(header,footer):not(.sv2a *){display:none!importan
  * figures have no live twin (live has no worked example card), so they are scaled by the same ratio as the
  * headline, about three quarters, and their numbers are in the pull request.
  */
-.sv2a.sv2u{--sec-y:clamp(40px,6vw,80px);--sec-x:max(var(--pad),calc((100% - 1180px)/2))}
+.sv2a.sv2u{--sec-y:clamp(48px,7vw,96px);--sec-x:max(var(--pad),calc((100% - 1180px)/2))}
 .sv2a.sv2u #fx,.sv2a.sv2u #ex,.sv2a.sv2u #power{padding-block:var(--sec-y);padding-inline:var(--sec-x)}
 .sv2a.sv2u #fx h2,.sv2a.sv2u #power h2,.sv2a.sv2u main #ex h2,.sv2a.sv2u #join h2{font-size:clamp(2.25rem,5.2vw,4.25rem);line-height:.98;letter-spacing:-.02em}
 .sv2a.sv2u #join h2.lg{font-size:clamp(2rem,4.4vw,3.5rem)}
@@ -443,7 +443,7 @@ body:has(.sv2a:not(.sv2p)) :is(header,footer):not(.sv2a *){display:none!importan
 .sv2a.sv2u #proof p,.sv2a.sv2u #plus p{font-size:clamp(1.05rem,1.7vw,1.25rem);line-height:1.6;max-width:52ch;margin-top:22px;font-weight:500}
 .sv2a.sv2u #proof .cr{background:var(--ink);color:var(--bone);border-radius:28px;padding:30px 28px 26px;box-shadow:0 30px 70px rgba(21,21,26,.25)}
 .sv2a.sv2u #proof .pfr{margin-top:26px}
-.sv2a.sv2u #proof .pfr span{display:block;font:12px/1.3 SpaceM,monospace;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.sv2a.sv2u #proof .pfr span{display:block;margin-bottom:var(--sp-2);font:12px/1.3 SpaceM,monospace;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
 .sv2a.sv2u #proof .pfr b{display:block;font:600 clamp(2.75rem,5vw,4.5rem)/.95 Clash;letter-spacing:-.05em;font-variant-numeric:tabular-nums;margin:8px 0 12px}
 
 /* ---- RAAYDR+: the fans by city preview, with the RAAYDR+ line beside it ---- */
@@ -485,7 +485,7 @@ body:has(.sv2a:not(.sv2p)) :is(header,footer):not(.sv2a *){display:none!importan
 main.hw #maths{--ink:#15151a;--bone:#f5f2ec;--sec-y:clamp(56px,7vw,112px);--sec-x:max(var(--gutter,24px),calc((100% - 1180px)/2));margin-top:0;padding-top:var(--sec-y)}
 :is(.sv2a.sv2u,main.hw) #maths{position:relative;z-index:5;background:var(--bone);color:var(--ink);padding-block:var(--sec-y);padding-inline:var(--sec-x)}
 :is(.sv2a.sv2u,main.hw) #maths .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,80px);align-items:center}
-:is(.sv2a.sv2u,main.hw) #maths .ey{font:13px/1 SpaceM,monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin:0 0 18px}
+:is(.sv2a.sv2u,main.hw) #maths .ey{font:13px/1 SpaceM,monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin:0 0 var(--rh-eyebrow-lg)}
 :is(.sv2a.sv2u,main.hw) #maths h2{font-size:clamp(2.25rem,5.2vw,4.25rem);line-height:.98;letter-spacing:-.02em;max-width:12ch}
 :is(.sv2a.sv2u,main.hw) #maths .g>div:first-child>p:not(.ey){font-size:clamp(1.05rem,1.7vw,1.25rem);line-height:1.6;max-width:52ch;margin-top:22px;font-weight:500}
 :is(.sv2a.sv2u,main.hw) #maths .tg{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
@@ -555,7 +555,7 @@ main.hw #maths{--ink:#15151a;--bone:#f5f2ec;--sec-y:clamp(56px,7vw,112px);--sec-
 @media(prefers-reduced-motion:reduce){.sv2a.sv2u #nobuy h2 span{transition:none}}
 
 /* ---- /producers and /songwriters (row 9237): Your cut as a calculator, the notification, the RAAYDR+ catalogue ---- */
-.sv2a.sv2u #ex .cut .ct{font:11px/1 SpaceM,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--c);margin:0 0 16px}
+.sv2a.sv2u #ex .cut .ct{font:11px/1 SpaceM,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--c);margin:0 0 var(--sp-4)}
 .sv2a.sv2u #ex .cut .rcur{margin:0 0 26px}
 .sv2a.sv2u #ex .cut .rh~.rt~.rh{margin-top:26px}
 .sv2a.sv2u #ex .cut .rtot span i{font-style:normal;opacity:.7;margin-left:.4em}
@@ -573,7 +573,7 @@ main.hw #maths{--ink:#15151a;--bone:#f5f2ec;--sec-y:clamp(56px,7vw,112px);--sec-
 .sv2a.sv2u #owed .nt:not(.top){opacity:.62}
 .sv2a.sv2u #owed .nt.top{background:var(--bone);color:var(--ink);box-shadow:0 14px 40px rgba(0,0,0,.35),0 0 0 3px var(--c)}
 .sv2a.sv2u #owed .nt img{display:block;width:52px;height:52px;border-radius:12px;object-fit:cover}
-.sv2a.sv2u #owed .nx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.sv2a.sv2u #owed .nx{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
 .sv2a.sv2u #owed .nx small{display:flex;align-items:center;gap:7px;font:11px/1.2 SpaceM,monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
 .sv2a.sv2u #owed .nx small img{width:14px;height:14px;border-radius:0}
 .sv2a.sv2u #owed .nx small em{font-style:normal;margin-left:auto}
@@ -678,7 +678,7 @@ main.hw #maths{--ink:#15151a;--bone:#f5f2ec;--sec-y:clamp(56px,7vw,112px);--sec-
 .sv2art #proof .pft{color:rgba(245,242,236,.75);margin-bottom:18px}
 .sv2art #proof .pfm{margin-top:26px}
 .sv2art #proof .pfm>span{display:block;font:12px/1.3 SpaceM,monospace;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
-.sv2art #proof .pfb{display:flex;height:68px;margin-top:12px;border-radius:14px;overflow:hidden}
+.sv2art #proof .pfb{display:flex;height:68px;margin-top:var(--sp-4);border-radius:14px;overflow:hidden}
 .sv2art #proof .pfb u{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;text-decoration:none;background:var(--c);color:var(--ink)}
 .sv2art #proof .pfb b{font:600 clamp(1rem,1.8vw,1.35rem) Clash;letter-spacing:-.02em;word-spacing:.14em}
 .sv2art #proof .pfr b{margin-bottom:0;min-width:5.2ch}

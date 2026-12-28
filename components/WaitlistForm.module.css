@@ -84,7 +84,7 @@ div.note > p {
 }
 
 .roles legend {
-  margin-bottom: 8px;
+  margin-bottom: var(--rh-label);
 }
 
 .segments {
@@ -219,7 +219,7 @@ div.note > p {
 
 .field {
   display: grid;
-  gap: 8px;
+  gap: var(--rh-label);
   min-width: 0;
 }
 
