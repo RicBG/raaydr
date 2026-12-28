@@ -2,7 +2,9 @@ import type { ReactNode } from "react";
 import type { InsideSlug } from "@/lib/inside";
 import { REFERRAL_REWARD } from "@/lib/raaydrRates";
 import { gbp } from "@/lib/siteAudienceFigures";
+import AttentionReceipt from "./AttentionReceipt";
 import FrontRowCrowd from "./FrontRowCrowd";
+import WildCardHand from "./WildCardHand";
 
 /*
  * THE PRODUCT VISUALS OF INSIDE RAAYDR (row 9652 item 1): one small drawing per feature, in the platform's own language.
@@ -42,38 +44,6 @@ export const CosignMark = ({ size }: { size?: number }) => (
     <path d="M4 19.5h16" />
   </Mark>
 );
-
-function Attention() {
-  const rows = [86, 58, 34, 18];
-  return (
-    <div className="iv iv-att">
-      {rows.map((w, i) => (
-        <div className="r" key={w}>
-          <i style={{ opacity: 1 - i * 0.18 }} />
-          <b>
-            <u style={{ width: `${w}%` }} />
-          </b>
-        </div>
-      ))}
-      <p>Time you listened</p>
-    </div>
-  );
-}
-
-function WildCard() {
-  return (
-    <div className="iv iv-wc">
-      {[-1, 0, 1].map((p) => (
-        <div className={`card p${p + 1}`} key={p}>
-          <i />
-          <b />
-          <u />
-          {p === 0 && <span>Wild Card</span>}
-        </div>
-      ))}
-    </div>
-  );
-}
 
 function Signal() {
   return (
@@ -193,9 +163,9 @@ function Referral() {
 }
 
 const VISUALS: Record<InsideSlug, (p: { still: boolean }) => ReactNode> = {
-  "attention-engine": Attention,
+  "attention-engine": AttentionReceipt,
   "front-row": FrontRowCrowd,
-  "wild-card": WildCard,
+  "wild-card": WildCardHand,
   signal: Signal,
   tastemakers: Tastemakers,
   splits: Splits,
