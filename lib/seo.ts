@@ -70,6 +70,8 @@ const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 const SOCIAL_PROFILES = [
   "https://instagram.com/raaydrmusic",
   "https://tiktok.com/@raaydrmusic",
+  "https://www.threads.net/@raaydrmusic",
+  "https://www.linkedin.com/company/135967092",
 ];
 
 export const organizationSchema = {

@@ -1,5 +1,5 @@
 import type { SVGProps, ComponentType } from "react";
-import { InstagramIcon, ThreadsIcon, TikTokIcon } from "@/components/SocialIcons";
+import { InstagramIcon, LinkedInIcon, ThreadsIcon, TikTokIcon } from "@/components/SocialIcons";
 
 /*
  * THE SOCIAL ACCOUNTS, IN ONE PLACE.
@@ -58,5 +58,14 @@ export const socialAccounts: SocialAccount[] = [
     label: "TikTok",
     href: withUtms("https://tiktok.com/@raaydrmusic"),
     Icon: TikTokIcon,
+  },
+  /*
+   * LINKEDIN, row 9558 item 5 (Ric, 28 December): RAAYDR's company page, `company/135967092`, the id read from Schedchie.
+   * It goes in the same list as the rest, so the header, the footer and the Contact page all get it from here.
+   */
+  {
+    label: "LinkedIn",
+    href: withUtms("https://www.linkedin.com/company/135967092"),
+    Icon: LinkedInIcon,
   },
 ];

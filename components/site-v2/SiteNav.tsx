@@ -58,7 +58,7 @@ const MENU_PEOPLE: "silhouettes" | "photos" = "silhouettes";
 const CARDS: readonly Card[] = [
   { href: "/for-listeners", c: "#3bce7b", img: "h_listeners", sil: "s12", art: "I’m a", role: "listener", line: "Get closer to the artists you play" },
   { href: "/artists", c: "#eba83a", img: "h_singer", sil: "s06", art: "I’m an", role: "artist", line: "Paid by the people who play you" },
-  { href: "/producers", c: "#3fc8d6", img: "h_credits", sil: "s14", art: "I’m a", role: "producer", line: "Your split, every month" },
+  { href: "/producers", c: "#3fc8d6", img: "h_credits", sil: "s14cap", art: "I’m a", role: "producer", line: "Your split, every month" },
   { href: "/songwriters", c: "#8ab4ff", img: "h_writer", sil: "s14", art: "I’m a", role: "songwriter", line: "Your name and your share", bright: true },
   { href: "/tastemakers", c: "#e585ac", img: "h_tastemakers", sil: "s08", art: "I’m a", role: "tastemaker", line: "Put someone on, get paid" },
 ];

@@ -38,6 +38,20 @@
   opacity: 0.75;
 }
 
+/* Row 9558 item 4. Where the note carries an Apply button (Songwriter or Producer, Tastemaker) the line sat hard on top of the
+   button, and the .75 opacity above dimmed the button with it. The block now spaces its two children the way the rest of the form
+   spaces its rows (18px), and only the words are quieter. */
+div.note {
+  display: grid;
+  gap: 18px;
+  opacity: 1;
+}
+
+div.note > p {
+  margin: 0;
+  opacity: 0.75;
+}
+
 .fieldLabel {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -90,22 +104,37 @@
   user-select: none;
   transition:
     border-color 0.2s ease,
-    background-color 0.2s ease;
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
 }
 
+/* Row 9558 item 3. Every state of an audience pill, each in `--aud`, the colour of the audience it names:
+   rest (quiet outline), hover (the colour fills in at a third and the edge goes solid), focus visible (a ring in
+   the colour), pressed (it sinks a little), selected (solid colour, and it holds). */
 .segment:hover {
-  border-color: color-mix(in srgb, currentColor 45%, transparent);
+  border-color: var(--aud);
+  background: color-mix(in srgb, var(--aud) 32%, transparent);
+  transform: translateY(-1px);
+}
+
+.segment:active {
+  transform: translateY(0) scale(0.97);
 }
 
 .segment:has(input:focus-visible) {
-  outline: 2px solid var(--brand);
+  outline: 2px solid var(--aud);
   outline-offset: 3px;
 }
 
-.segmentOn {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--canvas);
+.segmentOn,
+.segmentOn:hover,
+.dark .segmentOn,
+.dark .segmentOn:hover {
+  background: var(--aud);
+  border-color: var(--aud);
+  color: var(--ink);
+  transform: none;
 }
 
 .error {
@@ -132,11 +161,6 @@
   background: color-mix(in srgb, var(--canvas) 10%, transparent);
 }
 
-.dark .segmentOn {
-  background: var(--canvas);
-  border-color: var(--canvas);
-  color: var(--ink);
-}
 
 .dark .error {
   color: var(--danger);

@@ -223,9 +223,9 @@ main #who .ct h3{font-size:clamp(34px,3.6vw,66px)}
 /* the menu's people are the home page's four silhouettes, each on its audience colour (row 9404 item 5); the figure stands in the card's lower right, whole, its feet on the card's edge */
 .dd>.mxw a:has(img.sv){height:256px}
 .dd>.mxw a img.sv{left:auto;right:2%;bottom:0;height:62%;width:auto}
-/* the tastemaker figure carries a thin keyline in the tastemaker pink (row 9404 item 2): four hard drop shadows on the alpha edge, no blur, so it is crisp and not a glow; 1.5px at 1440 and no thinner than 1px */
+/* every audience figure carries the thin keyline in its own audience colour (row 9404 item 2 did the tastemaker; row 9558 item 1 widens it to listeners, artists, producers and songwriters): four hard drop shadows on the alpha edge, no blur, so it is crisp and not a glow; 1.5px at 1440 and no thinner than 1px. `--c` is the panel colour on the home page and the card colour in the menu, so one rule serves both and the colour cannot drift from the audience. */
 &{--tk:clamp(1px,.104vw,2px)}
-#who .pn[data-who="tastemakers"] .sl,.dd>.mxw a img.sv[data-sil="s08"]{filter:drop-shadow(var(--tk) 0 0 #e585ac) drop-shadow(calc(var(--tk) * -1) 0 0 #e585ac) drop-shadow(0 var(--tk) 0 #e585ac) drop-shadow(0 calc(var(--tk) * -1) 0 #e585ac)}
+#who .pn .sl,.dd>.mxw a img.sv{filter:drop-shadow(var(--tk) 0 0 var(--c)) drop-shadow(calc(var(--tk) * -1) 0 0 var(--c)) drop-shadow(0 var(--tk) 0 var(--c)) drop-shadow(0 calc(var(--tk) * -1) 0 var(--c))}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 }

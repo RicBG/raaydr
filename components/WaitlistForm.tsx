@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { ctaCopy } from "@/lib/siteConfig";
 import { applicationUrlFor, applyNoteFor } from "@/lib/applyInstead";
 import { useVisitorApplyHref } from "@/components/ApplyLink";
 import { visitorApplyUrl } from "@/lib/visitorApplyUrl";
 import { ROLE_LABEL_TO_SLUG, WAITLIST_ROLE_LABELS } from "@/lib/waitlistRoles";
+import { WHO_PANELS } from "@/components/site-v2/whoPanels";
 import {
   ARTIST_NAME_MAX_LENGTH,
   WAITLIST_GENRES,
@@ -35,6 +36,20 @@ import { withScheme } from "@/lib/musicLink";
 export const ROLES = WAITLIST_ROLE_LABELS;
 
 type Role = (typeof ROLES)[number];
+
+/*
+ * EACH ROLE PILL WEARS ITS AUDIENCE'S COLOUR (row 9558 item 3). The four colours are the Who it's for panels', read
+ * from `WHO_PANELS` so a pill cannot drift from the audience it names. Producers and songwriters share a panel and a colour.
+ */
+const ROLE_PANEL: Record<Role, string> = {
+  Listener: "listeners",
+  Artist: "artists",
+  "Songwriter or Producer": "producers",
+  Tastemaker: "tastemakers",
+};
+function roleColour(r: Role): string {
+  return WHO_PANELS.find((p) => p.id === ROLE_PANEL[r])?.c ?? "currentColor";
+}
 type Status = "idle" | "submitting" | "success" | "error";
 
 type WaitlistFormProps = {
@@ -523,6 +538,7 @@ export default function WaitlistForm({
             <label
               key={r}
               className={`${styles.segment} ${role === r ? styles.segmentOn : ""}`}
+              style={{ "--aud": roleColour(r) } as CSSProperties}
             >
               <input
                 type="radio"
