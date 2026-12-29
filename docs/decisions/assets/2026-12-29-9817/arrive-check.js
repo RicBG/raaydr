@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- a plain node script, run by hand against a local production build */
 const { chromium, devices } = require('playwright');
 (async () => {
   const b = await chromium.launch({ args: ['--no-proxy-server'] });
