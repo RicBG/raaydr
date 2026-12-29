@@ -3,7 +3,15 @@ import PageJoin from "./PageJoin";
 import HowWho, { type HowWhoGroup } from "./HowWho";
 import ListenerReceipt from "../audience/ListenerReceipt";
 import { WHO_PANELS } from "../whoPanels";
-import { CANONICAL, FOUNDING_COHORTS, MODELLED_SHARE_NOTE, PAYOUT, PRICING, REFERRAL_REWARD } from "@/lib/raaydrRates";
+import {
+  CANONICAL,
+  FOUNDING_COHORTS,
+  MODELLED_SHARE_NOTE,
+  PAYOUT,
+  PRICING,
+  REFERRAL_REWARD,
+  TASTEMAKER_DAY_ONE_PLACES,
+} from "@/lib/raaydrRates";
 import { DAY_ONE_TERMS } from "@/lib/dayOneTerms";
 import { withoutRival } from "@/lib/faqData";
 import { SPLIT_EXAMPLE, SPLIT_EXAMPLE_YOU_GET, gbp } from "@/lib/siteAudienceFigures";
@@ -188,13 +196,12 @@ export default function HowItWorksPage() {
         </h2>
         <div className="hw-d1g">
           <p className="hw-p">
-            The first {PRICING.dayOneCap} listeners are Day Ones: {DAY_ONE_TERMS.you}. After that, RAAYDR is £{PRICING.standard}. RAAYDR+ is
-            included for every Day One.
+            The first {PRICING.dayOneCap} listeners are Day Ones: {DAY_ONE_TERMS.you}. After that, RAAYDR is £{PRICING.standard}.
           </p>
           <p className="hw-p">
-            Creators have their own Day One. The first {FOUNDING_COHORTS.artists} artists, the first {FOUNDING_COHORTS.producersAndSongwriters}{" "}
-            producers and songwriters and the first {FOUNDING_COHORTS.tastemakers} tastemakers each get a numbered tape and RAAYDR+ free
-            forever.
+            Creators have their own Day One. The first {FOUNDING_COHORTS.artists} artists and the first{" "}
+            {FOUNDING_COHORTS.producersAndSongwriters} producers and songwriters each get a numbered tape and RAAYDR+ free forever.
+            Tastemakers get {TASTEMAKER_DAY_ONE_PLACES} Day One places and their tape, without RAAYDR+.
           </p>
         </div>
       </section>

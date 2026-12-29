@@ -2,15 +2,15 @@
 // forms. It changes with the role the visitor picks.
 //
 // Source of truth: raaydr-economics-locked.md v1.3 §1 (Google Drive), which
-// sets the listener price ladder and the Day One creator cohorts at 100
-// artists, 100 producers/songwriters and 25 tastemakers, all receiving RAAYDR+
-// free forever. Every number below is interpolated from raaydrRates so the
-// copy cannot drift from the rates the rest of the site reads.
+// sets the listener price ladder, the RAAYDR+ founding cohorts (100 artists and 100
+// producers/songwriters, free forever) and, separately, the 100 Day One tastemaker
+// places, which carry no RAAYDR+. Every number below is interpolated from raaydrRates
+// so the copy cannot drift from the rates the rest of the site reads.
 //
 // Copy rules: plain, UK spelling, no em dashes or en dashes, one short line.
 
 import { DAY_ONE_TERMS } from "./dayOneTerms";
-import { FOUNDING_COHORTS, PRICING } from "./raaydrRates";
+import { FOUNDING_COHORTS, PRICING, TASTEMAKER_DAY_ONE_PLACES } from "./raaydrRates";
 import type { WaitlistRoleLabel } from "./waitlistRoles";
 
 /**
@@ -26,7 +26,7 @@ export const ROLE_OFFER: Record<WaitlistRoleLabel, string> = {
   Listener: DEFAULT_OFFER,
   Artist: `The first ${FOUNDING_COHORTS.artists} artists get RAAYDR+ free forever.`,
   "Songwriter or Producer": `The first ${FOUNDING_COHORTS.producersAndSongwriters} producers and songwriters get RAAYDR+ free forever.`,
-  Tastemaker: `The first ${FOUNDING_COHORTS.tastemakers} tastemakers get RAAYDR+ free forever.`,
+  Tastemaker: `There are ${TASTEMAKER_DAY_ONE_PLACES} Day One tastemaker places.`,
 };
 
 /** The offer line for the currently selected role, or the default if none. */

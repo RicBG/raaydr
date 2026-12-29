@@ -1,6 +1,6 @@
 # Terms of service
 
-*Version 1.3. Last updated 26 December 2026.*
+*Version 1.3. Last updated 29 December 2026.*
 
 ## 1. Who we are and how these terms work
 
@@ -142,7 +142,7 @@ You keep ownership of your clip. You let RAAYDR show it on RAAYDR and share it o
 
 RAAYDR+ is an optional plan for creators at £3.99 a month. It gives you deeper analytics and tools. It never gives you music features, and you never need it to upload or get paid.
 
-- The first 100 artists, 100 producers and songwriters, and 25 tastemakers get RAAYDR+ free forever.
+- The first 100 artists and the first 100 producers and songwriters get RAAYDR+ free forever. If you signed up as a tastemaker while we offered it to tastemakers, we'll honour that.
 - It renews monthly until you cancel, and you can cancel any time online. Section 3's rules on billing, cancelling and your 14 days apply to RAAYDR+ too.
 
 ## 11. Our promises to creators
