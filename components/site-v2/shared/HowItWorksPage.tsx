@@ -10,7 +10,7 @@ import {
   PAYOUT,
   PRICING,
   REFERRAL_REWARD,
-  TASTEMAKER_DAY_ONE_PLACES,
+  TAPE_LIMITS,
 } from "@/lib/raaydrRates";
 import { DAY_ONE_TERMS } from "@/lib/dayOneTerms";
 import { withoutRival } from "@/lib/faqData";
@@ -199,9 +199,10 @@ export default function HowItWorksPage() {
             The first {PRICING.dayOneCap} listeners are Day Ones: {DAY_ONE_TERMS.you}. After that, RAAYDR is £{PRICING.standard}.
           </p>
           <p className="hw-p">
-            Creators have their own Day One. The first {FOUNDING_COHORTS.artists} artists and the first{" "}
-            {FOUNDING_COHORTS.producersAndSongwriters} producers and songwriters each get a numbered tape and RAAYDR+ free forever.
-            Tastemakers get {TASTEMAKER_DAY_ONE_PLACES} Day One places and their tape, without RAAYDR+.
+            Creators have their own Day One. The first {TAPE_LIMITS.artists.toLocaleString("en-GB")} artists, the first{" "}
+            {TAPE_LIMITS.producersAndSongwriters} producers and songwriters and the first {TAPE_LIMITS.tastemakers} tastemakers each
+            get a numbered tape. The first {FOUNDING_COHORTS.artists} artists and the first {FOUNDING_COHORTS.producersAndSongwriters}{" "}
+            producers and songwriters also get RAAYDR+ free, forever.
           </p>
         </div>
       </section>

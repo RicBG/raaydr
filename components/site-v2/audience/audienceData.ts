@@ -14,7 +14,7 @@ import {
   gbp,
   referralMonthly,
 } from "@/lib/siteAudienceFigures";
-import { REFERRAL_REWARD, SPLIT } from "@/lib/raaydrRates";
+import { FOUNDING_COHORTS, REFERRAL_REWARD, SPLIT, TAPE_LIMITS } from "@/lib/raaydrRates";
 
 /*
  * THE FIVE AUDIENCE PAGES, AS DATA. Ported from prototype v0.21 (`site-prototype/main.js`, the `VW`
@@ -69,8 +69,9 @@ export type Audience = {
   description: string;
 };
 
-const DAY_ONE_AUDIENCE_NOTE =
-  "The first 100 producers and songwriters get their own numbered tape and RAAYDR+ free forever.";
+/** Row 9717: the tape limit and the RAAYDR+ cohort are two different numbers, both read from the rates file. */
+const tapeCount = (n: number) => n.toLocaleString("en-GB");
+const DAY_ONE_AUDIENCE_NOTE = `The first ${TAPE_LIMITS.producersAndSongwriters} producers and songwriters get a numbered Day One tape. The first ${FOUNDING_COHORTS.producersAndSongwriters} also get RAAYDR+ free, forever.`;
 
 export const AUDIENCES: Record<AudienceKey, Audience> = {
   listeners: {
@@ -162,7 +163,7 @@ export const AUDIENCES: Record<AudienceKey, Audience> = {
     },
     join: {
       heading: "You’re in good company.",
-      body: "The first 100 artists get a numbered Day One tape and RAAYDR+ free forever. Create your account and upload your music.",
+      body: `The first ${tapeCount(TAPE_LIMITS.artists)} artists get a numbered Day One tape. The first ${FOUNDING_COHORTS.artists} also get RAAYDR+ free, forever. Create your account and upload your music.`,
       button: "Sign up now",
     },
     joinAction: { kind: "waitlist", role: "Artist", source: "site-v2-artists" },
