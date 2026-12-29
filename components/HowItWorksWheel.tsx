@@ -15,6 +15,7 @@
 
 import { useEffect, useRef, useState, useCallback, CSSProperties, Fragment } from 'react';
 import Image from 'next/image';
+import { glideProgress } from "@/lib/glide";
 
 export interface HowItWorksStep {
   eyebrow?: string;
@@ -315,7 +316,7 @@ export default function HowItWorksWheel({
       const t0 = performance.now();
       const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
       const step = (now: number) => {
-        const p = Math.min(1, (now - t0) / dur);
+        const p = glideProgress(now, t0, dur);
         window.scrollTo(0, start + dist * ease(p));
         if (p < 1) requestAnimationFrame(step);
       };

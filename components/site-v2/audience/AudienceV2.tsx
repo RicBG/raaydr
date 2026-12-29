@@ -23,6 +23,7 @@ import { CataloguePlus, CutCard, OwedNotice } from "./ProducerExtras";
 import { gbp } from "@/lib/siteAudienceFigures";
 import "../site-v2.css";
 import "./audience.css";
+import { glideProgress } from "@/lib/glide";
 
 /*
  * ONE COMPONENT DRAWS ALL FIVE AUDIENCE PAGES (site v2, prototype v0.21, board row 8820).
@@ -318,7 +319,7 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
       countTimer = window.setTimeout(() => {
         const t0 = performance.now();
         const step = (t: number) => {
-          const k = Math.min(1, (t - t0) / 2400);
+          const k = glideProgress(t, t0, 2400);
           const e = 1 - Math.pow(1 - k, 3);
           num.textContent = gbp(Math.round(to * e));
           const on = Math.round(dots.length * e);
@@ -344,7 +345,7 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
             const to = Number(m[2].replace(/,/g, ""));
             const t0 = performance.now() + k * 180;
             const step = (t: number) => {
-              const qq = Math.max(0, Math.min(1, (t - t0) / 1400));
+              const qq = glideProgress(t, t0, 1400);
               const e = 1 - Math.pow(1 - qq, 3);
               b.textContent = `${m[1]}${Math.round(to * e).toLocaleString("en-GB")}${m[3]}`;
               if (qq < 1) requestAnimationFrame(step);
