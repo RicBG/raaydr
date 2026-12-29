@@ -1,0 +1,5 @@
+CLIENT_LOG {"kind":"died","path":"/","message":"previous load ended without pagehide","pages":0,"up":0,"canvases":2,"prev":{"path":"/producers","pages":7,"up":33,"at":1798539794901,"hidden":false},"ua":"Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) Appl
+CLIENT_LOG {"kind":"error","path":"/","message":"Uncaught Error: beacon test error","pages":0,"up":1,"canvases":2,"ua":"Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) Ap
+CLIENT_LOG {"kind":"rejection","path":"/","message":"Error: beacon test rejection","pages":0,"up":1,"canvases":2,"ua":"Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X)
+CLIENT_LOG {"kind":"pagehide","path":"/","message":"left","pages":0,"up":1,"canvases":2,}
+CLIENT_LOG {"kind":"pagehide","path":"/about","message":"left","pages":0,"up":1,"canvases":0,}

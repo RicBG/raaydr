@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { reportBoundaryError } from "@/lib/clientBeacon";
 
 /*
  * THE SCREEN A VISITOR SEES IF A PAGE FAILS (row 9682). There was no error boundary anywhere on the site, so a page that threw while
@@ -30,6 +31,7 @@ function alreadyRetried(path: string): boolean {
 export default function ErrorScreen({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
     console.error(error);
+    reportBoundaryError(error); /* row 9736: the trace Riz reads in the Vercel logs */
     if (!alreadyRetried(location.pathname)) reset();
   }, [error, reset]);
 
