@@ -1,6 +1,7 @@
 // Row 9736: proves the client beacon end to end on a production build. Run: node beacon-check.js http://localhost:3111
 // The reports are the CLIENT_LOG lines in the server's log. Expect, in order: a `died` (a note from a tab that never said pagehide was
 // seeded before the first load), an `error`, a `rejection`, a `pagehide` for each page left, and NO second `died` after a normal page change.
+/* eslint-disable-next-line @typescript-eslint/no-require-imports -- a plain node script, run by hand */
 const { chromium, devices } = require("playwright");
 (async () => {
   const base = process.argv[2] || "http://localhost:3111";
