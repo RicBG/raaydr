@@ -60,7 +60,7 @@ Software rendered WebKit on Linux, iPhone 13 profile, against a local `next star
 | `/for-listeners` | 172, 172, 0 | 164, 164, 0 |
 | `/artists` | 172, 172, 0 | 168, 168, 0 |
 
-30 laps, five pages, 150 page changes: by link click (`webkit-cycle.js`, the row 9736 run), **0 crashes, 0 failed hops, 0 view transitions started**, resident memory 1,242MB on lap one to 2,037MB on lap 30 (peak 2,188MB), the same shape as row 9817's run (1,330 to 2,055). The 448 console errors are the same ones as before (WebGL context recycling and the two `_vercel` scripts that do not exist off Vercel). By menu (`webkit-menu-cycle.js`, new): see the board report for the figures.
+30 laps, five pages, 150 page changes: by link click (`webkit-cycle.js`, the row 9736 run), **0 crashes, 0 failed hops, 0 view transitions started**, resident memory 1,242MB on lap one to 2,037MB on lap 30 (peak 2,188MB), the same shape as row 9817's run (1,330 to 2,055). The 448 console errors are the same ones as before (WebGL context recycling and the two `_vercel` scripts that do not exist off Vercel). By menu (`webkit-menu-cycle.js`, new, open the menu and tap the link on every hop): **150 page changes, 0 crashes, 0 stuck hops, the menu closed after every one, no clip-path left on it after any**, resident memory 1,158MB on lap one to 1,380MB on lap 30 (peak 1,398MB), 4 console errors in all (the 404 and the two `_vercel` scripts).
 
 ## What is not done
 
