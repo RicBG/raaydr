@@ -28,13 +28,13 @@ const CTA: Record<
   artist: {
     headline: "See what your real fans are worth.",
     body: "On RAAYDR your income comes from fan count and attention, not a per-stream rate. Run your own numbers in seconds.",
-    href: "/artists#calculator",
+    href: "/artists#money",
     label: "Open the artist calculator",
   },
   producer: {
     headline: "Model your split before you agree it.",
     body: "An agreed percentage on a song applies automatically to the artist's earnings. See your number before you sign anything.",
-    href: "/producers-songwriters#calculator",
+    href: "/producers#ex",
     label: "Open the split calculator",
   },
 };

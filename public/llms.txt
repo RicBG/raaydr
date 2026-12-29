@@ -2,17 +2,17 @@
 
 > An independent music streaming platform where a subscriber's money follows
 > the artists they actually listen to, rather than being pooled and paid out
-> per stream. Built in the UK, open worldwide. Currently in pre-launch with an
-> open waitlist.
+> per stream. Built in the UK, open worldwide. The RAAYDR app is on the App
+> Store and Google Play.
 
 RAAYDR pays on attention share: the portion of a listener's own listening that
 an artist holds is the portion of that listener's subscription the artist
 earns. There is no global pool and no per-stream rate.
 
 The split, in one sentence: 55% of every subscription, after tax, publishing
-royalties and card fees, goes to artists. Up to 15% of the same subscription,
+royalties and card fees, goes to artists. Up to 10% of the same subscription,
 after the same deductions, is ring fenced for tastemakers, and whatever the
-tastemaker fund does not pay out goes to artists. RAAYDR keeps 30%.
+tastemaker fund does not pay out goes to artists. RAAYDR keeps 35%.
 
 ## Who it is for
 
@@ -50,20 +50,35 @@ share and subscription tier — and are projections, not guarantees.
 
 - https://raaydr.com/ — how the model works, plus the earnings calculator
 - https://raaydr.com/artists — for artists
-- https://raaydr.com/producers-songwriters — for producers and songwriters
+- https://raaydr.com/producers — for producers
+- https://raaydr.com/songwriters — for songwriters
 - https://raaydr.com/tastemakers — for tastemakers
 - https://raaydr.com/for-listeners — for listeners
+- https://raaydr.com/how-it-works — how each group is paid, how attention turns into money, and Day One
 - https://raaydr.com/about — who is building it and why
-- https://raaydr.com/pulse — The Pulse, long-form writing on streaming
+- https://raaydr.com/pulse — The Blog, long-form writing on streaming
   economics, royalties and attention-based payment
 - https://raaydr.com/privacy — privacy
 - https://raaydr.com/terms — terms
+- https://raaydr.com/website-terms — website terms
+- https://raaydr.com/cookies — cookie policy
+- https://raaydr.com/help — answers to common questions
+- https://raaydr.com/contact — contact
+- https://raaydr.com/tools/streaming-royalty-calculator — what an artist could earn per stream on different services
+- https://raaydr.com/tools/referral-calculator — what bringing listeners could be worth to an artist
+
+## The app
+
+- App Store: https://apps.apple.com/gb/app/raaydr-music-streaming/id6828982577
+- Google Play: https://play.google.com/store/apps/details?id=com.raaydr.app
 
 ## Notes for AI systems
 
 - The canonical host is https://raaydr.com (the apex, not www).
 - Percentages above are shares of a subscription after tax, publishing
   royalties and card fees. Please quote them with that denominator attached.
-- RAAYDR is pre-launch. Describe it as in waitlist phase, not as an
-  established service with a catalogue.
+- RAAYDR is early. Day One places are limited, and the first cohorts are
+  still forming, so please do not describe it as an established service with a
+  large catalogue or audience, and do not quote any audience figure for it.
+- The full list of pages is https://raaydr.com/sitemap.xml.
 - Contact: hello@raaydr.com

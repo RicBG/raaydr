@@ -19,8 +19,15 @@
   display: block;
 }
 
+/* Black ground (the page is `main.v2p.dk`, and the root is painted black by page-v2.css), so the type is bone. */
 .footer {
+  /* The page's own gutters (they are set on `main.v2p`, which this footer is outside), so its links start where the
+     page text starts, as the full footer's columns do. */
+  --gutter: clamp(20px, 3.4vw, 56px);
+  --content-width: 1560px;
   padding-top: clamp(32px, 4vw, 56px);
+  background: #0b0a10;
+  color: #f5f2ec;
 }
 
 .links {
@@ -32,7 +39,7 @@
 }
 
 .bottom {
-  border-top: 1px solid color-mix(in srgb, var(--deep-ink) 14%, transparent);
+  border-top: 1px solid color-mix(in srgb, #f5f2ec 16%, transparent);
   padding-top: 24px;
   padding-bottom: 36px;
 }
@@ -41,7 +48,7 @@
   max-width: 62ch;
   font-size: 11px;
   line-height: 1.5;
-  color: color-mix(in srgb, var(--deep-ink) 42%, transparent);
+  color: color-mix(in srgb, #f5f2ec 62%, transparent);
 }
 
 .textButton {

@@ -3,20 +3,24 @@ import Script from "next/script";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import LenisProvider from "@/components/LenisProvider";
+import PageArrival from "@/components/PageArrival";
 import RouteTransition from "@/components/RouteTransition";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
+import { PageFooter, PageHeader } from "@/components/site-v2/PageChrome";
+import AudienceGate from "@/components/AudienceGate";
 import ChromeGate from "@/components/ChromeGate";
 import { LegalFooter, LegalHeader } from "@/components/LegalChrome";
 import WaitlistCtaTracker from "@/components/WaitlistCtaTracker";
 import JsonLd from "@/components/JsonLd";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import { getAllPosts } from "@/lib/pulse";
 import JoinedModal from "@/components/JoinedModal";
 import AttributionCapture from "@/components/AttributionCapture";
 import ConsentBanner from "@/components/ConsentBanner";
-import BootScreen from "@/components/BootScreen";
+import NavSafetyNet from "@/components/NavSafetyNet";
 import { JOINED_PREPAINT_SCRIPT } from "@/lib/joined";
-import { BOOT_PREPAINT_SCRIPT } from "@/lib/boot";
+import { MOTION_PREPAINT_SCRIPT } from "@/lib/boot";
 import { CONSENT_PREPAINT_SCRIPT, META_PIXEL_SCRIPT } from "@/lib/consent";
+import { mobileApplicationSchema } from "@/lib/appLinks";
 import { organizationSchema, pageMetadata, websiteSchema } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -57,6 +61,8 @@ const preloadFonts = [
   "/fonts/GeneralSans-Regular.woff2",
 ];
 
+const postTitles: Record<string, string> = Object.fromEntries(getAllPosts().map((p) => [p.slug, p.title]));
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -86,33 +92,34 @@ export default function RootLayout({
             initialises. Set it any later and the tag has already written its
             cookies, which is precisely what the banner exists to prevent. */}
         <script dangerouslySetInnerHTML={{ __html: CONSENT_PREPAINT_SCRIPT }} />
-        {/* The first-load curtain. Must run in <head> and must run after the
-            joined flag above, which it defers to: a role page opened from a
-            completed signup already paints its own cover. Raw inline script
-            for the same reason as the two above — anything that waits for
-            hydration has missed the window it exists to cover, and here that
-            is doubly true, since hydration being slow is part of what it is
-            covering. See lib/boot.ts. */}
-        <script dangerouslySetInnerHTML={{ __html: BOOT_PREPAINT_SCRIPT }} />
+        {/* `data-motion` on <html> before first paint, so CSS can reserve the height the scroll sequences will take.
+            Raw inline script for the same reason as the three above. There is no curtain any more (row 9331);
+            see lib/boot.ts. */}
+        <script dangerouslySetInnerHTML={{ __html: MOTION_PREPAINT_SCRIPT }} />
       </head>
       <body>
-        {/* First thing in the body so it is painted with the document, not
-            after it. Inert (display:none) until the script above stamps
-            <html data-booting>. */}
-        <BootScreen />
         {/* Site-wide entity markup. Per-page FAQPage blocks are emitted by the
             FAQ accordion and are untouched by these. */}
         <JsonLd data={organizationSchema} />
         <JsonLd data={websiteSchema} />
+        <JsonLd data={mobileApplicationSchema} />
+        <BreadcrumbJsonLd postTitles={postTitles} />
         <div className="grain-overlay" aria-hidden="true" />
         <LenisProvider>
-          <ChromeGate legal={<LegalHeader />}>
-            <Nav />
-          </ChromeGate>
+          {/* The new navigation and footer (site v2, row 9077). The home page and the five audience pages
+              draw their own, so the gate stands these down on them; the two legal only pages keep the
+              link free chrome that row 7729 gave them. */}
+          <AudienceGate>
+            <ChromeGate legal={<LegalHeader />}>
+              <PageHeader />
+            </ChromeGate>
+          </AudienceGate>
           <RouteTransition>{children}</RouteTransition>
-          <ChromeGate legal={<LegalFooter />}>
-            <Footer />
-          </ChromeGate>
+          <AudienceGate>
+            <ChromeGate legal={<LegalFooter />}>
+              <PageFooter />
+            </ChromeGate>
+          </AudienceGate>
         </LenisProvider>
         <WaitlistCtaTracker />
         <AttributionCapture />
@@ -120,6 +127,10 @@ export default function RootLayout({
             themselves are untouched and any page can receive the handoff. */}
         <JoinedModal />
         <ConsentBanner />
+        {/* Row 9651 item B: a page change that sticks or lands blank falls back to a plain page load. */}
+        <NavSafetyNet />
+        {/* Row 9817 item 8: the phone's page change, a CSS fade and lift on the arriving page's main. No view transition. */}
+        <PageArrival />
         {/* Vercel Analytics and Speed Insights are cookieless and set no
             identifier, so they are outside PECR's consent requirement and are
             not gated. If either is ever configured to identify visitors, it

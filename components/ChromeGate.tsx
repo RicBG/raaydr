@@ -2,7 +2,8 @@
 
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { isLegalOnlyPath } from "@/lib/legalChrome";
+import { useAppMarker } from "@/components/AppMarker";
+import { LEGAL_FULL_CHROME_ON_WEB, isLegalOnlyPath, showsLegalOnlyChrome } from "@/lib/legalChrome";
 
 /**
  * Shows `children` (the full site header or footer) everywhere except the
@@ -10,6 +11,10 @@ import { isLegalOnlyPath } from "@/lib/legalChrome";
  * rendered nodes, so the choice is made from the pathname during the server
  * render too and the full navigation is never in the HTML of those pages.
  * Row 7729.
+ *
+ * Row 9636: with `LEGAL_FULL_CHROME_ON_WEB` on, the legal only chrome shows only when the address carries `?app=1`. The
+ * HTML is rendered as legal only (marker unknown, the safe side) and the browser swaps to the full site chrome when
+ * there is no marker. With the switch off nothing below the first two lines runs: it is row 7729 as it was.
  */
 export default function ChromeGate({
   legal,
@@ -18,5 +23,13 @@ export default function ChromeGate({
   legal: ReactNode;
   children: ReactNode;
 }) {
-  return isLegalOnlyPath(usePathname()) ? legal : children;
+  const pathname = usePathname();
+  if (!isLegalOnlyPath(pathname)) return children;
+  if (!LEGAL_FULL_CHROME_ON_WEB) return legal;
+  return <MarkerGate pathname={pathname} legal={legal}>{children}</MarkerGate>;
+}
+
+function MarkerGate({ pathname, legal, children }: { pathname: string | null; legal: ReactNode; children: ReactNode }) {
+  const marked = useAppMarker(true);
+  return showsLegalOnlyChrome(pathname, marked, true) ? legal : children;
 }

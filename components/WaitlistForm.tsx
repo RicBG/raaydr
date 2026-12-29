@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { ctaCopy } from "@/lib/siteConfig";
-import { applicationUrlFor, applyNoteFor } from "@/lib/applyInstead";
+import { applicationUrlFor, applyNoteFor, doorLabelFor, signUpUrlFor } from "@/lib/applyInstead";
+import { useVisitorApplyHref } from "@/components/ApplyLink";
+import { visitorApplyUrl } from "@/lib/visitorApplyUrl";
 import { ROLE_LABEL_TO_SLUG, WAITLIST_ROLE_LABELS } from "@/lib/waitlistRoles";
+import { WHO_PANELS } from "@/components/site-v2/whoPanels";
 import {
   ARTIST_NAME_MAX_LENGTH,
   WAITLIST_GENRES,
@@ -33,6 +36,20 @@ import { withScheme } from "@/lib/musicLink";
 export const ROLES = WAITLIST_ROLE_LABELS;
 
 type Role = (typeof ROLES)[number];
+
+/*
+ * EACH ROLE PILL WEARS ITS AUDIENCE'S COLOUR (row 9558 item 3). The four colours are the Who it's for panels', read
+ * from `WHO_PANELS` so a pill cannot drift from the audience it names. Producers and songwriters share a panel and a colour.
+ */
+const ROLE_PANEL: Record<Role, string> = {
+  Listener: "listeners",
+  Artist: "artists",
+  "Songwriter or Producer": "producers",
+  Tastemaker: "tastemakers",
+};
+function roleColour(r: Role): string {
+  return WHO_PANELS.find((p) => p.id === ROLE_PANEL[r])?.c ?? "currentColor";
+}
 type Status = "idle" | "submitting" | "success" | "error";
 
 type WaitlistFormProps = {
@@ -122,7 +139,9 @@ export default function WaitlistForm({
    * replaced by one link to the platform application, and `onSubmit` sends them there too, so Enter on the keyboard cannot write a row.
    * The words are a proposal for Riz.
    */
-  const applyElsewhere = role !== null ? applicationUrlFor(ROLE_LABEL_TO_SLUG[role]) : null;
+  const applyBase = role !== null ? (applicationUrlFor(ROLE_LABEL_TO_SLUG[role]) ?? signUpUrlFor(ROLE_LABEL_TO_SLUG[role])) : null;
+  /* the visitor's own UTMs ride on the apply link when they arrived with any (row 9190) */
+  const applyElsewhere = useVisitorApplyHref(applyBase);
 
   /*
    * APPLYING, NOT JOINING A WAITLIST.
@@ -141,7 +160,8 @@ export default function WaitlistForm({
    * nothing else, so it asks the old questions rather than asking five and
    * dropping the answers on the floor.
    */
-  const applying = isArtist && applicationsConfigured();
+  /* ROW 9817 item 7: an artist now signs straight in (`signUpUrlFor`), so the form sends them to the platform and files no application. `applying` stays false whenever a role has somewhere else to go, which is every artist. */
+  const applying = isArtist && applicationsConfigured() && !applyBase;
 
   /*
    * The line under the confirmation title, in the beat before the page is
@@ -199,9 +219,9 @@ export default function WaitlistForm({
     const slug = ROLE_LABEL_TO_SLUG[role];
 
     /* BEFORE ANYTHING IS POSTED OR VALIDATED: a tastemaker or a producer applies, they do not join a list (board rows 6063, 8086). */
-    const applyAt = applicationUrlFor(slug);
+    const applyAt = applicationUrlFor(slug) ?? signUpUrlFor(slug);
     if (applyAt) {
-      window.location.assign(applyAt);
+      window.location.assign(visitorApplyUrl(applyAt));
       return;
     }
 
@@ -519,6 +539,7 @@ export default function WaitlistForm({
             <label
               key={r}
               className={`${styles.segment} ${role === r ? styles.segmentOn : ""}`}
+              style={{ "--aud": roleColour(r) } as CSSProperties}
             >
               <input
                 type="radio"
@@ -566,7 +587,7 @@ export default function WaitlistForm({
         <div className={styles.note}>
           <p>{role ? applyNoteFor(ROLE_LABEL_TO_SLUG[role]) : null}</p>
           <a href={applyElsewhere} className={`btn ${styles.submit}`}>
-            Apply to join
+            {role ? doorLabelFor(ROLE_LABEL_TO_SLUG[role]) : "Apply to join"}
           </a>
         </div>
       )}
@@ -704,7 +725,7 @@ export default function WaitlistForm({
               maxLength={500}
               inputMode="url"
               autoComplete="off"
-              placeholder="Spotify, SoundCloud, YouTube, anywhere we can hear you"
+              placeholder="SoundCloud, YouTube, Bandcamp, anywhere we can hear you"
               value={musicLink}
               onChange={(e) => setMusicLink(e.target.value)}
               className={styles.email}

@@ -11,6 +11,7 @@
 
 .cta .eyebrow,
 .cta :global(.eyebrow) {
+  margin-bottom: var(--rh-eyebrow);
   color: color-mix(in srgb, var(--deep-ink) 55%, transparent);
 }
 

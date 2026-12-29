@@ -9,6 +9,7 @@
 import { Mesh, Program, Renderer, Triangle, Vec3 } from "ogl";
 import { useEffect, useRef } from "react";
 import { createRenderGate } from "@/lib/renderGate";
+import { releaseGL } from "@/lib/webgl";
 
 interface MetaballFieldProps {
   backgroundColor?: string;
@@ -176,7 +177,7 @@ export default function MetaballField({
       stopRaf();
       window.removeEventListener("resize", resize);
       container.removeChild(gl.canvas);
-      gl.getExtension("WEBGL_lose_context")?.loseContext();
+      releaseGL(gl);
     };
   }, [backgroundColor, frag]);
 

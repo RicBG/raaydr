@@ -58,3 +58,11 @@
   font-weight: 700;
   color: var(--ink);
 }
+
+/* Black words on the light gradient, as on the live About page. */
+.blackInk,
+.blackInk .heading,
+.blackInk .body,
+.blackInk .boldNote {
+  color: #15151a;
+}

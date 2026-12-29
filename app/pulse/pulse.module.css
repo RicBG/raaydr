@@ -1,13 +1,14 @@
-/* /pulse index. Clears the fixed Nav (matching other subpages' 76px), then a
-   header and a one/two-column card grid on --canvas. No hero WebGL. */
+/* /pulse index, in the new look (site v2, row 9077). The content, the order and the cards are unchanged; what
+   changed is the type (the home page's Clash, tight and large), the gutters, and the grid, which now fills the
+   page: `auto-fill` with a floor, so a phone gets one column, a tablet two and a 1440 laptop three, with no
+   breakpoint naming any of them. The newest post still spans the row. The page sits on the bone ground. */
 
 .page {
-  padding-top: 76px;
   min-height: 100svh;
 }
 
 .header {
-  padding: clamp(48px, 8vw, 96px) var(--gutter) clamp(28px, 4vw, 44px);
+  padding: clamp(40px, 7vw, 96px) var(--gutter) clamp(28px, 4vw, 52px);
   display: grid;
   gap: 14px;
 }
@@ -17,20 +18,15 @@
 }
 
 .strap {
-  font-size: clamp(1.05rem, 1.7vw, 1.25rem);
-  max-width: 40ch;
-  color: color-mix(in srgb, var(--ink) 65%, transparent);
+  font-size: clamp(1.15rem, 1.8vw, 1.6rem);
+  line-height: 1.4;
+  max-width: 34ch;
+  color: color-mix(in srgb, var(--ink) 70%, transparent);
 }
 
 .grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: clamp(18px, 2.5vw, 28px);
-  padding-bottom: clamp(80px, 12vw, 140px);
-}
-
-@media (min-width: 768px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  gap: clamp(14px, 1.8vw, 24px);
+  padding-bottom: clamp(72px, 10vw, 140px);
 }

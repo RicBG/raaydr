@@ -15,7 +15,11 @@ import { SITE_URL } from "@/lib/site";
 import PostBody from "@/components/pulse/PostBody";
 import Faq from "@/components/pulse/Faq";
 import PulseCta from "@/components/pulse/PulseCta";
-import PostCard from "@/components/pulse/PostCard";
+import PostRail from "@/components/pulse/PostRail";
+import { tocItems } from "@/components/pulse/toc";
+import PostGrid from "@/components/site-v2/shared/PostGrid";
+import PageJoin from "@/components/site-v2/shared/PageJoin";
+import { joinRoleForPost } from "@/components/site-v2/shared/joinRole";
 import JsonLd from "@/components/JsonLd";
 import article from "@/components/pulse/Article.module.css";
 import styles from "./post.module.css";
@@ -93,6 +97,7 @@ export default async function PulsePost({
     },
     publisher: {
       "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
       name: "RAAYDR",
       logo: {
         "@type": "ImageObject",
@@ -117,14 +122,14 @@ export default async function PulsePost({
     : null;
 
   return (
-    <main className={styles.page}>
+    <main className={`v2p dk ${styles.page}`}>
       <JsonLd data={blogPosting} />
       {faqPage && <JsonLd data={faqPage} />}
 
       <article className={styles.article}>
         <header className={styles.head}>
           <Link href="/pulse" className={`eyebrow ${styles.eyebrowLink}`}>
-            The Pulse
+            Blog
           </Link>
           <h1 className={styles.title}>{post.title}</h1>
           <div className={styles.byline}>
@@ -181,24 +186,31 @@ export default async function PulsePost({
           </figure>
         )}
 
-        <div className={styles.body}>
-          <PostBody blocks={post.blocks} />
-          <Faq items={post.faq} />
-          {post.note && <p className={article.note}>{post.note}</p>}
-          <PulseCta slug={post.slug} />
+        <div className={styles.read}>
+          <div className={styles.body}>
+            <PostBody blocks={post.blocks} />
+            <Faq items={post.faq} />
+            {post.note && <p className={article.note}>{post.note}</p>}
+            <PulseCta slug={post.slug} />
+          </div>
+          <PostRail
+            slug={post.slug}
+            title={post.title}
+            url={url}
+            toc={tocItems(post.blocks)}
+            role={joinRoleForPost(post.slug)}
+          />
         </div>
       </article>
 
+      <PageJoin source={`site-v2-pulse-${post.slug}`} role={joinRoleForPost(post.slug)} />
+
       {more.length > 0 && (
-        <section className={`container ${styles.more}`} aria-labelledby="more-heading">
+        <section className="container" aria-labelledby="more-heading">
           <h2 id="more-heading" className={styles.moreHeading}>
-            More from The Pulse
+            More from the blog
           </h2>
-          <div className={styles.moreGrid}>
-            {more.map((p) => (
-              <PostCard key={p.slug} post={p} />
-            ))}
-          </div>
+          <PostGrid posts={more} />
         </section>
       )}
     </main>

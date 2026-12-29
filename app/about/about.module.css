@@ -114,3 +114,128 @@
   max-width: 62ch;
   margin: clamp(40px, 5vw, 64px) 0;
 }
+
+/* From 1100px the three paragraphs sit side by side, in the same order, so the page uses its width instead of
+   a 62ch strip with the rest empty (site v2, row 9077). On a phone and a tablet they stack as before. */
+@media (min-width: 1100px) {
+  .body {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(28px, 3.4vw, 56px);
+    max-width: none;
+  }
+}
+
+/* ---------- The head (row 9558 item 6) ----------
+   Text left, the four groups RAAYDR is for on the right, from 1024. Under 1024 the head is one column and the four tiles sit under
+   the opening paragraph as a two by two. The tiles are links to the audience pages, each in its audience colour with its figure keylined
+   in that colour, as on the home page. */
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 56px);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .head {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(40px, 6vw, 112px);
+  }
+}
+
+.people {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.2vw, 16px);
+}
+
+.people li {
+  --tk: clamp(1px, 0.104vw, 2px);
+}
+
+.people a {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  padding: clamp(14px, 1.6vw, 22px);
+  border-radius: 22px;
+  background: var(--c);
+  color: #15151a;
+  text-decoration: none;
+  transition:
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s ease;
+}
+
+/* THE RADAR FILTER (Ric's name, row 9573): the site's dot grain over the tile fill. It sits under the silhouette and the name, so the
+   type stays crisp, and it is the same texture and blend the Who it's for panels use (site-v2.css `#who .pn::after`). */
+.people a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(/site-v2/img/grain.webp);
+  background-size: 180px;
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.people a:hover {
+  transform: translateY(-4px) rotate(-0.6deg);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+}
+
+.people a:active {
+  transform: scale(0.97);
+}
+
+.people a:focus-visible {
+  outline: 3px solid #f5f2ec;
+  outline-offset: 4px;
+}
+
+.people b {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.1rem, 1.9vw, 1.7rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  max-width: 7em;
+}
+
+.people img {
+  position: absolute;
+  right: 4%;
+  bottom: 0;
+  height: 62%;
+  width: auto;
+  max-width: 92%;
+  object-fit: contain;
+  object-position: bottom right;
+  filter: drop-shadow(var(--tk) 0 0 var(--c)) drop-shadow(calc(var(--tk) * -1) 0 0 var(--c))
+    drop-shadow(0 var(--tk) 0 var(--c)) drop-shadow(0 calc(var(--tk) * -1) 0 var(--c));
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.people a:hover img {
+  transform: translateY(-3%) scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .people a,
+  .people img {
+    transition: none;
+  }
+  .people a:hover,
+  .people a:hover img {
+    transform: none;
+  }
+}

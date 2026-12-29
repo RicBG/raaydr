@@ -15,5 +15,5 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function Page() {
-  return <LegalDocument doc={readLegal("cookies")} current="/cookies" audience="artists" />;
+  return <LegalDocument doc={readLegal("cookies")} current="/cookies" />;
 }

@@ -29,7 +29,7 @@ export const APPLIED_VALUE = "1";
 export const ROLE_SLUG_TO_PAGE: Record<WaitlistRoleSlug, string> = {
   listener: "/for-listeners",
   artist: "/artists",
-  songwriter_producer: "/producers-songwriters",
+  songwriter_producer: "/producers",
   tastemaker: "/tastemakers",
 };
 

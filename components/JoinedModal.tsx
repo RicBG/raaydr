@@ -109,7 +109,7 @@ export default function JoinedModal() {
         <p className={styles.line}>
           {applied
             ? "We listen to every one, and if it\u2019s a fit you\u2019ll get an invite by email."
-            : "We\u2019ll email you before launch with your access code."}
+            : "Create your free account at app.raaydr.com/join."}
         </p>
         <p className={styles.line}>
           Follow @raaydrmusic for the build in real time.

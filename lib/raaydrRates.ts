@@ -215,6 +215,20 @@ export const ATTENTION_PRESETS = [
 export const ATTENTION_DEFAULT = 20;
 
 /**
+ * The attention levels of the NEW home page calculator (site v2, prototype v0.21, row 8818):
+ * "Now and then", "Regularly" and "On repeat". They are not ATTENTION_PRESETS above, which belong to
+ * the calculator on /artists, and they do not move ATTENTION_DEFAULT: CANONICAL's claim ("a fifth")
+ * is stated at 20 and stays there unless Riz rules otherwise (Codey, row 8812, flag 1).
+ *
+ * Money on these levels rounds DOWN to the penny with floorToPence, never with Math.round
+ * (economics doc §3). At the standard rate that makes the per fan figures 0.35, 1.06 and 2.13, never
+ * 0.36, 1.07 and 2.14.
+ */
+export const SITE_ATTENTION_NOW_AND_THEN = 10;
+export const SITE_ATTENTION_REGULARLY = 30;
+export const SITE_ATTENTION_ON_REPEAT = 60;
+
+/**
  * Spotify comparison anchors.
  *
  * `perStream` is the only observed number on this side of any comparison: it
@@ -528,6 +542,22 @@ export const FOUNDING_COHORTS = {
  * FOUNDING_COHORTS does not carry it.
  */
 export const TASTEMAKER_DAY_ONE_PLACES = 100;
+
+/**
+ * Numbered Day One TAPE limits per creator audience, ruled by Ric on 29 December 2026 at 01:02
+ * (board rows 9717 and 9715). A tape is a numbered place, and it is a different number from who
+ * gets RAAYDR+ free: 1,000 artists get a tape and the first 100 of them also get RAAYDR+, so this
+ * is its own constant, separate from FOUNDING_COHORTS (the RAAYDR+ cohort) and from
+ * TASTEMAKER_DAY_ONE_PLACES. Read off production's `tape_eligibility_cap()` on 29 December:
+ * artist 1000, producer_songwriter 200, tastemaker 60 and moving to 100 (Codey, next row).
+ * THE TASTEMAKER 100 MUST NOT GO LIVE BEFORE THAT CHANGE IS ON PRODUCTION. Never type these
+ * numbers into copy; read them from here.
+ */
+export const TAPE_LIMITS = {
+  artists: 1000,
+  producersAndSongwriters: 200,
+  tastemakers: 100,
+} as const;
 
 export const PAYOUT = {
   /**

@@ -23,6 +23,10 @@
 
 import { useRef, useEffect, useState, startTransition, CSSProperties } from 'react';
 import { createRenderGate } from '@/lib/renderGate';
+import { releaseGL } from '@/lib/webgl';
+
+/** How long the shader may take to build before the page gives up on the grain and keeps the static wash. */
+const COMPILE_BUDGET_MS = 4000;
 
 const vertex = `
 attribute vec2 position;
@@ -157,6 +161,11 @@ export interface PageSpectraNoiseProps {
   warpAmount?: number;
   speed?: number;
   resolutionScale?: number;
+  /**
+   * Hold the loop and leave the last frame on the canvas (row 9285 note D: at most one WebGL surface running at a time).
+   * The page that mounts this passes true while another canvas is on screen. Changing it never rebuilds the context.
+   */
+  paused?: boolean;
   style?: CSSProperties;
 }
 
@@ -172,9 +181,12 @@ export default function PageSpectraNoise({
   // lever that keeps motion fluid without slowing it. The wave is a soft,
   // out-of-focus ambient, so sub-native resolution is visually indistinct.
   resolutionScale = 0.75,
+  paused = false,
   style
 }: PageSpectraNoiseProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const pausedRef = useRef(paused);
+  const syncRef = useRef<() => void>(() => {});
   const [webglSupported, setWebglSupported] = useState(true);
   const colors = AUDIENCE_COLORS[audience];
 
@@ -197,137 +209,189 @@ export default function PageSpectraNoise({
       return;
     }
 
-    const createShader = (type: number, source: string) => {
+    /*
+     * ROW 9651 ITEM B (going to /artists from another audience page can hang, then show nothing). This shader is the heaviest
+     * thing on the site, and /artists is the only audience page that builds it. Compiling and linking it on the main thread is a
+     * stall measured in seconds on some GPUs and phones, and it used to start in the middle of the page change. Now:
+     * the compile is started without waiting for it (`KHR_parallel_shader_compile` where the browser has it, so the page keeps
+     * painting and responding while the GPU works), and polled; if it has not finished inside COMPILE_BUDGET_MS the canvas is
+     * given up and the static wash stays, rather than holding the page. A lost context (the browser reclaiming it after a page
+     * change) does the same instead of drawing into nothing.
+     */
+    const compileShader = (type: number, source: string) => {
       const shader = gl!.createShader(type);
       if (!shader) return null;
       gl!.shaderSource(shader, source);
       gl!.compileShader(shader);
-      if (!gl!.getShaderParameter(shader, gl!.COMPILE_STATUS)) {
-        console.error('Shader compile error:', gl!.getShaderInfoLog(shader));
-        gl!.deleteShader(shader);
-        return null;
-      }
       return shader;
     };
 
-    const vertexShader = createShader(gl.VERTEX_SHADER, vertex);
-    const fragmentShader = createShader(gl.FRAGMENT_SHADER, fragment);
-    if (!vertexShader || !fragmentShader) {
-      startTransition(() => setWebglSupported(false));
-      return;
-    }
-
+    const vertexShader = compileShader(gl.VERTEX_SHADER, vertex);
+    const fragmentShader = compileShader(gl.FRAGMENT_SHADER, fragment);
     const program = gl.createProgram();
-    if (!program) {
+    if (!vertexShader || !fragmentShader || !program) {
       startTransition(() => setWebglSupported(false));
       return;
     }
     gl.attachShader(program, vertexShader);
     gl.attachShader(program, fragmentShader);
     gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-      console.error('Program link error:', gl.getProgramInfoLog(program));
-      startTransition(() => setWebglSupported(false));
-      return;
-    }
-    gl.useProgram(program);
 
-    const positions = new Float32Array([-1, -1, 3, -1, -1, 3]);
-    const buffer = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, positions, gl.STATIC_DRAW);
-    const positionLocation = gl.getAttribLocation(program, 'position');
-    gl.enableVertexAttribArray(positionLocation);
-    gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+    const parallel = gl.getExtension('KHR_parallel_shader_compile');
+    let cancelled = false;
+    let pollTimer = 0;
+    let stopRun: (() => void) | null = null;
+    const giveUp = () => startTransition(() => setWebglSupported(false));
+    const onLost = (e: Event) => {
+      e.preventDefault();
+      giveUp();
+    };
+    canvas.addEventListener('webglcontextlost', onLost);
 
-    const uniforms = {
-      uTime: gl.getUniformLocation(program, 'uTime'),
-      uResolution: gl.getUniformLocation(program, 'uResolution'),
-      uHueShift: gl.getUniformLocation(program, 'uHueShift'),
-      uNoise: gl.getUniformLocation(program, 'uNoise'),
-      uScan: gl.getUniformLocation(program, 'uScan'),
-      uScanFreq: gl.getUniformLocation(program, 'uScanFreq'),
-      uWarp: gl.getUniformLocation(program, 'uWarp'),
-      uUseCustomColors: gl.getUniformLocation(program, 'uUseCustomColors'),
-      uPrimaryColor: gl.getUniformLocation(program, 'uPrimaryColor'),
-      uSecondaryColor: gl.getUniformLocation(program, 'uSecondaryColor'),
-      uAccentColor: gl.getUniformLocation(program, 'uAccentColor'),
-      uColorIntensity: gl.getUniformLocation(program, 'uColorIntensity')
+    const run = (): (() => void) => {
+      gl!.useProgram(program);
+
+      const positions = new Float32Array([-1, -1, 3, -1, -1, 3]);
+      const buffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.bufferData(gl.ARRAY_BUFFER, positions, gl.STATIC_DRAW);
+      const positionLocation = gl.getAttribLocation(program, 'position');
+      gl.enableVertexAttribArray(positionLocation);
+      gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+      const uniforms = {
+        uTime: gl.getUniformLocation(program, 'uTime'),
+        uResolution: gl.getUniformLocation(program, 'uResolution'),
+        uHueShift: gl.getUniformLocation(program, 'uHueShift'),
+        uNoise: gl.getUniformLocation(program, 'uNoise'),
+        uScan: gl.getUniformLocation(program, 'uScan'),
+        uScanFreq: gl.getUniformLocation(program, 'uScanFreq'),
+        uWarp: gl.getUniformLocation(program, 'uWarp'),
+        uUseCustomColors: gl.getUniformLocation(program, 'uUseCustomColors'),
+        uPrimaryColor: gl.getUniformLocation(program, 'uPrimaryColor'),
+        uSecondaryColor: gl.getUniformLocation(program, 'uSecondaryColor'),
+        uAccentColor: gl.getUniformLocation(program, 'uAccentColor'),
+        uColorIntensity: gl.getUniformLocation(program, 'uColorIntensity')
+      };
+
+      const resize = () => {
+        const w = parent.clientWidth;
+        const h = parent.clientHeight;
+        // The fragment shader is a heavy CPPN (eight mat4 multiplies + sigmoids
+        // per pixel), so fragment count dominates its cost. This is a soft,
+        // out-of-focus ambient wave — rendering it below CSS resolution is
+        // visually indistinguishable but cuts the per-frame GPU work several
+        // fold. Reduced harder on small screens, where GPUs are weaker.
+        const mobileFactor = w <= 640 ? 0.8 : 1;
+        const eff = resolutionScale * mobileFactor;
+        canvas.width = Math.max(1, Math.round(w * eff));
+        canvas.height = Math.max(1, Math.round(h * eff));
+        canvas.style.width = w + 'px';
+        canvas.style.height = h + 'px';
+        gl!.viewport(0, 0, canvas.width, canvas.height);
+        // Feed the shader the backing-store size, not CSS pixels: gl_FragCoord is
+        // in device pixels, so with resolutionScale < 1 (and the mobile factor)
+        // passing CSS px made uv span only [-1, 2*eff-1] instead of [-1, 1],
+        // cropping and squashing the pattern on mobile. Using the real drawing
+        // buffer size keeps uv correct at any scale.
+        gl!.uniform2f(uniforms.uResolution, canvas.width, canvas.height);
+      };
+      const handleResize = () => resize();
+      window.addEventListener('resize', handleResize);
+      resize();
+
+      const startTime = performance.now();
+      let animationFrame = 0;
+      const render = () => {
+        const currentTime = (performance.now() - startTime) / 1000;
+        gl!.uniform1f(uniforms.uTime, currentTime * speed);
+        gl!.uniform1f(uniforms.uHueShift, 0);
+        gl!.uniform1f(uniforms.uNoise, noiseIntensity);
+        gl!.uniform1f(uniforms.uScan, scanlineIntensity);
+        gl!.uniform1f(uniforms.uScanFreq, scanlineFrequency);
+        gl!.uniform1f(uniforms.uWarp, warpAmount);
+        gl!.uniform1i(uniforms.uUseCustomColors, 1);
+        gl!.uniform3f(uniforms.uPrimaryColor, colors.primary[0], colors.primary[1], colors.primary[2]);
+        gl!.uniform3f(uniforms.uSecondaryColor, colors.secondary[0], colors.secondary[1], colors.secondary[2]);
+        gl!.uniform3f(uniforms.uAccentColor, colors.accent[0], colors.accent[1], colors.accent[2]);
+        gl!.uniform1f(uniforms.uColorIntensity, colorIntensity);
+        gl!.clearColor(0, 0, 0, 0);
+        gl!.clear(gl!.COLOR_BUFFER_BIT);
+        gl!.drawArrays(gl!.TRIANGLES, 0, 3);
+        animationFrame = requestAnimationFrame(render);
+      };
+
+      // Full-page fixed background, so the IntersectionObserver keeps it active
+      // whenever it's on screen — the real saving here is pausing when the tab
+      // is backgrounded, plus the reduced render resolution above.
+      let running = false;
+      const startRaf = () => {
+        if (running) return;
+        running = true;
+        animationFrame = requestAnimationFrame(render);
+      };
+      const stopRaf = () => {
+        if (!running) return;
+        running = false;
+        cancelAnimationFrame(animationFrame);
+      };
+      /* the gate says whether the canvas is on screen in a visible tab; `paused` says whether the page wants it held anyway */
+      let gateOn = false;
+      syncRef.current = () => (gateOn && !pausedRef.current ? startRaf() : stopRaf());
+      const releaseGate = createRenderGate(
+        canvas,
+        () => {
+          gateOn = true;
+          syncRef.current();
+        },
+        () => {
+          gateOn = false;
+          syncRef.current();
+        }
+      );
+
+      return () => {
+        releaseGate();
+        stopRaf();
+        window.removeEventListener('resize', handleResize);
+      };
     };
 
-    const resize = () => {
-      const w = parent.clientWidth;
-      const h = parent.clientHeight;
-      // The fragment shader is a heavy CPPN (eight mat4 multiplies + sigmoids
-      // per pixel), so fragment count dominates its cost. This is a soft,
-      // out-of-focus ambient wave — rendering it below CSS resolution is
-      // visually indistinguishable but cuts the per-frame GPU work several
-      // fold. Reduced harder on small screens, where GPUs are weaker.
-      const mobileFactor = w <= 640 ? 0.8 : 1;
-      const eff = resolutionScale * mobileFactor;
-      canvas.width = Math.max(1, Math.round(w * eff));
-      canvas.height = Math.max(1, Math.round(h * eff));
-      canvas.style.width = w + 'px';
-      canvas.style.height = h + 'px';
-      gl!.viewport(0, 0, canvas.width, canvas.height);
-      // Feed the shader the backing-store size, not CSS pixels: gl_FragCoord is
-      // in device pixels, so with resolutionScale < 1 (and the mobile factor)
-      // passing CSS px made uv span only [-1, 2*eff-1] instead of [-1, 1],
-      // cropping and squashing the pattern on mobile. Using the real drawing
-      // buffer size keeps uv correct at any scale.
-      gl!.uniform2f(uniforms.uResolution, canvas.width, canvas.height);
+    const compileStart = performance.now();
+    const settle = () => {
+      pollTimer = 0;
+      if (cancelled) return;
+      if (gl!.isContextLost()) return giveUp();
+      const done = parallel ? !!gl!.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR) : true;
+      if (!done) {
+        if (performance.now() - compileStart > COMPILE_BUDGET_MS) return giveUp();
+        pollTimer = window.setTimeout(settle, 50);
+        return;
+      }
+      if (!gl!.getProgramParameter(program, gl!.LINK_STATUS)) {
+        console.error('Program link error:', gl!.getProgramInfoLog(program), gl!.getShaderInfoLog(fragmentShader));
+        return giveUp();
+      }
+      stopRun = run();
     };
-    const handleResize = () => resize();
-    window.addEventListener('resize', handleResize);
-    resize();
-
-    const startTime = performance.now();
-    let animationFrame = 0;
-    const render = () => {
-      const currentTime = (performance.now() - startTime) / 1000;
-      gl!.uniform1f(uniforms.uTime, currentTime * speed);
-      gl!.uniform1f(uniforms.uHueShift, 0);
-      gl!.uniform1f(uniforms.uNoise, noiseIntensity);
-      gl!.uniform1f(uniforms.uScan, scanlineIntensity);
-      gl!.uniform1f(uniforms.uScanFreq, scanlineFrequency);
-      gl!.uniform1f(uniforms.uWarp, warpAmount);
-      gl!.uniform1i(uniforms.uUseCustomColors, 1);
-      gl!.uniform3f(uniforms.uPrimaryColor, colors.primary[0], colors.primary[1], colors.primary[2]);
-      gl!.uniform3f(uniforms.uSecondaryColor, colors.secondary[0], colors.secondary[1], colors.secondary[2]);
-      gl!.uniform3f(uniforms.uAccentColor, colors.accent[0], colors.accent[1], colors.accent[2]);
-      gl!.uniform1f(uniforms.uColorIntensity, colorIntensity);
-      gl!.clearColor(0, 0, 0, 0);
-      gl!.clear(gl!.COLOR_BUFFER_BIT);
-      gl!.drawArrays(gl!.TRIANGLES, 0, 3);
-      animationFrame = requestAnimationFrame(render);
-    };
-
-    // Full-page fixed background, so the IntersectionObserver keeps it active
-    // whenever it's on screen — the real saving here is pausing when the tab
-    // is backgrounded, plus the reduced render resolution above.
-    let running = false;
-    const startRaf = () => {
-      if (running) return;
-      running = true;
-      animationFrame = requestAnimationFrame(render);
-    };
-    const stopRaf = () => {
-      if (!running) return;
-      running = false;
-      cancelAnimationFrame(animationFrame);
-    };
-    const releaseGate = createRenderGate(canvas, startRaf, stopRaf);
+    settle();
 
     return () => {
-      releaseGate();
-      stopRaf();
-      window.removeEventListener('resize', handleResize);
+      cancelled = true;
+      if (pollTimer) window.clearTimeout(pollTimer);
+      canvas.removeEventListener('webglcontextlost', onLost);
+      stopRun?.();
       // Free the WebGL context on unmount. Without this, navigating between
       // audience pages leaks contexts toward the browser's ~16-context cap,
       // after which the oldest canvases silently stop rendering.
-      gl!.getExtension('WEBGL_lose_context')?.loseContext();
+      releaseGL(gl);
     };
   }, [audience, colorIntensity, noiseIntensity, scanlineIntensity, scanlineFrequency, warpAmount, speed, resolutionScale, colors.primary, colors.secondary, colors.accent]);
+
+  useEffect(() => {
+    pausedRef.current = paused;
+    syncRef.current();
+  }, [paused]);
 
   if (!webglSupported) {
     return (

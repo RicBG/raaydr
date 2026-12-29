@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import ReferralCalculator from "@/components/sections/ReferralCalculator";
+import ReferralBlock from "@/components/site-v2/shared/ReferralBlock";
 import FaqAccordion from "@/components/FaqAccordion";
 import type { FaqItem } from "@/lib/faqData";
 import { pageMetadata } from "@/lib/seo";
+import PageJoin from "@/components/site-v2/shared/PageJoin";
+import PageHero from "@/components/site-v2/shared/PageHero";
 import {
   REFERRAL_PAID_FROM,
   SIGN_OFF_LADDER,
@@ -47,28 +49,24 @@ const FAQ: FaqItem[] = [
 
 export default function ReferralCalculatorPage() {
   return (
-    <main className={styles.page}>
-      <header className={`container ${styles.header}`}>
-        <p className="eyebrow">Free tool</p>
-        <h1 className={`display-section ${styles.title}`}>Referral calculator</h1>
-        <p className={styles.lead}>
-          {referralRule("gbp")} Put in how many listeners you could bring and see what it adds up to.
-        </p>
-        <p className={styles.links}>
-          Want to see what your fans are worth through their listening instead? Try the{" "}
-          <Link href="/tools/streaming-royalty-calculator">streaming royalty calculator</Link>.
-        </p>
-      </header>
+    <main className={`v2p dk tl ${styles.page}`}>
+      <PageHero
+        eyebrow="Free tool"
+        title="Referral calculator"
+        lead={`${referralRule("gbp")} Put in how many listeners you could bring and see what it adds up to.`}
+      />
+      <p className="tl-links container">
+        Want to see what your fans are worth through their listening instead? Try the{" "}
+        <Link href="/tools/streaming-royalty-calculator">streaming royalty calculator</Link>.
+      </p>
 
-      <section className={styles.calc} id="calculator">
-        <div className="container">
-          <ReferralCalculator />
-        </div>
-      </section>
+      <ReferralBlock />
 
-      <section className={`container ${styles.more}`}>
-        <h2 className={styles.moreHeading}>At a glance</h2>
-        <table className={styles.table}>
+      <PageJoin source="site-v2-tools-referral-calculator" role="Artist" />
+
+      <section className="tl-more container" aria-labelledby="tl-glance-h">
+        <h2 id="tl-glance-h">At a glance</h2>
+        <table className="tl-table">
           <caption className="visually-hidden">What referral money comes to, in pounds</caption>
           <thead>
             <tr>
@@ -94,9 +92,12 @@ export default function ReferralCalculatorPage() {
 
       <FaqAccordion items={FAQ} />
 
-      <section className={`container ${styles.more}`}>
-        <h2 className={styles.moreHeading}>Keep reading</h2>
-        <ul className={styles.moreList}>
+      <section className="tl-more container" aria-labelledby="tl-more-h">
+        <h2 id="tl-more-h">Keep reading</h2>
+        <ul>
+          <li>
+            <Link href="/tools/streaming-royalty-calculator">Streaming royalty calculator</Link>
+          </li>
           <li>
             <Link href="/artists">RAAYDR for artists</Link>
           </li>

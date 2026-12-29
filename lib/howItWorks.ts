@@ -59,7 +59,7 @@ export const HOW_IT_WORKS_CARDS: HowItWorksCard[] = [
     headline: "Credits get paid.",
     body: "On a released track? Claim your credit and earn from it every month.",
     cta: "For producers and songwriters",
-    href: "/producers-songwriters",
+    href: "/producers",
     image: "/how-it-works/hiw-credits.webp",
     alt: "Hands playing a drum machine beside a lamp.",
   },

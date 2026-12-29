@@ -5,6 +5,15 @@
   padding: clamp(72px, 10vw, 140px) 0;
 }
 
+/* Black on the dark pages (About, Ric 28 Dec 14:42, row 9573). There --canvas and --ink are swapped (page-v2.css `main.dk`), so the
+   section above would draw bone with black type. The two tokens are set back to what this section was built on, so every state below
+   (rest, hover, focus visible, open, the plus icon, the answer) keeps the contrast it was checked at: brand violet on #15151a is 5.15:1. */
+:global(main.dk) .section {
+  --canvas: #f5f2ec;
+  --ink: #15151a;
+  border-top: 1px solid rgba(245, 242, 236, 0.08);
+}
+
 .inner {
   display: grid;
   gap: clamp(28px, 4vw, 48px);

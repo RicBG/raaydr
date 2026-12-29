@@ -24,8 +24,24 @@ export const ctaCopy = () => siteConfig.cta[siteConfig.mode];
 
 // The platform's sign in page. app.raaydr.com is the production domain of the
 // raaydr-platform-web Vercel project, read from that project's domain list.
-// There is no sign up link beside it on purpose: platform signup is invite only.
 export const platformLoginUrl = "https://app.raaydr.com/login";
+
+/*
+ * THE LISTENER DOOR (row 9808, Riz 29 December). Listener sign up is open and the account is free: platform #1363 opened the listener
+ * switch (HAS_FREE_TIER true) and the app is in the App Store and Google Play. So a listener call to action on this site goes to the free
+ * account at the platform's own /join, with the site's UTMs, or to the stores (`lib/appLinks.ts`); it never asks a listener to wait on a list.
+ * `visitorApplyUrl` swaps in the visitor's own UTMs when they arrived with any, exactly as it does for the application links below.
+ * `GET app.raaydr.com/join` answers 200 signed out (read 29 December 2026).
+ */
+export const platformJoinUrl = "https://app.raaydr.com/join?utm_source=raaydr_site&utm_medium=web&utm_campaign=listener_join";
+
+/**
+ * WHERE AN ARTIST SIGNS UP (row 9817 item 7). Artists sign straight in, with no application and no approval: live on the platform since
+ * raaydr-platform #1362 (`open_artist_signup`, Ric 28 December 14:47: "for artists, straight in, no more approval"). `/signup` takes an
+ * invite code but does not need one, and asks the door for one itself when none is typed. `GET app.raaydr.com/signup` answers 200 signed out
+ * (read 29 December 2026). This replaces the artist application the shared form used to file (`submitArtistApplication`).
+ */
+export const platformArtistSignupUrl = "https://app.raaydr.com/signup?utm_source=raaydr_site&utm_medium=web&utm_campaign=artist_signup";
 
 /*
  * THE SUBSCRIBE DOOR (board rows 9583 and 9586, Ric 28 December). The app's "Want the rest?" link opens this site, and the only account link
@@ -50,9 +66,9 @@ export const platformSubscribeUrl =
  * that will be typed differently at the next one, and then a campaign splits into two rows in
  * the email tool and neither reads as the truth. One string per form, every button reads it.
  *
- * **AND WHY THERE IS NO LISTENER ENTRY.** Listeners stay on the waitlist until the app is in
- * the stores (Ric, 29 October). An entry here would be a path to a form that does not accept
- * them, and the absence is the rule rather than an oversight.
+ * **AND WHY THERE IS NO LISTENER ENTRY.** A listener does not apply: they create a free account.
+ * That is `platformJoinUrl` above, not an application, so it is not in this list (row 9808; before
+ * the app was in the stores listeners stayed on the waitlist, Ric 29 October).
  */
 const APPLY_UTMS = "utm_source=raaydr_site&utm_medium=web&utm_campaign=tastemakers";
 

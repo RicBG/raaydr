@@ -1,0 +1,15 @@
+{"hop":1,"lap":1,"page":"Home","mode":"link","live":2,"created":2,"heapMB":8}
+{"hop":2,"lap":1,"page":"Listeners","mode":"link","live":2,"created":2,"heapMB":5.8}
+{"hop":3,"lap":1,"page":"Artists","mode":"link","live":3,"created":4,"heapMB":8.3}
+{"hop":4,"lap":1,"page":"Producers","mode":"link","live":5,"created":7,"heapMB":8.4}
+{"hop":5,"lap":1,"page":"Songwriters","mode":"link","live":7,"created":10,"heapMB":8.7}
+{"hop":6,"lap":1,"page":"Tastemakers","mode":"link","live":8,"created":12,"heapMB":8.9}
+{"hop":7,"lap":1,"page":"About","mode":"link","live":7,"created":12,"heapMB":9.5}
+{"hop":8,"lap":1,"page":"Pulse","mode":"link","live":7,"created":12,"heapMB":9.8}
+{"hop":40,"lap":5,"page":"Pulse","mode":"link","live":15,"created":68,"heapMB":14.1}
+{"hop":80,"lap":10,"page":"Pulse","mode":"link","live":15,"created":138,"heapMB":18}
+{"hop":120,"lap":15,"page":"Pulse","mode":"link","live":15,"created":208,"heapMB":21.5}
+{"hop":160,"lap":20,"page":"Pulse","mode":"link","live":15,"created":278,"heapMB":25.1}
+{"hop":200,"lap":25,"page":"Pulse","mode":"link","live":15,"created":348,"heapMB":28.5}
+{"hop":240,"lap":30,"page":"Pulse","mode":"link","live":15,"created":419,"heapMB":32}
+{"summary":{"mode":"desktop","hops":240,"linkHops":240,"peakLive":16,"endLive":15,"createdTotal":419,"heapAfterLap1MB":9.8,"heapEndMB":32,"failedHops":0,"pageErrors":0,"firstError":null}}

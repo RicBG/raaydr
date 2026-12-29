@@ -1,76 +1,24 @@
+import { AUDIENCE_PATHS } from "./audiencePaths";
+import { TRACKING_PATHS } from "./trackingPaths";
+
 /**
- * The first-load curtain.
+ * What runs before first paint, and when the opening plays.
  *
- * Everything that makes the homepage expensive — six web fonts, React
- * hydration, GSAP, and the WebGL surfaces created at page load — lands in the
- * same few seconds, and on a phone on mobile data it lands *after* the reader
- * has already started scrolling. Two things go wrong when it does.
+ * THE CREAM CURTAIN IS GONE (row 9331 item 1, Ric 26 December 18:19). This file used to hold a first-load
+ * curtain: a cream panel with the ink wordmark that covered every page that was not the home page or an
+ * audience page for up to 3.8 seconds, and a longer lockup version of it on the first load of a session. Ric
+ * read that as "the opening" on About, The Pulse and the rest, and it is not the opening he signed off. The
+ * ground of the opening is black and nothing on the site is off white while it plays, so the curtain, its
+ * markup (`BootScreen`) and its stylesheet are deleted rather than hidden. Row 9326 had also found it holding
+ * `/about` for a few seconds before any content, which a page painted at once does not do.
  *
- * The page moves under them. Sections that upgrade themselves on hydration
- * change height when they do, and `body` sets `overflow-anchor: none` (the
- * pinned ScrollTriggers need it), so the browser does not compensate: the
- * scroll offset stays where it was and the content slides down past it. The
- * worst of these is fixed at source — see MOTION_ATTR below, which reserves the
- * pledge timeline's height so it never changes at all — but the curtain is what
- * covers the rest, and what covers a reload part-way down the page.
+ * WHAT IS LEFT is the motion stamp below, which is not about the curtain at all, and the rule for when the
+ * locked opening (`public/site-v2/opening.html`, `docs/design/opening/locked.md` in raaydr-platform, v1.0,
+ * 17 December 2026) plays on the home page, once per session. See `shouldPlayHomeOpening`.
  *
- * And the heavy setup stalls the main thread mid-scroll. Creating a WebGL
- * context and compiling its shaders is, on an iPhone, a stall measured in
- * seconds. Behind a curtain that costs nothing. In the scroll path it is the
- * jank — which is why MidWave's dot field is now built at load rather than on
- * approach.
- *
- * So: hold the reader at the top, on a screen that is one inline SVG and three
- * CSS gradients, until the page has stopped moving. Then pull the mark out of
- * focus and let the homepage arrive through it.
- *
- * This runs in <head>, before first paint, for the same reason
- * JOINED_PREPAINT_SCRIPT does — a curtain that arrives after hydration has
- * missed the entire window it exists to cover. It is deliberately plain script
- * and not React: hydration being slow is half of what it is covering, so it
- * cannot be the thing that dismisses it.
- *
- * Four properties are load bearing.
- *
- * It is opt-in from script. The markup is `display: none` until this sets
- * `data-booting`, so a visitor with no JavaScript never meets an opaque panel
- * with nothing behind it to remove it.
- *
- * It can always be escaped. The hard timeout below is not a tuning knob, it is
- * the guarantee: a stalled subresource, a `load` that never fires, a font file
- * that 404s — none of them can strand anyone. Whatever happens, the curtain is
- * gone by then.
- *
- * And it takes the attribute back off rather than taking the node out. The
- * curtain is server-rendered markup that React owns, and on a slow connection
- * this script finishes long before hydration does — removing the element from
- * under React produced a hydration mismatch (error #418), React rebuilt the
- * element anyway, and a mismatch that forces a client re-render of the whole
- * tree is the same failure that used to throw readers back to the top of the
- * page. So the DOM is left exactly as it was served: dropping the attribute
- * returns `.boot` to its `display: none` resting state, which costs nothing to
- * keep and nothing to leave behind.
- *
- * And it defers to the signup cover. A role page opened with the joined flag
- * already stamps `data-joined` and paints its own cover for its own reasons;
- * two covers on one paint is one too many, so this one stands down.
- *
- * THE OPENING IS THIS SAME CURTAIN, PLAYED LONGER ON THE FIRST LOAD OF A SESSION.
- * Ric's ruling (platform board rows 2396, 2401) is that the Opening plays on the
- * marketing site as well as in the Control Room, on the first visit of a session.
- * The site already had a curtain doing a job the Opening does not do (holding a
- * reader at the top while fonts, hydration and WebGL settle, including on a reload
- * part way down the page), so a second overlay beside it would have been two covers
- * on one paint. Instead this one has two modes. The first load of a session, and
- * any load with `?opening=1`, stamps `data-opening` as well and plays the
- * lockup for OPENING_HOLD_MS before it pushes out. Every later load, and a reload,
- * gets the short curtain it always had, with every guarantee below unchanged.
- * Storage that is blocked counts as "not the first load": the short curtain, never
- * the long one on every page.
- *
- * It also carries a second, unrelated stamp — `data-motion` — for the same
- * reason it is in <head>: something has to be known before first paint. See
- * MOTION_ATTR below.
+ * IT PLAYS ON THE HOME PAGE ONLY (row 9338, Riz). It played over About, The Pulse and the rest for one commit, and
+ * on a Pulse post that cost 16 Lighthouse points and 5 s of blocking time, on the pages search and AI tools send
+ * people to. `SiteOpening` is deleted.
  */
 
 /**
@@ -82,7 +30,7 @@
  * their effects have run. The pledge timeline is the case that made it
  * necessary: served, it is a 547px swipe rail on a phone, and the moment its
  * effect upgrades it to a scroll-driven sticky sequence it becomes four
- * viewports — 2680px, measured. Everything below it moves down by 2133px, and
+ * viewports, 2680px, measured. Everything below it moves down by 2133px, and
  * because `body` sets `overflow-anchor: none` the browser does not compensate,
  * so a reader who has already started scrolling is shoved that far back toward
  * the top of the page. That is the "it drags you back up" report.
@@ -94,104 +42,48 @@
  */
 export const MOTION_ATTR = "data-motion";
 
-/** Shortest time the curtain stays up, so a warm load does not flash it. */
-export const MIN_MS = 600;
-/** Longest it can stay up, whatever else is or is not finished. */
-export const MAX_MS = 3800;
-/** How long the reveal runs; must match the transitions in globals.css. */
-export const FADE_MS = 650;
-/** Ceiling on the wait for an idle frame once the page has loaded. */
-export const IDLE_MS = 1200;
+/** The only thing the pre-paint script does now. It is plain script, in <head>, before anything is painted. */
+export const MOTION_PREPAINT_SCRIPT = `(function(){try{
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduced)document.documentElement.setAttribute('${MOTION_ATTR}','on');
+}catch(e){}})();`;
 
-/**
- * THE OPENING (first load of a session, or `?opening=1`).
- *
- * The hold is the same 3.5 seconds the Control Room's Opening holds, a starting
- * point Ric asked for on 1 October (board row 2396) to be judged by eye on a
- * preview. The push out is 0.9 seconds and must match the transitions in
- * globals.css, as FADE_MS does. Reduced motion is a different animation, not a
- * slower one: a still lockup, then a short fade, with no scale or blur.
- *
- * OPENING_MAX_MS IS THE CAP, AND IT IS THE HOLD PLUS A BREATH. Riz's check of the
- * first cut (board row 2417) found the lockup on screen for 9 to 10 seconds on a
- * slow, throttled run, because the Opening waited for fonts, load and an idle
- * frame after its hold and only gave up at 8 seconds. On a marketing site every
- * visitor from an ad arrives on a first load, so that wait is a bounce. The
- * Opening now ends at the hold whatever the page is doing: at most this long
- * from first paint, then the 0.9 second push out, about 4.5 seconds in all. It no
- * longer waits for the page, which is a change from the Control Room's Opening and
- * is deliberate: the page behind it is the short curtain's old job, and the short
- * curtain's own cap was 3.8 seconds. A matching CSS-only cap in globals.css
- * covers the case where script itself is late.
- */
-export const OPENING_HOLD_MS = 3500;
-export const OPENING_REDUCED_HOLD_MS = 1500;
-export const OPENING_OUT_MS = 900;
-export const OPENING_REDUCED_OUT_MS = 400;
-export const OPENING_MAX_MS = 3600;
 /** sessionStorage key: set at the START of the opening, so a refresh does not replay it. */
 export const OPENING_STORAGE_KEY = "raaydr-opening";
 /** `?opening=1` replays it, for reviewing it. */
 export const OPENING_REPLAY_PARAM = "opening";
+/** The opening's own file. It is the same one the home page plays. */
+export const OPENING_SRC = "/site-v2/opening.html";
+/** A page that has not finished its opening this long after it started gives up on it. The opening runs about 5 seconds. */
+export const OPENING_FAILSAFE_MS = 9000;
 
-export const BOOT_PREPAINT_SCRIPT = `(function(){try{
-var d=document,h=d.documentElement;
-// Unconditional, and before the early return below: this says what the
-// document will do, not what the curtain is doing.
-var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(!reduced)h.setAttribute('${MOTION_ATTR}','on');
-if(h.getAttribute('data-joined')==='1')return;
-// First load of a session, or an explicit replay. The flag is set now, at the
-// start, so a refresh at one second does not play it again. Storage that throws
-// (blocked, private window) means no opening, never an opening on every page.
-var play=false;
-try{
-var s=window.sessionStorage,
-r=/[?&]${OPENING_REPLAY_PARAM}=1(&|$)/.test(location.search);
-if(r||!s.getItem('${OPENING_STORAGE_KEY}')){s.setItem('${OPENING_STORAGE_KEY}','1');play=true;}
-}catch(e){}
-h.setAttribute('data-booting','1');
-// React's <ViewTransition> (RouteTransition) starts a ROOT view transition when
-// the page hydrates, and a root transition snapshots the whole viewport, the
-// curtain included: the lockup is faded out and a copy of it faded back in from
-// below, which reads as a flash, and the frozen snapshot can outlast the cap.
-// Measured: one started at 2.5s and ran for a second on a throttled run. While
-// the curtain is up a transition is skipped once it is ready (its update still runs).
-// Skipping BEFORE ready rejects the ready promise, which React chains onto and does not catch,
-// and that surfaced as an uncaught AbortError in the console.
-var svt=d.startViewTransition;
-if(typeof svt==='function')d.startViewTransition=function(){
-var vt=svt.apply(d,arguments);
-try{if(h.getAttribute('data-booting')!==null){vt.ready.then(function(){vt.skipTransition();},function(){});}}catch(e){}
-return vt;
+/** The home page and the short paths that render it (lib/trackingPaths.ts). The opening belongs to these and to no other page. */
+export const HOME_PATHS: readonly string[] = ["/", ...Object.keys(TRACKING_PATHS), ...AUDIENCE_PATHS];
+
+export type OpeningInput = {
+  search: string;
+  hash: string;
+  reducedMotion: boolean;
+  /** `sessionStorage`, or `null` where it is blocked */
+  storage: Pick<Storage, "getItem" | "setItem"> | null;
 };
-if(play)h.setAttribute('data-opening',reduced?'reduced':'1');
-var min=play?(reduced?${OPENING_REDUCED_HOLD_MS}:${OPENING_HOLD_MS}):${MIN_MS},
-fade=play?(reduced?${OPENING_REDUCED_OUT_MS}:${OPENING_OUT_MS}):${FADE_MS},
-max=play?${OPENING_MAX_MS}:${MAX_MS};
-var t0=Date.now(),done=false;
-var lift=function(){
-if(done)return;done=true;
-h.setAttribute('data-booting','0');
-// Attribute only — never touch the node itself. See the note above.
-setTimeout(function(){h.removeAttribute('data-booting');h.removeAttribute('data-opening')},fade);
-};
-var hard=setTimeout(lift,max);
-var settle=function(){
-setTimeout(function(){
-var go=function(){clearTimeout(hard);lift();};
-// An idle callback is the signal that the eager WebGL surfaces have finished
-// their setup: it cannot be served while the main thread is still blocked by
-// one. Waiting for it is what puts that stall behind the curtain rather than
-// in the reader's first scroll.
-if(typeof requestIdleCallback==='function')requestIdleCallback(go,{timeout:${IDLE_MS}});
-else setTimeout(go,200);
-},Math.max(0,min-(Date.now()-t0)));
-};
-var ready=function(){
-var f=d.fonts&&d.fonts.ready;
-if(f&&f.then)f.then(settle,settle);else settle();
-};
-if(d.readyState==='complete')ready();
-else addEventListener('load',ready,{once:true});
-}catch(e){try{var x=document.documentElement;x.removeAttribute('data-booting');x.removeAttribute('data-opening')}catch(e2){}}})();`;
+
+/**
+ * Does the locked opening play on the home page now? Only on the FIRST visit of a session, or with `?opening=1`.
+ * Never under reduced motion and never for a link to a part of a page (`#hash`). The opening plays on the home page
+ * and nowhere else (row 9338): inner pages, Pulse posts above all, simply load. The flag is set now, at the start,
+ * so a refresh at one second does not play it again. Where storage is blocked there is no way to know it has
+ * played, so the home page plays it, as it did before a session flag existed.
+ */
+export function shouldPlayHomeOpening({ search, hash, reducedMotion, storage }: OpeningInput): boolean {
+  if (reducedMotion || hash !== "") return false;
+  const replay = new RegExp(`[?&]${OPENING_REPLAY_PARAM}=1(&|$)`).test(search);
+  try {
+    if (!storage) return true;
+    if (!replay && storage.getItem(OPENING_STORAGE_KEY)) return false;
+    storage.setItem(OPENING_STORAGE_KEY, "1");
+  } catch {
+    return true;
+  }
+  return true;
+}
