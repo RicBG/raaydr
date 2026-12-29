@@ -543,6 +543,22 @@ export const FOUNDING_COHORTS = {
  */
 export const TASTEMAKER_DAY_ONE_PLACES = 100;
 
+/**
+ * Numbered Day One TAPE limits per creator audience, ruled by Ric on 29 December 2026 at 01:02
+ * (board rows 9717 and 9715). A tape is a numbered place, and it is a different number from who
+ * gets RAAYDR+ free: 1,000 artists get a tape and the first 100 of them also get RAAYDR+, so this
+ * is its own constant, separate from FOUNDING_COHORTS (the RAAYDR+ cohort) and from
+ * TASTEMAKER_DAY_ONE_PLACES. Read off production's `tape_eligibility_cap()` on 29 December:
+ * artist 1000, producer_songwriter 200, tastemaker 60 and moving to 100 (Codey, next row).
+ * THE TASTEMAKER 100 MUST NOT GO LIVE BEFORE THAT CHANGE IS ON PRODUCTION. Never type these
+ * numbers into copy; read them from here.
+ */
+export const TAPE_LIMITS = {
+  artists: 1000,
+  producersAndSongwriters: 200,
+  tastemakers: 100,
+} as const;
+
 export const PAYOUT = {
   /**
    * £25, ruled by Ric on 3 October 2026 and confirmed 9 October (board rows 2535, 2925,

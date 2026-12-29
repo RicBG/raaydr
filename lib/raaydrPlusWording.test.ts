@@ -49,14 +49,30 @@ describe("no published page promises tastemakers RAAYDR+", () => {
 });
 
 describe("no page sells a free feature as RAAYDR+", () => {
-  const PAGES = ["app/artists/page.tsx", "app/producers-songwriters/page.tsx"];
-  it("the RAAYDR+ sections do not sell fans by city, messaging, studio drop-ins, earnings or splits", () => {
-    for (const p of PAGES) {
+  const COMPONENTS = [
+    "components/site-v2/audience/ArtistExtras.tsx",
+    "components/site-v2/audience/ProducerExtras.tsx",
+    "components/site-v2/audience/audienceData.ts",
+    "components/site-v2/shared/HowItWorksPage.tsx",
+  ];
+  it("the RAAYDR+ blocks do not sell fans by city, messaging, studio drop-ins or splits", () => {
+    for (const p of COMPONENTS) {
       const src = stripComments(read(p));
-      expect(src, p).not.toMatch(/by city/i);
-      expect(src, p).not.toMatch(/message the ones/i);
+      expect(src, p).not.toMatch(/fans by city/i);
+      expect(src, p).not.toMatch(/message the/i);
       expect(src, p).not.toMatch(/studio drop-ins/i);
+      expect(src, p).not.toMatch(/Your split on \{/);
     }
+  });
+  it("how it works does not say RAAYDR+ comes with every Day One, and keeps tastemakers out of the RAAYDR+ sentence", () => {
+    const src = read("components/site-v2/shared/HowItWorksPage.tsx");
+    expect(src).not.toContain("RAAYDR+ is\n            included for every Day One");
+    expect(src).not.toMatch(/included for every Day One/);
+    const plusSentence = src.slice(src.indexOf("The first {FOUNDING_COHORTS.artists}"), src.indexOf("also get RAAYDR+ free, forever"));
+    expect(plusSentence).toContain("artists");
+    expect(plusSentence).not.toMatch(/tastemaker/i);
+    expect(src).not.toMatch(/tastemakers[^.]*RAAYDR\+ free/);
+    expect(src).not.toContain("FOUNDING_COHORTS.tastemakers");
   });
   it("the producers FAQ says earnings are free, not a RAAYDR+ dashboard", () => {
     const answer = faqData.producersSongwriters.find((i) => i.question === "How do I track my earnings?")?.answer ?? "";

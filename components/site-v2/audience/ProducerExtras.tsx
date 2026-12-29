@@ -242,15 +242,17 @@ export function OwedNotice() {
 /* ------------------------------------------------------------------------------------------------------------- */
 
 /**
- * EXAMPLE splits, said to be examples on the card itself. They are not anyone's real credits and no money figure is
- * shown beside them. The tracks are the published set, as above.
+ * EXAMPLE attention on credited songs, said to be examples on the card itself. They are not anyone's real credits and
+ * no money figure is shown beside them. Splits are FREE to see for every producer and songwriter, so the card shows
+ * what RAAYDR+ adds instead: how much of the listening each credited song holds (row 9715, Ric: "Yes to all",
+ * 29 December 2026). The tracks are the published set, as above.
  */
 export const CATALOGUE: readonly (Track & { pct: number })[] = [
-  { ...OWED_TRACKS[1], pct: 30 },
-  { ...OWED_TRACKS[0], pct: 25 },
-  { ...OWED_TRACKS[2], pct: 20 },
-  { ...OWED_TRACKS[3], pct: 15 },
-  { ...OWED_TRACKS[4], pct: 10 },
+  { ...OWED_TRACKS[1], pct: 34 },
+  { ...OWED_TRACKS[0], pct: 27 },
+  { ...OWED_TRACKS[2], pct: 18 },
+  { ...OWED_TRACKS[3], pct: 12 },
+  { ...OWED_TRACKS[4], pct: 9 },
 ] as const;
 
 export function CataloguePlus({ role, dotsRef }: { role: Role; dotsRef?: RefObject<HTMLCanvasElement | null> }) {
@@ -266,9 +268,9 @@ export function CataloguePlus({ role, dotsRef }: { role: Role; dotsRef?: RefObje
         <>
           <p>
             The first {FOUNDING_COHORTS.producersAndSongwriters} producers and songwriters get it free, forever. Everyone
-            after pays £{PRICING.plus.toFixed(2)} a month. Your whole catalogue in one place, across every artist you work
-            with, with your split tracked on every song. We are building toward paying your share directly from source, so
-            you never have to ask an artist for money again.
+            after pays £{PRICING.plus.toFixed(2)} a month. Your credits, your splits and what you’ve earned are always free
+            to see. RAAYDR+ shows you how people listen to every song you’re credited on, across every artist you work
+            with, so you know which work is really landing. Landing after launch.
           </p>
           <p>
             This role is for producers and songwriters with credits on released tracks. That is where the money comes
@@ -280,8 +282,8 @@ export function CataloguePlus({ role, dotsRef }: { role: Role; dotsRef?: RefObje
       preview={
         <div className="pv cat" ref={ref}>
           <div className="pvh">
-            <b>Your catalogue</b>
-            <span>Preview, example splits</span>
+            <b>Attention on your songs</b>
+            <span>Preview, example numbers</span>
           </div>
           <ul>
             {CATALOGUE.map((c, i) => (
@@ -302,7 +304,7 @@ export function CataloguePlus({ role, dotsRef }: { role: Role; dotsRef?: RefObje
           </ul>
           <div className="pvm" aria-live="polite">
             <span>
-              Your split on {sel.title}, as the {role.toLowerCase()}: {sel.pct}%
+              {sel.title} holds {sel.pct}% of the listening on the songs you’re credited on as the {role.toLowerCase()}
             </span>
             <em>With RAAYDR+</em>
           </div>
