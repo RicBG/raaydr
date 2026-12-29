@@ -3,7 +3,7 @@
 - **Date:** 29 December 2026
 - **Decided by:** Ric (the fixes, row 9843; the card design, "I approve", row 9850, 14:44); `claude-chat` for the calls the rows leave open
 - **Related:** PR 137 (`deuce/youtube-socials`), board rows 9856, 9843, 9848, 9850; platform item 6 is in its own `raaydr-platform` PR
-- **Status:** DECIDED. Part 1 below (items 1 to 5). Part 2 (share cards) is added by the same pull request.
+- **Status:** DECIDED. Part 1 (items 1 to 5) and Part 2 (the share cards).
 
 ## Part 1: Ric's first pass, items 1 to 5
 
@@ -37,7 +37,35 @@ Tried: a fresh browser context for every run (empty cache, `Network.setCacheDisa
 ### 6. app.raaydr.com way back and sign-up doors
 In `raaydr-platform`, not here. Own pull request after checking Sonic's #1367.
 
+## Part 2: the share cards (rows 9848 and 9850)
+
+### What was live
+Every page served `https://raaydr.com/og.png`, the old pre launch cream card, as `og:image` and `twitter:image`, with no width, height or alt. Ric, 14:38: sharing raaydr.com on WhatsApp showed the old branding. Row 9850 (Ric, 14:44, "Alright, sick. Yeah, I approve. Cool, get it done.") replaced the visual direction of 9848 with Riz's mock up, spec ported exactly.
+
+### What is built
+- **24 cards, 1200 by 630 JPEG, in `public/og/`:** home, artists, for-listeners, tastemakers, producers, songwriters, about, how-it-works, pulse (the index) and one per Pulse post (`pulse-<slug>.jpg`, 15 posts: the title over the post's own hero, as the row says "if cheap"). Pages with no card of their own (Help, Contact, the legal pages, the two calculators, the short tracking paths) show the home card.
+- **Drawn once, not per request.** `scripts/og/build-share-cards.mjs` draws them from `lib/shareCards.ts` in Chromium and they are committed. A page build draws nothing, a share costs no page speed, and a card is a static file served by Vercel's CDN. Re-run the script when a card's words or a post's title or hero change. It is not part of `npm run build` and `playwright` is not a dependency of the site.
+- **The spec, exactly as row 9850:** ground `#030306`; the four radial gradients with the stated sizes, positions, colours and fade to transparent at 70%, blurred 8px, opacity .55 on a card with a photo; `grain.webp` tiled at 600px, overlay, .55; the mark 44px and wordmark 34px high, 16px apart, at x 72 y 64 (both the site's own `mark.svg` and `word.svg`, copied, never retyped); the photo on the right 700px, cover, focal point 50% 22%, saturate .9, faded in from the left edge to solid at 45%, shade up from the foot; text column at x 72 and 64px off the bottom, width 640, colour `#EFEAE0`; eyebrow Space Mono 20px, .32em, `#B9A8FF`, 18px gap; headline Clash Display Semibold 72px at .98, -.035em; sub General Sans 25px at .78, 1.3, max 600, 26px gap; home with no eyebrow, no photo, width 1060, 150px at .9. **No URL on any card.**
+- **Tags.** `lib/seo.ts` `pageMetadata` now gives every page `og:image` (its card), `og:image:width` 1200, `og:image:height` 630, `og:image:alt`, `twitter:card` `summary_large_image`, `twitter:image` and `twitter:image:alt`. A Pulse post gives its own card instead of the bare hero. The alt text is generated from the card's own words ("RAAYDR. For artists. Thousands of listeners. Pocket change. Get paid by the fans who actually play you.").
+- **`public/og.png` is deleted**, and `lib/pulse.ts` `DEFAULT_SHARE_IMAGE` (used where a post has no hero) now points at the home card. `shareCards.test.ts` fails if a source file points at `/og.png` again.
+
+### Calls made where the rows are silent
+- **Words the row left open** (the table says "that page's hero headline" and "one short line"): producers and songwriters use their hero headlines (the page's `h1`, a test pins this for all five audience pages). Sub lines, mine, in the page's own voice: producers "Your split lands every month, paid direct by RAAYDR."; songwriters "Set once by the artist, paid direct by RAAYDR." (the page's own words); about "An independent platform that pays the artists you actually play."; how it works "See how everyone on RAAYDR gets paid."; blog "Numbers and models on streaming royalties." Riz to check.
+- **Two cards the row did not list:** how-it-works (it is in the main menu) and the blog index (named in 9848). Both are the wide, no photo style, headline at 96px like About, since that is the row's own rule for a card with no photo.
+- **A long Pulse title steps its type down** from 72px in 2px steps until the column clears the lock up above it (smallest used: 68px). The spec size is the ceiling.
+- **JPEG, not PNG.** The grain makes a PNG about 1.5MB; the cards are 67 to 127KB. WhatsApp skips an `og:image` over about 300KB, and a test holds every card under 300KB.
+- **The six Pulse heroes hosted on Unsplash are drawn into their cards from Unsplash at draw time.** The post pages carry the credit line as before; the card does not, because it carries no text but the title. Raised for Riz.
+- **Descriptions and titles checked.** Every page's `og:title` and `og:description` read through (curl, list in the board report): no dashes, no figure except the tastemaker 10%. `Up to 10% of every subscription` is read from `SPLIT.tastemakers` in `lib/raaydrRates.ts`, which is 10 and is the ceiling Ric ruled on 29 September (board rows 2009 and 2010), so it stands and a test pins that the page's description and the rates file agree.
+
+### Not changed, and why
+`og:title` and `og:description` of every page: all read correctly and none breaks a rule.
+
+### For Ric, from `claude-chat`'s note
+WhatsApp, LinkedIn and Facebook keep old previews for a while. LinkedIn's Post Inspector and Facebook's Sharing Debugger refresh them on demand; WhatsApp refreshes on its own over time.
+
 ## Options rejected
 - **Naming the nav as its own view transition group** so it holds still while the page changes: its `backdrop-filter` would not survive being lifted out of the page snapshot, and pages without that nav would flash it in. The reveal is enough.
 - **A blur or scale-and-blur transition**: costs a filter on a full size snapshot, which is the cost row 9736 found on phones.
+- **Next's `opengraph-image` with `ImageResponse` (satori)** for the cards: it does not draw `filter: blur`, `mix-blend-mode` or a masked photo, so it could not render the signed off glow, grain and photo fade. The committed JPEGs draw the spec exactly and cost nothing at request time.
+- **A PNG per card**: see JPEG above.
 - **Guessing a fix for the logo specks** (clearing the buffer, delaying the first draw): the row asks for evidence first, and a change to the opening's own file could cost the opening that Ric signed off.

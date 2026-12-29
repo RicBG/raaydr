@@ -487,8 +487,8 @@ export function getPost(slug: string): Post | null {
 // The image a share card and the BlogPosting schema point at. A post can go
 // out before its hero image exists (the first was the 1,000 stream rule post,
 // row 3263), and an empty heroImage would hand Google and every social card a
-// URL of the site root. The site's own OG card stands in until a hero lands.
-export const DEFAULT_SHARE_IMAGE = "/og.png";
+// URL of the site root. The site's own share card (the home card, `public/og/home.jpg`) stands in until a hero lands.
+export const DEFAULT_SHARE_IMAGE = "/og/home.jpg";
 
 export function shareImage(heroImage: string): string {
   return heroImage || DEFAULT_SHARE_IMAGE;

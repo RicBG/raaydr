@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "./site";
+import { shareCardAlt, shareCardForPath, shareCardUrl } from "./shareCards";
 
 /**
  * Per-page metadata helper.
@@ -19,7 +20,15 @@ export const SITE_NAME = "RAAYDR";
 export const SITE_DESCRIPTION =
   "Your money follows the artists you actually listen to. Producers and songwriters get paid automatically. The people who find music first earn for their taste. Traceable, every month.";
 
-const OG_IMAGE = { url: "/og.png", width: 1200, height: 630, alt: SITE_NAME };
+/**
+ * The share card for a path (rows 9848 and 9850): a 1200 by 630 JPEG drawn once and committed under `public/og/`, one per main page and
+ * one per Pulse post (`lib/shareCards.ts`). A page with no card of its own shows the home card. `og:image:width`, `og:image:height` and
+ * `og:image:alt` come out of this object, and `twitter:image:alt` out of the twitter one.
+ */
+export function shareImageFor(path: string) {
+  const card = shareCardForPath(path);
+  return { url: shareCardUrl(card), width: 1200, height: 630, alt: shareCardAlt(card) };
+}
 
 type PageMetadata = {
   title: string;
@@ -34,6 +43,7 @@ export function pageMetadata({
   description = SITE_DESCRIPTION,
   path,
 }: PageMetadata): Metadata {
+  const image = shareImageFor(path);
   return {
     title,
     description,
@@ -44,13 +54,13 @@ export function pageMetadata({
       url: path,
       siteName: SITE_NAME,
       type: "website",
-      images: [OG_IMAGE],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [OG_IMAGE.url],
+      images: [{ url: image.url, alt: image.alt }],
     },
   };
 }
