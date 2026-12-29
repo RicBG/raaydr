@@ -4,6 +4,7 @@ import Calculator from "@/components/sections/Calculator";
 import ReferralCalculator from "@/components/sections/ReferralCalculator";
 import Pledges from "@/components/sections/Pledges";
 import { faqData } from "@/lib/faqData";
+import { FOUNDING_COHORTS } from "@/lib/raaydrRates";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -74,10 +75,11 @@ export default function ArtistsPage() {
         },
         {
           heading: "RAAYDR+",
-          body: "The first 100 artists get it free, forever. Everyone after pays £3.99 a month. See your fans by city, with attention share and what each one is worth. Then message the ones that matter: your top supporters, the people who found you last month, everyone in one town before you decide whether to book it.",
+          // Row 9714, Ric "Yes to all" 29 December 2026: fans by city, plays and earnings are free,
+          // so RAAYDR+ no longer sells them, and messaging fans and studio drop-ins are off this
+          // section. Do not put a free feature back here as the reason to pay.
+          body: `The first ${FOUNDING_COHORTS.artists} artists get it free, forever. Everyone after pays £3.99 a month. Your plays, your earnings and where your fans are stay free for every artist. RAAYDR+ helps you work out what to do next: where people drop off, which moments they replay, which songs are growing, and when your own fans are most likely to be listening on release day. Landing after launch.`,
           dotPulse: true,
-          boldNote:
-            "Coming soon: live studio drop-ins. We're building a way for your most loyal fans to sit in on sessions as they happen.",
         },
       ]}
     />
