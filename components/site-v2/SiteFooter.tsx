@@ -1,7 +1,7 @@
 import Link from "next/link";
 import CookieSettingsLink from "@/components/CookieSettingsLink";
 import { LEGAL_LINKS, REGISTRATION } from "@/lib/legalChrome";
-import { platformLoginUrl } from "@/lib/siteConfig";
+import { platformLoginUrl, platformSubscribeUrl } from "@/lib/siteConfig";
 import { socialAccounts } from "@/lib/socials";
 import GetAppLink from "./GetAppLink";
 
@@ -63,6 +63,7 @@ export function FooterColumns({ home = true }: { home?: boolean }) {
           </a>
           <GetAppLink placement="footer">Get the app</GetAppLink>
           <a href={platformLoginUrl}>Log in</a>
+          <a href={platformSubscribeUrl}>Subscribe</a>
         </div>
         <div>
           <h2>Company</h2>

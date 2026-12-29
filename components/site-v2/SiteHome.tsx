@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { IDLE_AFTER_MS, createTally, mmss } from "@/lib/attentionTally";
 import { shouldPlayHomeOpening } from "@/lib/boot";
 import { PRICING } from "@/lib/raaydrRates";
+import { platformSubscribeUrl } from "@/lib/siteConfig";
 import AudienceEnd from "./audience/AudienceEnd";
 import { faqData } from "@/lib/faqData";
 import { createDayOneDots } from "./audience/dayOneDots";
@@ -727,6 +728,10 @@ export default function SiteHome() {
                 </GetAppLink>
               </div>
               <small>From £{PRICING.dayOne.toFixed(2)} a month. Cancel whenever you like.</small>
+              {/* The Subscribe door, carried from main's #134 (rows 9583 and 9586, 9808): for somebody sent here from the app, or already a listener, who is ready to pay or to manage their account. */}
+              <a className="door" href={platformSubscribeUrl}>
+                Already a listener? Subscribe or manage your account
+              </a>
             </div>
             <div className="lgo" aria-label="RAAYDR">
               {/* eslint-disable-next-line @next/next/no-img-element */}

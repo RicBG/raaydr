@@ -525,12 +525,23 @@ export const MODELLED_SHARE_NOTE = {
     "Driven share is an assumption, not an observed rate. RAAYDR is pre-launch, so there is no measured average yet.",
 } as const;
 
-/** Founding creator cohorts. RAAYDR+ free forever. */
+/**
+ * The RAAYDR+ founding cohorts: who gets RAAYDR+ free forever. Artists, producers and
+ * songwriters only. Ric, 6 November 2026 (board row 5215): no free RAAYDR+ for tastemakers.
+ * This carried a `tastemakers: 25` that later became 100 by mistake (rows 7376, 9714), because
+ * one number was driving two different things.
+ */
 export const FOUNDING_COHORTS = {
   artists: 100,
   producersAndSongwriters: 100,
-  tastemakers: 100,
 } as const;
+
+/**
+ * Day One tastemaker PLACES, ruled 30 October 2026 (board rows 5347 and 9714). A place is a
+ * seat on the platform, not an offer of RAAYDR+, so it is its own constant and
+ * FOUNDING_COHORTS does not carry it.
+ */
+export const TASTEMAKER_DAY_ONE_PLACES = 100;
 
 export const PAYOUT = {
   /**

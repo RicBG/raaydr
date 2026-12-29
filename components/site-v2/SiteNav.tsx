@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import ApplyLink from "@/components/ApplyLink";
-import { platformLoginUrl } from "@/lib/siteConfig";
+import { platformLoginUrl, platformSubscribeUrl } from "@/lib/siteConfig";
 import GetAppLink from "./GetAppLink";
 import { socialAccounts } from "@/lib/socials";
 
@@ -222,6 +222,10 @@ export default function SiteNav({ home = true, cta }: { home?: boolean; cta?: Na
             {label}
           </Link>
         )}
+        {/* The Subscribe door in the open menu (main's #134, rows 9583 and 9586, 9808). */}
+        <a className="door" href={platformSubscribeUrl} onClick={() => setOpen(false)}>
+          Subscribe or manage your account
+        </a>
       </div>
     </>
   );
