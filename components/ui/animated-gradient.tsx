@@ -3,7 +3,6 @@
 import { useRef, useEffect, useMemo, useState, CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { createRenderGate } from "@/lib/renderGate";
-import { webglAllowed } from "@/lib/webgl";
 
 type PatternShape = "Checks" | "Stripes" | "Edge";
 
@@ -165,12 +164,6 @@ export function AnimatedGradient({
     const canvas = canvasRef.current;
     const container = containerRef.current;
     if (!canvas || !container || !isMounted) return;
-
-    /* ROW 9682: no WebGL on a touch phone; the CSS stand-in below shows. */
-    if (!webglAllowed()) {
-      setHasWebGLError(true);
-      return;
-    }
 
     try {
       const gl = canvas.getContext("webgl2", {

@@ -23,7 +23,6 @@
 
 import { useRef, useEffect, useState, startTransition, CSSProperties } from 'react';
 import { createRenderGate } from '@/lib/renderGate';
-import { webglAllowed } from '@/lib/webgl';
 
 /** How long the shader may take to build before the page gives up on the grain and keeps the static wash. */
 const COMPILE_BUDGET_MS = 4000;
@@ -196,11 +195,6 @@ export default function PageSpectraNoise({
     const parent = canvas.parentElement;
     if (!parent) return;
 
-    /* ROW 9682: a touch phone gets the static wash and no WebGL. */
-    if (!webglAllowed()) {
-      startTransition(() => setWebglSupported(false));
-      return;
-    }
     let gl: WebGLRenderingContext | null = null;
     try {
       gl = (canvas.getContext('webgl', { alpha: true, premultipliedAlpha: false }) ||

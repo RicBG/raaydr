@@ -9,7 +9,6 @@
 import { Mesh, Program, Renderer, Triangle, Vec3 } from "ogl";
 import { useEffect, useRef } from "react";
 import { createRenderGate } from "@/lib/renderGate";
-import { webglAllowed } from "@/lib/webgl";
 
 interface MetaballFieldProps {
   backgroundColor?: string;
@@ -107,8 +106,6 @@ export default function MetaballField({
   useEffect(() => {
     const container = ctnDom.current;
     if (!container) return;
-    /* ROW 9682: no WebGL on a touch phone; the stand-in stays. */
-    if (!webglAllowed()) return;
 
     const renderer = new Renderer({ alpha: true, premultipliedAlpha: true });
     const gl = renderer.gl;

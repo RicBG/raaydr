@@ -20,7 +20,6 @@
 import { Mesh, Program, Renderer, Texture, Triangle, Vec2, Vec3 } from "ogl";
 import { useEffect, useRef } from "react";
 import { createRenderGate } from "@/lib/renderGate";
-import { webglAllowed } from "@/lib/webgl";
 
 interface LiquidGradientProps {
   color1?: string;
@@ -362,8 +361,6 @@ export default function LiquidGradient({
   useEffect(() => {
     const container = ctnDom.current;
     if (!container) return;
-    /* ROW 9682: no WebGL on a touch phone; the stand-in stays. */
-    if (!webglAllowed()) return;
 
     // Cap DPR at 1.25: this 12-centre shader is fill-rate hungry and a soft
     // full-bleed gradient gains nothing visible from extra device pixels, so
