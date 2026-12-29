@@ -111,7 +111,7 @@ export default function AboutContent() {
             <h2 className={styles.followHeading}>Follow the build</h2>
             <p className={styles.followText}>
               We&rsquo;re building RAAYDR in public. Follow along on Instagram,
-              TikTok, Threads and LinkedIn for the process, the progress, and
+              TikTok, Threads, LinkedIn and YouTube for the process, the progress, and
               everything in between.
             </p>
             <div className={styles.followLinks}>
@@ -134,7 +134,7 @@ export default function AboutContent() {
                 TikTok
               </a>
               {socialAccounts
-                .filter((a) => a.label === "Threads" || a.label === "LinkedIn")
+                .filter((a) => a.label === "Threads" || a.label === "LinkedIn" || a.label === "YouTube")
                 .map(({ label, href, Icon }) => (
                   <a key={label} href={href} target="_blank" rel="noopener noreferrer" className={styles.followGhost}>
                     <Icon className={styles.followIcon} aria-hidden="true" />

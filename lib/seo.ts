@@ -72,6 +72,7 @@ const SOCIAL_PROFILES = [
   "https://tiktok.com/@raaydrmusic",
   "https://www.threads.net/@raaydrmusic",
   "https://www.linkedin.com/company/135967092",
+  "https://www.youtube.com/@RAAYDR",
 ];
 
 export const organizationSchema = {

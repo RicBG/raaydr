@@ -69,5 +69,6 @@ describe("breadcrumbs and the organisation", () => {
     expect(organizationSchema.legalName).toBe("RAAYDR LIMITED");
     expect(organizationSchema.sameAs.join(" ")).toMatch(/instagram[\s\S]*threads[\s\S]*tiktok|tiktok[\s\S]*threads|threads/);
     expect(organizationSchema.sameAs.some((u) => u.includes("linkedin.com/company/135967092"))).toBe(true);
+    expect(organizationSchema.sameAs).toContain("https://www.youtube.com/@RAAYDR");
   });
 });
