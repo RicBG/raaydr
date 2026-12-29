@@ -17,6 +17,7 @@ import NavSafetyNet from "@/components/NavSafetyNet";
 import { JOINED_PREPAINT_SCRIPT } from "@/lib/joined";
 import { MOTION_PREPAINT_SCRIPT } from "@/lib/boot";
 import { CONSENT_PREPAINT_SCRIPT, META_PIXEL_SCRIPT } from "@/lib/consent";
+import { mobileApplicationSchema } from "@/lib/appLinks";
 import { organizationSchema, pageMetadata, websiteSchema } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -96,6 +97,7 @@ export default function RootLayout({
             FAQ accordion and are untouched by these. */}
         <JsonLd data={organizationSchema} />
         <JsonLd data={websiteSchema} />
+        <JsonLd data={mobileApplicationSchema} />
         <div className="grain-overlay" aria-hidden="true" />
         <LenisProvider>
           {/* The new navigation and footer (site v2, row 9077). The home page and the five audience pages

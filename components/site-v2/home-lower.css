@@ -193,7 +193,6 @@ main #appb .ph2 .dz img.rr{inset:auto;left:0;top:141.5cqw;width:100%;height:47.2
 .ph2 img{position:absolute;top:0;height:100%;border-radius:36px;box-shadow:0 0 0 8px #0b0a10,0 40px 100px rgba(20,0,80,.45)}
 .ph2 img:first-child{left:4%;transform:rotate(-6deg)}
 .ph2 img+img{right:4%;top:8%;height:92%;transform:rotate(5deg)}
-#appb .note{margin-top:14px;opacity:.9}
 @media(max-width:860px){#appb{grid-template-columns:1fr}.ph2{height:440px;margin-top:20px}}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;cursor:grab;touch-action:pan-y}
 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:var(--tr,rgba(255,255,255,.28))}
