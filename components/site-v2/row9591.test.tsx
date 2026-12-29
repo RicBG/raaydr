@@ -57,7 +57,7 @@ describe("row 9591 item 9: the Day One heading and line sit in one solid black b
   it("wraps the heading and the line together, on the audience pages and the home page", () => {
     for (const k of KEYS) expect(render(k)).toMatch(/<div class="jbox"><h2[^>]*>[^<]+<\/h2><p class="pr">/);
     expect(renderToStaticMarkup(<HomeJoin />)).toMatch(/<div class="jbox"><h2>Be a Day One\.<\/h2><p class="pr">/);
-    expect(css).toMatch(/#join \.jbox\{[^}]*background:#000/);
+    expect(css).toMatch(/#join \.jbox\{[^}]*background:var\(--cta-box\)/);
   });
 });
 

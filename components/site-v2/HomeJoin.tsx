@@ -15,7 +15,8 @@ import { DAY_ONE_LISTENER_LINE } from "@/lib/siteAudienceFigures";
  * page was spoken to as a listener. The visitor picks, and the form says so ("Pick the role that fits you") if they try to
  * send without.
  *
- * THE HEADING AND ITS LINE SIT IN ONE SOLID BLACK BOX (row 9591 item 9, as on live raaydr.com), with the moving dots running round it.
+ * THE HEADING, ITS LINE AND THE FORM SIT IN ONE BOX (row 9591 item 9, then row 9786 part B, Ric 29 December: one box, never box, loose button, box), in
+ * `--cta-box`, with the moving dots running round it.
  *
  * THE LIGHT STAYS HERE. Ric's 19:45 change on row 8838 took the coloured light out of the Join block on the
  * five AUDIENCE pages. He named those pages, so the home page keeps the prototype's glow behind the dots.
@@ -29,9 +30,9 @@ export default function HomeJoin() {
         <div className="jbox">
           <h2>Be a Day One.</h2>
           <p className="pr">{DAY_ONE_LISTENER_LINE}</p>
-        </div>
-        <div className="jf">
-          <WaitlistForm variant="closing" source="homepage-bottom" theme="dark" />
+          <div className="jf">
+            <WaitlistForm variant="closing" source="homepage-bottom" theme="dark" />
+          </div>
         </div>
       </div>
     </section>

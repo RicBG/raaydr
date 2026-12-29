@@ -610,19 +610,19 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
             <div className="jbox">
               <h2 className={audience.join.heading.length > 16 ? "lg" : undefined}>{audience.join.heading}</h2>
               <p className="pr">{audience.join.body}</p>
+              {joinAction.kind === "waitlist" ? (
+                <div className="jf">
+                  <WaitlistForm variant="closing" defaultRole={joinAction.role} source={joinAction.source} theme="dark" />
+                </div>
+              ) : (
+                <div className="ja">
+                  <ApplyLink className="sbtn" base={joinAction.href}>
+                    {cta}
+                  </ApplyLink>
+                  <p className="jn">{joinAction.note}</p>
+                </div>
+              )}
             </div>
-            {joinAction.kind === "waitlist" ? (
-              <div className="jf">
-                <WaitlistForm variant="closing" defaultRole={joinAction.role} source={joinAction.source} theme="dark" />
-              </div>
-            ) : (
-              <div className="ja">
-                <ApplyLink className="sbtn" base={joinAction.href}>
-                  {cta}
-                </ApplyLink>
-                <p className="jn">{joinAction.note}</p>
-              </div>
-            )}
           </div>
         </section>
 

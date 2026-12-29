@@ -257,7 +257,7 @@ body:has(.sv2a:not(.sv2p)) :is(header,footer):not(.sv2a *){display:none!importan
 /* the site's form button is the global `.btn`, whose colour variables are not set on this page; it takes the page's own button */
 .sv2a #join .jf .btn{background:var(--vio);color:#fff;min-height:54px;padding:0 28px;border-radius:60px;font-size:17px;font-weight:500}
 .sv2a #join .jf .btn:disabled{opacity:.6;cursor:default}
-.sv2a #join .jn{font-size:15px;line-height:1.5;max-width:30em;text-shadow:none;color:#f5f2ec;background:rgba(10,8,16,.92);border-radius:16px;padding:12px 18px}
+.sv2a #join .jn{font-size:15px;line-height:1.5;max-width:30em;text-shadow:none;color:#f5f2ec;background:var(--cta-box);border-radius:16px;padding:12px 18px}
 /* Row 9267 point 4: small text over the moving dots could not be read at 1440, so the note and the line above the button sit in a solid box (the artists page is on a light field and keeps its own). */
 .sv2a:not(.sv2art) #join .pr{text-shadow:none;background:rgba(10,8,16,.92);border-radius:18px;padding:14px 22px}
 /* THE SAME FORM, HIGH ON THE PAGE (row 9190): in the About section's text column on a light card, listeners and artists.
@@ -734,7 +734,6 @@ main.hw #maths{--ink:#15151a;--bone:#f5f2ec;--sec-y:clamp(56px,7vw,112px);--sec-
 @keyframes jgC{to{transform:translate3d(-14%,-16%,0) scale(1.1)}}
 .sv2a.sv2art #join .pr,.sv2a.sv2art #join .jn{text-shadow:none;color:var(--ink)}
 .sv2a.sv2art #join h2{color:var(--ink)}
-.sv2a.sv2art #join .jf{background:rgba(10,8,16,.78);color:var(--bone)}
 @media(prefers-reduced-motion:reduce){.sv2art .aw i,.sv2art #join .jg i{animation:none}}
 
 
@@ -752,7 +751,7 @@ main.hw #maths{--ink:#15151a;--bone:#f5f2ec;--sec-y:clamp(56px,7vw,112px);--sec-
 @media(prefers-reduced-motion:reduce){.sv2a dl.sl dt i,.sv2a dl.sl dt span,.sv2a dl.sl dt,.sv2a dl.sl dd{transition:none}}
 
 /* ROW 9591 ITEM 9: the Day One heading and its line sit together in one solid black box, as on live raaydr.com, and the moving dots run round it. */
-.sv2a #join .jbox{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;max-width:min(920px,100%);margin:0 auto 28px;padding:clamp(24px,3.4vw,48px) clamp(22px,4.4vw,64px);background:#000;color:#f5f2ec;border-radius:22px;box-shadow:0 0 0 1px rgba(245,242,236,.12)}
+.sv2a #join .jbox{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;max-width:min(920px,100%);margin:0 auto;padding:clamp(24px,3.4vw,48px) clamp(22px,4.4vw,64px);background:var(--cta-box);color:#f5f2ec;border-radius:22px;box-shadow:0 0 0 1px rgba(245,242,236,.12)}
 .sv2a #join .jbox h2{color:#f5f2ec}
 .sv2a #join .jbox .pr,.sv2a:not(.sv2art) #join .jbox .pr,.sv2a.sv2art #join .jbox .pr{margin:18px 0 0;padding:0;background:none;border-radius:0;color:#f5f2ec;text-shadow:none}
 
@@ -781,3 +780,20 @@ main.hw #maths{--ink:#15151a;--bone:#f5f2ec;--sec-y:clamp(56px,7vw,112px);--sec-
 .sv2a .tr .ek{margin:0 0 var(--rh-eyebrow-lg);font:13px/1.2 SpaceM,monospace;letter-spacing:.12em;text-transform:uppercase;color:rgba(245,242,236,.7)}
 .sv2a .tr .ek em{font-style:normal;color:var(--c)}
 .sv2a.sv2u #fx+#tp{padding-top:0}
+
+/* ROW 9786 PART B (Ric, 29 December 11:59): ONE BOX for every closing call to action, never box, loose button, box. The look is the small box under Apply now
+   that was on /tastemakers: the dark with the dots (or radar field) showing through. It is one token, `--cta-box`, and the Join block on the home page and all five audience pages
+   reads it, so the opacity is changed in one place. Heading, line, then the action (the form, or the Apply button above its small line), all inside `.jbox`. */
+:root{--cta-box:rgba(10,8,16,.92)}
+.sv2a #join .jbox .jf,.sv2a #join .jbox .ja{width:min(560px,100%);margin:clamp(22px,2.6vw,32px) 0 0}
+.sv2a #join .jbox .jf{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0;padding:0}
+.sv2a #join .jbox .jn{margin:0;padding:0;background:none;border-radius:0;color:#f5f2ec;text-shadow:none;max-width:30em}
+.sv2a.sv2art #join .jbox .jn{color:#f5f2ec}
+
+/* ROW 9786 PART A (Ric, 29 December): on a wide screen the pink seat grid ran down under the marquee bands into the next section. The grid sits inside its own section at every width:
+   it is sized to the space (never taller than the screen less the heading's room, so a short window shrinks the dots rather than the section), and the section keeps a clear
+   gap under the last row before the bands start, which is what the seam rule above leaves for the bands themselves and nothing for the content. The scale pop of a taken seat
+   (1.4) stays inside that gap. */
+.sv2a.sv2u #seats .sg{max-width:clamp(300px,calc(100svh - 240px),560px)}
+@media(max-width:860px){.sv2a.sv2u #seats .sg{max-width:none}}
+.sv2a main #seats:has(+ .mqb){padding-bottom:calc(var(--mqp) + clamp(32px,5vw,80px))!important}
