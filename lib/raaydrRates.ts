@@ -525,10 +525,37 @@ export const MODELLED_SHARE_NOTE = {
     "Driven share is an assumption, not an observed rate. RAAYDR is pre-launch, so there is no measured average yet.",
 } as const;
 
-/** Founding creator cohorts. RAAYDR+ free forever. */
+/**
+ * The RAAYDR+ founding cohorts: who gets RAAYDR+ free forever. Artists, producers and
+ * songwriters only. Ric, 6 November 2026 (board row 5215): no free RAAYDR+ for tastemakers.
+ * This carried a `tastemakers` entry that read 25 and then 100 by mistake (rows 7376, 9714),
+ * because one number was driving two different things.
+ */
 export const FOUNDING_COHORTS = {
   artists: 100,
   producersAndSongwriters: 100,
+} as const;
+
+/**
+ * Day One tastemaker PLACES, ruled 30 October 2026 (board rows 5347 and 9714). A place is a
+ * seat on the platform, not an offer of RAAYDR+, so it is its own constant and
+ * FOUNDING_COHORTS does not carry it.
+ */
+export const TASTEMAKER_DAY_ONE_PLACES = 100;
+
+/**
+ * Numbered Day One TAPE limits per creator audience, ruled by Ric on 29 December 2026 at 01:02
+ * (board rows 9717 and 9715). A tape is a numbered place, and it is a different number from who
+ * gets RAAYDR+ free: 1,000 artists get a tape and the first 100 of them also get RAAYDR+, so this
+ * is its own constant, separate from FOUNDING_COHORTS (the RAAYDR+ cohort) and from
+ * TASTEMAKER_DAY_ONE_PLACES. Read off production's `tape_eligibility_cap()` on 29 December:
+ * artist 1000, producer_songwriter 200, tastemaker 60 and moving to 100 (Codey, next row).
+ * THE TASTEMAKER 100 MUST NOT GO LIVE BEFORE THAT CHANGE IS ON PRODUCTION. Never type these
+ * numbers into copy; read them from here.
+ */
+export const TAPE_LIMITS = {
+  artists: 1000,
+  producersAndSongwriters: 200,
   tastemakers: 100,
 } as const;
 

@@ -18,7 +18,8 @@ import { PLEDGES, PLEDGE_ANCHOR } from "@/lib/pledges";
 import { calm, useOnce } from "./motion";
 import TapeInlay from "../shared/TapeInlay";
 import PlusBlock from "../shared/PlusBlock";
-import { FOUNDING_COHORTS, PER_FAN, PRICING, SITE_ATTENTION_REGULARLY, floorToPence } from "@/lib/raaydrRates";
+import { FOUNDING_COHORTS, PRICING } from "@/lib/raaydrRates";
+import { OWED_TRACKS } from "./ProducerExtras";
 
 /*
  * WHAT /artists HAD ON LIVE AND THE FIRST SITE V2 PORT LEFT OUT (row 9237, Ric 12:24, 26 December: "the new audience
@@ -316,58 +317,64 @@ export function StreamsProof() {
 /* RAAYDR+                                                                                                        */
 /* ------------------------------------------------------------------------------------------------------------- */
 
-/** EXAMPLE cities and fan counts for the preview, said to be examples on the card itself. Worth is the rates file's. */
-const PREVIEW_CITIES = [
-  { city: "London", fans: 120 },
-  { city: "Manchester", fans: 84 },
-  { city: "Lagos", fans: 61 },
-  { city: "Atlanta", fans: 40 },
-  { city: "Toronto", fans: 33 },
+/**
+ * EXAMPLE songs and EXAMPLE changes in listening this month, for the preview, said to be examples on the card itself.
+ * They are not anyone's real numbers and no money figure sits beside them. Fans by city is FREE for every artist
+ * (rows 2575, 2578), so the card does not show it as RAAYDR+ (row 9715, Ric: "Yes to all", 29 December 2026). The
+ * titles are the published set, as on the producers' card.
+ */
+const PREVIEW_SONGS = [
+  { song: OWED_TRACKS[1].title, change: 42 },
+  { song: OWED_TRACKS[0].title, change: 18 },
+  { song: OWED_TRACKS[2].title, change: 4 },
+  { song: OWED_TRACKS[3].title, change: -9 },
+  { song: OWED_TRACKS[4].title, change: -27 },
 ] as const;
 
-const worth = (fans: number) =>
-  `£${Math.floor(floorToPence((fans * PER_FAN.artist.standard * SITE_ATTENTION_REGULARLY) / 100)).toLocaleString("en-GB")}`;
+const BIGGEST_CHANGE = Math.max(...PREVIEW_SONGS.map((s) => Math.abs(s.change)));
+const direction = (change: number) => (change >= 0 ? "Growing" : "Fading");
+const signed = (change: number) => `${change >= 0 ? "+" : "-"}${Math.abs(change)}%`;
 
 export function PlusPreview({ dotsRef }: { dotsRef?: RefObject<HTMLCanvasElement | null> }) {
-  const [pick, setPick] = useState(1);
+  const [pick, setPick] = useState(0);
   const ref = useOnce<HTMLDivElement>(0.25);
-  const top = PREVIEW_CITIES[0].fans;
-  const sel = PREVIEW_CITIES[pick];
+  const sel = PREVIEW_SONGS[pick];
   return (
     <PlusBlock
       dotsRef={dotsRef}
-      kicker="For artists who want to know their crowd"
+      kicker="For artists who want to know what to do next"
       copy={
         <p>
           The first {FOUNDING_COHORTS.artists} artists get it free, forever. Everyone after pays £{PRICING.plus.toFixed(2)} a
-          month. See your fans by city, with attention share and what each one is worth. Then message the ones that
-          matter: your top supporters, the people who found you last month, everyone in one town before you decide
-          whether to book it.
+          month. Your plays, your earnings and where your fans are stay free for every artist. RAAYDR+ helps you work out
+          what to do next: where people drop off, which moments they replay, which songs are growing, and when your own
+          fans are most likely to be listening on release day. Landing after launch.
         </p>
       }
-      soon="Coming soon: live studio drop-ins. A way for your most loyal fans to sit in on sessions as they happen."
       preview={
         <div className="pv" ref={ref}>
           <div className="pvh">
-            <b>Your fans by city</b>
+            <b>Your songs, this month</b>
             <span>Preview, example numbers</span>
           </div>
           <ul>
-            {PREVIEW_CITIES.map((c, i) => (
-              <li key={c.city} style={style({ "--i": i })}>
+            {PREVIEW_SONGS.map((c, i) => (
+              <li key={c.song} style={style({ "--i": i })}>
                 <button type="button" aria-pressed={pick === i} onClick={() => setPick(i)}>
-                  <span className="cn">{c.city}</span>
+                  <span className="cn">{c.song}</span>
                   <span className="cb" aria-hidden="true">
-                    <u style={style({ "--w": `${(c.fans / top) * 100}%` })} />
+                    <u style={style({ "--w": `${(Math.abs(c.change) / BIGGEST_CHANGE) * 100}%` })} />
                   </span>
-                  <span className="cf">{c.fans} fans</span>
-                  <span className="cw">{worth(c.fans)} a month</span>
+                  <span className="cf">{signed(c.change)}</span>
+                  <span className="cw">{direction(c.change)}</span>
                 </button>
               </li>
             ))}
           </ul>
           <div className="pvm" aria-live="polite">
-            <span>Message the {sel.fans} fans in {sel.city}</span>
+            <span>
+              {sel.song}: {direction(sel.change).toLowerCase()}, listening {sel.change >= 0 ? "up" : "down"} {Math.abs(sel.change)}%
+            </span>
             <em>With RAAYDR+</em>
           </div>
         </div>

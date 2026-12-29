@@ -24,7 +24,7 @@ describe.each(["producers", "songwriters"] as const)("the %s page carries live's
   const html = render(key);
 
   it("runs hero, About, details, we tell you, your cut, RAAYDR+, marquee, join", () => {
-    expect(ids(html)).toEqual(["ph", "pw", "fx", "owed", "ex", "plus", "mq3", "join", "end"]);
+    expect(ids(html)).toEqual(["ph", "pw", "fx", "owed", "ex", "plus", "mq3", "inside", "join", "end"]);
   });
 
   it("makes Your cut a calculator: role toggle, people on repeat slider, split slider, live's words", () => {
@@ -66,9 +66,13 @@ describe.each(["producers", "songwriters"] as const)("the %s page carries live's
     expect(text(sec)).toContain(`The first ${FOUNDING_COHORTS.producersAndSongwriters} producers and songwriters get it free, forever.`);
     expect(text(sec)).toContain(`Everyone after pays £${PRICING.plus.toFixed(2)} a month.`);
     expect(text(sec)).toContain("Coming soon: claim your credit.");
-    expect(text(sec)).toContain("so you never have to ask an artist for money again.");
-    expect(text(sec)).toContain("Your catalogue");
-    expect(text(sec)).toContain("example splits");
+    /* row 9715: credits, splits and earnings are free, so the card shows attention per credited song instead */
+    expect(text(sec)).toContain("Your credits, your splits and what you've earned are always free to see.");
+    expect(text(sec)).toContain("so you know which work is really landing. Landing after launch.");
+    expect(text(sec)).not.toContain("Your whole catalogue");
+    expect(text(sec)).toContain("Attention on your songs");
+    expect(text(sec)).toContain("example numbers");
+    expect(text(sec)).not.toContain("Your split on");
     expect(sec.match(/aria-pressed/g)).toHaveLength(CATALOGUE.length);
   });
 

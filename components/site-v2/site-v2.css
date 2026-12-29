@@ -68,7 +68,8 @@ section{position:relative}
 &.lite #nav .wm img{opacity:0}
 &.lite #nav .wm img+img{opacity:1}
 #nav .ls{display:flex;gap:inherit;margin-left:18px}
-#nav .ls a{min-height:44px;display:flex;align-items:center}
+#nav .ls a{min-height:44px;display:flex;align-items:center;white-space:nowrap}
+#nav .lg,#nav .sbtn{white-space:nowrap}
 #nav .sp{flex:1}
 #nav .sbtn{min-height:46px;padding:0 22px;font-size:16px}
 &.lite #nav .sbtn{background:var(--ink)}

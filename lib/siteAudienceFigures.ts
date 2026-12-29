@@ -80,8 +80,7 @@ export const DAY_ONE_LISTENER_LINE = `${PRICE_DAY_ONE} a month for the first ${P
  * "100 Day One tastemaker places." Ric ruled 100 on 30 October (board row 5347). This is the cap the platform rations
  * with, not a rate: production's `founding_cohorts` row for `tastemaker` read `cap = 100` on 26 December 2026 (row 9237),
  * and the platform's `packages/rates` `FOUNDING_COHORTS.tastemaker` says 100 too (the parity check there fails if the two
- * disagree). The site's own `FOUNDING_COHORTS.tastemakers` in `raaydrRates.ts` still says 25 and is the old RAAYDR+ cohort,
- * which Ric removed from the page on row 5347; it is not what this number is, so this page does not read it. Raised on
- * the board with row 9237.
+ * disagree). It now lives in `raaydrRates.ts` as `TASTEMAKER_DAY_ONE_PLACES`, beside a `FOUNDING_COHORTS` that has no
+ * tastemakers in it, so one number can never drive both a place and a RAAYDR+ offer again (rows 9714 and 9715).
  */
-export const TASTEMAKER_DAY_ONE_PLACES = 100;
+export { TASTEMAKER_DAY_ONE_PLACES } from "./raaydrRates";

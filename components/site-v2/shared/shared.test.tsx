@@ -69,7 +69,10 @@ describe("PlusBlock: RAAYDR+ is black with the dots wherever it shows, and has n
       const html = render(key);
       const sec = html.slice(html.indexOf('id="plus"'), html.indexOf('id="mq3"'));
       expect(sec).toContain('id="dp2"');
-      expect(sec).toContain('<p class="soon">Coming soon:');
+      /* /artists has nothing in the quiet line since the studio drop-ins note came off (row 9715); the producers and
+         songwriters pages keep "Coming soon: claim your credit" */
+      if (key === "artists") expect(sec).not.toContain('class="soon"');
+      else expect(sec).toContain('<p class="soon">Coming soon:');
       expect(sec).not.toContain('<p class="soon"><i');
     });
   }

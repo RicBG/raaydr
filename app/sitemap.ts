@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { INSIDE_FEATURES } from "@/lib/inside";
 import { getAllPosts } from "@/lib/pulse";
 import { SITE_URL } from "@/lib/site";
 
@@ -8,6 +9,8 @@ const STATIC_ROUTES = [
   "/",
   "/about",
   "/how-it-works",
+  "/inside",
+  ...INSIDE_FEATURES.map((f) => `/inside/${f.slug}`),
   "/artists",
   "/producers",
   "/songwriters",

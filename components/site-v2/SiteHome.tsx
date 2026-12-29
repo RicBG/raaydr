@@ -14,6 +14,7 @@ import { createEngine, type LightState, type SceneFrame } from "./engine";
 import { c01, io, mix, P } from "./math";
 import HomeJoin from "./HomeJoin";
 import HowItWorks from "./HowItWorks";
+import { InsideHome } from "./inside/InsideSections";
 import JoinBand from "./JoinBand";
 import Marquee from "./Marquee";
 import { pillsUnderNav } from "./pillsUnderNav";
@@ -748,6 +749,7 @@ export default function SiteHome() {
         <Calculator />
         <Pocket />
         <Receipt tally={tally} />
+        <InsideHome />
         <HomeJoin />
         <JoinBand />
         <AudienceEnd faq={faqData.home} />

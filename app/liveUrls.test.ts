@@ -68,6 +68,10 @@ describe("the sitemap lists only URLs that answer, and every live URL that still
   it("lists nothing without a page", () => {
     for (const path of listed) {
       if (path.startsWith("/pulse/")) continue;
+      if (path.startsWith("/inside/")) {
+        expect(existsSync(join(root, "inside/[feature]/page.tsx")), path).toBe(true);
+        continue;
+      }
       expect(existsSync(routeFile(path)), path).toBe(true);
     }
   });

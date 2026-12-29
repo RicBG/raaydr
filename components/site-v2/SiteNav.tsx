@@ -116,6 +116,7 @@ export default function SiteNav({ home = true, cta }: { home?: boolean; cta?: Na
           <Link href="/how-it-works">
             How it works
           </Link>
+          <Link href="/inside">Inside RAAYDR</Link>
           <div className="dd">
             <Link href="/#who" data-to="who" aria-haspopup="true">
               Who it’s for
@@ -192,6 +193,9 @@ export default function SiteNav({ home = true, cta }: { home?: boolean; cta?: Na
         </Link>
         <Link href="/how-it-works" onClick={() => setOpen(false)}>
           How it works
+        </Link>
+        <Link href="/inside" onClick={() => setOpen(false)}>
+          Inside RAAYDR
         </Link>
         <p>Who it’s for</p>
         {PEOPLE.map((p) => (
