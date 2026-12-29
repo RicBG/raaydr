@@ -66,6 +66,9 @@ type Sec = { e: HTMLElement; t: number; h: number };
 
 const out = (x: number) => 1 - Math.pow(1 - x, 3);
 
+/* how far `p` runs across the Who it's for section on a desktop; the matching height is `#who` at 761px and up in site-v2.css */
+const WHO_UNITS_DESKTOP = 3.9;
+
 const MARQUEE_ONE = [
   { text: "Press play", bg: "#f5f2ec", fg: "#15151a", em: "#7c4dff" },
   { text: "Pay the artist", bg: "#15151a", fg: "#f5f2ec", em: "#3fc8d6" },
@@ -390,7 +393,8 @@ export default function SiteHome() {
        */
       const wh = secs.who;
       if (wh && show("who", sy)) {
-        const p = P(sy, wh.t, wh.t + wh.h - H) * 3.55;
+        /* ROW 9817 item 2 (desktop only, the phone is signed off): the last panel used to get 0.13 of a unit once it was open and the others about 0.3, so after Tastemakers the page carried straight on. 3.9 gives it the same beat as the others, with the section 4.96 screens high in the CSS to keep the scroll per unit the same */
+        const p = P(sy, wh.t, wh.t + wh.h - H) * (f.ph ? 3.55 : WHO_UNITS_DESKTOP);
         whoPanels.forEach((o, i) => {
           const a = i ? P(p, i - 0.12, i + 0.42) : 1;
           const vis = a > 0 && (i === 3 || p < i + 1.5);
