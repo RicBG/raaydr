@@ -238,3 +238,4 @@ input[type=range]::-moz-range-thumb{width:38px;height:38px;border:0;border-radiu
 #people p{font-size:clamp(18px,1.5vw,24px);line-height:1.45;color:#dcd8e2;max-width:27em}
 #people .bts{justify-content:flex-start;margin-top:var(--rh-cta)}
 @media(max-width:860px){#people .g{grid-template-columns:1fr;gap:20px}}
+#people .lk span{margin-left:.35em}

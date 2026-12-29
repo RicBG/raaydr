@@ -356,6 +356,8 @@ body:has(.sv2a:not(.sv2p)) :is(header,footer):not(.sv2a *){display:none!importan
 .sv2a.sv2u #money .mxn{font-weight:700}
 .sv2a.sv2u #money .bts{justify-content:flex-start;margin-top:24px}
 .sv2a.sv2u #money .note{font-size:14px;line-height:1.5;opacity:1;color:rgba(21,21,26,.78);max-width:40em;margin-top:18px}
+/* ROW 9817 item 3: the same step as the home page's calculator, on a desktop (a phone is signed off) */
+@media(min-width:761px){.sv2a.sv2u #money .bts+.note{margin-top:var(--rh-cta)}}
 @media(max-width:860px){.sv2a.sv2u #money .g{grid-template-columns:minmax(0,1fr)}.sv2a.sv2u #money h2{max-width:none}}
 @media(max-width:480px){.sv2a.sv2u #money .cm #mo,.sv2a.sv2u #money .cm #mel{font-size:3.25rem}.sv2a.sv2u #money .lv button{padding:0 16px;font-size:15px}}
 

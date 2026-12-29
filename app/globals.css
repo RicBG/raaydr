@@ -388,6 +388,26 @@ h3 {
   animation: route-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* ---------- The page change on a touch phone (row 9817 item 8, row 9812) ----------
+   A phone gets no view transition (see RouteTransition), so the arriving page's <main> fades in and lifts instead. CSS only, opacity and
+   transform only, no snapshot of either page. `PageArrival` adds the class on a client side page change and nothing else. */
+@keyframes page-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.page-arrive {
+  animation: page-arrive 220ms cubic-bezier(0, 0, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-arrive {
+    animation: none;
+  }
+}
+
 /* ---------- Motion hygiene ---------- */
 
 @media (prefers-reduced-motion: reduce) {

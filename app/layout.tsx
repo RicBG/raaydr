@@ -3,6 +3,7 @@ import Script from "next/script";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import LenisProvider from "@/components/LenisProvider";
+import PageArrival from "@/components/PageArrival";
 import RouteTransition from "@/components/RouteTransition";
 import { PageFooter, PageHeader } from "@/components/site-v2/PageChrome";
 import AudienceGate from "@/components/AudienceGate";
@@ -128,6 +129,8 @@ export default function RootLayout({
         <ConsentBanner />
         {/* Row 9651 item B: a page change that sticks or lands blank falls back to a plain page load. */}
         <NavSafetyNet />
+        {/* Row 9817 item 8: the phone's page change, a CSS fade and lift on the arriving page's main. No view transition. */}
+        <PageArrival />
         {/* Vercel Analytics and Speed Insights are cookieless and set no
             identifier, so they are outside PECR's consent requirement and are
             not gated. If either is ever configured to identify visitors, it

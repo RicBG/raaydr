@@ -20,6 +20,7 @@ describe("row 9817", () => {
 
   it("item 3: the calculator's estimate line takes the site's button to text step on a desktop", () => {
     expect(lower).toContain("@media(min-width:761px){main #money .bts+.note{margin-top:var(--rh-cta)}}");
+    expect(read("components/site-v2/audience/audience.css")).toContain("@media(min-width:761px){.sv2a.sv2u #money .bts+.note{margin-top:var(--rh-cta)}}");
   });
 
   it("item 4: the receipt no longer ends on the handwritten sign off, and the rest of it is still there", () => {
@@ -58,5 +59,31 @@ describe("row 9817", () => {
     const form = read("components/WaitlistForm.tsx");
     expect(form).toContain("const applying = isArtist && applicationsConfigured() && !applyBase;");
     expect(read("lib/faqData.ts")).toContain("Artists sign up straight in. Producers, songwriters and tastemakers apply to join.");
+  });
+});
+
+/* Item 8, row 9812: the phone's page change is a CSS entrance, and never a view transition */
+describe("row 9817 item 8", () => {
+  const arrival = read("components/PageArrival.tsx");
+  const globals = read("app/globals.css");
+  it("is opacity and transform only, about 220ms, with nothing else animated", () => {
+    const block = globals.slice(globals.indexOf("@keyframes page-arrive"), globals.indexOf("/* ---------- Motion hygiene"));
+    expect(block).toContain("opacity: 0;");
+    expect(block).toContain("transform: translateY(8px);");
+    expect(block).toContain("220ms");
+    expect(block).not.toMatch(/filter|blur|visibility|display:/);
+    expect(block).toMatch(/prefers-reduced-motion: reduce\) \{\s*\.page-arrive \{\s*animation: none;/);
+  });
+  it("calls no view transition, runs only on a touch phone and only after the first render, and only touches main", () => {
+    const code = arrival.slice(arrival.indexOf("export default"));
+    expect(code).not.toMatch(/startViewTransition|ViewTransition/);
+    expect(code).toContain("if (first.current)");
+    expect(code).toContain("if (!isTouchPhone()) return;");
+    expect(code).toContain('document.querySelector("main")');
+    expect(code).toContain("useLayoutEffect");
+    expect(read("app/layout.tsx")).toContain("<PageArrival />");
+  });
+  it("leaves the route transition's phone rule alone", () => {
+    expect(read("components/RouteTransition.tsx")).toContain('default={phone ? "none" : "auto"}');
   });
 });
