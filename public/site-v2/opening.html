@@ -125,7 +125,7 @@ function draw(raw){const s=V[v],web=site,G=geo(s),dur=DW+(hold?HOLD:0),wait=c((r
  /* 3. the colour: a quick pop, a slow swell, then away off every edge */
  const vt=raw/1000,hang=Math.pow(Math.sin(Math.PI*p(raw,H0-260,H0+dur+120)),2),vo=(.5+.5*Math.sin(vt*7.1)*Math.sin(vt*3.3+1))*io(p(t,1000,1300));
  const far=Math.hypot(s.w/2,Math.max(s.cy,s.h-s.cy))/s.u,a1=v==='lap'?.54:.66,w=p(t,...K.wash),F=a1*(.64*spr(p(t,K.bloom,1180))+.36*io(p(t,960,1560)))+.08*p(t,1300,K.wash[0])+(far*1.9-a1)*Math.pow(w,1.9)+.045*(vo-.5)*(1-w)+.03*Math.sin(raw/420)*load+.055*hang,H=far*1.75*Math.pow(p(t,K.wash[0]+60,K.wash[1]+60),1.6);
- const go=io(p(t,K.out-60,K.out+420)),bye=web?1:1-p(t,K.out,K.out+190),kk=web?mix(1,s.nav[2]/s.wd,go):1,lx=web?mix(cx,s.nav[0]-G.wx*(s.nav[2]/s.wd),go):cx,ly=web?mix(s.cy,s.nav[1],go):s.cy;
+ const go=io(p(t,K.out-60,K.out+420)),bye=web?1:1-p(t,K.out,K.out+190),kk=web?mix(1,s.nav[2]/s.wd,go):1,lx=web?mix(cx,s.nav[0]-G.wx*(s.nav[2]/s.wd),go):cx,/* ROW 9817 item 1: on a desktop the lockup is centred on the hero's own mark from the first frame (sy), so it settles instead of travelling up from the middle of the screen; a phone keeps the screen centre */sy=web&&v==='lap'&&self.T?s.nav[1]:s.cy,ly=web?mix(sy,s.nav[1],go):s.cy;
  if(gl){gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);if(t<(web?K.end+50:K.out+200)){const X={uT:raw/1000*SP+1.3,uU:s.u*D,uF:t<K.bloom?0:F,uH:H,uVo:vo,uLi:.8*io(p(raw,H0+dur-420,H0+dur+120)),uW:io(p(t,K.bloom,900))*(1-p(t,K.wash[1]-30,K.wash[1]+130)),uLens:1.1*(1-io(p(t,150,330))),uSoft:D*(.55+16*Math.pow(1-p(t,0,130),1.5)+2.2*hump(t,215,265,320)),uFr:1-io(p(t,K.part+120,1080)),uBr:io(p(t,K.wash[0]+300,K.wash[1]+60)),uBA:bye,uBig:1-p(t,60,230),uUn:u*lk*kk*D,uHh:s.h/2*D};
   for(const P of[L]){gl.useProgram(P.o);for(const n in X)if(P.u[n])gl.uniform1f(P.u[n],X[n]);gl.uniform2f(P.u.uR,cv.width,cv.height);gl.uniform2f(P.u.uC,lx/s.w,ly/s.h)}
   gl.disable(gl.BLEND);gl.useProgram(L.o);gl.uniform4fv(L.u['uB[0]'],new Float32Array(bars.flat().map(x=>x*lk*kk*D)));let i=attr(L,'a',qb,2);gl.drawArrays(gl.TRIANGLES,0,3);gl.disableVertexAttribArray(i);
@@ -136,7 +136,7 @@ function draw(raw){const s=V[v],web=site,G=geo(s),dur=DW+(hold?HOLD:0),wait=c((r
  wm.style.cssText=`width:${s.wd}px;height:${G.mh}px;left:${x0}px;top:${-G.mh/2}px;opacity:${t>K.part+20?1:0};clip-path:inset(-300px ${s.wd-cr}px -300px ${cl}px)`;
  dot.setAttribute('opacity',z>=1?1:0);dot.setAttribute('fill',t<K.wash[0]+420?'#F4F5F9':'#7C4DFF');
  const Q=$('lock').style;Q.opacity=web?1:bye;
- if(web){const k=mix(1,s.nav[2]/s.wd,go);Q.transform=`translate(${mix(cx,s.nav[0]-G.wx*(s.nav[2]/s.wd),go)}px,${mix(s.cy,s.nav[1],go)}px) scale(${k*lk})`}else Q.transform=`translate(${cx}px,${s.cy}px) scale(${lk})`;
+ if(web){const k=mix(1,s.nav[2]/s.wd,go);Q.transform=`translate(${mix(cx,s.nav[0]-G.wx*(s.nav[2]/s.wd),go)}px,${mix(sy,s.nav[1],go)}px) scale(${k*lk})`}else Q.transform=`translate(${cx}px,${s.cy}px) scale(${lk})`;
  const nx=io(p(t,K.out+60,K.end-60));
  if(web){const O=$('orb').style,h=$('hero').style;$('blk').style.opacity=0;O.opacity=p(t,K.wash[1]-60,K.out+200);O.transform=`scale(${mix(.94,1,out(p(t,K.wash[1]-60,K.end)))})`;h.opacity=p(t,K.out+260,K.end);$('nav').style.opacity=p(t,K.out+160,K.end)}
  else{$('blk').style.opacity=1-nx;$('app').style.transform=`scale(${mix(1.035,1,out(p(t,K.out,K.end)))})`;$('dk').style.transform=`translateY(${120*(1-spr(p(t,K.out+60,K.end)))}px)`}

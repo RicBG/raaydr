@@ -55,4 +55,10 @@ describe("the opening lands on the hero's mark, and the words wait for it on a p
     expect(css).toContain("@media(max-width:760px){#hello .ft{bottom:104px}");
     expect(css).toContain("bottom:calc(var(--H)*.06 + 40px)");
   });
+  /* ROW 9817 item 1: on a desktop the lockup starts on the hero's own mark and settles, it does not travel up from the middle of the screen */
+  it("on a desktop the opening's lockup is centred on the target's height from the first frame, and a phone keeps the screen centre", () => {
+    expect(opening).toContain("sy=web&&v==='lap'&&self.T?s.nav[1]:s.cy");
+    expect(opening).toContain("ly=web?mix(sy,s.nav[1],go):s.cy");
+    expect(opening).toContain("${mix(sy,s.nav[1],go)}px)");
+  });
 });
