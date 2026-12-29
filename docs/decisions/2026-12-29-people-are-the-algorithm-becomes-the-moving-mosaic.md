@@ -18,7 +18,7 @@ The home page section `#people` was a plain two column block of words. It is now
 ## Calls made
 
 1. **Both layouts are drawn and CSS shows one.** The phone set is 15 clips and the desktop set is 30, 45 elements in all, as the spec counts them. Each set is its own elements, so nothing moves parent on resize, and only the set that is showing is ever played.
-2. **The switch is at 980px, not the 860px the old section used.** The desktop mosaic is 524px wide (four bars of 122 and three gaps of 12). At 980 the left column is still about 380px, enough for the copy, so the copy is never under the mosaic at 1024, 1280 or 1440. Below 980 it is the phone order the reference draws: mosaic under the heading, copy below, centred. Between 640 and 979 the phone mosaic is simply bigger air around it, not a bigger mosaic, because the clips are 240 by 300 and a 76px bar is already the locked size.
+2. **The switch is at 980px, not the 860px the old section used.** The desktop mosaic is 524px wide (four bars of 122 and three gaps of 12). At 980 the left column is still about 380px, enough for the copy, so the copy is never under the mosaic at 1024, 1280 or 1440. Below 980 it is the phone order the reference draws: mosaic under the heading, copy below, centred. Between 640 and 979 the phone mosaic stays at its locked size, centred, because the spec has no larger phone mosaic and the clips are only 240 by 300.
 3. **Phone bars may shrink, never grow.** Each bar is `flex: 0 1 76px`, so on a 360px phone (340px of bars does not fit in 320) the four bars narrow together rather than overflow. At 390 they are exactly the locked 76.
 4. **Playback:** autoplay, muted, loop, playsinline, `preload="metadata"`, with `play()` retried on load, on the first touch or scroll, on `visibilitychange` and every 2 seconds while a showing clip is paused. An IntersectionObserver with a 120px margin pauses everything while the section is off screen. Under `prefers-reduced-motion: reduce` nothing plays, the clips sit on frame 0 and the posters show, and the grain stops drifting. Each clip starts at a different point in its loop, as the reference does, so the tiles are not in step.
 5. **The mosaic is `aria-hidden`.** It is decoration with no words in it; the heading and the paragraph say it.
@@ -27,3 +27,7 @@ The home page section `#people` was a plain two column block of words. It is now
 
 - No WebGL or canvas (row 9911), no View Transitions, no eyebrow. No clip was swapped, added or removed.
 - Not run on a real phone in low power mode. The retry rules are the spec's and are written, but nobody here has seen a phone refuse autoplay. That is one for Riz's signed in check.
+
+## Captures
+
+`docs/decisions/assets/2026-12-29-10016/`: `people-390.png` (at 2x), `people-1024.png`, `people-1280.png`, `people-1440.png`, taken from a production build in Chromium with the cookie banner dismissed on 390 only. Measured at all four widths: no horizontal scroll, the copy box does not overlap any bar, and all 15 (phone) or 30 (desktop) showing clips report playing.
