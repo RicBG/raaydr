@@ -2,6 +2,9 @@
 
 **Date:** 28 December 2026. **Branch:** `deuce/site-v2`, PR #126 (draft). **Author:** `claude-deuce`. **Source:** board row 9682 (Riz, from Ric at 19:51).
 
+
+> **Superseded in part on 29 December 2026 by [row 9736](2026-12-29-a-phone-page-change-has-no-view-transition-and-the-site-reports-its-own-crashes.md).** Ric's iPhone still crashed with no WebGL at all, and WebKit measurements found the page change animation (view transitions) as the cause. The home light and the silhouette films are back on phones; the release on unmount and the error boundaries stand.
+
 ## The decision
 
 1. On a touch phone (coarse primary pointer, short screen side of 820 CSS px or less) the site creates **no WebGL context at all**. Every WebGL surface keeps its static stand-in.

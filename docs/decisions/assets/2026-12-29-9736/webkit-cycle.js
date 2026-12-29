@@ -85,6 +85,8 @@ const PAGE_STATS = () => {
     leftBehind: gone.length,
     leftBehindPlaying: gone.filter((v) => !v.paused && !v.ended).length,
     leftBehindHoldingSrc: gone.filter((v) => v.getAttribute("src") || v.currentSrc).length,
+    /* the attribute alone: \`releaseVideo\` removes it; this WebKit build keeps \`currentSrc\` on a detached element after \`load()\` */
+    leftBehindWithSrcAttr: gone.filter((v) => v.getAttribute("src")).length,
     imgs: imgs.length,
     decodedImageMB: Math.round(total / 1048576 * 10) / 10,
     largestImage: largest,
@@ -197,6 +199,7 @@ function rssMB() {
         leftBehindEnd: last[last.length - 1].leftBehind,
         leftBehindPlayingEnd: last[last.length - 1].leftBehindPlaying,
         leftBehindHoldingSrcEnd: last[last.length - 1].leftBehindHoldingSrc,
+        leftBehindWithSrcAttrEnd: last[last.length - 1].leftBehindWithSrcAttr,
         peakDecodedImageMB: max(rows, "decodedImageMB"),
         peakWillChange: max(rows, "willChange"),
         peakBackdrop: max(rows, "backdropFilter"),
