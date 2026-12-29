@@ -34,7 +34,7 @@ export function releaseGL(target: WebGLRenderingContext | WebGL2RenderingContext
       typeof HTMLCanvasElement !== "undefined" && target instanceof HTMLCanvasElement
         ? ((target.getContext("webgl2") || target.getContext("webgl")) as WebGLRenderingContext | null)
         : (target as WebGLRenderingContext);
-    if (!gl) return;
+    if (!gl || gl.isContextLost()) return; /* losing a context twice raises INVALID_OPERATION in the console (seen in WebKit, row 9736) */
     gl.getExtension("WEBGL_lose_context")?.loseContext();
   } catch {
     /* a context already gone is the goal */

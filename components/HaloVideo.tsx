@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePrefersReducedMotion } from "@/lib/useReducedMotion";
+import { releaseVideo } from "@/lib/media";
 import styles from "./HaloVideo.module.css";
 
 type HaloVideoProps = {
@@ -44,7 +45,18 @@ export default function HaloVideo({
       });
     };
     video.addEventListener("canplay", onCanPlay);
-    return () => video.removeEventListener("canplay", onCanPlay);
+    /* ROW 9736: only the film in view plays, and leaving the page gives the decoder back */
+    const io = new IntersectionObserver(([e]) => {
+      if (!e) return;
+      if (e.isIntersecting) video.play().catch(() => undefined);
+      else video.pause();
+    });
+    io.observe(video);
+    return () => {
+      video.removeEventListener("canplay", onCanPlay);
+      io.disconnect();
+      releaseVideo(video);
+    };
   }, [reduced]);
 
   // With a poster asset, reduced motion shows the still image. Without one

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { releaseGL } from "@/lib/webgl";
+import { releaseVideo } from "@/lib/media";
 
 /**
  * A SILHOUETTE FILM WITH REAL TRANSPARENCY (row 9074).
@@ -61,6 +62,10 @@ export default function AlphaFilm({ name }: { name: string }) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     /* ROW 9736: phones play the film again (row 9682 had switched it off for touch phones, and Ric's iPhone still crashed, so that was not the cause). */
 
+    /* a development double mount runs the cleanup below (which empties the sources) before this runs again: put them back */
+    if (!vid.getAttribute("src")) vid.setAttribute("src", `/site-v2/film/${name}-alpha-stacked.mp4`);
+    if (!alphaWebm.getAttribute("src")) alphaWebm.setAttribute("src", `/site-v2/film/${name}-alpha.webm`);
+
     const h264 = !!vid.canPlayType('video/mp4; codecs="avc1.42E01E"');
     const gl = h264
       ? (cv.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false }) as WebGLRenderingContext | null)
@@ -88,7 +93,9 @@ export default function AlphaFilm({ name }: { name: string }) {
       return () => {
         stopped = true;
         io.disconnect();
-        alphaWebm.pause();
+        /* ROW 9736: give both decoders back. React removes the elements, which does not stop iOS holding them. */
+        releaseVideo(alphaWebm);
+        releaseVideo(vid);
       };
     }
 
@@ -205,7 +212,9 @@ export default function AlphaFilm({ name }: { name: string }) {
       io.disconnect();
       ro.disconnect();
       cancelLoop();
-      vid.pause();
+      /* ROW 9736: pause, drop the source and `load()`, for both videos, so iOS frees the decoders when the page is left */
+      releaseVideo(vid);
+      releaseVideo(alphaWebm);
       releaseGL(gl);
     };
   }, [name]);

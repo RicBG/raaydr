@@ -43,12 +43,14 @@ const ViewTransition = (React as unknown as { ViewTransition?: Wrapper })
  * less memory for them than a desktop. So a touch phone gets a plain page change: `default="none"` tells React there is nothing here to
  * animate, so it never starts a view transition. Desktop and iPad keep the animation, unchanged.
  *
- * The wrapper stays mounted either way and only its prop changes, after mount, so the server and the first client render agree and no
- * page below is ever remounted.
+ * The wrapper stays mounted either way and only its prop changes: the server and the hydrating client both read `false`, then the client
+ * reads the device, so they agree and no page below is ever remounted.
  */
+const subscribeNothing = () => () => undefined;
+const serverSnapshot = () => false;
+
 export default function RouteTransition({ children }: { children: ReactNode }) {
-  const [phone, setPhone] = React.useState(false);
-  React.useEffect(() => setPhone(isTouchPhone()), []);
+  const phone = React.useSyncExternalStore(subscribeNothing, isTouchPhone, serverSnapshot);
   if (!ViewTransition) return <>{children}</>;
   return <ViewTransition default={phone ? "none" : "auto"}>{children}</ViewTransition>;
 }
