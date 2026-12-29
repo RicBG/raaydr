@@ -11,6 +11,7 @@
 // RAAYDR copy before being handed off.
 
 import { useRef, useEffect, useMemo, useState, ElementType, CSSProperties } from 'react';
+import { glideProgress } from "@/lib/glide";
 
 export type SplitMode = 'Characters' | 'Words' | 'Lines';
 export type RevealDirection = 'Left to Right' | 'Right to Left';
@@ -271,8 +272,7 @@ export default function ScrollRevealText({
         started = true;
         const startTime = performance.now();
         const animate = (now: number) => {
-          const elapsed = (now - startTime) / 1000;
-          const rawP = Math.min(1, elapsed / onLoadDuration);
+          const rawP = glideProgress(now, startTime, onLoadDuration * 1000);
           applyProgress(1 - Math.pow(1 - rawP, 3));
           if (rawP < 1) rafId.current = requestAnimationFrame(animate);
         };

@@ -9,6 +9,7 @@ import { cutFigures } from "@/lib/siteHomeFigures";
 import { SPLIT_EXAMPLE } from "@/lib/siteAudienceFigures";
 import { calm, useOnce } from "./motion";
 import PlusBlock from "../shared/PlusBlock";
+import { glideProgress } from "@/lib/glide";
 
 /*
  * WHAT /producers-songwriters HAD ON LIVE AND THE FIRST SITE V2 PORT LEFT OUT (row 9237, Ric 12:24, 26 December: "the new
@@ -50,7 +51,7 @@ function useTweened(target: number) {
     const t0 = performance.now();
     let raf = 0;
     const step = (t: number) => {
-      const k = ms === 0 ? 1 : Math.min(1, (t - t0) / ms);
+      const k = glideProgress(t, t0, ms);
       const x = a + (target - a) * (1 - Math.pow(1 - k, 3));
       from.current = x;
       setShown(x);
