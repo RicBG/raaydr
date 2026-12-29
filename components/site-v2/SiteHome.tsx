@@ -19,6 +19,7 @@ import HowItWorks from "./HowItWorks";
 import JoinBand from "./JoinBand";
 import Marquee from "./Marquee";
 import { pillsUnderNav } from "./pillsUnderNav";
+import PeopleAlgorithm from "./PeopleAlgorithm";
 import Pocket from "./Pocket";
 import Receipt from "./Receipt";
 import SiteNav from "./SiteNav";
@@ -60,7 +61,7 @@ import "./home-lower.css";
  */
 
 /* The sections whose position the scene needs, in page order. Each is measured, never assumed. */
-const SECTIONS = ["hello", "blurb", "mq1", "how3", "who", "mq2", "money", "appb", "receipt", "join", "cta", "end"] as const;
+const SECTIONS = ["hello", "blurb", "mq1", "how3", "people", "who", "mq2", "money", "appb", "receipt", "join", "cta", "end"] as const;
 type SectionId = (typeof SECTIONS)[number];
 type Sec = { e: HTMLElement; t: number; h: number };
 
@@ -80,7 +81,7 @@ const MARQUEE_TWO = [
 ] as const;
 
 const HELLO_FX = [
-  { k: [0.17, 0.25, 0.38, 0.44], text: "We fixed streaming." },
+  { k: [0.17, 0.25, 0.38, 0.44], text: "Streaming is broken, so we fixed it." },
   { k: [0.45, 0.53, 2, 3], text: "Now everyone wins." },
 ] as const;
 
@@ -463,7 +464,7 @@ export default function SiteHome() {
       root.classList.toggle("lite", !!wh && sy + 42 > wh.t && sy + 42 < wh.t + wh.h);
       root.classList.toggle(
         "bar",
-        (["how3", "mq2", "money", "appb", "end"] as const).some((id) => {
+        (["how3", "people", "mq2", "money", "appb", "end"] as const).some((id) => {
           const s = secs[id];
           return !!s && sy + 10 > s.t && sy + 42 < s.t + s.h;
         }) || pillUnderNav() || (!!bl && sy + 10 > bl.t),
@@ -521,7 +522,7 @@ export default function SiteHome() {
 
     /* a solid section filling the screen hides the light, so skip drawing it */
     const covered = (f: SceneFrame) =>
-      (["mq1", "how3", "who", "mq2", "money", "appb", "receipt", "cta", "end"] as const).some((id) => {
+      (["mq1", "how3", "people", "who", "mq2", "money", "appb", "receipt", "cta", "end"] as const).some((id) => {
         const s = secs[id];
         return !!s && s.t <= f.sy && s.t + s.h >= f.sy + f.H;
       });
@@ -753,6 +754,7 @@ export default function SiteHome() {
         <WhoWeAre />
         <Marquee id="mq1" rows={MARQUEE_ONE} />
         <HowItWorks />
+        <PeopleAlgorithm />
         <WhoItsFor />
         <Marquee id="mq2" rows={MARQUEE_TWO} />
         <Calculator />

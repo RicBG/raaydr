@@ -62,6 +62,8 @@ main #money .cm .br b{display:block;height:100%;border-radius:12px;background:#f
 main #money .cm .el .br b{background:rgba(255,255,255,.55)}
 main #money .mxn{font-weight:600}
 main #money .cmx{margin-top:22px;font-size:clamp(18px,1.5vw,23px);line-height:1.45;max-width:30em}
+/* ROW 9817 item 3 (desktop; a phone is signed off and is asked about in the report): the estimate line sat flush under the Sign up now button on the home page (0px) and 18px on the artists page; it now takes the site's button to text step */
+@media(min-width:761px){main #money .bts+.note{margin-top:var(--rh-cta)}}
 @media(max-width:760px){main #money .cm #mo,main #money .cm .el b#mel{font-size:64px}main #money .cm .nm{font-size:17px}}
 main #appb h2{font-size:clamp(38px,5vw,88px)}
 main #money h2{font-size:clamp(36px,4.4vw,76px)}
@@ -228,3 +230,11 @@ input[type=range]::-moz-range-thumb{width:38px;height:38px;border:0;border-radiu
 #rc .tt{display:flex;justify-content:space-between;font:600 34px/1 Clash;letter-spacing:-.03em}
 @media(max-width:760px){#receipt .pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:18px;padding:88px 20px 0}#receipt h2{font-size:42px}#receipt .tx p{margin-top:12px;font-size:16px;line-height:1.4}#slot{padding-top:0}#slot::before{top:0}#rc{padding:24px 20px 40px}#rc .r{padding:5px 0;font-size:15px}#rc .tt{font-size:28px}#rc hr{margin:10px 0}}
 }
+
+/* ROW 9817 item 6: People are the algorithm on the home page. The Who we are card's own two column layout and type, on the same dark as How it works either side of it. */
+#people{z-index:5;background:#0b0a10;padding:clamp(100px,11vw,170px) var(--pad);border-top:1px solid rgba(255,255,255,.12)}
+#people .g{display:grid;grid-template-columns:1.3fr 1fr;gap:5vw;align-items:end}
+#people h2{font-size:clamp(40px,5.4vw,96px)}
+#people p{font-size:clamp(18px,1.5vw,24px);line-height:1.45;color:#dcd8e2;max-width:27em}
+#people .bts{justify-content:flex-start;margin-top:var(--rh-cta)}
+@media(max-width:860px){#people .g{grid-template-columns:1fr;gap:20px}}

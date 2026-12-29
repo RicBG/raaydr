@@ -21,6 +21,9 @@ import {
  * receipt is near, which is the only time this re-draws. The slide is `SiteHome`'s scroll loop moving `#rc`.
  *
  * Counted in the browser. Nothing is saved or sent, and the page says so under the heading.
+ *
+ * ROW 9817 item 4: the handwritten sign off at the very foot of the slip ("thank you, for real") is gone, Ric's call from his
+ * desktop pass. Nothing else on the receipt changed.
  */
 export default function Receipt({ tally }: { tally: Tally }) {
   useSyncExternalStore(tally.subscribe, tally.version, () => 0);
@@ -66,7 +69,6 @@ export default function Receipt({ tally }: { tally: Tally }) {
                 <span>Attention paid</span>
                 <span>{attentionPaid(view.total)}</span>
               </div>
-              <p style={{ font: "400 30px/.95 'Reenie Beanie',cursive", marginTop: 18 }}>thank you, for real</p>
             </div>
           </div>
         </div>
