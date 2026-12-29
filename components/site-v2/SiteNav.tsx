@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import ApplyLink from "@/components/ApplyLink";
 import { platformLoginUrl } from "@/lib/siteConfig";
+import GetAppLink from "./GetAppLink";
 import { socialAccounts } from "@/lib/socials";
 
 /*
@@ -156,9 +157,9 @@ export default function SiteNav({ home = true, cta }: { home?: boolean; cta?: Na
         <a className="lg" href={platformLoginUrl}>
           Log in
         </a>
-        <Link className="lg" href="/#appb" data-to="appb">
+        <GetAppLink className="lg" placement="header">
           Get the app
-        </Link>
+        </GetAppLink>
         {cta?.applyBase ? (
           <ApplyLink className="sbtn" base={cta.applyBase}>
             {label}
@@ -209,9 +210,9 @@ export default function SiteNav({ home = true, cta }: { home?: boolean; cta?: Na
         <Link href="/contact" onClick={() => setOpen(false)}>
           Contact
         </Link>
-        <Link href="/#appb" data-to="appb" onClick={() => setOpen(false)}>
+        <GetAppLink placement="menu" onClick={() => setOpen(false)}>
           Get the app
-        </Link>
+        </GetAppLink>
         {cta?.applyBase ? (
           <ApplyLink className="sbtn ink" base={cta.applyBase} onClick={() => setOpen(false)}>
             {label}

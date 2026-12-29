@@ -3,6 +3,7 @@
 /* eslint-disable @next/next/no-img-element -- the prototype's own screens, laid out in container units; next/image would re-encode signed off webp */
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { appStoreUrl, googlePlayUrl } from "@/lib/appLinks";
 import { SAMPLE_WAVE_BOUNDS, SAMPLE_WAVE_PATH } from "./pocketCurve";
 
 /*
@@ -39,7 +40,6 @@ const TABS = [
 ] as const;
 
 const CYCLE_MS = 5200;
-const SOON = "The apps are coming soon. For now you can open RAAYDR in your browser.";
 
 const repeat = (text: string) =>
   Array.from({ length: 6 }, (_, i) => (
@@ -174,7 +174,6 @@ export default function Pocket() {
   const pillRef = useRef<HTMLElement>(null);
   const timeRef = useRef<HTMLElement>(null);
   const [now, setNow] = useState(0);
-  const [note, setNote] = useState("");
   const [visible, setVisible] = useState(false);
   const stampRef = useRef(0);
 
@@ -240,15 +239,15 @@ export default function Pocket() {
         <h2>RAAYDR in your pocket.</h2>
         <p>On iPhone, Android and the web. Your library, your Front Rows and your tapes go wherever you do.</p>
         <div className="bts">
-          <button className="st" type="button" onClick={() => setNote(SOON)}>
+          <a className="st" href={appStoreUrl("pocket")} target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
               <path d="M16.37 12.6c-.02-2.4 1.96-3.55 2.05-3.6-1.12-1.63-2.86-1.86-3.48-1.88-1.48-.15-2.9.87-3.65.87-.76 0-1.92-.85-3.15-.83-1.62.02-3.12.94-3.95 2.4-1.69 2.92-.43 7.24 1.21 9.61.8 1.16 1.76 2.46 3.01 2.41 1.21-.05 1.67-.78 3.13-.78 1.46 0 1.87.78 3.15.76 1.3-.02 2.12-1.18 2.91-2.35.92-1.34 1.3-2.65 1.31-2.72-.03-.01-2.52-.97-2.54-3.89zM13.97 5.55c.66-.81 1.11-1.92.99-3.04-.96.04-2.12.64-2.81 1.44-.61.71-1.16 1.85-1.01 2.94 1.07.08 2.16-.54 2.83-1.34z" />
             </svg>
             <span>
               <small>Download on the</small>App Store
             </span>
-          </button>
-          <button className="st" type="button" onClick={() => setNote(SOON)}>
+          </a>
+          <a className="st" href={googlePlayUrl("pocket")} target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
               <path d="M4.2 2.4 13.6 12l-9.4 9.6c-.4-.2-.7-.7-.7-1.2V3.6c0-.5.3-1 .7-1.2z" fill="#3fc8d6" />
               <path d="M16.8 8.8 13.6 12 4.2 2.4c.3-.2.8-.2 1.2 0z" fill="#3bce7b" />
@@ -258,7 +257,7 @@ export default function Pocket() {
             <span>
               <small>Get it on</small>Google Play
             </span>
-          </button>
+          </a>
         </div>
         <div className="bts" style={{ marginTop: 12 }}>
           <a className="sbtn gl" href="https://app.raaydr.com">
@@ -266,9 +265,6 @@ export default function Pocket() {
           </a>
           <span className="cs">Desktop app coming soon</span>
         </div>
-        <p className="note" id="soon" role="status">
-          {note}
-        </p>
       </div>
       <div className="st2">
         <div className="ph2" aria-hidden="true">

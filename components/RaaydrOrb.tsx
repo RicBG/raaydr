@@ -14,6 +14,7 @@
 import { Mesh, Program, Renderer, Triangle, Vec3 } from 'ogl';
 import { useEffect, useRef } from 'react';
 import { createRenderGate } from '@/lib/renderGate';
+import { releaseGL } from '@/lib/webgl';
 
 interface RaaydrOrbProps {
   /** Hue in degrees, 0-360. Rotates the two base gradient colours around the wheel. */
@@ -380,7 +381,7 @@ export default function RaaydrOrb({
       container.removeEventListener('mouseleave', handleMouseLeave);
       gl.canvas.removeEventListener("webglcontextlost", handleContextLost);
       container.removeChild(gl.canvas);
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
+      releaseGL(gl);
     };
   }, [hue, hoverIntensity, ambientRotation, ambientRotationSpeed, rotateOnHover, forceHoverState, backgroundColor]);
 

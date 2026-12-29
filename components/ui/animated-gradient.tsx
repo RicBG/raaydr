@@ -3,6 +3,7 @@
 import { useRef, useEffect, useMemo, useState, CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { createRenderGate } from "@/lib/renderGate";
+import { releaseGL } from "@/lib/webgl";
 
 type PatternShape = "Checks" | "Stripes" | "Edge";
 
@@ -361,7 +362,7 @@ void main() {
         // is the scarce thing on a phone. Without this the context lingers
         // until GC and unmounting the gradient frees nothing in time to
         // matter.
-        gl.getExtension("WEBGL_lose_context")?.loseContext();
+        releaseGL(gl);
       };
     } catch {
       setHasWebGLError(true);

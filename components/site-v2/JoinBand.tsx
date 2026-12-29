@@ -1,4 +1,5 @@
 import Link from "next/link";
+import GetAppLink from "./GetAppLink";
 
 /*
  * THE JOIN NOW BAND (`#cta`, prototype v0.21, board row 8838): "Your ears. Their money." on the drifting
@@ -27,9 +28,9 @@ export default function JoinBand() {
           <Link className="sbtn bone" href="/#join" data-to="join">
             Join now
           </Link>
-          <Link className="lk" href="/#appb" data-to="appb">
+          <GetAppLink className="lk" placement="join_band">
             Get the app
-          </Link>
+          </GetAppLink>
         </div>
       </div>
     </section>

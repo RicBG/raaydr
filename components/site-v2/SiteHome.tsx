@@ -10,6 +10,7 @@ import { faqData } from "@/lib/faqData";
 import { createDayOneDots } from "./audience/dayOneDots";
 import { usePauseOffscreen } from "./audience/motion";
 import Calculator from "./Calculator";
+import GetAppLink from "./GetAppLink";
 import { createEngine, type LightState, type SceneFrame } from "./engine";
 import { c01, io, mix, P } from "./math";
 import HomeJoin from "./HomeJoin";
@@ -721,9 +722,9 @@ export default function SiteHome() {
                 <Link className="sbtn bone" href="/#join" data-to="join">
                   Sign up now
                 </Link>
-                <Link className="sbtn gl" href="/#appb" data-to="appb">
+                <GetAppLink className="sbtn gl" placement="hero">
                   Get the app
-                </Link>
+                </GetAppLink>
               </div>
               <small>From £{PRICING.dayOne.toFixed(2)} a month. Cancel whenever you like.</small>
             </div>

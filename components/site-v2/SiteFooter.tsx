@@ -3,6 +3,7 @@ import CookieSettingsLink from "@/components/CookieSettingsLink";
 import { LEGAL_LINKS, REGISTRATION } from "@/lib/legalChrome";
 import { platformLoginUrl } from "@/lib/siteConfig";
 import { socialAccounts } from "@/lib/socials";
+import GetAppLink from "./GetAppLink";
 
 /*
  * THE FOOTER OF THE NEW SITE: the five columns, the wordmark and the legal line (prototype v0.21 `#end`,
@@ -60,9 +61,7 @@ export function FooterColumns({ home = true }: { home?: boolean }) {
           <a href={home ? "#join" : "/#join"} data-to="join">
             Sign up now
           </a>
-          <Link href="/#appb" data-to="appb">
-            Get the app
-          </Link>
+          <GetAppLink placement="footer">Get the app</GetAppLink>
           <a href={platformLoginUrl}>Log in</a>
         </div>
         <div>
