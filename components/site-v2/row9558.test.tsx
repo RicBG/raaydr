@@ -50,9 +50,9 @@ describe("row 9558 item 4: the Apply note has air", () => {
 });
 
 describe("row 9558 item 5: Threads and LinkedIn sit beside Instagram and TikTok", () => {
-  it("lists all four, with Ric's two addresses", () => {
+  it("lists all five, with Ric's two addresses", () => {
     const hrefs = socialAccounts.map((a) => a.href);
-    expect(socialAccounts.map((a) => a.label)).toEqual(["Instagram", "Threads", "TikTok", "LinkedIn"]);
+    expect(socialAccounts.map((a) => a.label)).toEqual(["Instagram", "Threads", "TikTok", "LinkedIn", "YouTube"]);
     expect(hrefs.some((h) => h.startsWith("https://www.threads.net/@raaydrmusic"))).toBe(true);
     expect(hrefs.some((h) => h.startsWith("https://www.linkedin.com/company/135967092"))).toBe(true);
   });
