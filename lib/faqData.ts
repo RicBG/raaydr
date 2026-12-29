@@ -52,7 +52,7 @@ export const faqData: Record<FaqPageKey, FaqItem[]> = {
     },
     {
       question: "Is RAAYDR live yet?",
-      answer: "Artists are joining now. Listening opens in waves, starting with our Day One listeners. Claim your spot and we'll tell you the moment yours opens.",
+      answer: `Yes. Listener sign up is open and free, and the app is on the App Store and Google Play. Artists, producers, songwriters and tastemakers apply to join. The first ${PRICING.dayOneCap} listeners are the Day Ones.`,
     },
     {
       question: "What's the Day One offer?",

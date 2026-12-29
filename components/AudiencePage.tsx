@@ -112,9 +112,9 @@ type AudiencePageProps = {
    *
    *  Ric, 11 November 21:49, board row 5347: tastemakers **apply**, there is no tastemaker
    *  waitlist, and the form on this page was still collecting one. Row 5369 extends the same
-   *  move to artists. **Listeners stay on the waitlist** until the app is in the stores
-   *  (29 October ruling), which is the whole reason this is a per page prop rather than a
-   *  site wide change: one audience still joins a list and two now apply.
+   *  move to artists. Listeners no longer wait on a list: sign up is open and free since
+   *  the app reached the stores (row 9808, replacing the 29 October ruling), and the listener
+   *  calls to action go to the free account (`platformJoinUrl` in lib/siteConfig).
    *
    *  When it is set, `#join` renders the button and its line INSTEAD of `WaitlistForm`, so
    *  there is no path left on the page that writes a row nobody reads. The hero and header

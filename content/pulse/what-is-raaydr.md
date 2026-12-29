@@ -56,7 +56,7 @@ Artists are paid monthly via Stripe, with a £25 minimum payout threshold.
 
 ## Is RAAYDR live?
 
-RAAYDR is in pre-launch, with sign-ups open at [raaydr.com](https://raaydr.com) for all four roles. Marketing is UK-focused; signup is open worldwide. Early cohort places, the Day One price of £6.99 for good, and free-forever creator RAAYDR+, are first come, first served.
+Listener sign up is open and free, and the app is on the App Store and Google Play. Artists, producers, songwriters and tastemakers apply at [raaydr.com](https://raaydr.com). Marketing is UK-focused; signup is open worldwide. Early cohort places, the Day One price of £6.99 for good, and free-forever creator RAAYDR+, are first come, first served.
 
 ## FAQ
 

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { applicationUrlFor, applyNoteFor, applyRefusalFor } from "./applyInstead";
+import { applicationUrlFor, applyNoteFor, applyRefusalFor, doorLabelFor, freeAccountUrlFor } from "./applyInstead";
 import { applyUrl } from "./siteConfig";
 import { withVisitorUtms } from "./visitorApplyUrl";
 import { WAITLIST_ROLE_SLUGS } from "./waitlistRoles";
@@ -22,7 +22,7 @@ describe("which roles apply instead of joining a list", () => {
     expect(applyUrl.producer).toContain("utm_campaign=producer_apply");
   });
 
-  it("leaves every other role where it is: listeners join the list, artists already apply in the form", () => {
+  it("leaves every other role where it is: listeners go to the free account instead (row 9808), artists already apply in the form", () => {
     const others = WAITLIST_ROLE_SLUGS.filter((s) => s !== "tastemaker" && s !== "songwriter_producer");
     expect(others.length).toBe(2);
     for (const slug of others) expect(applicationUrlFor(slug)).toBeNull();
@@ -163,12 +163,41 @@ describe("the call to action says what the visitor is doing (row 9190)", () => {
     expect(home).not.toMatch(/defaultRole=/);
   });
 
-  it("puts a second form high on the listener and artist pages with its own source, and keeps the bottom one", () => {
+  it("puts a second form high on the artist page with its own source and keeps the bottom one; the listener page sends both buttons to the free account", () => {
     const page = readFileSync(join(import.meta.dirname, "../components/site-v2/audience/AudienceV2.tsx"), "utf8");
     expect(page).toContain('id="join-top"');
     expect(page).toContain("source={`${joinAction.source}-top`}");
     expect(page).toContain("source={joinAction.source}");
-    expect(data).toContain('source: "site-v2-listeners"');
+    /* Row 9808: the listener page no longer has a list form; its two buttons go to the free account. */
+    expect(data).not.toContain('source: "site-v2-listeners"');
+    expect(data).toMatch(/joinAction: \{ kind: "apply", href: platformJoinUrl/);
     expect(data).toContain('source: "site-v2-artists"');
+  });
+});
+
+describe("listeners create a free account, they do not wait on a list (row 9808)", () => {
+  it("sends the Listener role to the platform's /join with the site's UTMs", () => {
+    const url = new URL(freeAccountUrlFor("listener") ?? "");
+    expect(url.origin + url.pathname).toBe("https://app.raaydr.com/join");
+    expect(url.searchParams.get("utm_source")).toBe("raaydr_site");
+    expect(url.searchParams.get("utm_medium")).toBe("web");
+    expect(url.searchParams.get("utm_campaign")).toBe("listener_join");
+  });
+  it("sends no other role there", () => {
+    for (const slug of WAITLIST_ROLE_SLUGS.filter((s) => s !== "listener")) expect(freeAccountUrlFor(slug)).toBeNull();
+  });
+  it("words the button and the line plainly, with no money and no list", () => {
+    expect(doorLabelFor("listener")).toBe("Create your free account");
+    expect(applyNoteFor("listener")).not.toMatch(/£|\d|waitlist|list\b/i);
+    expect(applyNoteFor("listener")).not.toMatch(/[\u2012-\u2015]|--/);
+  });
+  it("no listener facing line in the code says listeners wait on a list", () => {
+    const root = join(import.meta.dirname, "..");
+    const faq = readFileSync(join(root, "lib/faqData.ts"), "utf8");
+    expect(faq).not.toMatch(/Listening opens in waves/);
+    expect(faq).not.toMatch(/Claim your spot and we'll tell you/);
+    expect(readFileSync(join(root, "lib/siteConfig.ts"), "utf8")).not.toMatch(/platform signup is invite only/);
+    expect(readFileSync(join(root, "components/JoinedModal.tsx"), "utf8")).not.toMatch(/before launch with your access code/);
+    expect(readFileSync(join(root, "content/pulse/what-is-raaydr.md"), "utf8")).not.toMatch(/RAAYDR is in pre-launch/);
   });
 });

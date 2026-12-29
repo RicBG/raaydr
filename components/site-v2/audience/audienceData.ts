@@ -1,4 +1,4 @@
-import { applyUrl } from "@/lib/siteConfig";
+import { applyUrl, platformJoinUrl } from "@/lib/siteConfig";
 import type { FaqPageKey } from "@/lib/faqData";
 import {
   ARTIST_HERO_FANS,
@@ -104,7 +104,8 @@ export const AUDIENCES: Record<AudienceKey, Audience> = {
       ],
     },
     join: { heading: "Be a Day One.", body: DAY_ONE_LISTENER_LINE, button: "Sign up now" },
-    joinAction: { kind: "waitlist", role: "Listener", source: "site-v2-listeners" },
+    /* Row 9808: listener sign up is open and free, so the button goes to the free account, not to a list. */
+    joinAction: { kind: "apply", href: platformJoinUrl, note: "Sign up is open and free. The app is on the App Store and Google Play." },
     marquee: false,
     power: true,
     description:

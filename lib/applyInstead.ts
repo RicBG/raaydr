@@ -1,4 +1,4 @@
-import { applyUrl } from "@/lib/siteConfig";
+import { applyUrl, platformJoinUrl } from "@/lib/siteConfig";
 import type { WaitlistRoleSlug } from "@/lib/waitlistRoles";
 
 /**
@@ -18,7 +18,8 @@ import type { WaitlistRoleSlug } from "@/lib/waitlistRoles";
  * that wrote a waitlist row for them on every shared form is the same fault row 6063 fixed for tastemakers: a way in
  * that nobody reviews. They are sent to `/apply/producer` from any form, and the route refuses the role at the door.
  *
- * Listeners stay on the waitlist (Ric, 29 October).
+ * Listeners no longer wait on a list (row 9808): `freeAccountUrlFor` sends them to the free account. The waitlist route still accepts a
+ * listener row, so a page that was open before this change cannot be refused.
  */
 export function applicationUrlFor(slug: WaitlistRoleSlug): string | null {
   if (slug === "tastemaker") return applyUrl.tastemaker;
@@ -26,8 +27,19 @@ export function applicationUrlFor(slug: WaitlistRoleSlug): string | null {
   return null;
 }
 
+/** The free account link a LISTENER is sent to instead of a list, or null for every other role. Row 9808. */
+export function freeAccountUrlFor(slug: WaitlistRoleSlug): string | null {
+  return slug === "listener" ? platformJoinUrl : null;
+}
+
+/** The button on the line above, for a role that does not join a list. */
+export function doorLabelFor(slug: WaitlistRoleSlug): string {
+  return slug === "listener" ? "Create your free account" : "Apply to join";
+}
+
 /** The line above the Apply button when a role applies instead of joining. No money is promised in either. */
 export function applyNoteFor(slug: WaitlistRoleSlug): string {
+  if (slug === "listener") return "Sign up is open and free. The app is on the App Store and Google Play.";
   return slug === "songwriter_producer"
     ? "Send us a few links to your work and tell us how you\u2019re credited. We read every application."
     : "Tastemakers get paid for putting people on. Apply and we\u2019ll take a look.";
