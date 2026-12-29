@@ -53,12 +53,15 @@ describe("no page sells a free feature as RAAYDR+", () => {
     "components/site-v2/audience/ArtistExtras.tsx",
     "components/site-v2/audience/ProducerExtras.tsx",
     "components/site-v2/shared/HowItWorksPage.tsx",
+    "components/site-v2/inside/SetPieces.tsx",
+    "lib/inside.ts",
   ];
   it("the RAAYDR+ blocks do not sell fans by city, messaging, studio drop-ins or splits", () => {
     for (const p of COMPONENTS) {
       const src = stripComments(read(p));
       expect(src, p).not.toMatch(/fans by city/i);
       expect(src, p).not.toMatch(/message the/i);
+      expect(src, p).not.toMatch(/reaching your fans|tell manchester|a tour, a message/i);
       expect(src, p).not.toMatch(/studio drop-ins/i);
       expect(src, p).not.toMatch(/Your split on \{/);
     }

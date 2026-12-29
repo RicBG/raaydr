@@ -23,3 +23,9 @@ words and constants. **PR #119 is superseded** by #135 and carries Riz's wrong 1
 - `terms.md` section 8 still says "There are 25 places" for tastemakers, outside the brief.
 - `content/pulse/how-producers-and-songwriters-get-paid.md` line 54 says "RAAYDR+ gives both roles their own dashboards". Proposed wording is on the report row.
 - The example numbers on both cards are invented for the preview and are not anyone's listening.
+
+## Carried to `deuce/inside-raaydr` (#133)
+
+The same commit, plus what only that branch has: `lib/inside.ts` "like reaching your fans by city" is now "like knowing which song to push next", the artist
+depth line no longer sells "a tour, a message", the producers line says credits, splits and earnings are free to see, and the `PlusTools` set piece's button
+reads "Which song to push next" instead of "Tell Manchester you are coming" (messaging fans is not on sale). Plays by city stays on the piece, marked Free.

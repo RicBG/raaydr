@@ -99,7 +99,7 @@ export function DayOneTapes({ still }: P) {
   );
 }
 
-/** RAAYDR+: seeing is free (the plays by city, drawn as the receipt's own bars), acting is RAAYDR+ (the button that reaches them). */
+/** RAAYDR+: seeing is free (the plays by city, drawn as the receipt's own bars), acting is RAAYDR+ (which song to push next). Messaging fans is not on sale (row 9715). */
 export function PlusTools({ still }: P) {
   const cities: [string, number][] = [
     ["London", 92],
@@ -123,7 +123,7 @@ export function PlusTools({ still }: P) {
           </div>
         ))}
         <div className="btn">
-          <span>Tell Manchester you are coming</span>
+          <span>Which song to push next</span>
           <b>RAAYDR+</b>
         </div>
       </div>

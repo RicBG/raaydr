@@ -286,17 +286,17 @@ export const INSIDE_FEATURES: readonly InsideFeature[] = [
     headline: "Seeing is free. Acting on it is RAAYDR+.",
     lines: [
       "Everything an artist needs to see is free on every plan.",
-      "RAAYDR+ is for acting on it, like reaching your fans by city.",
+      "RAAYDR+ is for acting on it, like knowing which song to push next.",
       "Music is never behind RAAYDR+. Early drops, bonus tracks and exclusives stay free.",
     ],
     depth: [
       {
         h: "For artists",
-        p: "The insight layer is free for every artist. RAAYDR+ adds the tools that turn it into a tour, a message, a reason to turn up.",
+        p: "Your plays, your earnings and where your fans are stay free for every artist. RAAYDR+ helps you work out what to do next: which songs are growing, where people drop off and when your fans are listening.",
       },
       {
         h: "For producers and songwriters",
-        p: "The same idea for the catalogue: see where your work is being played for free, and act on it with RAAYDR+.",
+        p: "The same idea for the catalogue: your credits, splits and earnings are free to see, and RAAYDR+ shows how people listen to every song you are credited on.",
       },
     ],
     description:
