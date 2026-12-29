@@ -124,7 +124,7 @@ export default function RootLayout({
         </LenisProvider>
         <WaitlistCtaTracker />
         <AttributionCapture />
-        {/* Rows 9880 and 9905: where a visitor came from goes into every link to the app's sign up doors, and into the raaydr_ft cookie only for a visitor who agreed. */}
+        {/* Rows 9880, 9905 and 9974: where a visitor came from goes into every link to the app's sign up doors. Nothing is stored and no cookie is set. */}
         <FirstTouchLinks />
         {/* Mounted once here rather than on each role page, so the role pages
             themselves are untouched and any page can receive the handoff. */}

@@ -1,28 +1,27 @@
-import { effectiveConsent } from "@/lib/consent";
-
 /*
- * WHERE A VISITOR CAME FROM, carried into the app's sign up doors (board rows 9880 and 9905, Riz, 29 December 2026).
+ * WHERE A VISITOR CAME FROM, carried into the app's sign up doors (board rows 9880, 9905 and 9974, Riz, 29 December 2026).
  *
  * From 1 January everybody makes an account directly at app.raaydr.com, and the waitlist, which was the only place a utm source was ever
  * kept, is retired. The platform records `first_touch` at sign up (raaydr-platform #1373, `apps/web/src/lib/first-touch.ts`); this is the
  * raaydr.com half that hands it the source. The shape is `firstTouchQuery` in that file, restated here rather than imported because the two
  * repositories do not share code.
  *
- * THE TWO PATHS, and the line between them is the consent choice:
+ * NOTHING IS STORED. The touch is worked out from the URL this document was loaded at (the navigation entry, which survives client side
+ * navigation) and `document.referrer`, and written into the link itself: the five `utm_*` keys, `ft_ref` (the outside site's host) and
+ * `ft_path` (the landing path). Nothing is written to the device, so this is outside PECR and Rulebook G4-16. There is deliberately NO
+ * cookie: the cookie policy does not name one, so none is set (row 9974, which took the earlier `raaydr_ft` cookie out of this change).
  *
- *   1. ALWAYS, with nothing stored. The touch is worked out from the URL this document was loaded at (the navigation entry, which survives
- *      client side navigation) and `document.referrer`, and written into the link itself: the five `utm_*` keys, `ft_ref` (the outside
- *      site's host) and `ft_path` (the landing path). Nothing is written to the device, so this is outside PECR and Rulebook G4-16.
- *   2. ONLY WHEN `effectiveConsent()` IS "granted", the cookie `raaydr_ft` as well, on `.raaydr.com`, never replaced. The app reads it
- *      because the choice that allowed it was made here; it never writes one. Denied, unanswered and Global Privacy Control all mean no
- *      cookie, and withdrawing consent removes it.
+ * THE VISITOR'S OWN CAMPAIGN WINS (row 9974, replacing the "never overwrite" line of row 9880). The point of the touch is to know which
+ * channel brought somebody. A person who taps an Instagram ad, lands on raaydr.com and clicks Join must be recorded as Instagram, not as
+ * the site's own `utm_source=raaydr_site`.
  *
- * NEVER OVERWRITE A KEY THE LINK ALREADY HAS. `platformJoinUrl` carries `utm_source=raaydr_site` and stays that way; a visitor's campaign is
- * added only where the link has no value of its own. (`ApplyLink` is a separate, older rule that swaps the visitor's utm set in for the
- * site's, row 9190; it runs first and this adds `ft_*` on top of whatever it produced.)
+ *   - Arrived WITH any utm value: the link's five utm keys are dropped and the visitor's are written in their place, as a set, so a
+ *     campaign from one source is never written against a medium from another. This is the rule `ApplyLink` already follows
+ *     (`lib/visitorApplyUrl.ts`, row 9190).
+ *   - Arrived with NONE: the link keeps its own `raaydr_site` set untouched, and `ft_ref` says which outside site sent them.
+ *   - `ft_ref` and `ft_path` are only added where the link has none; every other part of the link (path, other keys, fragment) is untouched.
  */
 
-export const FIRST_TOUCH_COOKIE = "raaydr_ft";
 export const CARRIED_REFERRER_PARAM = "ft_ref";
 export const CARRIED_PATH_PARAM = "ft_path";
 
@@ -37,9 +36,6 @@ export type FirstTouch = Partial<Record<UtmKey, string>> & {
   first_seen_at?: string;
   platform?: "web";
 };
-
-/** 90 days, as row 9852 sets out. */
-export const FIRST_TOUCH_MAX_AGE_SECONDS = 90 * 24 * 60 * 60;
 
 const OWN_HOST = /(^|\.)raaydr\.com$/;
 const VALUE_CAP = 100;
@@ -138,17 +134,27 @@ export function isAppDoor(href: string): boolean {
 }
 
 /**
- * `href` with the touch added. Keys the link already has are left exactly as they are, and every other part of it (path, other query
- * keys, fragment) is untouched. A link that is not one of the three doors is returned as it was.
+ * `href` with the touch added. If the visitor arrived with any utm value, the link's own five utm keys are dropped and theirs written in
+ * their place, as a set and never mixed (row 9974). If they arrived with none, the link's utm keys stay as they are. `ft_ref` and `ft_path`
+ * go on only where the link has none. Every other part of the link (path, other query keys, fragment) is untouched, and a link that is not
+ * one of the three doors is returned as it was.
  */
 export function withFirstTouch(href: string, touch: FirstTouch | null | undefined): string {
   if (!isAppDoor(href)) return href;
   const carry = firstTouchQuery(touch);
   if (carry.toString() === "") return href;
   const url = new URL(href);
-  carry.forEach((value, key) => {
-    if (!url.searchParams.has(key)) url.searchParams.set(key, value);
-  });
+  if (UTM_KEYS.some((k) => carry.has(k))) {
+    for (const k of UTM_KEYS) url.searchParams.delete(k);
+    for (const k of UTM_KEYS) {
+      const v = carry.get(k);
+      if (v) url.searchParams.set(k, v);
+    }
+  }
+  for (const k of [CARRIED_REFERRER_PARAM, CARRIED_PATH_PARAM]) {
+    const v = carry.get(k);
+    if (v && !url.searchParams.has(k)) url.searchParams.set(k, v);
+  }
   return url.toString();
 }
 
@@ -179,72 +185,4 @@ export function firstTouchInThisDocument(now?: Date): FirstTouch | null {
 /** The link a visitor follows into a door, carrying what this tab knows. Server side it is `href` unchanged. */
 export function carriedDoorHref(href: string): string {
   return withFirstTouch(href, firstTouchInThisDocument());
-}
-
-/* ------------------------------------------------------------------------------------------------------------------------------------ */
-/* The cookie, only for a visitor who agreed.                                                                                          */
-/* ------------------------------------------------------------------------------------------------------------------------------------ */
-
-/** The cookie value: plain JSON, URI encoded, capped so it can never pass the browser's own limit. */
-export function encodeFirstTouch(touch: FirstTouch): string {
-  return encodeURIComponent(JSON.stringify(touch)).slice(0, 1200);
-}
-
-/** One cookie out of `document.cookie`. */
-export function readCookie(cookieString: string | null | undefined, name: string): string | null {
-  if (!cookieString) return null;
-  for (const part of cookieString.split(";")) {
-    const at = part.indexOf("=");
-    if (at < 0) continue;
-    if (part.slice(0, at).trim() === name) return part.slice(at + 1).trim();
-  }
-  return null;
-}
-
-/** `Domain=.raaydr.com` only on raaydr.com itself: a browser refuses it elsewhere (a preview, localhost) and then the cookie would not be set at all. */
-function cookieDomain(hostname: string): string {
-  return OWN_HOST.test(hostname) ? "; Domain=.raaydr.com" : "";
-}
-
-/**
- * Set `raaydr_ft` if, and only if, the visitor agreed, there is a touch worth keeping, and there is no cookie already. Returns what it did,
- * so a test can say which of those stopped it.
- */
-export function rememberFirstTouchIfAgreed(
-  touch: FirstTouch | null,
-  env: { consent: "granted" | "denied"; cookie: string; hostname: string; write: (cookie: string) => void },
-): "set" | "no consent" | "nothing to keep" | "already set" {
-  if (env.consent !== "granted") return "no consent";
-  if (!touch) return "nothing to keep";
-  if (readCookie(env.cookie, FIRST_TOUCH_COOKIE) !== null) return "already set";
-  env.write(
-    `${FIRST_TOUCH_COOKIE}=${encodeFirstTouch(touch)}${cookieDomain(env.hostname)}; Path=/; Max-Age=${FIRST_TOUCH_MAX_AGE_SECONDS}; SameSite=Lax; Secure`,
-  );
-  return "set";
-}
-
-/** Withdrawing consent takes the cookie away with it. */
-export function forgetFirstTouch(env: { hostname: string; write: (cookie: string) => void }): void {
-  env.write(`${FIRST_TOUCH_COOKIE}=${cookieDomain(env.hostname)}; Path=/; Max-Age=0; SameSite=Lax; Secure`);
-}
-
-/** The browser wiring for the two functions above. Never throws: a blocked cookie jar is not a reason to break a page. */
-export function syncFirstTouchCookie(): void {
-  if (typeof window === "undefined") return;
-  try {
-    const env = {
-      cookie: document.cookie,
-      hostname: window.location.hostname,
-      write: (c: string) => {
-        document.cookie = c;
-      },
-    };
-    if (effectiveConsent() === "granted") {
-      rememberFirstTouchIfAgreed(firstTouchInThisDocument(), { ...env, consent: "granted" });
-    } else if (readCookie(env.cookie, FIRST_TOUCH_COOKIE) !== null) {
-      forgetFirstTouch(env);
-    }
-  } catch {
-    /* cookies blocked: the links still carry the touch */
-  }
 }

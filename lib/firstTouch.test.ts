@@ -1,19 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import {
-  FIRST_TOUCH_COOKIE,
-  FIRST_TOUCH_MAX_AGE_SECONDS,
-  carriedDoorHref,
-  firstTouchFromLanding,
-  firstTouchQuery,
-  forgetFirstTouch,
-  isAppDoor,
-  rememberFirstTouchIfAgreed,
-  syncFirstTouchCookie,
-  withFirstTouch,
-} from "./firstTouch";
-import { CONSENT_STORAGE_KEY } from "./consent";
+import { carriedDoorHref, firstTouchFromLanding, firstTouchQuery, isAppDoor, withFirstTouch } from "./firstTouch";
 
 const NOW = new Date("2026-12-30T10:00:00.000Z");
 const landing = (url: string, referrer?: string) => firstTouchFromLanding({ landingUrl: new URL(url), referrer, now: NOW });
@@ -116,22 +104,44 @@ describe("adding the touch to a link", () => {
     });
   });
 
-  it("NEVER overwrites a key the link already has, and keeps the rest of it", () => {
+  it("AD TAG WINS: a visitor with their own utm values replaces the link's whole set, and the rest of the link stays", () => {
     const href = "https://app.raaydr.com/join?utm_source=raaydr_site&utm_medium=web&utm_campaign=listener_join&ref=ABC123#top";
     const u = new URL(withFirstTouch(href, touch));
-    expect(u.searchParams.get("utm_source")).toBe("raaydr_site");
-    expect(u.searchParams.get("utm_medium")).toBe("web");
-    expect(u.searchParams.get("utm_campaign")).toBe("listener_join");
+    expect(u.searchParams.get("utm_source")).toBe("instagram");
+    expect(u.searchParams.get("utm_medium")).toBe("paid_social");
+    expect(u.searchParams.get("utm_campaign")).toBe("launch");
+    expect(href).toContain("raaydr_site");
+    expect(u.toString()).not.toContain("raaydr_site");
     expect(u.searchParams.get("ref")).toBe("ABC123");
     expect(u.searchParams.get("ft_ref")).toBe("l.instagram.com");
     expect(u.searchParams.get("ft_path")).toBe("/artists");
     expect(u.hash).toBe("#top");
   });
 
-  it("fills only the utm keys the link does not have", () => {
-    const u = new URL(withFirstTouch("https://app.raaydr.com/signup?utm_source=raaydr_site", { utm_source: "tiktok", utm_content: "clip", referrer: "tiktok.com", landing_path: "/" }));
+  it("NEVER A MIX: the link's keys the visitor lacks are dropped, not topped up", () => {
+    const u = new URL(
+      withFirstTouch("https://app.raaydr.com/signup?utm_source=raaydr_site&utm_medium=web&utm_campaign=artist_signup&utm_content=hero", {
+        utm_source: "tiktok",
+        referrer: "tiktok.com",
+        landing_path: "/",
+      }),
+    );
+    expect(u.searchParams.get("utm_source")).toBe("tiktok");
+    expect(u.searchParams.has("utm_medium")).toBe(false);
+    expect(u.searchParams.has("utm_campaign")).toBe(false);
+    expect(u.searchParams.has("utm_content")).toBe(false);
+    expect(u.searchParams.has("utm_term")).toBe(false);
+  });
+
+  it("NO TAG KEEPS raaydr_site: a referrer alone leaves the link's own utm set and adds ft_ref", () => {
+    const referrerOnly = landing("https://raaydr.com/", "https://www.google.com/search?q=raaydr");
+    const href = "https://app.raaydr.com/join?utm_source=raaydr_site&utm_medium=web&utm_campaign=listener_join";
+    const u = new URL(withFirstTouch(href, referrerOnly));
     expect(u.searchParams.get("utm_source")).toBe("raaydr_site");
-    expect(u.searchParams.get("utm_content")).toBe("clip");
+    expect(u.searchParams.get("utm_medium")).toBe("web");
+    expect(u.searchParams.get("utm_campaign")).toBe("listener_join");
+    expect(u.searchParams.get("ft_ref")).toBe("google.com");
+    expect(u.searchParams.get("ft_path")).toBe("/");
   });
 
   it("leaves a link that carries ft_ref or ft_path alone", () => {
@@ -148,128 +158,46 @@ describe("adding the touch to a link", () => {
   });
 });
 
-/** A browser stand-in: a cookie jar, a consent store, and the document's own landing URL and referrer. */
-function stubBrowser(opts: { consent?: "granted" | "denied"; gpc?: boolean; landing: string; referrer?: string; hostname?: string; cookie?: string }) {
-  const jar = new Map<string, string>();
-  if (opts.cookie) for (const part of opts.cookie.split(";")) jar.set(part.split("=")[0].trim(), part.slice(part.indexOf("=") + 1));
+/** A browser stand-in: the document's own landing URL and referrer, and a cookie setter that records any write so a test can say there was none. */
+function stubBrowser(opts: { landing: string; referrer?: string; hostname?: string }) {
   const writes: string[] = [];
-  const store = new Map<string, string>();
-  if (opts.consent) store.set(CONSENT_STORAGE_KEY, opts.consent);
   const doc = {
     referrer: opts.referrer ?? "",
     get cookie() {
-      return [...jar].map(([k, v]) => `${k}=${v}`).join("; ");
+      return "";
     },
     set cookie(c: string) {
       writes.push(c);
-      const [pair] = c.split(";");
-      const name = pair.split("=")[0].trim();
-      if (/Max-Age=0/.test(c)) jar.delete(name);
-      else jar.set(name, pair.slice(pair.indexOf("=") + 1));
     },
   };
   vi.stubGlobal("document", doc);
-  vi.stubGlobal("navigator", { globalPrivacyControl: opts.gpc === true });
   vi.stubGlobal("performance", { getEntriesByType: () => [{ name: opts.landing }] });
-  vi.stubGlobal("window", {
-    location: { href: opts.landing, hostname: opts.hostname ?? "raaydr.com" },
-    localStorage: { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v) },
-  });
-  return { jar, writes };
+  vi.stubGlobal("window", { location: { href: opts.landing, hostname: opts.hostname ?? "raaydr.com" } });
+  return { writes };
 }
 
 const CAMPAIGN = "https://raaydr.com/artists?utm_source=instagram&utm_medium=paid_social&utm_campaign=launch";
 
-describe("the cookie is set only for a visitor who agreed", () => {
-  it("AGREED: sets raaydr_ft with the 9852 attributes, and the value decodes to the touch", () => {
-    const b = stubBrowser({ consent: "granted", landing: CAMPAIGN, referrer: "https://l.instagram.com/" });
-    syncFirstTouchCookie();
-    expect(b.writes).toHaveLength(1);
-    const c = b.writes[0];
-    expect(c.startsWith(`${FIRST_TOUCH_COOKIE}=`)).toBe(true);
-    expect(c).toContain("Domain=.raaydr.com");
-    expect(c).toContain("Path=/");
-    expect(c).toContain(`Max-Age=${FIRST_TOUCH_MAX_AGE_SECONDS}`);
-    expect(FIRST_TOUCH_MAX_AGE_SECONDS).toBe(7776000);
-    expect(c).toContain("SameSite=Lax");
-    expect(c).toContain("Secure");
-    const value = JSON.parse(decodeURIComponent(c.split(";")[0].split("=")[1]));
-    expect(value).toMatchObject({ utm_source: "instagram", utm_medium: "paid_social", utm_campaign: "launch", referrer: "l.instagram.com", landing_path: "/artists", platform: "web" });
-    expect(typeof value.first_seen_at).toBe("string");
-  });
-
-  it("REFUSED: no cookie is written at all", () => {
-    const b = stubBrowser({ consent: "denied", landing: CAMPAIGN, referrer: "https://l.instagram.com/" });
-    syncFirstTouchCookie();
-    expect(b.writes).toEqual([]);
-  });
-
-  it("UNANSWERED: no cookie is written at all", () => {
+describe("the links carry the touch with nothing stored", () => {
+  it("a door link takes the campaign, and no cookie is ever written", () => {
     const b = stubBrowser({ landing: CAMPAIGN, referrer: "https://l.instagram.com/" });
-    syncFirstTouchCookie();
-    expect(b.writes).toEqual([]);
-  });
-
-  it("Global Privacy Control with no stored answer is a no", () => {
-    const b = stubBrowser({ gpc: true, landing: CAMPAIGN });
-    syncFirstTouchCookie();
-    expect(b.writes).toEqual([]);
-  });
-
-  it("an explicit yes beats GPC, exactly as the banner does", () => {
-    const b = stubBrowser({ consent: "granted", gpc: true, landing: CAMPAIGN });
-    syncFirstTouchCookie();
-    expect(b.writes).toHaveLength(1);
-  });
-
-  it("never overwrites a cookie that is already there", () => {
-    const b = stubBrowser({ consent: "granted", landing: "https://raaydr.com/pulse?utm_source=other", cookie: `${FIRST_TOUCH_COOKIE}=%7B%22utm_source%22%3A%22instagram%22%7D` });
-    syncFirstTouchCookie();
-    expect(b.writes).toEqual([]);
-    expect(b.jar.get(FIRST_TOUCH_COOKIE)).toBe("%7B%22utm_source%22%3A%22instagram%22%7D");
-  });
-
-  it("agreed with nothing worth keeping writes nothing", () => {
-    const b = stubBrowser({ consent: "granted", landing: "https://raaydr.com/artists" });
-    syncFirstTouchCookie();
-    expect(b.writes).toEqual([]);
-  });
-
-  it("WITHDRAWING consent removes it", () => {
-    const b = stubBrowser({ consent: "denied", landing: CAMPAIGN, cookie: `${FIRST_TOUCH_COOKIE}=abc` });
-    syncFirstTouchCookie();
-    expect(b.writes).toHaveLength(1);
-    expect(b.writes[0]).toContain("Max-Age=0");
-    expect(b.writes[0]).toContain("Domain=.raaydr.com");
-    expect(b.jar.has(FIRST_TOUCH_COOKIE)).toBe(false);
-  });
-
-  it("off raaydr.com (a preview, localhost) it sends no Domain, which a browser would refuse", () => {
-    const writes: string[] = [];
-    const r = rememberFirstTouchIfAgreed(landing(CAMPAIGN), { consent: "granted", cookie: "", hostname: "raaydr-git-x-beyond-greatness.vercel.app", write: (c) => writes.push(c) });
-    expect(r).toBe("set");
-    expect(writes[0]).not.toContain("Domain=");
-    const gone: string[] = [];
-    forgetFirstTouch({ hostname: "localhost", write: (c) => gone.push(c) });
-    expect(gone[0]).not.toContain("Domain=");
-  });
-
-  it("says why it did nothing", () => {
-    const env = { cookie: "", hostname: "raaydr.com", write: () => {} };
-    expect(rememberFirstTouchIfAgreed(landing(CAMPAIGN), { ...env, consent: "denied" })).toBe("no consent");
-    expect(rememberFirstTouchIfAgreed(null, { ...env, consent: "granted" })).toBe("nothing to keep");
-    expect(rememberFirstTouchIfAgreed(landing(CAMPAIGN), { ...env, consent: "granted", cookie: `${FIRST_TOUCH_COOKIE}=x` })).toBe("already set");
-  });
-});
-
-describe("the links carry the touch whatever the consent answer", () => {
-  it.each([["agreed", "granted"], ["refused", "denied"], ["unanswered", undefined]] as const)("%s: a door link takes the campaign with nothing stored", (_label, consent) => {
-    const b = stubBrowser({ consent, landing: CAMPAIGN, referrer: "https://l.instagram.com/" });
     const out = new URL(carriedDoorHref("https://app.raaydr.com/signup"));
     expect(out.searchParams.get("utm_source")).toBe("instagram");
     expect(out.searchParams.get("ft_ref")).toBe("l.instagram.com");
     expect(out.searchParams.get("ft_path")).toBe("/artists");
-    if (consent !== "granted") expect(b.writes).toEqual([]);
+    expect(b.writes).toEqual([]);
+  });
+
+  it("an ad visitor on a join link that carries raaydr_site is recorded as the ad, in the browser path too", () => {
+    stubBrowser({ landing: CAMPAIGN, referrer: "https://l.instagram.com/" });
+    const out = new URL(carriedDoorHref("https://app.raaydr.com/join?utm_source=raaydr_site&utm_medium=web&utm_campaign=listener_join"));
+    expect(Object.fromEntries(out.searchParams)).toEqual({
+      utm_source: "instagram",
+      utm_medium: "paid_social",
+      utm_campaign: "launch",
+      ft_ref: "l.instagram.com",
+      ft_path: "/artists",
+    });
   });
 
   it("a client side hop to another page keeps the landing's campaign, because the navigation entry does not change", () => {
@@ -298,19 +226,18 @@ describe("the wiring", () => {
     const src = read("components/FirstTouchLinks.tsx");
     expect(src).toContain('"click", "auxclick", "contextmenu"');
     expect(src).toContain("addEventListener(name, carry, true)");
-    expect(src).toContain("CONSENT_CHANGE_EVENT");
   });
 
   it("the shared form's door redirect goes through it", () => {
     expect(read("components/WaitlistForm.tsx")).toContain("carriedDoorHref(visitorApplyUrl(applyAt))");
   });
 
-  it("only lib/firstTouch.ts writes the cookie, and it is gated on consent", () => {
-    const src = read("lib/firstTouch.ts");
-    expect(src).toContain('env.consent !== "granted"');
-    expect(src).toContain('effectiveConsent() === "granted"');
+  it("NO COOKIE: nothing under components, app or lib sets one for the first touch, and the old name is gone", () => {
     const writers = ["components", "app", "lib"].flatMap((d) => grepFiles(d, /document\.cookie\s*=(?!=)/));
-    expect(writers.filter((f) => !f.endsWith("lib/firstTouch.ts") && !f.endsWith(".test.ts") && !f.endsWith(".test.tsx"))).toEqual([]);
+    expect(writers.filter((f) => !/\.test\.tsx?$/.test(f) && /firstTouch|FirstTouch/i.test(f))).toEqual([]);
+    for (const f of ["lib/firstTouch.ts", "components/FirstTouchLinks.tsx", "app/layout.tsx"]) {
+      expect(read(f)).not.toMatch(/FIRST_TOUCH_COOKIE|syncFirstTouchCookie|rememberFirstTouchIfAgreed|forgetFirstTouch|effectiveConsent/);
+    }
   });
 });
 
