@@ -5,6 +5,7 @@ import { ctaCopy } from "@/lib/siteConfig";
 import { applicationUrlFor, applyNoteFor, doorLabelFor, signUpUrlFor } from "@/lib/applyInstead";
 import { useVisitorApplyHref } from "@/components/ApplyLink";
 import { visitorApplyUrl } from "@/lib/visitorApplyUrl";
+import { carriedDoorHref } from "@/lib/firstTouch";
 import { ROLE_LABEL_TO_SLUG, WAITLIST_ROLE_LABELS } from "@/lib/waitlistRoles";
 import { WHO_PANELS } from "@/components/site-v2/whoPanels";
 import {
@@ -221,7 +222,8 @@ export default function WaitlistForm({
     /* BEFORE ANYTHING IS POSTED OR VALIDATED: a tastemaker or a producer applies, they do not join a list (board rows 6063, 8086). */
     const applyAt = applicationUrlFor(slug) ?? signUpUrlFor(slug);
     if (applyAt) {
-      window.location.assign(visitorApplyUrl(applyAt));
+      /* Rows 9880 and 9905: a sign up door also takes where the visitor came from (a no-op for an application link). */
+      window.location.assign(carriedDoorHref(visitorApplyUrl(applyAt)));
       return;
     }
 
