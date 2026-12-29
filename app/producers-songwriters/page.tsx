@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import AudiencePage from "@/components/AudiencePage";
 import SplitCalculator from "@/components/sections/SplitCalculator";
 import { faqData } from "@/lib/faqData";
+import { FOUNDING_COHORTS } from "@/lib/raaydrRates";
 import { pageMetadata } from "@/lib/seo";
 import { applyUrl } from "@/lib/siteConfig";
 
@@ -66,7 +67,8 @@ export default function ProducersSongwritersPage() {
           // body paragraph with the same class boldNote uses, so the line looks
           // exactly as it did.
           body: [
-            "The first 100 producers and songwriters get it free, forever. Everyone after pays £3.99 a month. Your whole catalogue in one place, across every artist you work with, with your split tracked on every song. We are building toward paying your share directly from source, so you never have to ask an artist for money again.",
+            // Row 9714, Ric "Yes to all" 29 December 2026: credits, splits and earnings are free.
+            `The first ${FOUNDING_COHORTS.producersAndSongwriters} producers and songwriters get it free, forever. Everyone after pays £3.99 a month. Your credits, your splits and what you've earned are always free to see. RAAYDR+ shows you how people listen to every song you're credited on, across every artist you work with, so you know which work is really landing. Landing after launch.`,
             {
               text: "Coming soon: claim your credit. Helped make a track that's already up under someone else's upload? You'll be able to flag it, agree the split with the artist, and start earning from it.",
               bold: true,

@@ -15,7 +15,7 @@
 // has to reproduce from the rate model.
 
 import { DAY_ONE_TERMS } from "./dayOneTerms";
-import { CANONICAL, PRICING, SPLIT } from "./raaydrRates";
+import { CANONICAL, FOUNDING_COHORTS, PRICING, SPLIT } from "./raaydrRates";
 
 export type FaqItem = {
   question: string;
@@ -48,7 +48,7 @@ export const faqData: Record<FaqPageKey, FaqItem[]> = {
     },
     {
       question: "What's the Day One offer?",
-      answer: `The first ${PRICING.dayOneCap} listeners are the Day Ones. They get RAAYDR at ${DAY_ONE_TERMS.they}, against the standard £${PRICING.standard}. The first 100 artists, 100 producers and songwriters, and 25 tastemakers get RAAYDR+ free forever.`,
+      answer: `The first ${PRICING.dayOneCap} listeners are the Day Ones. They get RAAYDR at ${DAY_ONE_TERMS.they}, against the standard £${PRICING.standard}. The first ${FOUNDING_COHORTS.artists} artists and the first ${FOUNDING_COHORTS.producersAndSongwriters} producers and songwriters get RAAYDR+ free forever.`,
     },
     {
       question: "Where is RAAYDR available?",
@@ -116,7 +116,7 @@ export const faqData: Record<FaqPageKey, FaqItem[]> = {
     {
       question: "What is RAAYDR+?",
       answer:
-        "A deeper analytics and tools layer for artists, producers, songwriters and tastemakers. It is £3.99 a month, and free forever for our Day One creators. Everything you need to trust your numbers, what you earned, who it came from and when it lands, is free for every creator. RAAYDR+ is about what you do with that.",
+        `An optional set of tools for artists, producers and songwriters. Seeing your plays, your fans and your money is free for everyone. RAAYDR+ helps you act on it. It's £3.99 a month, and free forever for the first ${FOUNDING_COHORTS.artists} artists and the first ${FOUNDING_COHORTS.producersAndSongwriters} producers and songwriters. It lands after launch.`,
     },
     {
       question: "Do I need a label or distributor to join?",
@@ -150,7 +150,7 @@ export const faqData: Record<FaqPageKey, FaqItem[]> = {
     {
       question: "How do I track my earnings?",
       answer:
-        "RAAYDR+ gives producers and songwriters their own dashboard showing which tracks are earning, what attention share they're pulling, and what your split translates to each month.",
+        "It's free. You can see which songs are earning, your split on each one and what it comes to every month.",
     },
     {
       question: "Is RAAYDR+ free for producers and songwriters?",
@@ -200,11 +200,11 @@ export const faqData: Record<FaqPageKey, FaqItem[]> = {
       and Riz's to say; a question left unanswered is better than one answered wrongly, and it is
       raised on the board rather than filled in.
 
-      THE SAME PROMISE SURVIVES ELSEWHERE IN THIS FILE, outside row 5347's scope, and is raised
-      rather than quietly changed: the general FAQ still says "The first 100 artists, 100
-      producers and songwriters, and 25 tastemakers get RAAYDR+ free forever", "What is RAAYDR+?"
-      still says "free forever for our Day One creators", and the producers and songwriters list
-      still promises the first 100 get it free. Those are other pages and other audiences.
+      THE SAME PROMISE WAS ELSEWHERE IN THIS FILE and was corrected on 29 December 2026 (board
+      rows 9714 and 9715, Ric: "Yes to all"): the general FAQ and "What is RAAYDR+?" now name
+      artists, producers and songwriters only, from FOUNDING_COHORTS, which carries no
+      tastemakers. Tastemaker places (100) are TASTEMAKER_DAY_ONE_PLACES and are not an offer
+      of RAAYDR+.
     */
     {
       question: "When do I get paid?",
