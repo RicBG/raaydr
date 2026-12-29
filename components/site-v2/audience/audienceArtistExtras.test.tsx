@@ -86,12 +86,19 @@ describe("the artist page carries live's content (row 9237)", () => {
     expect(sec).not.toMatch(/[\u2012\u2013\u2014\u2015]| - /);
   });
 
-  it("previews RAAYDR+ with the price from the rates file and the studio drop-ins line", () => {
+  it("previews RAAYDR+ with the price from the rates file, the words of row 9714 and an example of what it does (row 9715)", () => {
     const sec = html.slice(html.indexOf('id="plus"'), html.indexOf('id="mq3"'));
     expect(sec).toContain(`£${PRICING.plus.toFixed(2)} a month`);
-    expect(sec).toContain("Coming soon: live studio drop-ins.");
+    expect(text).toContain("Your plays, your earnings and where your fans are stay free for every artist.");
+    expect(text).toContain("which songs are growing, and when your own fans are most likely to be listening on release day. Landing after launch.");
+    expect(sec).not.toContain("studio drop-ins");
     expect(sec).not.toContain("Coming soon</b>");
-    expect(sec).toContain("Your fans by city");
+    /* fans by city is free, so it cannot sit on the RAAYDR+ card, and nothing here sells messaging */
+    expect(sec).not.toContain("Your fans by city");
+    expect(sec).not.toMatch(/Message the|message the ones/i);
+    expect(sec).toContain("Your songs, this month");
+    expect(sec).toContain("Growing");
+    expect(sec).toContain("Fading");
     expect(sec).toContain("example numbers");
   });
 
