@@ -1,0 +1,12 @@
+{"hop":1,"lap":1,"page":"Home","rssMB":806,"menuOpen":false,"menuOpacity":"0","clip":"none","arrive":false,"errors":4,"crashes":0}
+{"hop":2,"lap":1,"page":"Listeners","rssMB":1020,"menuOpen":false,"menuOpacity":"0","clip":"none","arrive":false,"errors":4,"crashes":0}
+{"hop":3,"lap":1,"page":"Artists","rssMB":1096,"menuOpen":false,"menuOpacity":"0","clip":"none","arrive":false,"errors":4,"crashes":0}
+{"hop":4,"lap":1,"page":"Tastemakers","rssMB":1106,"menuOpen":false,"menuOpacity":"0","clip":"none","arrive":false,"errors":4,"crashes":0}
+{"hop":5,"lap":1,"page":"Producers","rssMB":1158,"menuOpen":false,"menuOpacity":"0","clip":"none","arrive":false,"errors":4,"crashes":0}
+{"hop":25,"lap":5,"page":"Producers","rssMB":1213,"menuOpen":false,"menuOpacity":"0","clip":"none","arrive":false,"errors":4,"crashes":0}
+{"hop":50,"lap":10,"page":"Producers","rssMB":1236,"menuOpen":false,"menuOpacity":"0","clip":"none","arrive":false,"errors":4,"crashes":0}
+{"hop":75,"lap":15,"page":"Producers","rssMB":1337,"menuOpen":false,"menuOpacity":"0","clip":"none","arrive":false,"errors":4,"crashes":0}
+{"hop":100,"lap":20,"page":"Producers","rssMB":1327,"menuOpen":false,"menuOpacity":"0","clip":"none","arrive":false,"errors":4,"crashes":0}
+{"hop":125,"lap":25,"page":"Producers","rssMB":1372,"menuOpen":false,"menuOpacity":"0","clip":"none","arrive":false,"errors":4,"crashes":0}
+{"hop":150,"lap":30,"page":"Producers","rssMB":1380,"menuOpen":false,"menuOpacity":"0","clip":"none","arrive":false,"errors":4,"crashes":0}
+{"summary":{"hops":150,"stuckHops":0,"crashes":0,"errors":4,"errorKinds":["Failed to load resource: the server responded with a status of 404 (Not Found)","Refused to execute http://localhost:3111/_vercel/speed-insights/script.js as script becaus","Refused to execute http://localhost:3111/_vercel/insights/script.js as script because \"X-C"],"menuLeftOpenAfterAHop":0,"menuLeftWithClipPath":0,"rssFirstLapMax":1158,"rssLastLapMax":1380,"peakRss":1398}}
