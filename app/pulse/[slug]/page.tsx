@@ -12,6 +12,7 @@ import {
   shareImage,
 } from "@/lib/pulse";
 import { SITE_URL } from "@/lib/site";
+import { pulseCardUrl, shareCardAlt } from "@/lib/shareCards";
 import PostBody from "@/components/pulse/PostBody";
 import Faq from "@/components/pulse/Faq";
 import PulseCta from "@/components/pulse/PulseCta";
@@ -43,7 +44,9 @@ export async function generateMetadata({
 
   const url = `${SITE_URL}/pulse/${post.slug}`;
   const title = `${post.seoTitle || post.title} | RAAYDR`;
-  const image = shareImage(post.heroImage);
+  /* the post's share card: its title over its hero, drawn once (rows 9848 and 9850), not the bare hero photo */
+  const image = pulseCardUrl(post.slug);
+  const imageAlt = shareCardAlt({ eyebrow: "The blog", headline: [post.title] });
 
   return {
     title,
@@ -58,13 +61,13 @@ export async function generateMetadata({
       publishedTime: post.datePublished,
       modifiedTime: post.dateUpdated,
       authors: [post.author],
-      images: [{ url: image, alt: post.title }],
+      images: [{ url: image, width: 1200, height: 630, alt: imageAlt }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description: post.description,
-      images: [image],
+      images: [{ url: image, alt: imageAlt }],
     },
   };
 }

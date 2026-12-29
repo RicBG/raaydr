@@ -61,6 +61,15 @@
   color: color-mix(in srgb, var(--canvas) 82%, transparent);
 }
 
+/* ROW 9843 item 3: a short line over the social links */
+.followAsk {
+  margin: 8px 0 -6px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  line-height: 1.2;
+}
+
 .followLinks {
   display: flex;
   flex-wrap: wrap;

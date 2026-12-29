@@ -1,5 +1,5 @@
 import type { SVGProps, ComponentType } from "react";
-import { InstagramIcon, LinkedInIcon, ThreadsIcon, TikTokIcon } from "@/components/SocialIcons";
+import { InstagramIcon, LinkedInIcon, ThreadsIcon, TikTokIcon, YouTubeIcon } from "@/components/SocialIcons";
 
 /*
  * THE SOCIAL ACCOUNTS, IN ONE PLACE.
@@ -28,6 +28,8 @@ export type SocialAccount = {
 
 /* The campaign the icon rows belong to, per row 5348 item 3. */
 const SOCIAL_UTMS = "utm_source=raaydr_site&utm_medium=web&utm_campaign=socials";
+
+export const YOUTUBE_CHANNEL = "https://www.youtube.com/@RAAYDR";
 
 const withUtms = (base: string) => `${base}?${SOCIAL_UTMS}`;
 
@@ -67,5 +69,15 @@ export const socialAccounts: SocialAccount[] = [
     label: "LinkedIn",
     href: withUtms("https://www.linkedin.com/company/135967092"),
     Icon: LinkedInIcon,
+  },
+  /*
+   * YOUTUBE, row 9832 (Ric, 29 December): `@RAAYDR`, channel id UCBSS9bthn7KJdg_gnsaRxOQ, checked by `claude-chat` on the row.
+   * A plain link, no UTMs: the row rules it, and UTMs on this list only ever described the raaydr.com campaign. Last in the row,
+   * so the four existing icons keep their places. Header, footer and Contact all read it from here.
+   */
+  {
+    label: "YouTube",
+    href: YOUTUBE_CHANNEL,
+    Icon: YouTubeIcon,
   },
 ];

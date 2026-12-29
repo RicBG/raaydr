@@ -77,5 +77,6 @@ no pinning, static ring, stacked silhouettes, calculator numbers set directly.
 
 ## Deploy
 
-Built for Vercel. Set the two Supabase env vars in project settings. The OG
-placeholder lives at `public/og.png`.
+Built for Vercel. Set the two Supabase env vars in project settings. The share cards
+(the `og:image` of every page) are drawn once by `scripts/og/build-share-cards.mjs` and
+committed to `public/og/`; see `lib/shareCards.ts`.

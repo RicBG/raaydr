@@ -81,8 +81,8 @@ const MARQUEE_TWO = [
 ] as const;
 
 const HELLO_FX = [
-  { k: [0.17, 0.25, 0.38, 0.44], text: "Streaming is broken, so we fixed it." },
-  { k: [0.45, 0.53, 2, 3], text: "Now everyone wins." },
+  { k: [0.17, 0.25, 0.38, 0.44], text: "Streaming is broken." },
+  { k: [0.45, 0.53, 2, 3], text: "So we fixed it. Now everyone wins." },
 ] as const;
 
 /* a rectangle read off the page, and a mark or wordmark with the box it rests in on the hero (row 9514) */
@@ -746,7 +746,13 @@ export default function SiteHome() {
             </div>
             {HELLO_FX.map((l) => (
               <div className="ln" key={l.text} data-a={l.k.join(",")}>
-                {l.text}
+                {/* each sentence on a line of its own (row 9843 item 1), so a phone never breaks one mid sentence ("it. Now") */}
+                {l.text.split(/(?<=\.) /).map((sentence, i) => (
+                  <span className="sn" key={sentence}>
+                    {i > 0 && " "}
+                    {sentence}
+                  </span>
+                ))}
               </div>
             ))}
           </div>

@@ -358,34 +358,43 @@ h3 {
 }
 
 /* ---------- Route transitions ----------
-   Native View Transitions, enabled through experimental.viewTransition in
-   next.config.ts. The browser snapshots the old and new document and animates
-   between them, so this costs no animation library and no runtime of ours;
-   browsers without the API navigate exactly as before, unanimated.
+   Native View Transitions through React's <ViewTransition> (components/RouteTransition.tsx), for desktop and iPad only: a touch phone
+   has its own lighter page change below. The browser snapshots the old and new page, so this costs no animation library, no JavaScript
+   per navigation and nothing on a first load, and a browser without the API changes page exactly as before.
 
-   Out is quicker than in on purpose: the page being left should clear promptly
-   so the wait reads as arrival rather than departure. The drift matches the
-   rise the rest of the site reveals with. */
+   ROW 9843 ITEM 4 (Ric: "a better page transition when we move across pages"). The page change was two plain fades that crossed through
+   a dip, so the page seemed to blink. It is now one movement: the page being left eases up and back a little and dims, while the new
+   page is revealed from the bottom edge upward, rising the last few pixels into place as it opens. Only `clip-path`, `transform` and
+   `opacity` run, all composited, no filter and no blur. 400ms, with the old page held under it the whole time so there is never an
+   empty frame. */
 @keyframes route-out {
   to {
-    opacity: 0;
-    transform: translateY(-8px);
+    opacity: 0.35;
+    transform: translateY(-2.5%) scale(0.985);
   }
 }
 
 @keyframes route-in {
   from {
-    opacity: 0;
-    transform: translateY(14px);
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(28px);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
   }
 }
 
+/* The browser's own rule adds the two pages together (`plus-lighter`), which suits a plain cross fade and ghosts the page being left
+   through the one being revealed. Normal blending, so the new page simply covers the old one as it opens. */
 ::view-transition-old(root) {
-  animation: route-out 200ms cubic-bezier(0.4, 0, 1, 1) both;
+  mix-blend-mode: normal;
+  animation: route-out 400ms cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 
 ::view-transition-new(root) {
-  animation: route-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  mix-blend-mode: normal;
+  animation: route-in 400ms cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 
 /* ---------- The page change on a touch phone (row 9817 item 8, row 9812) ----------

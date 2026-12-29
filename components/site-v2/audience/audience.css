@@ -148,6 +148,8 @@
 @media(max-width:760px){.sv2a #ph .tx{width:auto;padding-bottom:88px}.sv2a #ph .sl{height:56%;right:-8vw;bottom:37%}.sv2a #ph .mq{font-size:38vw;top:10%}.sv2a #ph .mq+.mq{top:calc(10% + 32vw)}.sv2a #ph .tx{background:linear-gradient(transparent,var(--c) 70px);padding-top:80px;width:100%}}
 .sv2a #end .cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:30px;margin-top:100px}
 .sv2a #end .cols h2{margin:0 0 10px;font:500 15px General;letter-spacing:normal;word-spacing:normal;text-wrap:wrap;opacity:.6}
+/* ROW 9843 item 3: a short line over the social icons in the Follow block, in the footer on every page including the home page */
+.sv2a #end .cols .ask{margin:0 0 10px;font-size:16px;line-height:1.35;color:rgba(245,242,236,.78)}
 .sv2a #end .cols a{display:flex;align-items:center;min-height:40px;font-size:16px}
 .sv2a #end .fs{display:flex;gap:8px;margin:2px 0 6px}
 .sv2a #end .fs a{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);justify-content:center}
@@ -748,6 +750,9 @@ main.hw #maths{--ink:#15151a;--bone:#f5f2ec;--sec-y:clamp(56px,7vw,112px);--sec-
 .sv2a dl.sl dt,.sv2a dl.sl dd{transition:color .5s}
 .sv2a dl.sl.arm>div:not(.lit) dt{color:rgba(245,242,236,.4)}
 .sv2a dl.sl.arm>div:not(.lit) dd{color:rgba(220,216,226,.34)}
+/* ROW 9843 item 2: /artists' plain list (`#fx:not(.tr)`) sets its words at id weight, which beat the dimmed rule above, so its words were never muted. The same dimmed colours at the same weight. */
+.sv2a #fx:not(.tr) dl.sl.arm>div:not(.lit) dd{color:rgba(220,216,226,.34)}
+.sv2a #fx:not(.tr) dl.sl.arm>div:not(.lit) dt{color:rgba(245,242,236,.4)}
 .sv2a dl.sl.arm>div:not(.lit) dt i{background:transparent;color:var(--c)}
 .sv2a dl.sl.arm>div:not(.lit) dt span{background-size:0% 100%}
 @media(prefers-reduced-motion:reduce){.sv2a dl.sl dt i,.sv2a dl.sl dt span,.sv2a dl.sl dt,.sv2a dl.sl dd{transition:none}}

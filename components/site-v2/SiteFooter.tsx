@@ -73,6 +73,7 @@ export function FooterColumns({ home = true }: { home?: boolean }) {
         </div>
         <div>
           <h2>Follow RAAYDR</h2>
+          <p className="ask">Are you on it already?</p>
           <div className="fs">
             {socialAccounts.map(({ label, href, Icon }) => (
               <a key={label} href={href} aria-label={`RAAYDR on ${label}`} target="_blank" rel="noopener noreferrer">
