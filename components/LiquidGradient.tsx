@@ -20,6 +20,7 @@
 import { Mesh, Program, Renderer, Texture, Triangle, Vec2, Vec3 } from "ogl";
 import { useEffect, useRef } from "react";
 import { createRenderGate } from "@/lib/renderGate";
+import { releaseGL } from "@/lib/webgl";
 
 interface LiquidGradientProps {
   color1?: string;
@@ -472,7 +473,7 @@ export default function LiquidGradient({
       geometry.remove();
       program.remove();
       if (gl.canvas.parentNode) gl.canvas.parentNode.removeChild(gl.canvas);
-      gl.getExtension("WEBGL_lose_context")?.loseContext();
+      releaseGL(gl);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [

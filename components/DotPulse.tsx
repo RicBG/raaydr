@@ -13,6 +13,7 @@
 
 import { useEffect, useRef, type CSSProperties } from "react";
 import { createRenderGate } from "@/lib/renderGate";
+import { releaseGL } from "@/lib/webgl";
 
 type Pattern = "ripple" | "wave" | "spiral" | "breathe";
 
@@ -382,7 +383,7 @@ export default function DotPulse({
     const teardownGL = () => {
       canvas.removeEventListener("webglcontextlost", onContextLost);
       canvas.removeEventListener("webglcontextrestored", onContextRestored);
-      gl.getExtension("WEBGL_lose_context")?.loseContext();
+      releaseGL(gl);
       canvas.remove();
     };
 

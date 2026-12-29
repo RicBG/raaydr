@@ -190,7 +190,7 @@ function rssMB() {
         failedHops,
         crashes: crashes.length,
         errors: errors.length,
-        firstErrors: [...new Set(errors)].slice(0, 5),
+        firstErrors: [...new Set(errors)].slice(0, 5), errorCounts: Object.entries(errors.reduce((a,e)=>{const k=e.replace(/localhost:\d+/g,"").slice(0,90);a[k]=(a[k]||0)+1;return a},{})).sort((a,b)=>b[1]-a[1]),
         rssFirstLapMax: max(lap1, "rssMB"),
         rssLastLapMax: max(last, "rssMB"),
         peakRss: max(rows, "rssMB"),

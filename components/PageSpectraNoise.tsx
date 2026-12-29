@@ -23,6 +23,7 @@
 
 import { useRef, useEffect, useState, startTransition, CSSProperties } from 'react';
 import { createRenderGate } from '@/lib/renderGate';
+import { releaseGL } from '@/lib/webgl';
 
 /** How long the shader may take to build before the page gives up on the grain and keeps the static wash. */
 const COMPILE_BUDGET_MS = 4000;
@@ -383,7 +384,7 @@ export default function PageSpectraNoise({
       // Free the WebGL context on unmount. Without this, navigating between
       // audience pages leaks contexts toward the browser's ~16-context cap,
       // after which the oldest canvases silently stop rendering.
-      gl!.getExtension('WEBGL_lose_context')?.loseContext();
+      releaseGL(gl);
     };
   }, [audience, colorIntensity, noiseIntensity, scanlineIntensity, scanlineFrequency, warpAmount, speed, resolutionScale, colors.primary, colors.secondary, colors.accent]);
 
