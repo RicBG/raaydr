@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { webglAllowed } from "@/lib/webgl";
+import { releaseGL } from "@/lib/webgl";
 
 /**
  * A SILHOUETTE FILM WITH REAL TRANSPARENCY (row 9074).
@@ -59,8 +59,7 @@ export default function AlphaFilm({ name }: { name: string }) {
     const alphaWebm = webm.current;
     if (!boxEl || !cv || !vid || !posterEl || !alphaWebm) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    /* ROW 9682: on a touch phone the film stays the poster. No WebGL canvas, and no second video decoder started either. */
-    if (!webglAllowed()) return;
+    /* ROW 9736: phones play the film again (row 9682 had switched it off for touch phones, and Ric's iPhone still crashed, so that was not the cause). */
 
     const h264 = !!vid.canPlayType('video/mp4; codecs="avc1.42E01E"');
     const gl = h264
@@ -207,7 +206,7 @@ export default function AlphaFilm({ name }: { name: string }) {
       ro.disconnect();
       cancelLoop();
       vid.pause();
-      gl.getExtension("WEBGL_lose_context")?.loseContext();
+      releaseGL(gl);
     };
   }, [name]);
 

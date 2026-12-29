@@ -1,5 +1,5 @@
 import { FULLSCREEN_VERTEX, LIGHT_FRAGMENT } from "./lightShader";
-import { releaseGL, webglAllowed } from "@/lib/webgl";
+import { releaseGL } from "@/lib/webgl";
 
 /*
  * THE SCENE: ONE WEBGL LIGHT FIELD, ONE FRAME LOOP, SHARED BY EVERY SECTION OF THE HOME PAGE.
@@ -118,14 +118,13 @@ export function createEngine({ canvas, host, still }: EngineOptions): Engine {
   let open = false;
   let litA = 0;
 
-  /* ROW 9682: a touch phone gets no WebGL. The canvas is marked, and `site-v2.css` paints the static stand-in behind it. */
-  const gl = webglAllowed()
-    ? canvas.getContext("webgl", {
-        alpha: false,
-        antialias: false,
-        powerPreference: "high-performance",
-      })
-    : null;
+  /* ROW 9736: phones get the light again (row 9682 had turned it off for touch phones; the crash did not stop, so it was not the cause).
+     Without WebGL at all the canvas is marked and `site-v2.css` paints the still stand-in behind it. */
+  const gl = canvas.getContext("webgl", {
+    alpha: false,
+    antialias: false,
+    powerPreference: "high-performance",
+  });
   if (!gl) canvas.dataset.gl = "off";
   let prog: Program | null = null;
   if (gl) {
