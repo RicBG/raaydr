@@ -63,11 +63,14 @@ describe("no page sells a free feature as RAAYDR+", () => {
       expect(src, p).not.toMatch(/Your split on \{/);
     }
   });
-  it("how it works does not say RAAYDR+ comes with every Day One, and says tastemakers get no RAAYDR+", () => {
+  it("how it works does not say RAAYDR+ comes with every Day One, and keeps tastemakers out of the RAAYDR+ sentence", () => {
     const src = read("components/site-v2/shared/HowItWorksPage.tsx");
     expect(src).not.toContain("RAAYDR+ is\n            included for every Day One");
     expect(src).not.toMatch(/included for every Day One/);
-    expect(src).toContain("without RAAYDR+");
+    const plusSentence = src.slice(src.indexOf("The first {FOUNDING_COHORTS.artists}"), src.indexOf("also get RAAYDR+ free, forever"));
+    expect(plusSentence).toContain("artists");
+    expect(plusSentence).not.toMatch(/tastemaker/i);
+    expect(src).not.toMatch(/tastemakers[^.]*RAAYDR\+ free/);
     expect(src).not.toContain("FOUNDING_COHORTS.tastemakers");
   });
   it("the producers FAQ says earnings are free, not a RAAYDR+ dashboard", () => {
