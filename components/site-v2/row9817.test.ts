@@ -31,8 +31,8 @@ describe("row 9817", () => {
   });
 
   it("item 5: the home line reads as Ric wrote it", () => {
-    expect(home).toContain('text: "Streaming is broken, so we fixed it."');
-    expect(home).toContain('text: "Now everyone wins."');
+    expect(home).toContain('text: "Streaming is broken."');
+    expect(home).toContain('text: "So we fixed it. Now everyone wins."');
     expect(home).not.toContain("We fixed streaming.");
   });
 

@@ -113,6 +113,7 @@ main #hello h1{font-size:clamp(58px,10vw,188px)}
 /* THREE screens, not four: the prototype's `main #hello` rule says four but the page measures 2700px at 900 high, and the Who we are card is pulled up over the last screen. Step 1 kept the four and the scroll ran a screen late (row 8818). */
 #hello{height:calc(var(--H)*3)}
 #hello .ln{position:absolute;left:var(--pad);right:var(--pad);top:50%;transform:translateY(-50%);text-align:center;font:600 clamp(44px,7.4vw,136px)/.95 Clash;letter-spacing:-.05em;text-wrap:balance;opacity:0;z-index:4;text-shadow:0 2px 18px rgba(10,0,40,.55),0 4px 80px rgba(10,0,40,.6)}
+#hello .ln .sn{display:block}
 /*
  * THE HERO IS PAINTED FROM THE FIRST FRAME, UNDER A BLACK COVER (row 9430 fix 2). Row 9404 item 1 hid the headline, the line and the
  * buttons with `opacity:0` until the colour, so the browser counted nothing as painted until the opening ended and Lighthouse put LCP at

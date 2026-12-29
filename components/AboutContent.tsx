@@ -114,6 +114,7 @@ export default function AboutContent() {
               TikTok, Threads, LinkedIn and YouTube for the process, the progress, and
               everything in between.
             </p>
+            <p className={styles.followAsk}>Are you on it already?</p>
             <div className={styles.followLinks}>
               <a
                 href="https://instagram.com/raaydrmusic"
