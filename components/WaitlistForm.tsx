@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { ctaCopy } from "@/lib/siteConfig";
-import { applicationUrlFor, applyNoteFor, doorLabelFor, freeAccountUrlFor } from "@/lib/applyInstead";
+import { applicationUrlFor, applyNoteFor, doorLabelFor, signUpUrlFor } from "@/lib/applyInstead";
 import { useVisitorApplyHref } from "@/components/ApplyLink";
 import { visitorApplyUrl } from "@/lib/visitorApplyUrl";
 import { ROLE_LABEL_TO_SLUG, WAITLIST_ROLE_LABELS } from "@/lib/waitlistRoles";
@@ -139,7 +139,7 @@ export default function WaitlistForm({
    * replaced by one link to the platform application, and `onSubmit` sends them there too, so Enter on the keyboard cannot write a row.
    * The words are a proposal for Riz.
    */
-  const applyBase = role !== null ? (applicationUrlFor(ROLE_LABEL_TO_SLUG[role]) ?? freeAccountUrlFor(ROLE_LABEL_TO_SLUG[role])) : null;
+  const applyBase = role !== null ? (applicationUrlFor(ROLE_LABEL_TO_SLUG[role]) ?? signUpUrlFor(ROLE_LABEL_TO_SLUG[role])) : null;
   /* the visitor's own UTMs ride on the apply link when they arrived with any (row 9190) */
   const applyElsewhere = useVisitorApplyHref(applyBase);
 
@@ -160,7 +160,8 @@ export default function WaitlistForm({
    * nothing else, so it asks the old questions rather than asking five and
    * dropping the answers on the floor.
    */
-  const applying = isArtist && applicationsConfigured();
+  /* ROW 9817 item 7: an artist now signs straight in (`signUpUrlFor`), so the form sends them to the platform and files no application. `applying` stays false whenever a role has somewhere else to go, which is every artist. */
+  const applying = isArtist && applicationsConfigured() && !applyBase;
 
   /*
    * The line under the confirmation title, in the beat before the page is
@@ -218,7 +219,7 @@ export default function WaitlistForm({
     const slug = ROLE_LABEL_TO_SLUG[role];
 
     /* BEFORE ANYTHING IS POSTED OR VALIDATED: a tastemaker or a producer applies, they do not join a list (board rows 6063, 8086). */
-    const applyAt = applicationUrlFor(slug) ?? freeAccountUrlFor(slug);
+    const applyAt = applicationUrlFor(slug) ?? signUpUrlFor(slug);
     if (applyAt) {
       window.location.assign(visitorApplyUrl(applyAt));
       return;

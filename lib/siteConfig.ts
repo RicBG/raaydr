@@ -35,6 +35,14 @@ export const platformLoginUrl = "https://app.raaydr.com/login";
  */
 export const platformJoinUrl = "https://app.raaydr.com/join?utm_source=raaydr_site&utm_medium=web&utm_campaign=listener_join";
 
+/**
+ * WHERE AN ARTIST SIGNS UP (row 9817 item 7). Artists sign straight in, with no application and no approval: live on the platform since
+ * raaydr-platform #1362 (`open_artist_signup`, Ric 28 December 14:47: "for artists, straight in, no more approval"). `/signup` takes an
+ * invite code but does not need one, and asks the door for one itself when none is typed. `GET app.raaydr.com/signup` answers 200 signed out
+ * (read 29 December 2026). This replaces the artist application the shared form used to file (`submitArtistApplication`).
+ */
+export const platformArtistSignupUrl = "https://app.raaydr.com/signup?utm_source=raaydr_site&utm_medium=web&utm_campaign=artist_signup";
+
 /*
  * THE SUBSCRIBE DOOR (board rows 9583 and 9586, Ric 28 December). The app's "Want the rest?" link opens this site, and the only account link
  * here was Log in, which lands a listener on Discover, so somebody ready to pay had to go looking. This goes to the platform's own
