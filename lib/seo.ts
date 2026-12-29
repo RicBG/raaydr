@@ -79,6 +79,7 @@ export const organizationSchema = {
   "@type": "Organization",
   "@id": ORGANIZATION_ID,
   name: SITE_NAME,
+  legalName: "RAAYDR LIMITED",
   url: SITE_URL,
   description: SITE_DESCRIPTION,
   logo: {
@@ -100,3 +101,20 @@ export const websiteSchema = {
   inLanguage: "en-GB",
   publisher: { "@id": ORGANIZATION_ID },
 };
+
+/**
+ * BreadcrumbList for a page (row 9786 part C). `items` run from the home page to the page itself, each with a name and a root-relative
+ * path; the last item is the page, so its `item` is its own address. Resolved against `SITE_URL` here so the host lives in one place.
+ */
+export function breadcrumbSchema(items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((it, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: it.name,
+      item: `${SITE_URL}${it.path === "/" ? "" : it.path}`,
+    })),
+  };
+}

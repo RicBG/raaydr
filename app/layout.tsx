@@ -10,6 +10,8 @@ import ChromeGate from "@/components/ChromeGate";
 import { LegalFooter, LegalHeader } from "@/components/LegalChrome";
 import WaitlistCtaTracker from "@/components/WaitlistCtaTracker";
 import JsonLd from "@/components/JsonLd";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import { getAllPosts } from "@/lib/pulse";
 import JoinedModal from "@/components/JoinedModal";
 import AttributionCapture from "@/components/AttributionCapture";
 import ConsentBanner from "@/components/ConsentBanner";
@@ -58,6 +60,8 @@ const preloadFonts = [
   "/fonts/GeneralSans-Regular.woff2",
 ];
 
+const postTitles: Record<string, string> = Object.fromEntries(getAllPosts().map((p) => [p.slug, p.title]));
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -98,6 +102,7 @@ export default function RootLayout({
         <JsonLd data={organizationSchema} />
         <JsonLd data={websiteSchema} />
         <JsonLd data={mobileApplicationSchema} />
+        <BreadcrumbJsonLd postTitles={postTitles} />
         <div className="grain-overlay" aria-hidden="true" />
         <LenisProvider>
           {/* The new navigation and footer (site v2, row 9077). The home page and the five audience pages

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getAllPosts } from "@/lib/pulse";
+import { absoluteImageUrl, getAllPosts, shareImage } from "@/lib/pulse";
 import { pageMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import PostGrid from "@/components/site-v2/shared/PostGrid";
@@ -27,6 +27,7 @@ export default function PulseIndex() {
     url: `${SITE_URL}/pulse`,
     publisher: {
       "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
       name: "RAAYDR",
       logo: {
         "@type": "ImageObject",
@@ -40,6 +41,7 @@ export default function PulseIndex() {
       url: `${SITE_URL}/pulse/${post.slug}`,
       datePublished: post.datePublished,
       dateModified: post.dateUpdated,
+      image: absoluteImageUrl(shareImage(post.heroImage), SITE_URL),
       author: { "@type": "Person", name: "Ric" },
     })),
   };

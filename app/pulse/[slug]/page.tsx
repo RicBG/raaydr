@@ -97,6 +97,7 @@ export default async function PulsePost({
     },
     publisher: {
       "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
       name: "RAAYDR",
       logo: {
         "@type": "ImageObject",

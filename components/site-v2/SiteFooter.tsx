@@ -36,7 +36,7 @@ export function FooterColumns({ home = true }: { home?: boolean }) {
     <>
       <div className="cols">
         <div>
-          <h4>RAAYDR</h4>
+          <h2>RAAYDR</h2>
           <Link href="/how-it-works">
             How it works
           </Link>
@@ -49,7 +49,7 @@ export function FooterColumns({ home = true }: { home?: boolean }) {
           <Link href="/tools/referral-calculator">Referral calculator</Link>
         </div>
         <div>
-          <h4>Who it’s for</h4>
+          <h2>Who it’s for</h2>
           {WHO.map((w) => (
             <Link key={w.href} href={w.href}>
               {w.label}
@@ -57,7 +57,7 @@ export function FooterColumns({ home = true }: { home?: boolean }) {
           ))}
         </div>
         <div>
-          <h4>Get RAAYDR</h4>
+          <h2>Get RAAYDR</h2>
           <a href={home ? "#join" : "/#join"} data-to="join">
             Sign up now
           </a>
@@ -65,13 +65,13 @@ export function FooterColumns({ home = true }: { home?: boolean }) {
           <a href={platformLoginUrl}>Log in</a>
         </div>
         <div>
-          <h4>Company</h4>
+          <h2>Company</h2>
           <Link href="/help">Help</Link>
           <Link href="/contact">Contact</Link>
           <a href="mailto:help@raaydr.com">help@raaydr.com</a>
         </div>
         <div>
-          <h4>Follow RAAYDR</h4>
+          <h2>Follow RAAYDR</h2>
           <div className="fs">
             {socialAccounts.map(({ label, href, Icon }) => (
               <a key={label} href={href} aria-label={`RAAYDR on ${label}`} target="_blank" rel="noopener noreferrer">

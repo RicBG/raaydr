@@ -27,10 +27,10 @@ const STATIC_ROUTES = [
 // Fixed on purpose. A sitemap that stamps every page with the build time tells
 // search engines everything changed on every deploy, and they learn to ignore
 // the field (row 3263, technical win 5). This date moves only when someone
-// edits it. The checkout this was written in has no git history to read a real
+// edits it. Moved to 29 December 2026 for site v2 (row 9786 part C): every static page was rebuilt. The checkout this was written in has no git history to read a real
 // per page date from, so one honest date stands for the static pages; split it
 // per route when there is a source for each.
-const STATIC_LAST_MODIFIED = "2026-10-15";
+const STATIC_LAST_MODIFIED = "2026-12-29";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
