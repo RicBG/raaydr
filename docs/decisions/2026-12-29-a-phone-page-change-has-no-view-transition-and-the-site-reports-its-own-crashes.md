@@ -26,7 +26,7 @@ This time the cycle was run in WebKit rather than Chromium: Playwright WebKit 26
 | isolation, 8 laps, two pages ping-ponging | 10 to 16 | Artists to Listeners and Home to Listeners: about 100 MB a hop. **Tastemakers to Listeners and Producers to Listeners: about 1 GB a hop**, stopped at my 5.2 GB cap |
 | Tastemakers to Listeners, `document.startViewTransition` removed before the page starts | 12 | 935 to 1,339 MB, then level. With it: 988 to 5,799 MB in 10 hops |
 | **after**, the view transition fix alone, full cycle, 30 laps | 150 | **0 crashes**, 0 failed hops, peak 2,010 MB, lap 1 maximum 1,140 MB, lap 30 maximum 1,699 MB, 0 view transitions started |
-| **after**, with the video release as well, 30 laps | see the report row | `after-webkit.jsonl` |
+| **after**, final build (view transition fix, video release on every exit path), 30 laps | 150 | **0 crashes**, 0 failed hops, peak 1,947 MB, lap 1 maximum 1,117 MB, lap 30 maximum 1,947 MB, 0 view transitions, 0 detached videos holding a `src` attribute (`after-webkit.jsonl`) |
 | view transitions on desktop and phone, 6 page changes each | 6 | desktop 1440: 6 started. iPhone 13: 0 |
 
 Files: `docs/decisions/assets/2026-12-29-9736/` (`webkit-cycle.js`, the `before-`, `iso-` and `after-` data, `vt-desktop-check.js`, `beacon-check.js` and its log).
@@ -44,4 +44,5 @@ Files: `docs/decisions/assets/2026-12-29-9736/` (`webkit-cycle.js`, the `before-
 - **This is software rendered WebKit on Linux, not an iPhone.** The 1 GB is this machine's number. It is the strongest lead so far, not a proof. **Only Ric's iPhone proves it**, and if the page still dies the beacon will say how: look for `CLIENT_LOG` lines with kind `died` (the previous load ended without `pagehide`; `prev.hidden` false means it was on screen), `lowmemory`, `boundary` or `error`.
 - **The H.264 films never play in this WebKit build** (`readyState` stays 0), so the video decoder cost could not be measured. The release is built to how iOS is documented to behave and is unproven here.
 - **iPads (short side over 820) still animate.** Not measured. If they show the same climb the rule moves to "any touch device".
+- **Memory still creeps up, slowly.** Lap maxima in the final run: 1,117, 1,433, 1,557, 1,645, 1,746, 1,825, 1,858, 1,947 MB at laps 1, 2, 5, 10, 15, 20, 25, 30: about 30 MB a lap, against about 2,100 MB a lap before. It did not reach a crash in 150 hops here, but a long session on a phone with much less memory could. The next suspects are the Next router's cache of page payloads and decoded images held after leaving a page; not investigated.
 - **The first run showed `too many active WebGL contexts` in the WebKit console** from the home light on repeated visits. The count of live contexts never passed 1 in the page, so this looks like WebKit counting contexts it has not yet collected; unproven, and watched by the beacon.
