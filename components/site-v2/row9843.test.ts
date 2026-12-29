@@ -5,10 +5,11 @@ import { describe, expect, it } from "vitest";
 const read = (p: string) => readFileSync(p, "utf8");
 
 describe("row 9843: Ric's first pass on live raaydr.com", () => {
-  it("item 1: the hero says 'Streaming is broken.' alone, then 'So we fixed it. Now everyone wins.', each sentence on its own line", () => {
+  it("item 1: the hero says each sentence on its own line (row 9911 made it three beats)", () => {
     const home = read("components/site-v2/SiteHome.tsx");
     expect(home).toContain('text: "Streaming is broken."');
-    expect(home).toContain('text: "So we fixed it. Now everyone wins."');
+    expect(home).toContain('text: "So we fixed it."');
+    expect(home).toContain('text: "Now everyone wins."');
     expect(home).not.toContain("Streaming is broken, so we fixed it.");
     expect(read("components/site-v2/site-v2.css")).toContain("#hello .ln .sn{display:block}");
   });

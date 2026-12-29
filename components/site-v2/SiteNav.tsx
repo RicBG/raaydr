@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from "react";
 import ApplyLink from "@/components/ApplyLink";
 import { platformLoginUrl, platformSubscribeUrl } from "@/lib/siteConfig";
 import GetAppLink from "./GetAppLink";
@@ -22,6 +23,30 @@ import { socialAccounts } from "@/lib/socials";
  * Section anchors (`#who`, `#appb`, `#join`) are the prototype's own section ids. They
  * land as each section is ported, so until then they scroll nowhere.
  */
+/*
+ * ROW 9911 items 3 and 4: THE MENU HOP IS ONE MOVE, AND THE MENU CARRIES ACROSS THE PAGE CHANGE.
+ *
+ * Ric's phone recording showed the old close, a circle shrinking to the top right with the new page behind it, drawing a second shape
+ * (a purple wedge bottom left, a pink curve) and menu text and new page text on screen together. Two causes, both fixed here:
+ * the menu was unmounting mid wipe (the home page and the audience pages draw their own `SiteNav`, so a hop between them replaces
+ * the instance that was closing), and a `clip-path` circle animated on a full screen fixed layer is not clean in WebKit.
+ *
+ * So a tap on an internal link no longer closes the menu. It leaves the menu up, marks the hop here in module scope (which survives a
+ * client side page change), and the page changes UNDER the opaque menu. When the new page is in, the menu fades out (opacity only,
+ * 220ms) while the page rises behind it (`.page-arrive`, globals.css). If the hop comes from a `SiteNav` that is replaced, the new
+ * one starts open and quiet (no wipe in) and fades. If it never lands, the menu closes itself after `HOLD_MS`.
+ */
+let carriedAt = 0;
+const HOLD_MS = 2000;
+const hopIsFresh = () => carriedAt > 0 && Date.now() - carriedAt < HOLD_MS;
+const pathOf = (href: string) => {
+  try {
+    return new URL(href, "https://x.invalid").pathname;
+  } catch {
+    return href;
+  }
+};
+
 const PEOPLE = [
   { href: "/for-listeners", label: "I’m a listener" },
   { href: "/artists", label: "I’m an artist" },
@@ -79,26 +104,102 @@ export type NavCta = { label: string; href?: string; applyBase?: string };
 export default function SiteNav({ home = true, cta }: { home?: boolean; cta?: NavCta }) {
   const join = cta?.href ?? (home ? "#join" : "/#join");
   const label = cta?.label ?? "Sign up now";
-  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  /* a menu carried over from the page we came from starts open and is not wiped in again (row 9911 item 4) */
+  const [carried] = useState(() => hopIsFresh());
+  const [open, setOpen] = useState(carried);
+  const [quiet, setQuiet] = useState(carried);
   const openRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   const first = useRef(true);
+  const lastPath = useRef(pathname);
+  const hold = useRef(0);
+  const settling = useRef(0);
+  /* whether the last thing the visitor did was press a key. Only then does focus move into and out of the menu with a ring: a tap must never leave a focus ring on the close button (row 9911 item 2). */
+  const modality = useRef<"key" | "pointer">("pointer");
+
+  const settle = () => {
+    window.clearTimeout(hold.current);
+    cancelAnimationFrame(settling.current);
+    /* two frames, so the new page has been painted under the opaque menu before it starts to fade */
+    settling.current = requestAnimationFrame(() => {
+      settling.current = requestAnimationFrame(() => {
+        carriedAt = 0;
+        modality.current = "pointer";
+        setOpen(false);
+      });
+    });
+  };
+
+  useEffect(() => {
+    const key = () => {
+      modality.current = "key";
+    };
+    const pointer = () => {
+      modality.current = "pointer";
+    };
+    addEventListener("keydown", key, true);
+    addEventListener("pointerdown", pointer, true);
+    return () => {
+      removeEventListener("keydown", key, true);
+      removeEventListener("pointerdown", pointer, true);
+    };
+  }, []);
 
   useEffect(() => {
     if (first.current) {
       first.current = false;
+      if (carried) settle();
+      return;
+    }
+    if (modality.current !== "key") {
+      if (open) menuRef.current?.focus({ preventScroll: true });
       return;
     }
     (open ? closeRef.current : openRef.current)?.focus({ preventScroll: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
+
+  /* the address changed: the page we tapped towards is in, so the menu can fade */
+  useEffect(() => {
+    if (lastPath.current === pathname) return;
+    lastPath.current = pathname;
+    if (open && hopIsFresh()) settle();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
     addEventListener("keydown", onKey);
-    return () => removeEventListener("keydown", onKey);
+    return () => {
+      removeEventListener("keydown", onKey);
+      window.clearTimeout(hold.current);
+      cancelAnimationFrame(settling.current);
+    };
   }, []);
+
+  /* a tap on an internal link: keep the menu up while the page changes under it, unless there is no page change to wait for */
+  const hop = (href: string) => (e: ReactMouseEvent<HTMLAnchorElement>) => {
+    const plain = e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && !e.defaultPrevented;
+    if (!plain || pathOf(href) === location.pathname) {
+      setOpen(false);
+      return;
+    }
+    carriedAt = Date.now();
+    window.clearTimeout(hold.current);
+    hold.current = window.setTimeout(() => {
+      carriedAt = 0;
+      setOpen(false);
+    }, HOLD_MS);
+  };
+
+  const openMenu = () => {
+    setQuiet(false);
+    setOpen(true);
+  };
 
   return (
     <>
@@ -175,39 +276,39 @@ export default function SiteNav({ home = true, cta }: { home?: boolean; cta?: Na
           type="button"
           aria-label="Open menu"
           aria-expanded={open}
-          onClick={() => setOpen(true)}
+          onClick={openMenu}
         >
           <svg width="20" height="14" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
             <path d="M1 2h18M1 12h12" />
           </svg>
         </button>
       </nav>
-      <div id="menu" className={open ? "o" : undefined} role="dialog" aria-label="Menu" aria-hidden={!open}>
+      <div id="menu" ref={menuRef} tabIndex={-1} className={open ? (quiet ? "o q" : "o") : undefined} role="dialog" aria-label="Menu" aria-hidden={!open}>
         <button id="mx" ref={closeRef} type="button" aria-label="Close menu" onClick={() => setOpen(false)}>
           <svg width="18" height="18" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
             <path d="M2 2l14 14M16 2L2 16" />
           </svg>
         </button>
-        <Link href="/" onClick={() => setOpen(false)}>
+        <Link href="/" onClick={hop("/")}>
           Home
         </Link>
-        <Link href="/how-it-works" onClick={() => setOpen(false)}>
+        <Link href="/how-it-works" onClick={hop("/how-it-works")}>
           How it works
         </Link>
         <p>Who it’s for</p>
         {PEOPLE.map((p) => (
-          <Link key={p.label} href={p.href} onClick={() => setOpen(false)}>
+          <Link key={p.label} href={p.href} onClick={hop(p.href)}>
             {p.label}
           </Link>
         ))}
         <p>Join</p>
-        <Link href="/pulse" onClick={() => setOpen(false)}>
+        <Link href="/pulse" onClick={hop("/pulse")}>
           Blog
         </Link>
-        <Link href="/about" onClick={() => setOpen(false)}>
+        <Link href="/about" onClick={hop("/about")}>
           About
         </Link>
-        <Link href="/contact" onClick={() => setOpen(false)}>
+        <Link href="/contact" onClick={hop("/contact")}>
           Contact
         </Link>
         <GetAppLink placement="menu" onClick={() => setOpen(false)}>
@@ -218,7 +319,7 @@ export default function SiteNav({ home = true, cta }: { home?: boolean; cta?: Na
             {label}
           </ApplyLink>
         ) : (
-          <Link className="sbtn ink" href={join} data-to="join" onClick={() => setOpen(false)}>
+          <Link className="sbtn ink" href={join} data-to="join" onClick={hop(join)}>
             {label}
           </Link>
         )}

@@ -23,6 +23,8 @@
 @font-face{font-family:'Reenie Beanie';src:url(/site-v2/fonts/ReenieBeanie.woff2);font-display:swap}
 @font-face{font-family:SpaceM;src:url(/fonts/SpaceMono-Regular.woff2);font-display:swap}
 @keyframes sv2-spin{to{transform:rotate(1turn)}}
+/* the menu's one shot open wipe (row 9911 item 3). It has to sit out here at the top level: nested inside `.sv2` a @keyframes is dropped by the compiler. */
+@keyframes sv2-menu-in{from{clip-path:circle(0 at calc(100% - 44px) 36px)}to{clip-path:circle(150% at calc(100% - 44px) 36px)}}
 
 .sv2{
 --ink:#15151a;--deep:#000;--bone:#f5f2ec;--vio:#7c4dff;--cy:#3fc8d6;--am:#eba83a;--gr:#3bce7b;--or:#e585ac;--H:100vh;--pad:clamp(20px,3.4vw,56px);color-scheme:dark;
@@ -73,11 +75,17 @@ section{position:relative}
 #nav .sbtn{min-height:46px;padding:0 22px;font-size:16px}
 &.lite #nav .sbtn{background:var(--ink)}
 #mb{display:none;width:48px;height:48px;border-radius:50%;background:rgba(20,18,28,.55);color:#fff;align-items:center;justify-content:center}
-#menu{position:fixed;inset:0;z-index:70;background:#5a2fd6 url(/site-v2/img/flood.webp) center/cover;color:#fff;padding:96px 22px 30px;display:flex;flex-direction:column;gap:2px;overflow:auto;clip-path:circle(0 at calc(100% - 44px) 36px);visibility:hidden;transition:clip-path .55s cubic-bezier(.32,.72,0,1),visibility 0s .55s}
-#menu.o{clip-path:circle(150% at calc(100% - 44px) 36px);visibility:visible;transition:clip-path .7s cubic-bezier(.32,.72,0,1)}
+/* ROW 9911 item 3: THE MENU CLOSES AS ONE CLEAN SHAPE, A FADE, NOT A SHRINKING CIRCLE. A `clip-path` circle left on a full screen fixed layer and animated back to nothing drew a second shape in WebKit on Ric's phone (a purple wedge bottom left, a pink curve) and let menu and page text show together. So no clip-path is held at rest: it opens with a one shot circle wipe (a keyframe that is gone when it ends) and closes by opacity alone, 220ms. `.q` is a menu carried over a page change (SiteNav.tsx): already open, so no wipe in. */
+#menu{position:fixed;inset:0;z-index:70;background:#5a2fd6 url(/site-v2/img/flood.webp) center/cover;color:#fff;padding:96px 22px 30px;display:flex;flex-direction:column;gap:2px;overflow:auto;opacity:0;visibility:hidden;outline:none;transition:opacity .22s ease-out,visibility 0s .22s}
+#menu.o{opacity:1;visibility:visible;transition:none;animation:sv2-menu-in .6s cubic-bezier(.32,.72,0,1)}
+#menu.o.q{animation:none}
 #menu a:not(.sbtn){font:600 clamp(32px,9.4vw,60px)/1.16 Clash;letter-spacing:-.04em}
 #menu .sbtn{margin-top:22px;align-self:flex-start}
-#mx{position:absolute;right:20px;top:12px;width:48px;height:48px;border-radius:50%;background:rgba(0,0,0,.25)}
+#mx{position:absolute;right:20px;top:12px;width:48px;height:48px;border-radius:50%;background:rgba(0,0,0,.25);display:grid;place-items:center}
+/* ROW 9911 item 2: THE ROUND CONTROLS' RING IS A SHADOW, NOT AN OUTLINE. It is the button's own shape, so it is concentric with it by construction (Ric's screenshot had it low and right of the X), and it shows for keyboard focus only (`:focus-visible`), never after a tap. The menu moves focus with a ring only when the last input was a key (SiteNav.tsx). */
+#mb,#mx{-webkit-tap-highlight-color:transparent}
+#mb:focus:not(:focus-visible),#mx:focus:not(:focus-visible){outline:none;box-shadow:none}
+#mb:focus-visible,#mx:focus-visible{outline:none;box-shadow:0 0 0 3px var(--cy)}
 @media(max-width:1080px){#nav .ls,#nav .lg{display:none}#mb{display:flex}}
 @media(max-width:700px){#nav{height:72px;padding:0 16px 0 20px;gap:10px}#nav .wm{width:104px;height:19px}}
 /* ROW 9127 (Riz, Q1): the logo and the right hand links sit on the same 1180px content width as the page copy, as on live, on every page that uses `SiteNav`. 40px is the old fixed gutter and still the floor; it only grows once the viewport is wider than 1260px. Phone is untouched (the 700px rule above). */

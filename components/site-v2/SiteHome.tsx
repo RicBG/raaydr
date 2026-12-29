@@ -80,9 +80,11 @@ const MARQUEE_TWO = [
   { text: "Your money follows your ears", bg: "#15151a", fg: "#f5f2ec", em: "#7c4dff" },
 ] as const;
 
+/* THREE beats, one line each (row 9911 item 1, Ric: "over three screens not 2"). The hero's scroll runs p 0 to 1, but the Who we are card starts to rise at p 0.5 and reaches the middle of the screen, where the lines sit, at about p 0.75 (measured at 390 by 844 and 1440 by 900), so all three beats have to be in before then: the last one is fully up from 0.58 and holds until the card covers it. The last line is never taken out (out at 2 to 3). The same at every width. */
 const HELLO_FX = [
-  { k: [0.17, 0.25, 0.38, 0.44], text: "Streaming is broken." },
-  { k: [0.45, 0.53, 2, 3], text: "So we fixed it. Now everyone wins." },
+  { k: [0.14, 0.19, 0.28, 0.33], text: "Streaming is broken." },
+  { k: [0.34, 0.39, 0.47, 0.52], text: "So we fixed it." },
+  { k: [0.53, 0.58, 2, 3], text: "Now everyone wins." },
 ] as const;
 
 /* a rectangle read off the page, and a mark or wordmark with the box it rests in on the hero (row 9514) */
