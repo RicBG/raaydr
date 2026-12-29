@@ -25,7 +25,7 @@ word of the copy on 9714, the terms line, and honouring tastemakers who signed u
 
 ## Not changed, raised on the board
 
-- `terms.md` section 8 still says "There are 25 places" for tastemakers. Row 9715 said change nothing else in the terms, and the 30 October ruling is 100 places.
+- `terms.md` section 8 said "There are 25 places" for tastemakers. It now says 100, on Ric's yes of 29 December 10:18 (board row 9739), matching his 30 October ruling.
 - `content/pulse/how-producers-and-songwriters-get-paid.md` line 54 says "RAAYDR+ gives both roles their own dashboards", which reads as earnings needing RAAYDR+.
   Proposed wording is on the report row, for Riz.
 - The terms version still reads 1.3, because only the date was in scope.
