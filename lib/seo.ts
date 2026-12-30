@@ -79,7 +79,7 @@ const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 /** Mirrors the profile links in the nav, footer and About page. */
 const SOCIAL_PROFILES = [
   "https://instagram.com/raaydrmusicofficial",
-  "https://tiktok.com/@raaydrmusic",
+  "https://tiktok.com/@raaydrmusicofficial",
   "https://www.threads.net/@raaydrmusicofficial",
   "https://www.linkedin.com/company/135967092",
   "https://www.youtube.com/@RAAYDR",

@@ -39,7 +39,7 @@ export const socialAccounts: SocialAccount[] = [
     href: withUtms("https://instagram.com/raaydrmusicofficial"),
     Icon: InstagramIcon,
   },
-  /* Threads takes the Instagram handle. TikTok keeps its own: docs/decisions/2026-12-30-instagram-and-threads-are-raaydrmusicofficial.md */
+  /* One handle on Instagram, Threads and TikTok: docs/decisions/2026-12-30-the-social-handle-is-raaydrmusicofficial.md */
   {
     label: "Threads",
     href: withUtms("https://www.threads.net/@raaydrmusicofficial"),
@@ -47,7 +47,7 @@ export const socialAccounts: SocialAccount[] = [
   },
   {
     label: "TikTok",
-    href: withUtms("https://tiktok.com/@raaydrmusic"),
+    href: withUtms("https://tiktok.com/@raaydrmusicofficial"),
     Icon: TikTokIcon,
   },
   /*

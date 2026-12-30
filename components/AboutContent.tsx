@@ -126,7 +126,7 @@ export default function AboutContent() {
                 Instagram
               </a>
               <a
-                href="https://tiktok.com/@raaydrmusic"
+                href="https://tiktok.com/@raaydrmusicofficial"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.followGhost}
