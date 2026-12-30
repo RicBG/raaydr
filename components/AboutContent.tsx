@@ -117,7 +117,7 @@ export default function AboutContent() {
             <p className={styles.followAsk}>Are you on it already?</p>
             <div className={styles.followLinks}>
               <a
-                href="https://instagram.com/raaydrmusic"
+                href="https://instagram.com/raaydrmusicofficial"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn"
@@ -126,7 +126,7 @@ export default function AboutContent() {
                 Instagram
               </a>
               <a
-                href="https://tiktok.com/@raaydrmusic"
+                href="https://tiktok.com/@raaydrmusicofficial"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.followGhost}
