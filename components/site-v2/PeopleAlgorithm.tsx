@@ -1,8 +1,13 @@
 import Link from "next/link";
 import PeopleMosaic from "./PeopleMosaic";
+import "./people-algorithm.css";
 
 /*
- * PEOPLE ARE THE ALGORITHM, ON THE HOME PAGE (row 9817 item 6, then row 10016).
+ * PEOPLE ARE THE ALGORITHM (row 9817 item 6, then row 10016).
+ *
+ * WHERE IT GOES (Ric, 30 December 2026, 11:49): on the home page it comes after Who it's for, once Tastemakers has been, and the
+ * calculator follows it, so "See the maths" is the next thing on the page. It is also on /for-listeners, before the sign up block, and
+ * on /tastemakers, straight after "No one can buy their way onto your list". Its CSS is its own file so every page draws the same one.
  *
  * THE WORDS ARE THE LIVE SITE'S OWN and have not moved: the heading, the paragraph and the "See the maths" link are copied from
  * `components/sections/Algorithm.tsx` on main, word for word.

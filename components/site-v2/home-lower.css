@@ -231,30 +231,4 @@ input[type=range]::-moz-range-thumb{width:38px;height:38px;border:0;border-radiu
 @media(max-width:760px){#receipt .pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:18px;padding:88px 20px 0}#receipt h2{font-size:42px}#receipt .tx p{margin-top:12px;font-size:16px;line-height:1.4}#slot{padding-top:0}#slot::before{top:0}#rc{padding:24px 20px 40px}#rc .r{padding:5px 0;font-size:15px}#rc .tt{font-size:28px}#rc hr{margin:10px 0}}
 }
 
-/* ROW 9817 item 6, REBUILT BY ROW 10016: People are the algorithm, the four bar mark filled with moving clips (`docs/design/people-algorithm/locked.md`, LOCKED).
-   Markup order is heading, mosaic, copy. Under 980px that is the phone order: the mosaic under the heading, the copy below it. From 980px the heading and the copy
-   are the left column and the mosaic is the right one, 524px wide (four bars of 122 and three gaps of 12), so the copy is never under it at 1024, 1280 or 1440. */
-#people{z-index:5;background:#0b0a10;padding:clamp(100px,11vw,170px) var(--pad);border-top:1px solid rgba(255,255,255,.12)}
-#people .g{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start}
-#people h2{font-size:clamp(40px,5.4vw,96px)}
-#people p{font-size:clamp(18px,1.5vw,24px);line-height:1.45;color:#dcd8e2;max-width:27em}
-#people .bts{justify-content:flex-start;margin-top:var(--rh-cta)}
-#people .pm{display:flex;justify-content:center}
-#people .pm-phone,#people .pm-desk{display:flex;align-items:center;gap:12px;max-width:100%}
-#people .pm-desk{display:none}
-#people .pm-bar{position:relative;flex:0 1 var(--w);min-width:0;width:var(--w);height:var(--h);border-radius:999px;overflow:hidden;box-shadow:0 0 50px rgba(235,168,58,.12);background:#08080a;transform:translateZ(0)}
-#people .pm-t{position:relative;z-index:0;display:grid;gap:0;width:100%;height:100%;background:#08080a}
-#people .pm-t video{display:block;width:100%;height:100%;object-fit:cover;background:#08080a;pointer-events:none}
-#people .pm-bar::before{content:"";position:absolute;inset:0;z-index:1;background:url(/site-v2/img/grain.webp);background-size:200px;mix-blend-mode:multiply;opacity:.5;pointer-events:none}
-#people .pm-bar::after{content:"";position:absolute;inset:-50%;z-index:2;background:url(/site-v2/img/grain.webp);background-size:130px;mix-blend-mode:screen;opacity:.3;pointer-events:none;animation:pmgrn .42s steps(4) infinite}
-@keyframes pmgrn{0%{transform:translate(0,0)}25%{transform:translate(-7%,4%)}50%{transform:translate(5%,-6%)}75%{transform:translate(-3%,-3%)}100%{transform:translate(6%,5%)}}
-@media(prefers-reduced-motion:reduce){#people .pm-bar::after{animation:none}}
-@media(min-width:980px){
-#people .g{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"h m" "c m";grid-template-rows:auto auto;align-content:center;column-gap:clamp(32px,5vw,80px);row-gap:0}
-#people h2{grid-area:h;align-self:end;margin-bottom:22px}
-#people .pm{grid-area:m;align-self:center;justify-content:flex-end}
-#people .pc{grid-area:c;align-self:start}
-#people .pm-phone{display:none}
-#people .pm-desk{display:flex}
-}
-#people .lk span{margin-left:.35em}
+/* People are the algorithm (`#people`) is in `people-algorithm.css`: it is drawn on the audience pages as well now (Ric, 30 December 2026). */

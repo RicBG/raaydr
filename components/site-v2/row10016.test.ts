@@ -47,7 +47,7 @@ describe("row 10016: People are the algorithm moving mosaic", () => {
   });
 
   it("no gap between tiles, no WebGL or canvas, grain and drift as locked", () => {
-    const css = read("components/site-v2/home-lower.css");
+    const css = read("components/site-v2/people-algorithm.css");
     expect(css).toContain("#people .pm-t{position:relative;z-index:0;display:grid;gap:0;");
     expect(css).toContain("box-shadow:0 0 50px rgba(235,168,58,.12)");
     expect(css).toContain("background-size:200px;mix-blend-mode:multiply;opacity:.5");
@@ -63,5 +63,17 @@ describe("row 10016: People are the algorithm moving mosaic", () => {
     for (const needle of ["IntersectionObserver", "visibilitychange", "prefers-reduced-motion: reduce", "touchstart", "autoPlay", "playsInline", "muted", "loop"]) {
       expect(js).toContain(needle);
     }
+  });
+
+  it("sits after Who it's for and before the calculator on home, and on the listener and tastemaker pages", () => {
+    const home = read("components/site-v2/SiteHome.tsx");
+    const at = (tag: string) => home.lastIndexOf(tag);
+    expect(at("<WhoItsFor />")).toBeLessThan(at("<PeopleAlgorithm />"));
+    expect(at("<PeopleAlgorithm />")).toBeLessThan(at("<Calculator />"));
+    expect(home).toMatch(/const SECTIONS = \[[^\]]*"who", "mq2", "people", "money"/);
+    const aud = read("components/site-v2/audience/AudienceV2.tsx");
+    expect(aud).toMatch(/<NoBuyLine \/>\s*<PeopleAlgorithm \/>/);
+    expect(aud).toMatch(/<ListenerReceipt \/>\s*<PeopleAlgorithm \/>/);
+    expect(aud.match(/<PeopleAlgorithm \/>/g)).toHaveLength(2);
   });
 });

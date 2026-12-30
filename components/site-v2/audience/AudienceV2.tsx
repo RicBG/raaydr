@@ -15,6 +15,7 @@ import { usePauseOffscreen, useSteps } from "./motion";
 import TapeRows from "../shared/TapeRows";
 import AlphaFilm from "./AlphaFilm";
 import Calculator from "../Calculator";
+import PeopleAlgorithm from "../PeopleAlgorithm";
 import ListenerReceipt from "./ListenerReceipt";
 import { NoBuyLine, SeatGrid, TastemakerPoints } from "./TastemakerExtras";
 import { ContentCreatorBeat, PledgeCards, PlusPreview, ReferralCard, StreamsProof } from "./ArtistExtras";
@@ -547,11 +548,17 @@ export default function AudienceV2({ audience }: { audience: Audience }) {
           <>
             <TastemakerPoints />
             <NoBuyLine />
+            <PeopleAlgorithm />
           </>
         )}
 
         {/* ROW 9237: live's "Do the maths: where your £9.99 goes", on the listener page only */}
-        {audience.key === "listeners" && <ListenerReceipt />}
+        {audience.key === "listeners" && (
+          <>
+            <ListenerReceipt />
+            <PeopleAlgorithm />
+          </>
+        )}
 
         {/* ROW 9237: what live /artists carries that the first port left out, in this order: the type moment, the referral
             slider (the worked example's card), the four pledges, the streams proof, RAAYDR+ */}
