@@ -38,8 +38,9 @@ describe("row 9817", () => {
   });
 
   it("item 6: People are the algorithm is on the home page after How it works, with the live site's own words", () => {
-    expect(home.indexOf("<HowItWorks />")).toBeLessThan(home.indexOf("<PeopleAlgorithm />"));
-    expect(home.indexOf("<PeopleAlgorithm />")).toBeLessThan(home.indexOf("<WhoItsFor />"));
+    expect(home.indexOf("<HowItWorks />")).toBeLessThan(home.indexOf("<WhoItsFor />"));
+    /* moved after Who it's for by Ric on 30 December 2026: row10016.test.ts pins the new order */
+    expect(home.indexOf("<WhoItsFor />")).toBeLessThan(home.indexOf("<PeopleAlgorithm />"));
     const section = read("components/site-v2/PeopleAlgorithm.tsx");
     expect(section).toContain("People are the algorithm.");
     expect(section).toContain("No black box deciding who gets heard.");

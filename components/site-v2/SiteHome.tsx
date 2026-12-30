@@ -61,7 +61,7 @@ import "./home-lower.css";
  */
 
 /* The sections whose position the scene needs, in page order. Each is measured, never assumed. */
-const SECTIONS = ["hello", "blurb", "mq1", "how3", "people", "who", "mq2", "money", "appb", "receipt", "join", "cta", "end"] as const;
+const SECTIONS = ["hello", "blurb", "mq1", "how3", "who", "mq2", "people", "money", "appb", "receipt", "join", "cta", "end"] as const;
 type SectionId = (typeof SECTIONS)[number];
 type Sec = { e: HTMLElement; t: number; h: number };
 
@@ -466,7 +466,7 @@ export default function SiteHome() {
       root.classList.toggle("lite", !!wh && sy + 42 > wh.t && sy + 42 < wh.t + wh.h);
       root.classList.toggle(
         "bar",
-        (["how3", "people", "mq2", "money", "appb", "end"] as const).some((id) => {
+        (["how3", "mq2", "people", "money", "appb", "end"] as const).some((id) => {
           const s = secs[id];
           return !!s && sy + 10 > s.t && sy + 42 < s.t + s.h;
         }) || pillUnderNav() || (!!bl && sy + 10 > bl.t),
@@ -524,7 +524,7 @@ export default function SiteHome() {
 
     /* a solid section filling the screen hides the light, so skip drawing it */
     const covered = (f: SceneFrame) =>
-      (["mq1", "how3", "people", "who", "mq2", "money", "appb", "receipt", "cta", "end"] as const).some((id) => {
+      (["mq1", "how3", "who", "mq2", "people", "money", "appb", "receipt", "cta", "end"] as const).some((id) => {
         const s = secs[id];
         return !!s && s.t <= f.sy && s.t + s.h >= f.sy + f.H;
       });
@@ -762,9 +762,9 @@ export default function SiteHome() {
         <WhoWeAre />
         <Marquee id="mq1" rows={MARQUEE_ONE} />
         <HowItWorks />
-        <PeopleAlgorithm />
         <WhoItsFor />
         <Marquee id="mq2" rows={MARQUEE_TWO} />
+        <PeopleAlgorithm />
         <Calculator />
         <Pocket />
         <Receipt tally={tally} />
