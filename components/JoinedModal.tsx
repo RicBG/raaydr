@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { APPLIED_PARAM, APPLIED_VALUE, JOINED_PARAM, JOINED_VALUE } from "@/lib/joined";
 import styles from "./JoinedModal.module.css";
 
-const INSTAGRAM = "https://instagram.com/raaydrmusic";
+const INSTAGRAM = "https://instagram.com/raaydrmusicofficial";
 
 /**
  * Signup confirmation, shown on arrival at the role page the visitor was sent
@@ -112,7 +112,7 @@ export default function JoinedModal() {
             : "Create your free account at app.raaydr.com/join."}
         </p>
         <p className={styles.line}>
-          Follow @raaydrmusic for the build in real time.
+          Follow @raaydrmusicofficial for the build in real time.
         </p>
 
         <a
